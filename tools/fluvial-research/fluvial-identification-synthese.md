@@ -71,7 +71,7 @@ proposée, sans archive de toponyme d'origine.)*
 | R026 | Jonction Rio Grande de la Madalena | **Río San Jorge** *(correction — voir note de synchronisation ci-dessous : cette ligne indiquait encore « Río Cauca », conclusion abandonnée lors de la résolution du conflit 2)* | Rio San Jorge | ✅ fort |
 | R027 | Jonction Lac Maracaibo | **Río Chama** | Rio Chama | ✅ fort |
 | R028 | Jonction Orénoque | **Río Zuata** (révision collaborative — remplace Río Usupamo, hypothèse retirée : simple toponyme du site occupé par Santo Tomé de Guayana 1642-1764, sans existence comme hydronyme indépendant ; F-95_143-C, voisin immédiat de Caturi Voari River/N011=Río Espino, rive nord, tous deux éloignés de Santo Tomé de Guayana — lecture directe de la carte, proposée par Ronan) | Rio Zuata | ✅ fort |
-| R029 | Près de San José de Macuro, voisin direct d'Europa River/Caño Macareo | **RÉVISION COLLABORATIVE (avec Ronan) — Caño Mánamo** (ERR-017 retiré ; l'un des deux grands bras de l'Orénoque, débouché à la Boca de Pedernales sur le golfe de Paria — cohérent avec une embouchure large et un tracé incomplet) | Caño Mánamo *(générique « Caño » conservé — désigne un chenal/distributaire, distinct de « Rio »)* | ⚠️ moyen |
+| R029 | Près de San José de Macuro, voisin direct d'Europa River/Caño Mánamo | **SECONDE RÉVISION COLLABORATIVE (avec Ronan) — Río San Juan** (Monagas ; ERR-017 retiré ; remplace Caño Mánamo. Ordre nord→sud des embouchures du golfe de Paria : Bariquén et Guariquén (N038), San Juan (R029), Mánamo (N021)) | Río San Juan (Monagas) | ⚠️ moyen |
 
 **N096 (Subutla)** n'appartient pas à cette liste : c'est un village, pas
 un fleuve. Le cours associé (arrosant Cachan, entre Tlaconoa et Subutla)
@@ -328,7 +328,7 @@ pour ce corpus des 29 sans nom :
   arbitraire attribué :** R029 (**ERR-017**) — initialement sans
   correspondance trouvée malgré un rattachement régional très général
   (petits cours de l'extrémité est de la péninsule de Paria, secteur
-  Güiria) ; **révisé depuis en Caño Mánamo, ⚠️ moyen** — voir révision
+  Güiria) ; **révisé depuis en Río San Juan, ⚠️ moyen** — voir révision
   collaborative ci-dessous. R013 (**ERR-006**) et R014 (**ERR-007**) —
   initialement dans ce lot (reclassés géographiquement dans le Big Bend
   floridien plutôt que sur la côte de Géorgie, et confirmés non
@@ -455,15 +455,21 @@ fiches.
 R029 (péninsule de Paria) :** ce cours, classé vraisemblablement erroné
 faute de tout candidat (ERR-017), est réexaminé à la lumière de son
 voisinage dans l'inventaire : il est directement voisin d'Europa River,
-déjà identifié comme **Caño Macareo** (N021), l'un des distributaires de
+alors identifié comme **Caño Macareo** (N021, attribution depuis remplacée par le Mánamo), l'un des distributaires de
 l'Orénoque. R029 se trouve donc dans le même cluster de bras deltaïques
 plutôt qu'isolé sur la côte nord de la péninsule — ce qui explique
 pourquoi ses repères les plus proches dans l'inventaire (San José de
 Macuro, Cariaco, Araya) sont si éloignés (68 à 89 NM) : la zone
-deltaïque elle-même est restée non peuplée. Nouvelle identification :
-**Caño Mánamo** (⚠️ moyen), l'un des deux grands bras de l'Orénoque
-(avec le Río Grande/Boca Grande), débouchant à la Boca de Pedernales sur
-le golfe de Paria — cohérent avec une embouchure large et un tracé
-incomplet, deux traits notés par Ronan sur la carte. ERR-017 retiré.
+deltaïque elle-même est restée non peuplée. Identification intermédiaire :
+Caño Mánamo (⚠️ moyen), ERR-017 retiré.
+
+**SECONDE RÉVISION COLLABORATIVE (avec Ronan) :** R029 = **Río San Juan**
+(Monagas, ⚠️ moyen). Ronan a relevé sur Google Maps les caños Bariquén
+(alias Ajíes, vers 10,530° N / −62,839° E) et Guariquén (vers 10,424° N /
+−62,811° E), bras qui enserrent le Parque Nacional Turuépano, au nord du
+San Juan. Ils sont attribués aux deux débouchés d'Ovarabiche R. (N038) ;
+R029 prend le San Juan, Europa River (N021) le Mánamo. Caño Macareo n'est
+plus rattaché à aucun cours. Voir fiches N038 et N021 de
+`fluvial-identification-complete.md`.
 Sources : [Delta del Orinoco — Wikipedia](https://es.wikipedia.org/wiki/Delta_del_Orinoco) ;
 [Aspectos Fisiográficos del Golfo de Paria — Fundación Instituto de Ingeniería](https://fii.gob.ve/aspectos-fisiograficos-del-golfo-de-paria-estado-sucre-conocimiento-del-entorno-ante-potenciales-efectos-ambientales-de-un-derrame-petrolero/).

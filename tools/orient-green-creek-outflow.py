@@ -1,0 +1,9 @@
+"""Green Creek issu de Stono, sans modifier sa géométrie ni les cellules."""
+from pathlib import Path
+import json,re,hashlib,xml.etree.ElementTree as ET
+from svgpathtools import parse_path
+b=Path(__file__).resolve().parents[2]/'Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14';f=b/'pavillon-noir-reference-fluviale.svg';before=f.read_text(encoding='utf-8');root=ET.fromstring(before);e=next(e for e in root.iter() if e.get('id')=='green-creek-main');old=parse_path(e.get('d'));c=old.reversed();a={k.replace('{http://www.inkscape.org/namespaces/inkscape}','inkscape:'):v for k,v in e.attrib.items()}
+a.update({'d':c.d(),'data-direction':'amont-aval','data-flow-role':'bras-sortant','data-origin-course-id':'stono-r-main','data-flow-direction-confirmed-by-user':'2026-12-15'})
+tag='<path '+' '.join(k+'="'+str(v).replace('&','&amp;').replace('"','&quot;')+'"' for k,v in a.items())+'/>';text,n=re.subn(r'<path\b(?=[^>]*\sid="green-creek-main")[^>]*/>',lambda _:tag,before);assert n==1
+report={'date':'2026-12-15','courseId':'green-creek-main','originCourseId':'stono-r-main','flowRole':'bras-sortant','start':[c.start.real,c.start.imag],'end':[c.end.real,c.end.imag],'geometryPreservedByReversal':True,'zoneEditorUnchanged':True,'beforeSha256':hashlib.sha256(before.encode()).hexdigest(),'afterSha256':hashlib.sha256(text.encode()).hexdigest()}
+f.write_text(text,encoding='utf-8',newline='\n');(b/'correction-green-creek-sens-suivi.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n');q=b/'lot-16-suivi.json';lot=json.loads(q.read_text(encoding='utf-8'));lot.update({'afterSha256':report['afterSha256'],'greenCreekDirectionCorrection':'correction-green-creek-sens-suivi.json'});q.write_text(json.dumps(lot,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')

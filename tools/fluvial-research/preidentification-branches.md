@@ -61,20 +61,24 @@ plausibles : je ne peux pas assigner un nom précis à C/D/E sans comparer les
 coordonnées de cellules à une carte géoréférencée. À traiter ensemble avec la
 carte Jaillot sous les yeux. [Afluentes del Cauca/Magdalena – Banco de la República](https://enciclopedia.banrepcultural.org/index.php?title=Afluentes_principales_del_r%C3%ADo_Cauca), [El río Magdalena en Honda](https://repositorio.unibague.edu.co/bitstreams/40afbc48-7d8d-48db-8f1f-166cfe88923f/download)
 
-**Orénoque_B/C/D → Meta, Guaviare, Arauca (les trois, ordre à confirmer)** —
-✅ Candidat solide sur le principe : il existe exactement trois affluents
-majeurs et bien documentés de l'Orénoque dans ce secteur (Meta, Guaviare,
-Arauca), pour trois branches à identifier. Bonne correspondance numérique.
-Je ne peux en revanche pas assigner avec certitude quelle branche (B, C ou D)
-correspond à quel fleuve sans comparer les coordonnées à une carte — à faire
-ensemble. [Guaviare River – Wikipedia](https://en.wikipedia.org/wiki/Guaviare_River), [Meta River – Wikipedia](https://en.wikipedia.org/wiki/Meta_River)
+**Orénoque_B/C/D → ÉCARTÉ (avec Ronan)** — ❌. L'hypothèse Meta/Guaviare/Arauca
+ne tient pas : après vérification sur carte, Ronan ne trouve aucune
+correspondance réelle plausible aux positions de ces trois branches —
+probablement des erreurs cartographiques de Jaillot, ou de courtes sections
+navigables de bras deltaïques non représentées dans leur entièreté. Laissées
+en branches techniques non identifiées.
 
-**Panuco_B/C → Río Tamuín et Río Moctezuma** — ✅ Candidat solide. Le Pánuco est
-lui-même formé par la confluence du Moctezuma et du Tamuín ; deux branches
-techniques pour deux affluents-sources bien documentés, correspondance
-numérique et géographique cohérente (bassin Tula-Moctezuma-Pánuco). Reste à
-confirmer laquelle des deux branches correspond à laquelle rivière via les
-coordonnées. [Río Pánuco – Wikipedia](https://es.wikipedia.org/wiki/R%C3%ADo_P%C3%A1nuco), [Río Pánuco – México Desconocido](https://www.mexicodesconocido.com.mx/rio-panuco.html)
+**Panuco_B/C → RÉSOLU (avec Ronan), hypothèse initiale invalidée** — ✅.
+L'hypothèse Tamuín/Moctezuma ne tenait pas : après vérification sur carte par
+Ronan, Panuco_B correspond à l'**Estero de Tamacuil** (source près de Dolor
+de Cabeza, Ozuluama → Laguna Pueblo Viejo ; d'abord confondu avec le Canal du
+Chijol, ouvrage artificiel de 1901-1907, anachronique — mais le tracé Jaillot
+est bien réel, pas ce canal). Panuco_C n'est pas un cours distinct : c'est la
+terminaison du **Río Tamesí** (déjà identifié séparément) rejoignant le
+Pánuco par jonction via le système lagunaire fermé du Chairel, que Jaillot
+dessine comme une baie ouverte sur la mer. Fusionné à `tamesi` dans la grille,
+baie requalifiée Laguna del Chairel. Voir `table-codes-secteur.md` pour le
+détail. [Río Pánuco – Wikipedia](https://es.wikipedia.org/wiki/R%C3%ADo_P%C3%A1nuco), [Río Tamesí – Wikipedia](https://es.wikipedia.org/wiki/R%C3%ADo_Tames%C3%AD), [Laguna del Chairel – SDSU](https://ponce.sdsu.edu/vaso_chairel.html)
 
 **Tabasco_B/C/D → San Pedro y San Pablo et Palizada (branche D)** — ✅ Candidat
 solide pour D. Le delta Usumacinta-Grijalva a trois bras distincts et
@@ -119,10 +123,10 @@ coordonnées sur la carte Jaillot.
 
 | Priorité de suivi | Branches |
 |---|---|
-| Confirmer sur carte (candidats numériquement solides) | Panuco_B/C (Tamuín/Moctezuma), Orénoque_B/C/D (Meta/Guaviare/Arauca), Tabasco_D (Palizada) |
+| Confirmer sur carte (candidats numériquement solides) | Tabasco_D (Palizada) |
 | Trancher entre 2 hypothèses via coordonnées | Ohio_B (Tennessee/Cumberland), Chagre_B (Trinidad/autre), Cauca_B (Nechí/Porce), Patuca_B (Guayambre/Guayape) |
-| Écarter (pas de cours distinct trouvé) | Corretine_B, Carare_B, Boccades_B/Yayrepo_B, Bariquicometo_B/C, Pato_B, Marateka_B/D, Sablomuere_B, Xagua_B, Sal_B |
-| Déjà résolu (fort) | N. Segovia_B → Río Poteca (alias Bodega) |
+| Écarter (pas de cours distinct trouvé) | Corretine_B, Carare_B, Boccades_B/Yayrepo_B, Bariquicometo_B/C, Pato_B, Marateka_B/D, Sablomuere_B, Xagua_B, Sal_B, Orénoque_B/C/D |
+| Résolu (avec Ronan) | N. Segovia_B → Río Poteca (alias Bodega) ; Panuco_B → Estero de Tamacuil ; Panuco_C → fusionné au Tamesí (baie → Laguna del Chairel) |
 | À départager entre 3 branches / 5-6 candidats | Madalena_C/D/E (Sogamoso, Opón, Gualí, La Miel, Guarinó) |
 
 Rien de tout ceci n'a été touché dans le JSON final ni dans la table des

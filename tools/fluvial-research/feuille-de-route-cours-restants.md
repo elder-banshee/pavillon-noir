@@ -142,11 +142,11 @@ du lac de Guri (artificiel, mis en eau à partir de 1969 seulement) mais
 plus probablement une figuration des rapides proches de l'embouchure, ou
 un écho de la ceinture de lacs légendaires Cassipa/Parime — Varacoyari
 est le voisin direct de Lac de Caslipa/N023. Par ailleurs, sur la côte de
-Paria : **N021 (Europa River) = Caño Macareo** (⚠️ moyen, ERR-018
-retiré), bras nord du delta débouchant sur le sud du golfe de Paria ; et
-**N038 (Ovarabiche R.) précisé en Río San Juan** (⚠️ moyen, inchangé côté
-confiance), le Guarapiche restant reconnu comme son principal affluent
-amont plutôt que l'identification directe. Détail complet dans les
+Paria (**seconde révision, décalage nord→sud**) : **N038 (Ovarabiche R.)
+= Caño Bariquén (nord) et Caño Guariquén (sud)** (⚠️ moyen), **R029 =
+Río San Juan** (⚠️ moyen) et **N021 (Europa River) = Caño Mánamo**
+(⚠️ moyen, ERR-018 retiré) ; Caño Macareo n'est plus attribué. Détail
+complet dans les
 fiches N102, N023, N021 et N038 de `fluvial-identification-complete.md`.
 
 **Révision collaborative (avec Ronan) — Capuri River (N010) et

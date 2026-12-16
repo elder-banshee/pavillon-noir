@@ -99,7 +99,7 @@ Rappels de méthode (repris de la session précédente, toujours valables) :
 | N018 | congo-r | Congo R. | **Río Congo** (révision collaborative — débouche dans le Golfo de San Miguel, « Golfe de St Michael » sur Jaillot, côté Pacifique) | ✅ fort |
 | N019 | coyrama-r | Coyrama R. | **RÉVISION COLLABORATIVE (avec Ronan) — Coyrama, convention cartographique assumée** (ERR-003 retiré ; rivière imaginaire de la même couche légendaire que Lac de Caslipa/N023 et R. Maryowapaneko/N065, assumée comme telle plutôt que recherchée comme fleuve réel) | 🎲 convention cartographique |
 | N020 | escambia-r | Escambia R. | **RÉVISION COLLABORATIVE (avec Ronan) — Perdido River** (le label Jaillot « Escambia R. » ne correspond pas, une fois repositionné, au cours réel de l'Escambia — voir cluster Pensacola/Mobile ; reclassé ✅ fort lors de la passe de recalibration, séquence du cluster confirmée par coordonnées pixel exactes) | ✅ fort |
-| N021 | europa-river | Europa River | **Caño Macareo** (révision collaborative — ERR-018 retiré ; position d'embouchure, entre le secteur delta/Ariacoa et la côte de Paria, cohérente avec le bras nord du delta débouchant sur le sud du golfe de Paria ; toponyme « Europa » inexpliqué) | ✅ fort |
+| N021 | europa-river | Europa River | **Caño Mánamo** (seconde révision collaborative — ordre des embouchures nord→sud Bariquén, Guariquén, San Juan, Mánamo ; remplace Caño Macareo ; toponyme « Europa » inexpliqué, identification purement positionnelle) | ⚠️ moyen |
 | N022 | gold-river | Gold River | **Río Balsas** (révision collaborative — ERR-021 retiré ; district aurifère de Tucuti/Cana, Pirre) + **Gold River_B = branche méridionale du Tuira** | ⚠️ moyen |
 | N023 | lac-de-caslipa | Lac de Caslipa | **Lac Cassipa** — convention cartographique, mais ancrée dans un fait réel : peuple Cassipagotos (attesté chez Ralegh/Keymis) et récit espagnol de 1594 sur une cité d'or aux sources du Caroní ; correspondance avec l'Embalse de Guri écartée (lac artificiel, mis en eau à partir de 1969, anachronique) — voisin direct de Varacoyari River/N102, désormais identifié Río Caroní | 🎲 convention cartographique |
 | N024 | lac-de-mexico | Lac de Mexico | Lacs de la vallée de Mexico (Texcoco/Zumpango), drainés vers le Pánuco par le Desagüe de Huehuetoca | ✅ fort |
@@ -116,7 +116,7 @@ Rappels de méthode (repris de la session précédente, toujours valables) :
 | N035 | ochio-ou-belle-riviere | Ochio ou Belle Rivière | **Ohio River** (« la Belle Rivière » = nom français historique de l'Ohio) | ✅ fort |
 | N036 | orenoque | Orénoque | **Fleuve Orénoque** | ✅ fort |
 | N037 | ostras | Ostras | **RÉVISION COLLABORATIVE (avec Ronan), seconde passe — Escambia River** (remplace Blackwater River ; réagencement complet du cluster Pensacola/Mobile — voir N028, N020, N041 ; reclassé ✅ fort lors de la passe de recalibration, séquence du cluster confirmée par coordonnées pixel exactes) | ✅ fort |
-| N038 | ovarabiche-r | Ovarabiche R. | **Río San Juan** (Monagas — révision collaborative, précise l'identification : le San Juan naît de la confluence Guarapiche + Caripe et c'est lui qui débouche au golfe de Paria ; position d'Ovarabiche, au nord, cohérente avec cette embouchure plutôt qu'avec le cours du Guarapiche lui-même, qui reste un affluent amont) | ⚠️ moyen |
+| N038 | ovarabiche-r | Ovarabiche R. | **Deux bras du système deltaïque Turuépano–Guariquén** (seconde révision collaborative — débouché principal/nord = **Caño Bariquén** (alias Caño Ajíes), branche B/sud = **Caño Guariquén**, bras qui enserrent le Parque Nacional Turuépano ; remplace Río San Juan) | ⚠️ moyen |
 | N039 | panuco | Panuco | **Río Pánuco** (embouchure à Tampico) | ✅ fort |
 | N040 | pato-r | Pato R. | **Río Pao** (révision collaborative — confluence confirmée avec le système Turbio/Buría/Cojedes exactement à la position attendue ; ERR-024 retiré ; reclassé ✅ fort lors de la passe de recalibration) | ✅ fort |
 | N041 | perdido | Perdido | **RÉVISION COLLABORATIVE (avec Ronan) — Wolf Creek/Sandy Creek** (Wolf Bay ; le nom « Perdido River » est réattribué à N020, cluster Pensacola/Mobile repositionné ; reclassé ✅ fort lors de la passe de recalibration, séquence du cluster confirmée par coordonnées pixel exactes) | ✅ fort |
@@ -2051,31 +2051,30 @@ Rappels de méthode (repris de la session précédente, toujours valables) :
   (`type: "sea"`), sans lien direct avec l'Orénoque dans les relations
   topologiques (l'entrée « orenoque » dans `neighbouringWatercourses` a
   une liste `riverIds` vide).
-- **Identification proposée / nom moderne :** **RÉVISION COLLABORATIVE
-  (avec Ronan) — Caño Macareo**, bras nord du delta de l'Orénoque
-  débouchant sur le sud du golfe de Paria, vers le chenal de Colón/
-  Boca de Serpientes.
-- **Confiance :** ✅ fort
-- **Recalibration (avec Ronan) :** reclassé de ⚠️ moyen à ✅ fort —
-  Ariacoa est « de très loin le plus proche » des repères (superlatif
-  explicite, 22,5 NM contre 67,7 et 70,9 NM pour les repères de la
-  péninsule de Paria), signal positionnel exclusif malgré l'absence
-  d'explication pour le toponyme « Europa » lui-même — même famille de
-  raisonnement que Bariquicometo R./N006 et Capuri River/N010, tous deux
-  déjà classés ✅ fort sur ce type de critère.
-- **Raisonnement :** Les repères proches sont plus révélateurs que la
-  lecture initiale ne le suggérait : Ariacoa (toponyme du delta sud) est
-  de très loin le plus proche (22,5 NM), bien avant San José de Macuro et
-  Verina/Cariaco (67,7 et 70,9 NM, sur la péninsule de Paria). La sortie
-  en mer se situe donc entre le secteur deltaïque et la côte de Paria —
-  exactement la position du Macareo, un des principaux bras du delta de
-  l'Orénoque, dont l'embouchure donne sur le sud du golfe de Paria, non
-  loin du chenal de Colón. Le nom « Europa » reste sans explication
+- **Identification proposée / nom moderne :** **SECONDE RÉVISION
+  COLLABORATIVE (avec Ronan) — Caño Mánamo**, grand bras occidental du
+  delta de l'Orénoque, débouchant sur le golfe de Paria. Remplace
+  l'identification précédente (Caño Macareo), qui n'est plus rattachée à
+  aucun cours Jaillot de ce secteur.
+- **Confiance :** ⚠️ moyen
+- **Recalibration (avec Ronan) :** l'ancien ✅ fort (Macareo) reposait
+  sur Ariacoa comme repère exclusivement le plus proche. La nouvelle
+  attribution repose sur l'ordre nord→sud des embouchures du golfe
+  (Bariquén, Guariquén, San Juan, Mánamo), pas sur ce repère : retour à
+  ⚠️ moyen, l'ordre relatif étant le seul critère disponible et le
+  toponyme « Europa » restant inexpliqué.
+- **Raisonnement :** Avec Ovarabiche R. (N038) = Bariquén/Guariquén et
+  R029 = San Juan, Europa River, le plus méridional des trois cours du
+  secteur, prend le caño suivant vers le sud, le Mánamo. Les repères
+  proches restent peu informants (Ariacoa à 22,5 NM, bien avant San José
+  de Macuro et Verina/Cariaco à 67,7 et 70,9 NM) et ne départagent pas
+  Mánamo de Macareo : le décalage est justifié par la cohérence d'ordre
+  des embouchures. Le nom « Europa » reste sans explication
   (aucun hydronyme de ce type attesté dans la région) — écart
   toponymique assumé, comme pour Bariquicometo R./N006 (Río Apure) et
   Capuri River/N010 (Río Apurito), où seul l'ancrage structurel/
   positionnel a permis l'identification.
-- **Sources :** [Macareo del Orinoco — Wikipedia (es)](https://es.wikipedia.org/wiki/Macareo_del_Orinoco) ;
+- **Sources :** [Orinoco Delta — Wikipedia](https://en.wikipedia.org/wiki/Orinoco_Delta) (Mánamo, second grand distributaire, bord occidental du delta) ;
   inventaire interne (positions, distances aux repères, proposée par
   Ronan).
 
@@ -2195,32 +2194,37 @@ Rappels de méthode (repris de la session précédente, toujours valables) :
   (36,1 NM), Santiago de Araya (46,1 NM), Cumaná (49,5 NM), Barcelona
   (62,5 NM). Deux embouchures en mer (branche principale et branche B),
   aucun lien avec l'Orénoque.
-- **Identification proposée / nom moderne :** **RÉVISION COLLABORATIVE
-  (avec Ronan) — Río San Juan** (Monagas), avec le **Río Guarapiche**
-  reconnu comme son principal affluent amont plutôt que comme
-  l'identification directe.
+- **Identification proposée / nom moderne :** **SECONDE RÉVISION
+  COLLABORATIVE (avec Ronan) — deux bras du système deltaïque
+  Turuépano–Guariquén**, qui enserrent le Parque Nacional Turuépano :
+  débouché principal (nord) = **Caño Bariquén** (alias Caño Ajíes,
+  embouchure vers 10,530° N / −62,839° E) ; branche B (sud) = **Caño
+  Guariquén** (embouchure vers 10,424° N / −62,811° E). Remplace
+  l'identification précédente (Río San Juan), désormais attribuée à
+  R029.
 - **Confiance :** ⚠️ moyen
-- **Recalibration (avec Ronan) :** examiné mais **non promu** — le
-  raisonnement reste au comparatif (« correspond mieux à... que ») et
-  conclut par un hedge explicite (« le toponyme Jaillot marque plus
-  vraisemblablement le point d'embouchure... que le cours amont »),
-  sans convergence toponyme+position ni exclusivité positionnelle
-  affirmée — ne satisfait pas le critère de promotion retenu depuis le
-  secteur D.
-- **Raisonnement :** Le Río San Juan naît de la confluence du Guarapiche
-  et du Caripe et c'est lui, sous ce nom, qui débouche au golfe de Paria
-  (le Guarapiche s'y jette via le Caño Francés, en amont de l'embouchure
-  finale). La position d'Ovarabiche — nettement au nord, proche de
-  Verina/Cariaco et San José de Macuro (31,2 et 36,1 NM), loin de
-  Barcelona/Cumaná (49,5 et 62,5 NM) — correspond mieux à l'embouchure du
-  San Juan qu'à un cours générique du Guarapiche. La double sortie en mer
-  (branche principale + branche B, en fourche) est cohérente avec un
-  estuaire, comme celui du San Juan. Rapprochement phonétique
-  « Ovarabiche »/« Guarapiche » toujours pertinent pour le système dans
-  son ensemble, mais le toponyme Jaillot marque plus vraisemblablement le
-  point d'embouchure (San Juan) que le cours amont (Guarapiche).
-- **Sources :** [Río San Juan (Caripito, Monagas) — Wikipedia (es)](https://es.wikipedia.org/wiki/R%C3%ADo_San_Juan_(Caripito,_Estado_Monagas,_Venezuela)) ;
-  inventaire interne (positions, distances aux repères).
+- **Recalibration (avec Ronan) :** inchangé à ⚠️ moyen. Le toponyme
+  « Ovarabiche » ne ressemble à aucun des deux caños ; l'identification
+  repose sur la position (deux débouchés = deux bras) et l'ordre
+  nord→sud des embouchures. Coordonnées relevées par Ronan sur Google
+  Maps.
+- **Raisonnement :** Les repères proches (Verina/Cariaco 31,2 NM, San José
+  de Macuro 36,1 NM, loin de Barcelona/Cumaná) placent le cours dans
+  l'angle nord-ouest du golfe de Paria. Bariquén et Guariquén sont les
+  deux caños les plus septentrionaux du secteur : le parc de Turuépano
+  est décrit « au nord du río San Juan », sur le système deltaïque
+  Turuépano-Guariquén. Les deux sorties en mer d'Ovarabiche (principale
+  et branche B, en fourche) correspondent donc aux deux bras. Cet ordre
+  place le San Juan (R029) puis le Mánamo (N021) au sud, sans conflit.
+  Le Río Guarapiche/San Juan, précédemment retenu, est abandonné pour ce
+  cours.
+- **Note de structure :** deux cours réels pour un seul tracé Jaillot —
+  même profil que Gold River (`tucuti`/`tuira`) ; une scission en deux
+  entrées dans `table-codes-secteur.md` est à envisager (non faite).
+- **Sources :** [Turuépano National Park — Wikipedia](https://en.wikipedia.org/wiki/Turu%C3%A9pano_National_Park) ;
+  [Laguna de Ajíes o caño de Ajíes — Wikipedia](https://Www.Wikipedia.org/wiki/File:Laguna_de_Ajies_o_ca%C3%B1o_de_Ajies.jpg) ;
+  coordonnées Google Maps (Ronan) ; inventaire interne (positions,
+  distances aux repères).
 
 ### N042 — r-amacuro
 
@@ -2473,7 +2477,7 @@ Rappels de méthode (repris de la session précédente, toujours valables) :
   ailleurs, cohérent avec la même couche cartographique légendaire/
   indigène que le cluster Bariquicometo/Capuri/Caslipa. Sa position, au
   niveau des bouches occidentales du delta, aurait pu correspondre à l'un
-  des distributaires modernes (Manamo, désormais attribué à R029 — voir
+  des distributaires modernes (Manamo, désormais attribué à N021 — voir
   `fluvial-identification-synthese.md` — ou Pedernales), mais aucun
   candidat précis ne s'est imposé avec un niveau de confiance acceptable
   après recensement exhaustif du secteur Caroní-Pomeroon (voir aussi
@@ -3035,35 +3039,23 @@ conclusion « doublon graphique » ci-dessus.
 
 ## Secteur péninsule de Paria / golfe de Paria et Darién
 
-- **N038 — Ovarabiche R. : identifié, ⚠️ moyen — Río San Juan**
-  (révision collaborative, précise l'identification initiale). Le San
-  Juan naît de la confluence Guarapiche + Caripe et c'est lui qui
-  débouche au golfe de Paria (le Guarapiche s'y jette en amont, via le
-  Caño Francés) ; la position d'Ovarabiche, nettement au nord (proche de
-  Cariaco/San José de Macuro), colle mieux à cette embouchure qu'au
-  Guarapiche pris isolément. Rapprochement phonétique Ovarabiche/
-  Guarapiche toujours valable pour le système dans son ensemble ; delta à
-  bras multiples cohérent avec la description « deux embouchures ».
-- **R029 : RÉVISÉ depuis, voir `fluvial-identification-synthese.md` —
-  identifié ⚠️ moyen, Caño Mánamo, ERR-017 retiré.** Son voisin direct
-  dans l'inventaire, Europa River, est déjà identifié comme Caño
-  Macareo — R029 se trouve donc dans le même cluster de bras deltaïques
-  de l'Orénoque plutôt qu'isolé sur la côte nord de la péninsule de
-  Paria ; Caño Mánamo, l'un des deux grands bras de l'Orénoque (débouché
-  à la Boca de Pedernales, golfe de Paria), correspond à une embouchure
-  large et un tracé incomplet, cohérents avec la description du cours.
+- **N038 — Ovarabiche R. : ⚠️ moyen — Caño Bariquén (alias Ajíes, nord)
+  et Caño Guariquén (sud)** (seconde révision collaborative, remplace
+  Río San Juan). Les deux débouchés d'Ovarabiche correspondent aux deux
+  bras qui enserrent le Parque Nacional Turuépano, les plus
+  septentrionaux du secteur.
+- **R029 : ⚠️ moyen — Río San Juan** (Monagas ; seconde révision
+  collaborative, remplace Caño Mánamo ; voir
+  `fluvial-identification-synthese.md`). Le San Juan débouche au sud de
+  Guariquén et au nord du Mánamo.
 
-**RÉVISION COLLABORATIVE (avec Ronan), postérieure à cette clôture —
-Europa River (N021) :** **Caño Macareo** (⚠️ moyen, ERR-018 retiré).
-Relecture des repères proches : Ariacoa (toponyme du delta sud) est de
-loin le plus proche (22,5 NM), bien avant les toponymes de la péninsule
-de Paria (San José de Macuro, Verina/Cariaco, 67,7 et 70,9 NM). La sortie
-en mer se situe donc entre le secteur deltaïque et la côte de Paria —
-la position du Macareo, bras nord du delta débouchant sur le sud du
-golfe de Paria vers le chenal de Colón. Toponyme « Europa » toujours
-inexpliqué ; identification fondée sur la structure/position, à l'image
-de Bariquicometo R./N006 (Río Apure) et Capuri River/N010 (Río Apurito).
-Détail complet dans la fiche N021.
+**SECONDE RÉVISION COLLABORATIVE (avec Ronan) — décalage nord→sud :**
+Ovarabiche R. (N038) = Bariquén/Guariquén, R029 = Río San Juan, Europa
+River (N021) = **Caño Mánamo** (⚠️ moyen). Le critère est l'ordre des
+embouchures le long du golfe de Paria ; aucun des trois toponymes
+Jaillot ne ressemble au cours attribué. Caño Macareo n'est plus
+rattaché à aucun cours Jaillot de ce secteur. Détail dans les fiches
+N021 et N038.
 - **N094 — Sholes : ERR-020, vraisemblablement erroné (première passe).**
   Élément à retenir pour la note dédiée d'origine : il s'agit
   probablement d'une notation nautique anglaise de hauts-fonds
@@ -3242,8 +3234,8 @@ Détail complet dans la fiche N021.
 | ERR-014 | *(retiré — N049 identifié Río Coclé del Norte, révision collaborative)* | — |
 | ERR-015 | *(retiré — N047 identifié Río Sixaola, révision collaborative)* | — |
 | ERR-016 | *(retiré — N069 identifié Río Changuinola, révision collaborative)* | — |
-| ERR-017 | *(retiré — R029 identifié Caño Mánamo, révision collaborative)* | — |
-| ERR-018 | *(retiré — N021 identifié Caño Macareo, révision collaborative)* | — |
+| ERR-017 | *(retiré — R029 identifié Río San Juan, seconde révision collaborative ; initialement Caño Mánamo)* | — |
+| ERR-018 | *(retiré — N021 identifié Caño Mánamo, seconde révision collaborative ; initialement Caño Macareo)* | — |
 | ERR-019 | *(retiré — N085 identifié Río Caimán Viejo, révision collaborative)* | — |
 | ERR-020 | *(retiré — N094 identifié Río Chimán, révision collaborative)* | — |
 | ERR-021 | *(retiré — N022 identifié Río Balsas, révision collaborative)* | — |
@@ -3335,6 +3327,9 @@ explicite (« plus vraisemblablement », « rien ne permet de trancher »).
 Un 20e cours (N102, Varacoyari River) avait été localisé en fin de passe
 mais pas encore intégré au décompte — c'est chose faite, sans écart
 résiduel avec le total de 20 attendu pour ce secteur.
+*(Postérieur : le reclassement de N021 est annulé par la seconde révision
+du golfe de Paria — N021 = Caño Mánamo, retour à ⚠️ moyen ; voir sa
+fiche.)*
 
 **Reclassement supplémentaire, postérieur à la clôture du secteur F (avec
 Ronan) :** à l'occasion de sa passe sur les domaines maritimes,
@@ -3363,8 +3358,12 @@ en quatre points validé par Ronan. Le corpus R0xx (29 cours,
 | C — Amérique centrale | 15 | 3 | 3 | 1 | 0 | 22 |
 | D — Panama / Darién | 4 | 10 | 1 | 0 | 0 | 15 |
 | E — Nouvelle-Grenade / Venezuela | 9 | 2 | 0 | 0 | 0 | 11 |
-| F — Nouvelle-Andalousie / Suriname | 14 | 1 | 2 | 3 | 0 | 20 |
-| **Total** | **70** | **19** | **11** | **5** | **0** | **105** |
+| F — Nouvelle-Andalousie / Suriname | 13 | 2 | 2 | 3 | 0 | 20 |
+| **Total** | **69** | **20** | **11** | **5** | **0** | **105** |
+
+*(Mise à jour après la seconde révision du golfe de Paria : N021 repasse de
+✅ fort à ⚠️ moyen, secteur F 14→13 fort et 1→2 moyen ; total 70→69 fort et
+19→20 moyen. N038 reste ⚠️ moyen.)*
 
 *(Synchronisation, avec Ronan) : à l'occasion de la clôture du secteur F,
 un recomptage automatisé de l'ensemble de la table maître (par script,

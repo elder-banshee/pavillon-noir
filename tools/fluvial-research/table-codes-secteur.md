@@ -17,14 +17,20 @@ Générée après stabilisation des domaines maritimes dans `js/oscar-hex-grid.j
   - `toabre` (ex-« R. Coqueto_B », branche de N049/`coqueto`) : affluent réel du Río Coclé del Norte, confiance ⚠️ moyen (héritée de la fiche N049, non tranchée séparément). Séparé en entrée propre, jonction conservée vers `coqueto`.
   Les autres cours à branches multiples (Panuco, Mississippi, Tabasco R., Orénoque, R. Dulce, etc.) ont été vérifiés un par un : toutes leurs branches restent des bras/chenaux du même fleuve identifié, sans nom distinct — pas de scission nécessaire.
   Cas apparenté non résolu : `cooper` (R021) — la fiche note explicitement que le Wando est *« un second cours réel distinct rejoignant le Cooper près de son embouchure, pas un simple alias »*, mais aucune des branches tracées (F-8_87-A2/A3) n'a été assignée avec certitude au Wando spécifiquement. Non scindé pour l'instant, à trancher si besoin.
-  Le corpus passe de 145 à **147** cours (145 + chichicatzapan + toabre). Codes ajoutés hors-grille : GLF095 (entre GLF090 et GLF100), CAR275 (entre CAR270 et CAR280), en plus de PAC275 (Tucuti/Tuira).
+  Le corpus passe de 145 à **148** cours (145 + chichicatzapan + toabre + guariquen). Codes ajoutés hors-grille : GLF095 (entre GLF090 et GLF100), CAR275 (entre CAR270 et CAR280), CAR445 (entre CAR440 et CAR450, Guariquén), en plus de PAC275 (Tucuti/Tuira).
+  - `guariquen` (ex-branche B de N038/`ovarabiche`) : seconde révision du golfe de Paria — les deux débouchés d'Ovarabiche R. sont deux bras réels distincts (Bariquén au nord, Guariquén au sud). Entrée propre ajoutée ; `ovarabiche` garde le débouché nord.
+
+**Inventaire des branches « B/C/D » restantes (reprise post-pause) :** audit complémentaire du reste du corpus (branches techniques de type jonction, non traitées lors de l'audit des embouchures ci-dessus) — voir `inventaire-branches-a-investiguer.md` et `preidentification-branches.md`. Résolutions actées avec Ronan à ce stade :
+  - `tamacuil` (ex-« Panuco_B ») : résolu — confondu à l'origine avec le Canal du Chijol (ouvrage artificiel de 1901-1907, anachronique), mais le tracé Jaillot correspond en réalité à l'Estero de Tamacuil, cours réel prenant sa source près de Dolor de Cabeza (Ozuluama) et rejoignant la Laguna Pueblo Viejo. Toponyme d'attestation moderne (dictionnaire géographique), pas coloniale — confiance ⚠️ moyenne. Séparé en entrée propre.
+  - Panuco_C : résolu — pas un cours distinct. Correspond à la terminaison du **Rio Tamesí** (déjà `tamesi`/GLF100/R007) rejoignant le Pánuco par jonction ; la « baie » que Jaillot dessine ouverte sur la mer à cet endroit correspond en réalité au système lagunaire fermé du Chairel. Fusionné à `tamesi` dans `oscar-hex-grid.js` (Ronan, Zone Editor) ; cellules de baie requalifiées Laguna del Chairel et déconnectées de la mer. Pas de nouvelle entrée JSON.
+  - Orénoque_B/C/D : aucune correspondance réelle plausible trouvée (Ronan) — probablement des erreurs cartographiques ou de courtes sections navigables de bras deltaïques non représentées dans leur entièreté. Laissées en branches techniques non identifiées, pas de nouvelle entrée.
 
 **Note géographique — scission Rio San Juan / Rio Colorado :**
 
 Le tronc actuellement unique `rio-san-juan` (16 cellules, exutoire du lac Nicaragua à la cellule `93_62`, embouchure mer à `92_69`) mesure, une fois reconstitué par chaînage hexagonal, environ 199 km sur la carte — à comparer aux ~192 km réels du Río San Juan, ce qui valide bien l'échelle de ce tronçon. Géographiquement, le Río Colorado se sépare du San Juan dans les derniers ~20 km avant la côte (delta de Barra del Colorado/Isla Calero, Costa Rica), soit environ 10 % de la longueur totale — un point qui tombe, sur le chaînage de cellules, entre `92_68` (≈28,5 km de l'embouchure) et `92_69` (embouchure, cap « P. Iuan »). Recommandation : ne rebaptiser « Rio Colorado » que la cellule d'embouchure `92_69` (et la jonction immédiatement en amont si Ronan préfère une transition sur 2 cellules) ; tout le tronc de `93_62` à `92_68` reste « Rio San Juan ». Réserve : à cette résolution de grille, une seule cellule couvre déjà ~28 km, donc le point de bifurcation réel ne peut être positionné qu'approximativement — et rien n'indique que Jaillot avait connaissance de cette scission fine du delta en 1708 plutôt que d'une simple double dénomination du même tronc ; le choix de la matérialiser dans la grille est un parti pris de gameplay, pas une restitution cartographique certaine.
 
 
-## caribbean (CAR) — 47 cours
+## caribbean (CAR) — 48 cours
 
 | Code | Id | Ancien id | Nom canonique |
 |---|---|---|---|
@@ -72,11 +78,12 @@ Le tronc actuellement unique `rio-san-juan` (16 cellules, exutoire du lac Nicara
 | CAR410 | `lac-maracaibo` | N025 | Lac Maracaibo |
 | CAR420 | `chama` | R027 | Rio Chama |
 | CAR430 | `meracaybo` | N031 | Meracaybo River |
-| CAR440 | `ovarabiche` | N038 | Rio Ovarabiche |
-| CAR450 | `manamo` | R029 | Caño Mánamo *(générique « Caño » conservé — désigne un chenal/distributaire, distinct de « Rio »)* |
+| CAR440 | `ovarabiche` | N038 | Rio Ovarabiche *(débouché principal/nord = Caño Bariquén, alias Ajíes)* |
+| CAR445 | `guariquen` | (nouveau) | Caño Guariquén *(ex-branche B de N038, scindée comme chichicatzapan ; débouché sud, voir fiche N038)* |
+| CAR450 | `san-juan-monagas` | R029 | Río San Juan (Monagas) *(seconde révision : ex-Caño Mánamo ; id `san-juan` évité, déjà pris par le Río San Juan du Nicaragua)* |
 | CAR460 | `europa` | N021 | Rio Europa |
 
-## gulf_mexico (GLF) — 37 cours
+## gulf_mexico (GLF) — 38 cours
 
 | Code | Id | Ancien id | Nom canonique |
 |---|---|---|---|
@@ -90,7 +97,8 @@ Le tronc actuellement unique `rio-san-juan` (16 cellules, exutoire du lac Nicara
 | GLF080 | `de-vera-cruz` | N054 | Rio de Vera Cruz |
 | GLF090 | `san-pedro` | N072 | Rio San Pedro |
 | GLF095 | `chichicatzapan` | (nouveau) | Rio Chichicatzapan |
-| GLF100 | `tamesi` | R007 | Rio Tamesí *(alias : Rio Guayalejo)* |
+| GLF097 | `tamacuil` | (nouveau) | Estero de Tamacuil |
+| GLF100 | `tamesi` | R007 | Rio Tamesí *(alias : Rio Guayalejo — terminaison fusionnée avec l'ex-« Panuco_C », baie requalifiée Laguna del Chairel)* |
 | GLF110 | `panuco` | N039 | Panuco |
 | GLF120 | `mississippi` | N032 | Mississippi |
 | GLF130 | `riviere-aux-vaches` | N088 | Rivière aux Vaches |
