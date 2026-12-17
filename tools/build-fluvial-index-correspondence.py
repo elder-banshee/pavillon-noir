@@ -2,8 +2,14 @@
 from pathlib import Path
 from collections import defaultdict,Counter
 import json,csv,xml.etree.ElementTree as ET
+import gzip
 repo=Path(__file__).resolve().parents[1];b=repo.parent/'Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14';out=b/'Audit-OCEAN'
 config=json.loads((repo/'tools/fluvial-research/correspondance-courseids-svg-ocean.json').read_text(encoding='utf-8'));d=json.loads((b/'diagnostic-reseau-courant.json').read_text(encoding='utf-8'));r=ET.parse(b/'pavillon-noir-reference-fluviale.svg').getroot();groups=defaultdict(list)
+current_registry=d['courses']
+migrated=d.get('fluvialSchemaVersion',0)>=3
+if migrated:
+ # La table ancien registre → canonique conserve ses 192 entrées historiques.
+ with gzip.open(out/'Migration-index/avant-migration-ocean.json.gz','rt',encoding='utf-8') as f:d['courses']=json.load(f)['fluvialCourses']
 plan=json.loads((repo/'tools/fluvial-research/corrections-donnees-ocean.json').read_text(encoding='utf-8'))
 for e in r.iter():
  if e.get('data-course-id') and e.tag.endswith(('}path','}polygon')):groups[e.get('data-course-id')].append(e)
@@ -51,3 +57,18 @@ p=out/'BILAN-RECONCILIATION.md'
 link='[Table ancien ID → nouvel ID pour préparer l’index](CORRESPONDANCE-INDEX.md)'
 if p.exists() and link not in p.read_text(encoding='utf-8'):p.write_text(p.read_text(encoding='utf-8')+'\n'+link+' ; [état des cours sans tracé identifié](COURS-SANS-TRACE.md).\n',encoding='utf-8',newline='\n')
 print(json.dumps({'registry':len(rows),'statuts':dict(counts),'identitesSVGNonIndexees':len(new)},ensure_ascii=False))
+if migrated:
+ added=new
+ missing=[row for row in added if row['courseIdSVG'] not in current_registry]
+ report.update({'migrationAppliquee':True,'identitesSVGNonIndexees':missing,'identitesSVGAjouteesAuRegistre':added,'registreActuel':{'canoniques':len(groups),'transitoires':sum(bool(v.get('identityMigrationPending')) for v in current_registry.values())}})
+ (out/'correspondance-index.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+ csvfile('identites-SVG-ajoutees-index.csv',added)
+ with (out/'identites-SVG-sans-index.csv').open('w',encoding='utf-8',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(added[0]),delimiter=';',lineterminator='\n');w.writeheader();w.writerows(missing)
+ p=out/'CORRESPONDANCE-INDEX.md'
+ s=p.read_text(encoding='utf-8')
+ banner='> Migration des identités appliquée : 213 entrées canoniques et une entrée transitoire Tabasco/Usumacinta. Les 21 identités absentes de l’ancien registre sont maintenant créées ; aucune identité SVG ne manque au registre actuel. La table de 192 lignes ci-dessous décrit le registre de départ, conservé dans Migration-index/avant-migration-ocean.json.gz. Les cellules et relations héritées restent à réconcilier. Voir [le rapport de migration](Migration-index/MIGRATION-INDEX.md).\n\n'
+ if not any(v.get('identityMigrationPending') for v in current_registry.values()):banner=banner.replace('213 entrées canoniques et une entrée transitoire Tabasco/Usumacinta','213 entrées canoniques, sans entrée transitoire Tabasco/Usumacinta')
+ p.write_text(banner+s.replace('## Renommages à prévoir','## Correspondances historiques appliquées').replace('Table préparatoire du 17 décembre 2026. Aucune modification de l’index, des cellules ou du runtime.','Table historique de correspondance du 17 décembre 2026 ; migration des identités appliquée, géographie des cellules conservée.'),encoding='utf-8',newline='\n')
+ (out/'COURS-SANS-TRACE.md').write_text('# Couverture actuelle des identités SVG\n\nLes 213 identités SVG sont enregistrées. Les 21 identités absentes de l’ancien registre sont désormais créées. La répartition des anciens courants composites Tabasco–Usumacinta est suivie dans le dernier rapport sectoriel ; ce groupe ne représente aucun cours supplémentaire à dessiner.\n\nLes affectations géographiques et ancrages hérités restent à réconcilier : voir [le rapport de migration](Migration-index/MIGRATION-INDEX.md).\n',encoding='utf-8',newline='\n')
+ print(json.dumps({'registreCanonique':len(groups),'identitesSVGNonIndexeesActuelles':len(missing),'identitesAjoutees':len(added)},ensure_ascii=False))

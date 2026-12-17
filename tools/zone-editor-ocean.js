@@ -84,6 +84,18 @@
       return String(current?.courseId || current?.riverId || '').trim();
     }
 
+    function oceanFluvialCourseName(current, grid = getOceanGrid()) {
+      const courseId = oceanFluvialCourseId(current);
+      // riverId n'est conservé dans le courant que pour la lecture d'anciens exports.
+      return String(oceanFluvialCourses(grid)[courseId]?.riverId || current?.riverId || courseId);
+    }
+
+    function oceanFluvialCurrentRecord(current, courseId = oceanFluvialCourseId(current)) {
+      const record = { ...current, courseId };
+      delete record.riverId;
+      return record;
+    }
+
     function oceanFluvialCurrentByCourseId(cell, courseId) {
       return oceanFluvialCurrents(cell)
         .find(current => oceanFluvialCourseId(current) === String(courseId || ''));
@@ -99,14 +111,14 @@
       const current = oceanFluvialCurrentByCourseId(cell, stableId);
       const courses = oceanFluvialCourses(grid);
       const registered = courses[stableId] || null;
-      const name = String(registered?.riverId || current?.riverId || stableId);
+      const name = String(registered?.riverId || oceanFluvialCourseName(current, grid) || stableId);
       const watercourseId = String(registered?.watercourseId || stableId);
       const branch = oceanFluvialBranchLabel(registered?.branch);
       const siblingCount = Object.entries(courses)
         .filter(([, course]) => String(course?.watercourseId || '') === watercourseId)
         .length;
       const sameNameCount = oceanFluvialCurrents(cell)
-        .filter(item => String(item.riverId || '') === name).length;
+        .filter(item => oceanFluvialCourseName(item, grid) === name).length;
       const qualifier = branch || stableId;
       const explicitBranch = branch && branch.toLowerCase() !== 'main';
       const label = qualifier && (explicitBranch || siblingCount > 1 || sameNameCount > 1)
@@ -130,11 +142,11 @@
       Object.values(grid?.cells || {}).forEach(cell => {
         oceanFluvialCurrents(cell).forEach(current => used.add(oceanFluvialCourseId(current)));
       });
-      const base = `manual:${slug}`;
+      const base = slug;
       let candidate = base;
       let suffix = 2;
       while (used.has(candidate)) {
-        candidate = `${base}:${suffix}`;
+        candidate = `${base}-${suffix}`;
         suffix++;
       }
       return candidate;
@@ -202,7 +214,7 @@
     }
 
     function ensureOceanFluvialSchemaV2(grid) {
-      if (!grid?.cells || grid.fluvialSchemaVersion === 2) return grid;
+      if (!grid?.cells || Number(grid.fluvialSchemaVersion) >= 2) return grid;
       const courses = {};
       const mouths = [];
       const connections = [];
@@ -280,7 +292,8 @@
         .filter(connection => present(connection.fromCourseId, connection.fromCellKey)
           && present(connection.toCourseId, connection.toCellKey));
       Object.keys(oceanFluvialCourses(grid)).forEach(courseId => {
-        if (!activeCourseIds.has(courseId)) delete grid.fluvialCourses[courseId];
+        // Une identité SVG peut être valide sans cellule/courant déjà affecté.
+        if (!activeCourseIds.has(courseId) && !grid.fluvialCourses[courseId].svgObjects?.length) delete grid.fluvialCourses[courseId];
       });
     }
 
@@ -320,10 +333,6 @@
         const cellCourseIds = new Set();
         oceanFluvialCurrents(cell).forEach(current => {
           const courseId = oceanFluvialCourseId(current);
-          if (!String(current.riverId || '').trim()) {
-            addReason(key, 'courant sans identifiant');
-            return;
-          }
           if (!courseId) {
             addReason(key, 'courant sans identifiant de tracé');
             return;
@@ -337,30 +346,15 @@
           occurrences.get(courseId).push(key);
           const registered = courses[courseId];
           if (!registered) addReason(key, `tracé non enregistré : « ${courseId} »`);
-          else if (String(registered.riverId || '') !== String(current.riverId || '')) {
+          else if (current.riverId && String(registered.riverId || '') !== String(current.riverId)) {
             addWarning(key, `nom différent du registre : « ${current.riverId} » / « ${registered.riverId} »`);
           }
+          if (registered?.identityMigrationPending) addWarning(key, 'Identité héritée à répartir lors de la réconciliation sectorielle.');
         });
       });
 
-      const namesByWatercourse = new Map();
-      Object.entries(courses).forEach(([courseId, course]) => {
-        if (!occurrences.has(courseId)) return;
-        const watercourseId = String(course.watercourseId || courseId);
-        if (!namesByWatercourse.has(watercourseId)) namesByWatercourse.set(watercourseId, new Map());
-        if (!namesByWatercourse.get(watercourseId).has(course.riverId)) {
-          namesByWatercourse.get(watercourseId).set(course.riverId, []);
-        }
-        namesByWatercourse.get(watercourseId).get(course.riverId).push(courseId);
-      });
-      namesByWatercourse.forEach((names, watercourseId) => {
-        if (names.size < 2) return;
-        [...names.values()].flat().forEach(courseId => {
-          (occurrences.get(courseId) || []).forEach(key => {
-            addWarning(key, `noms divergents entre les bras de « ${watercourseId} »`);
-          });
-        });
-      });
+      // Une famille rassemble des cours/bras dont les noms SVG peuvent différer.
+      // Le seul partage de watercourseId n'impose pas un nom lisible commun.
 
       const disconnectedRiverIds = new Set();
       occurrences.forEach((keys, courseId) => {
@@ -1434,7 +1428,7 @@
           }),
         ...fluvialCurrents
           .filter(current => oceanFluvialCourses(grid)[oceanFluvialCourseId(current)]?.terminalPolicy?.type === 'unresolved')
-          .map(current => `<div class="sea-prop"><span>Terminaison :</span> ${escapeHtmlText(current.riverId)} — non localisée (exception déclarée)</div>`),
+          .map(current => `<div class="sea-prop"><span>Terminaison :</span> ${escapeHtmlText(oceanFluvialCourseName(current))} — non localisée (exception déclarée)</div>`),
       ].join('');
       const badges = [
         `<span class="ocean-cell-badge${isOceanManualCell(cell) ? ' manual' : ''}">${oceanCellSourceLabel(cell)}</span>`,
@@ -1528,7 +1522,7 @@
 
     function fluvialCurrentFormState(cell) {
       return oceanFluvialCurrents(cell).map(current => ({
-        riverId: String(current.riverId || ''),
+        riverId: oceanFluvialCourseName(current),
         courseId: oceanFluvialCourseId(current),
         speedKnot: Math.round(oceanCellSpeed(current) * 100) / 100,
         dirToDeg: Math.round(normalizeAngle(Number(current.dirToDeg) || 0) * 10) / 10,
@@ -1693,8 +1687,8 @@
           `<input type="checkbox" data-fluvial-field="enabled" data-initial="${enabled}"${enabled ? ' checked' : ''}>`,
           enabled ? `Tracé ${index + 1}` : 'Ajouter un tracé fluvial',
           '</label>',
-          '<label>Identifiant du fleuve',
-          `<input type="text" data-fluvial-field="riverId" data-initial="${escapeAttr(current?.riverId || '')}" value="${escapeAttr(current?.riverId || '')}" placeholder="Ex. Río Orénoque"${enabled ? '' : ' disabled'}>`,
+          '<label>Nom du cours (registre)',
+          `<input type="text" data-fluvial-field="riverId" data-initial="${escapeAttr(current ? oceanFluvialCourseName(current, grid) : '')}" value="${escapeAttr(current ? oceanFluvialCourseName(current, grid) : '')}" placeholder="Ex. Río Orénoque"${enabled ? '' : ' disabled'}>`,
           '</label>',
           '<label>Vitesse fluviale (nd)',
           `<input type="number" min="0" step="0.01" data-fluvial-field="speed" data-initial="${escapeAttr(speed.toFixed(2))}" value="${escapeAttr(speed.toFixed(2))}"${enabled ? '' : ' disabled'}>`,
@@ -2515,7 +2509,6 @@
             fromCourseId: originalCourseId,
             toCourseId: effectiveCourseId,
             registry,
-            renameWatercourse: registry.riverId !== registeredCourse.riverId,
           });
         }
         if (registeredCourse) {
@@ -2529,7 +2522,6 @@
             fluvialRegistryEdits.push({
               courseId: effectiveCourseId,
               registry,
-              renameWatercourse: registry.riverId !== registeredCourse.riverId,
             });
           }
         }
@@ -2587,7 +2579,7 @@
         .filter(edit => edit.touched);
 
       const applyFluvialOperations = (cell) => {
-        let currents = oceanFluvialCurrents(cell).map(current => ({ ...current }));
+        let currents = oceanFluvialCurrents(cell).map(current => oceanFluvialCurrentRecord(current));
         fluvialOperations.forEach(operation => {
           if (operation.type === 'remove') {
             currents = currents.filter(current => oceanFluvialCourseId(current) !== operation.originalCourseId);
@@ -2595,7 +2587,6 @@
           }
           if (operation.type === 'add') {
             currents.push({
-              riverId: operation.riverId,
               courseId: operation.courseId,
               ...oceanVectorFromSpeedDir(operation.speedKnot, operation.dirToDeg),
               source: operation.source,
@@ -2611,11 +2602,11 @@
             : normalizeAngle(Math.atan2(Number(current.yKnot) || 0, Number(current.xKnot) || 0) * 180 / Math.PI);
           const updated = {
             ...current,
-            riverId: operation.riverId,
             courseId: operation.type === 'reassign' ? operation.courseId : oceanFluvialCourseId(current),
             source: operation.source,
           };
           delete updated.mouthCellKey;
+          delete updated.riverId;
           if (operation.speedKnot !== null || operation.dirToDeg !== null) {
             Object.assign(updated, oceanVectorFromSpeedDir(
               operation.speedKnot !== null ? operation.speedKnot : currentSpeed,
@@ -2666,7 +2657,6 @@
           }
         });
 
-        const renamedCourseIds = new Map();
         fluvialCourseIdRenames.forEach(edit => {
           const sourceCourse = courses[edit.fromCourseId];
           if (!sourceCourse || courses[edit.toCourseId]) return;
@@ -2680,7 +2670,7 @@
             oceanFluvialCurrents(cell).forEach(current => {
               if (oceanFluvialCourseId(current) !== edit.fromCourseId) return;
               current.courseId = edit.toCourseId;
-              current.riverId = edit.registry.riverId;
+              delete current.riverId;
               touched = true;
             });
             if (touched) sessionEditedOceanCellKeys.add(cellKey);
@@ -2692,14 +2682,6 @@
             if (connection.fromCourseId === edit.fromCourseId) connection.fromCourseId = edit.toCourseId;
             if (connection.toCourseId === edit.fromCourseId) connection.toCourseId = edit.toCourseId;
           });
-          if (edit.renameWatercourse) {
-            Object.entries(courses)
-              .filter(([, course]) => course.watercourseId === edit.registry.watercourseId)
-              .forEach(([courseId, course]) => {
-                course.riverId = edit.registry.riverId;
-                renamedCourseIds.set(courseId, edit.registry.riverId);
-              });
-          }
         });
         const locallyAffectedCourseIds = new Set();
         localReassignments.forEach(operation => {
@@ -2743,23 +2725,8 @@
             ...courses[edit.courseId],
             ...edit.registry,
           };
-          if (edit.renameWatercourse) {
-            const watercourseId = edit.registry.watercourseId;
-            Object.entries(courses)
-              .filter(([, course]) => course.watercourseId === watercourseId)
-              .forEach(([courseId, course]) => {
-                course.riverId = edit.registry.riverId;
-                renamedCourseIds.set(courseId, edit.registry.riverId);
-              });
-          }
         });
-        renamedCourseIds.forEach((riverId, courseId) => {
-          Object.values(grid.cells).forEach(cell => {
-            oceanFluvialCurrents(cell).forEach(current => {
-              if (oceanFluvialCourseId(current) === courseId) current.riverId = riverId;
-            });
-          });
-        });
+        // Les renommages lisibles sont portés uniquement par le registre.
 
         terminalRegistryEdits.forEach(edit => {
           const type = edit.registry.terminalPolicy.type;

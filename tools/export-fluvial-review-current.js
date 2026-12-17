@@ -7,4 +7,4 @@ const g=ctx.grid;
 console.log('Export des cellules, registres fluviaux et masque courants.');
 const out=path.resolve(repo,'../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/diagnostic-reseau-courant.json');
 const mouths=g.fluvialMouths;
-fs.writeFileSync(out,JSON.stringify({courses:g.fluvialCourses,cells:g.cells,bounds:ctx.bounds,radius:g.radiusPx,mouths,connections:g.fluvialConnections,gridKeys:Object.keys(g)},null,2)+'\n');
+fs.writeFileSync(out,JSON.stringify({fluvialSchemaVersion:g.fluvialSchemaVersion,identityMigration:g.fluvialIdentityMigration,courses:g.fluvialCourses,cells:g.cells,bounds:ctx.bounds,radius:g.radiusPx,mouths,connections:g.fluvialConnections,gridKeys:Object.keys(g)},null,2)+'\n');

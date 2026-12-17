@@ -1,46 +1,108 @@
-// ═══════════════════════════════════════════════════════════
-// FLEUVES_DATA — Identité, hiérarchie et topologie des cours d'eau
-// Généré par tools/fluvial-research/generate-fleuves-data.js à partir de
-// fluvial-research-inventory.json — ne pas éditer à la main.
-//
-// Champs :
-//   name       : nom d'affichage commun ; null si non identifié sur la carte
-//   branches   : bras du cours — courseId (identifiant stable, à utiliser
-//                comme clé de référence), riverId (identifiant technique
-//                hérité, sert de jointure vers ocean-hex-grid.js), branch
-//                (code de bras : 'main', 'delta-1', 'bras-2'...), cellCount
-//   cellCount  : nombre total de cellules occupées par le cours (tous bras
-//                confondus), utilisable comme proxy de taille
-//   outlets    : terminaisons de chaque bras — riverId, type ('sea' :
-//                embouchure en mer, 'map-edge' : sort de la carte,
-//                'junction' : rejoint un autre cours via targetRiverId)
-//   relations  : liens hydrologiques déclarés dans ocean-hex-grid.js
-//                (ex. type 'fork' : bifurcation/confluence entre deux bras)
-//
-// La géométrie (contours, coordonnées pixel) reste dans zones-data.js et
-// ocean-hex-grid.js ; ce fichier ne documente que l'identité et la
-// topologie. Les vecteurs de courant et vitesses par cellule restent dans
-// ocean-hex-grid.js. Pas encore chargé par index.html/carte.html — à
-// intégrer une fois sa consommation implémentée (ex. futur schéma de
-// vitesses générique/détaillé par cours).
-// ═══════════════════════════════════════════════════════════
+// FLEUVES_DATA — identité, familles explicites et topologie déclarée du SVG.
+// Généré par tools/fluvial-research/generate-fleuves-data.js ; ne pas éditer.
+// Clés : watercourseId ; branches[].courseId = identité stable du cours/bras.
+// Les objets nommés d'un même cours peuvent être des axes et/ou des surfaces.
+// relations contient des contacts déclarés, sans inventer de continuité du seul
+// partage d'identité ; la géométrie des passages reste dans le SVG et le masque.
+// cellCount est indicatif : les affectations OCEAN restent à réconcilier.
+// Les anciennes embouchures/connexions OCEAN ne sont pas certifiées ici.
+// Les courants/vitesses restent dans OCEAN. Aucune coordonnée pixel ici.
+// La navigation surfacique reste à implémenter dans l'import et le routage.
 
 const FLEUVES_DATA = {
   "almaria": {
     "name": "Almaria",
     "branches": [
       {
-        "courseId": "almaria-main",
-        "riverId": "Almaria",
+        "courseId": "almaria",
+        "name": "Almaria",
         "branch": "main",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "almaria--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 3,
     "outlets": [
       {
-        "riverId": "Almaria",
-        "type": "sea"
+        "courseId": "almaria",
+        "type": "sea",
+        "cellKey": "55_22",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "amachara": {
+    "name": "Rio Amachara",
+    "branches": [
+      {
+        "courseId": "amachara",
+        "name": "Rio Amachara",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "amachara--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [],
+    "relations": []
+  },
+  "amacuro": {
+    "name": "Rio Amacuro",
+    "branches": [
+      {
+        "courseId": "amacuro",
+        "name": "Rio Amacuro",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "amacuro--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "amacuro",
+        "type": "sea",
+        "cellKey": "100_156",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
@@ -49,283 +111,602 @@ const FLEUVES_DATA = {
     "name": "Arba de Canaveral",
     "branches": [
       {
-        "courseId": "arba-de-canaveral-main",
-        "riverId": "Arba de Canaveral",
+        "courseId": "arba-de-canaveral",
+        "name": "Arba de Canaveral",
         "branch": "main",
-        "cellCount": 2
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "arba-de-canaveral--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 2,
     "outlets": [
       {
-        "riverId": "Arba de Canaveral",
-        "type": "sea"
+        "courseId": "arba-de-canaveral",
+        "type": "sea",
+        "cellKey": "28_80",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "atoyac-r": {
-    "name": "Atoyac R.",
+  "ashley": {
+    "name": "Ashley River",
     "branches": [
       {
-        "courseId": "atoyac-r-main",
-        "riverId": "Atoyac R.",
+        "courseId": "ashley",
+        "name": "Ashley River",
         "branch": "main",
-        "cellCount": 8
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ashley--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "ashley",
+        "type": "sea",
+        "cellKey": "11_88",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "atoyac": {
+    "name": "Rio Atoyac",
+    "branches": [
+      {
+        "courseId": "atoyac",
+        "name": "Rio Atoyac",
+        "branch": "main",
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "atoyac--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 8,
     "outlets": [
       {
-        "riverId": "Atoyac R.",
-        "type": "sea"
+        "courseId": "atoyac",
+        "type": "sea",
+        "cellKey": "62_11",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Atoyac R.",
-          "F-42_14-D3"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Atoyac R.",
-          "F-42_14-D2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Atoyac R.",
-          "F-42_14-D3"
-        ]
-      }
-    ]
+    "relations": []
   },
   "auyamas": {
-    "name": "Auyamas",
+    "name": "Rio Auyamas",
     "branches": [
       {
-        "courseId": "auyamas-main",
-        "riverId": "Auyamas",
+        "courseId": "auyamas",
+        "name": "Rio Auyamas",
         "branch": "main",
-        "cellCount": 9
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "auyamas--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 9,
     "outlets": [
       {
-        "riverId": "Auyamas",
+        "courseId": "auyamas",
         "type": "junction",
-        "targetRiverId": "Cesar Pompatao"
+        "targetCourseId": "cesar-pompatao",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "auyamas",
+        "sourceSvgId": "auyamas--axe",
+        "extremite": "end",
+        "targetCourseId": "cesar-pompatao",
+        "targetSvgId": "cesar-pompatao--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "auzuelos": {
+    "name": "Rio Auzuelos",
+    "branches": [
+      {
+        "courseId": "auzuelos",
+        "name": "Rio Auzuelos",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "auzuelos--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "auzuelos",
+        "type": "sea",
+        "cellKey": "94_70",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "barania-r": {
-    "name": "Barania R.",
+  "balsas": {
+    "name": "Rio Balsas",
     "branches": [
       {
-        "courseId": "barania-r-b",
-        "riverId": "Barania R_B",
-        "branch": "b",
-        "cellCount": 4
-      },
-      {
-        "courseId": "barania-r-c",
-        "riverId": "Barania R_C",
-        "branch": "c",
-        "cellCount": 2
-      },
-      {
-        "courseId": "barania-r-main",
-        "riverId": "Barania R.",
+        "courseId": "balsas",
+        "name": "Rio Balsas",
         "branch": "main",
-        "cellCount": 30
+        "cellCount": 24,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "balsas--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "balsas-a",
+        "name": "Rio Balsas",
+        "branch": "a",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "balsas-a--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 24,
+    "outlets": [
+      {
+        "courseId": "balsas",
+        "type": "sea",
+        "cellKey": "62_10",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "balsas",
+        "type": "sea",
+        "cellKey": "62_11",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "barania": {
+    "name": "Rio Barania",
+    "branches": [
+      {
+        "courseId": "barania",
+        "name": "Rio Barania",
+        "branch": "main",
+        "cellCount": 30,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Embouchure non localisable sur l’emprise de la carte."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "barania--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "barania-b",
+        "name": "Rio Barania",
+        "branch": "b",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "barania-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "barania-c",
+        "name": "Rio Barania",
+        "branch": "c",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "barania-c--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 34,
     "outlets": [
       {
-        "riverId": "Barania R.",
-        "type": "map-edge"
-      },
-      {
-        "riverId": "Barania R_B",
+        "courseId": "barania-c",
         "type": "junction",
-        "targetRiverId": "Barania R."
-      },
-      {
-        "riverId": "Barania R_C",
-        "type": "junction",
-        "targetRiverId": "Barania R_B"
+        "targetCourseId": "barania-b",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "barania-c",
+        "sourceSvgId": "barania-c--axe",
+        "extremite": "end",
+        "targetCourseId": "barania-b",
+        "targetSvgId": "barania-b--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
-  "bariquicometo-r": {
-    "name": "Bariquicometo R.",
+  "bariquicometo": {
+    "name": "Rio Bariquicometo",
     "branches": [
       {
-        "courseId": "bariquicometo-r-b",
-        "riverId": "Bariquicometo R_B",
-        "branch": "b",
-        "cellCount": 4
-      },
-      {
-        "courseId": "bariquicometo-r-c",
-        "riverId": "Bariquicometo R_C",
-        "branch": "c",
-        "cellCount": 7
-      },
-      {
-        "courseId": "bariquicometo-r-main",
-        "riverId": "Bariquicometo R.",
+        "courseId": "bariquicometo",
+        "name": "Rio Bariquicometo",
         "branch": "main",
-        "cellCount": 39
+        "cellCount": 39,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "bariquicometo--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "bariquicometo-b",
+        "name": "Rio Bariquicometo",
+        "branch": "b",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "bariquicometo-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "bariquicometo-c",
+        "name": "Rio Bariquicometo",
+        "branch": "c",
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "bariquicometo-c--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 48,
     "outlets": [
       {
-        "riverId": "Bariquicometo R_B",
+        "courseId": "bariquicometo",
         "type": "junction",
-        "targetRiverId": "Bariquicometo R."
-      },
-      {
-        "riverId": "Bariquicometo R_C",
-        "type": "junction",
-        "targetRiverId": "Bariquicometo R."
-      },
-      {
-        "riverId": "Bariquicometo R.",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "fork",
-        "fromRiverId": "Bariquicometo R.",
-        "toRiverId": "Capuri River"
+        "type": "declared-contact",
+        "sourceCourseId": "bariquicometo",
+        "sourceSvgId": "bariquicometo--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--axe-amont",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "boccades-r": {
-    "name": "Boccades R.",
+  "belem": {
+    "name": "Rio Belem",
     "branches": [
       {
-        "courseId": "boccades-r-b",
-        "riverId": "Boccades R_B",
-        "branch": "b",
-        "cellCount": 2
+        "courseId": "belem",
+        "name": "Rio Belem",
+        "branch": "main",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "belem--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "belem",
+        "type": "sea",
+        "cellKey": "98_75",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "berbice": {
+    "name": "Berbice",
+    "branches": [
+      {
+        "courseId": "berbice",
+        "name": "Berbice",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "berbice--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [
+      {
+        "courseId": "berbice",
+        "type": "sea",
+        "cellKey": "107_160",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "boccades": {
+    "name": "Rio Boccades",
+    "branches": [
+      {
+        "courseId": "boccades",
+        "name": "Rio Boccades",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "boccades--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "boccades-r-main",
-        "riverId": "Boccades R.",
-        "branch": "main",
-        "cellCount": 6
+        "courseId": "boccades-b",
+        "name": "Rio Boccades",
+        "branch": "b",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "boccades-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 6,
     "outlets": [
       {
-        "riverId": "Boccades R.",
-        "type": "sea"
-      },
-      {
-        "riverId": "Boccades R_B",
-        "type": "junction",
-        "targetRiverId": "Boccades R."
+        "courseId": "boccades",
+        "type": "sea",
+        "cellKey": "89_68",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Boccades R.",
-          "Trigu R."
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Boccades R."
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R Yayrepo",
-          "Boccades R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Boccades R.",
-          "Trigu R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Rio San Juan",
-          "Boccades R."
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Boccades R_B"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Boccades R.",
-          "Boccades R_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Trigu R.",
-          "Boccades R_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R Yayrepo",
-          "Boccades R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R Yayrepo",
-          "Boccades R."
-        ]
-      }
-    ]
+    "relations": []
   },
-  "brave-north-river": {
+  "brave-north": {
     "name": "Brave (North) River",
     "branches": [
       {
-        "courseId": "brave-north-river-main",
-        "riverId": "Brave (North) River",
+        "courseId": "brave-north",
+        "name": "Brave (North) River",
         "branch": "main",
-        "cellCount": 48
+        "cellCount": 48,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "brave-north--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 48,
     "outlets": [
       {
-        "riverId": "Brave (North) River",
-        "type": "sea"
+        "courseId": "brave-north",
+        "type": "sea",
+        "cellKey": "38_23",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "buchia": {
+    "name": "Rio Buchia",
+    "branches": [
+      {
+        "courseId": "buchia",
+        "name": "Rio Buchia",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "buchia--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "buchia",
+        "type": "sea",
+        "cellKey": "90_110",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
@@ -334,247 +715,655 @@ const FLEUVES_DATA = {
     "name": "Buria o de San Pedro",
     "branches": [
       {
-        "courseId": "buria-o-de-san-pedro-main",
-        "riverId": "Buria o de San Pedro",
+        "courseId": "buria-o-de-san-pedro",
+        "name": "Buria o de San Pedro",
         "branch": "main",
-        "cellCount": 9
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "buria-o-de-san-pedro--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 9,
     "outlets": [
       {
-        "riverId": "Buria o de San Pedro",
+        "courseId": "buria-o-de-san-pedro",
         "type": "junction",
-        "targetRiverId": "Bariquicometo R."
+        "targetCourseId": "bariquicometo",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "buria-o-de-san-pedro",
+        "sourceSvgId": "buria-o-de-san-pedro--axe",
+        "extremite": "end",
+        "targetCourseId": "bariquicometo",
+        "targetSvgId": "bariquicometo--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "caimito": {
+    "name": "Rio Caimito",
+    "branches": [
+      {
+        "courseId": "caimito",
+        "name": "Rio Caimito",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "caimito--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "caimito",
+        "type": "sea",
+        "cellKey": "102_80",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "capuri-river": {
-    "name": "Capuri River",
+  "candelaria": {
+    "name": "Rio Candelaria",
     "branches": [
       {
-        "courseId": "capuri-river-main",
-        "riverId": "Capuri River",
+        "courseId": "candelaria",
+        "name": "Rio Candelaria",
         "branch": "main",
-        "cellCount": 12
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "candelaria--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [],
+    "relations": []
+  },
+  "cano-bariquen": {
+    "name": "Caño Bariquen",
+    "branches": [
+      {
+        "courseId": "cano-bariquen",
+        "name": "Caño Bariquen",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cano-bariquen--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "capuri": {
+    "name": "Rio Capuri",
+    "branches": [
+      {
+        "courseId": "capuri",
+        "name": "Rio Capuri",
+        "branch": "main",
+        "cellCount": 12,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "capuri--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 12,
     "outlets": [
       {
-        "riverId": "Capuri River",
+        "courseId": "capuri",
         "type": "junction",
-        "targetRiverId": "Orénoque"
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "fork",
-        "fromRiverId": "Bariquicometo R.",
-        "toRiverId": "Capuri River"
+        "type": "declared-contact",
+        "sourceCourseId": "capuri",
+        "sourceSvgId": "capuri--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--axe-aval",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "caturi-voari-river": {
-    "name": "Caturi Voari River",
+  "caranaco": {
+    "name": "Rio Caranaco",
     "branches": [
       {
-        "courseId": "caturi-voari-river-main",
-        "riverId": "Caturi Voari River",
+        "courseId": "caranaco",
+        "name": "Rio Caranaco",
         "branch": "main",
-        "cellCount": 9
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "caranaco--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 9,
+    "cellCount": 2,
     "outlets": [
       {
-        "riverId": "Caturi Voari River",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
+        "courseId": "caranaco",
+        "type": "sea",
+        "cellKey": "95_71",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-95_143-C",
-          "Caturi Voari River"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-95_143-C",
-          "Caturi Voari River"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Caturi Voari River",
-          "F-95_143-C"
-        ]
-      }
-    ]
+    "relations": []
   },
-  "cempel-r": {
-    "name": "Cempel R.",
+  "carrizal": {
+    "name": "Rio Carrizal",
     "branches": [
       {
-        "courseId": "cempel-r-main",
-        "riverId": "Cempel R.",
+        "courseId": "carrizal",
+        "name": "Rio Carrizal",
         "branch": "main",
-        "cellCount": 9
-      }
-    ],
-    "cellCount": 9,
-    "outlets": [
-      {
-        "riverId": "Cempel R.",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R de los Yopes",
-          "Cempel R."
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "carrizal--axe",
+            "geometry": "axe"
+          }
         ]
-      }
-    ]
-  },
-  "cenu": {
-    "name": "Cenu",
-    "branches": [
-      {
-        "courseId": "cenu-main",
-        "riverId": "Cenu",
-        "branch": "main",
-        "cellCount": 3
       }
     ],
     "cellCount": 3,
     "outlets": [
       {
-        "riverId": "Cenu",
-        "type": "sea"
+        "courseId": "carrizal",
+        "type": "sea",
+        "cellKey": "65_32",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "caturi-voari": {
+    "name": "Rio Caturi Voari",
+    "branches": [
+      {
+        "courseId": "caturi-voari",
+        "name": "Rio Caturi Voari",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "caturi-voari--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [],
+    "relations": []
+  },
+  "cempel": {
+    "name": "Rio Cempel",
+    "branches": [
+      {
+        "courseId": "cempel",
+        "name": "Rio Cempel",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cempel--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [
+      {
+        "courseId": "cempel",
+        "type": "sea",
+        "cellKey": "59_23",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "cenu": {
+    "name": "Rio Cenu",
+    "branches": [
+      {
+        "courseId": "cenu",
+        "name": "Rio Cenu",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cenu--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "cenu",
+        "type": "sea",
+        "cellKey": "98_94",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
   "cesar-pompatao": {
-    "name": "Cesar Pompatao",
+    "name": "Rio Cesar Pompatao",
     "branches": [
       {
-        "courseId": "cesar-pompatao-main",
-        "riverId": "Cesar Pompatao",
+        "courseId": "cesar-pompatao",
+        "name": "Rio Cesar Pompatao",
         "branch": "main",
-        "cellCount": 28
+        "cellCount": 28,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cesar-pompatao--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "cesar-pompatao-b",
+        "name": "Rio Cesar Pompatao",
+        "branch": "b",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cesar-pompatao-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 28,
     "outlets": [
       {
-        "riverId": "Cesar Pompatao",
+        "courseId": "cesar-pompatao",
         "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena"
+        "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "cesar-pompatao",
+        "sourceSvgId": "cesar-pompatao--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
-  "chagre-r": {
-    "name": "Chagre R.",
+  "chagre": {
+    "name": "Rio Chagre",
     "branches": [
       {
-        "courseId": "chagre-r-b",
-        "riverId": "Chagre R_B",
-        "branch": "b",
-        "cellCount": 4
-      },
-      {
-        "courseId": "chagre-r-c",
-        "riverId": "Chagre R_C",
-        "branch": "c",
-        "cellCount": 2
-      },
-      {
-        "courseId": "chagre-r-main",
-        "riverId": "Chagre R.",
+        "courseId": "chagre",
+        "name": "Rio Chagre",
         "branch": "main",
-        "cellCount": 6
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chagre--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "chagre-b",
+        "name": "Rio Chagre",
+        "branch": "b",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chagre-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "chagre-c",
+        "name": "Rio Chagre",
+        "branch": "c",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chagre-c--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 10,
     "outlets": [
       {
-        "riverId": "Chagre R.",
-        "type": "sea"
+        "courseId": "chagre",
+        "type": "sea",
+        "cellKey": "98_78",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Chagre R_C",
+        "courseId": "chagre-b",
         "type": "junction",
-        "targetRiverId": "Chagre R_B"
+        "targetCourseId": "chagre",
+        "source": "svg-declaration"
       },
       {
-        "riverId": "Chagre R_B",
+        "courseId": "chagre-c",
         "type": "junction",
-        "targetRiverId": "Chagre R."
+        "targetCourseId": "chagre-b",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Chagre R.",
-          "R. Coqueto"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "chagre-b",
+        "sourceSvgId": "chagre-b--axe",
+        "extremite": "end",
+        "targetCourseId": "chagre",
+        "targetSvgId": null,
+        "status": "declaree"
       },
       {
-        "type": "separate",
-        "riverIds": [
-          "Chagre R.",
-          "Cheapo R."
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "chagre-c",
+        "sourceSvgId": "chagre-c--axe",
+        "extremite": "end",
+        "targetCourseId": "chagre-b",
+        "targetSvgId": null,
+        "status": "declaree"
       }
     ]
   },
-  "cheapo-r": {
-    "name": "Cheapo R.",
+  "chama": {
+    "name": "Rio Chama",
     "branches": [
       {
-        "courseId": "cheapo-r-b",
-        "riverId": "Cheapo R_B",
-        "branch": "b",
-        "cellCount": 3
+        "courseId": "chama",
+        "name": "Rio Chama",
+        "branch": "main",
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chama--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 7,
+    "outlets": [
+      {
+        "courseId": "chama",
+        "type": "junction",
+        "targetCourseId": "lac-maracaibo",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "chama",
+        "sourceSvgId": "chama--axe",
+        "extremite": "end",
+        "targetCourseId": "lac-maracaibo",
+        "targetSvgId": "lac-maracaibo--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "charleston-harbor": {
+    "name": "Baie de Charleston",
+    "branches": [
+      {
+        "courseId": "charleston-harbor",
+        "name": "Baie de Charleston",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "charleston-harbor--surface",
+            "geometry": "surface",
+            "featureName": "Baie de Charleston"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "chepo": {
+    "name": "Rio Chepo",
+    "branches": [
+      {
+        "courseId": "chepo",
+        "name": "Rio Chepo",
+        "branch": "main",
+        "cellCount": 10,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chepo--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "cheapo-r-main",
-        "riverId": "Cheapo R.",
-        "branch": "main",
-        "cellCount": 10
+        "courseId": "chepo-b",
+        "name": "Rio Chepo",
+        "branch": "b",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chepo-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 12,
     "outlets": [
       {
-        "riverId": "Cheapo R.",
-        "type": "sea"
+        "courseId": "chepo",
+        "type": "sea",
+        "cellKey": "101_81",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Cheapo R_B",
+        "courseId": "chepo-b",
         "type": "junction",
-        "targetRiverId": "Cheapo R."
+        "targetCourseId": "chepo",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Chagre R.",
-          "Cheapo R."
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "chepo-b",
+        "sourceSvgId": "chepo-b--axe",
+        "extremite": "end",
+        "targetCourseId": "chepo",
+        "targetSvgId": null,
+        "status": "declaree"
       }
     ]
   },
@@ -582,889 +1371,2227 @@ const FLEUVES_DATA = {
     "name": "Chequapeque",
     "branches": [
       {
-        "courseId": "chequapeque-main",
-        "riverId": "Chequapeque",
+        "courseId": "chequapeque",
+        "name": "Chequapeque",
         "branch": "main",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chequapeque--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 3,
     "outlets": [
       {
-        "riverId": "Chequapeque",
-        "type": "sea"
+        "courseId": "chequapeque",
+        "type": "sea",
+        "cellKey": "66_37",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "congo-r": {
-    "name": "Congo R.",
+  "chico": {
+    "name": "Rio Chico",
     "branches": [
       {
-        "courseId": "congo-r-main",
-        "riverId": "Congo R.",
+        "courseId": "chico",
+        "name": "Rio Chico",
         "branch": "main",
-        "cellCount": 4
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chico--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 4,
+    "cellCount": 5,
     "outlets": [
       {
-        "riverId": "Congo R.",
-        "type": "sea"
+        "courseId": "chico",
+        "type": "junction",
+        "targetCourseId": "santa-maria",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Congo R.",
-          "S. Maria River"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "chico",
+        "sourceSvgId": "chico--axe",
+        "extremite": "end",
+        "targetCourseId": "santa-maria",
+        "targetSvgId": "santa-maria--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "coyrama-r": {
-    "name": "Coyrama R.",
+  "chiriqui": {
+    "name": "Rio Chiriquí",
     "branches": [
       {
-        "courseId": "coyrama-r-main",
-        "riverId": "Coyrama R.",
+        "courseId": "chiriqui",
+        "name": "Rio Chiriquí",
         "branch": "main",
-        "cellCount": 8
+        "cellCount": 1,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chiriqui--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 8,
+    "cellCount": 1,
     "outlets": [
       {
-        "riverId": "Coyrama R.",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
+        "courseId": "chiriqui",
+        "type": "sea",
+        "cellKey": "102_69",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "escambia-r": {
-    "name": "Escambia R.",
+  "chiriqui-viejo": {
+    "name": "Rio Chiriquí Viejo",
     "branches": [
       {
-        "courseId": "escambia-r-main",
-        "riverId": "Escambia R.",
+        "courseId": "chiriqui-viejo",
+        "name": "Rio Chiriquí Viejo",
         "branch": "main",
-        "cellCount": 3
+        "cellCount": 1,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "chiriqui-viejo--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 3,
+    "cellCount": 1,
     "outlets": [
       {
-        "riverId": "Escambia R.",
-        "type": "sea"
+        "courseId": "chiriqui-viejo",
+        "type": "sea",
+        "cellKey": "102_68",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "europa-river": {
-    "name": "Europa River",
+  "cihuatlan": {
+    "name": "Rio Cihuatlán",
     "branches": [
       {
-        "courseId": "europa-river-main",
-        "riverId": "Europa River",
+        "courseId": "cihuatlan",
+        "name": "Rio Cihuatlán",
         "branch": "main",
-        "cellCount": 16
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cihuatlan--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 7,
+    "outlets": [
+      {
+        "courseId": "cihuatlan",
+        "type": "sea",
+        "cellKey": "59_4",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "colorado": {
+    "name": "San Juan / Colorado",
+    "branches": [
+      {
+        "courseId": "colorado",
+        "name": "San Juan / Colorado",
+        "branch": "main",
+        "cellCount": 16,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "colorado--surface",
+            "geometry": "surface",
+            "featureName": "San Juan / Colorado"
+          }
+        ]
+      },
+      {
+        "courseId": "colorado-bras-1",
+        "name": "Colorado — bras 1",
+        "branch": "1",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "colorado-bras-1--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "colorado-bras-2",
+        "name": "Colorado — bras 2",
+        "branch": "2",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "colorado-bras-2--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 16,
     "outlets": [
       {
-        "riverId": "Europa River",
-        "type": "sea"
+        "courseId": "colorado",
+        "type": "sea",
+        "cellKey": "92_69",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "f-10-62": {
-    "name": null,
+  "commewijne": {
+    "name": "Commewijne",
     "branches": [
       {
-        "courseId": "f-10-62-main",
-        "riverId": "F-10_62",
+        "courseId": "commewijne",
+        "name": "Commewijne",
         "branch": "main",
-        "cellCount": 10
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "commewijne--surface",
+            "geometry": "surface",
+            "featureName": "Commewijne"
+          }
+        ]
       }
     ],
-    "cellCount": 10,
-    "outlets": [
-      {
-        "riverId": "F-10_62",
-        "type": "sea"
-      }
-    ],
+    "cellCount": 6,
+    "outlets": [],
     "relations": []
   },
-  "f-102-68-a": {
-    "name": null,
+  "congo": {
+    "name": "Rio Congo",
     "branches": [
       {
-        "courseId": "f-102-68-a-main",
-        "riverId": "F-102_68-A",
+        "courseId": "congo",
+        "name": "Rio Congo",
         "branch": "main",
-        "cellCount": 1
-      }
-    ],
-    "cellCount": 1,
-    "outlets": [
-      {
-        "riverId": "F-102_68-A",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-102-68-b": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-102-68-b-main",
-        "riverId": "F-102_68-B",
-        "branch": "main",
-        "cellCount": 1
-      }
-    ],
-    "cellCount": 1,
-    "outlets": [
-      {
-        "riverId": "F-102_68-B",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-102-68-c": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-102-68-c-main",
-        "riverId": "F-102_68-C",
-        "branch": "main",
-        "cellCount": 1
-      }
-    ],
-    "cellCount": 1,
-    "outlets": [
-      {
-        "riverId": "F-102_68-C",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-106-90": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-106-90-main",
-        "riverId": "F-106_90",
-        "branch": "main",
-        "cellCount": 4
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "congo--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 4,
     "outlets": [
       {
-        "riverId": "F-106_90",
-        "type": "sea"
+        "courseId": "congo",
+        "type": "sea",
+        "cellKey": "107_84",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "f-11-59": {
-    "name": null,
+  "cooper": {
+    "name": "Cooper River",
     "branches": [
       {
-        "courseId": "f-11-59-main",
-        "riverId": "F-11_59",
+        "courseId": "cooper",
+        "name": "Cooper River",
         "branch": "main",
-        "cellCount": 12
-      }
-    ],
-    "cellCount": 12,
-    "outlets": [
-      {
-        "riverId": "F-11_59",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-12-4-a": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-12-4-a-main",
-        "riverId": "F-12_4-A",
-        "branch": "main",
-        "cellCount": 17
-      }
-    ],
-    "cellCount": 17,
-    "outlets": [
-      {
-        "riverId": "F-12_4-A",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-42-14-d": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-42-14-d-d1",
-        "riverId": "F-42_14-D1",
-        "branch": "d1",
-        "cellCount": 12
-      },
-      {
-        "courseId": "f-42-14-d-d2",
-        "riverId": "F-42_14-D2",
-        "branch": "d2",
-        "cellCount": 10
-      },
-      {
-        "courseId": "f-42-14-d-d3",
-        "riverId": "F-42_14-D3",
-        "branch": "d3",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 24,
-    "outlets": [
-      {
-        "riverId": "F-42_14-D1",
-        "type": "sea"
-      },
-      {
-        "riverId": "F-42_14-D3",
-        "type": "sea"
-      },
-      {
-        "riverId": "F-42_14-D2",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Atoyac R.",
-          "F-42_14-D3"
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cooper--axe",
+            "geometry": "axe"
+          }
         ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Atoyac R.",
-          "F-42_14-D2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-42_14-D3",
-          "F-42_14-D2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-42_14-D1",
-          "F-42_14-D2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Atoyac R.",
-          "F-42_14-D3"
-        ]
-      }
-    ]
-  },
-  "f-42-14-e": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-42-14-e-main",
-        "riverId": "F-42_14-E",
-        "branch": "main",
-        "cellCount": 11
-      }
-    ],
-    "cellCount": 11,
-    "outlets": [
-      {
-        "riverId": "F-42_14-E",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-55-5a": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-55-5a-main",
-        "riverId": "F-55_5A",
-        "branch": "main",
-        "cellCount": 7
-      }
-    ],
-    "cellCount": 7,
-    "outlets": [
-      {
-        "riverId": "F-55_5A",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-55-5b": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-55-5b-main",
-        "riverId": "F-55_5B",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "F-55_5B",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-59-55": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-59-55-main",
-        "riverId": "F-59_55",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "F-59_55",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-66-32-a": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-66-32-a-main",
-        "riverId": "F-66_32-A",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "F-66_32-A",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-66-32-c": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-66-32-c-main",
-        "riverId": "F-66_32-C",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "F-66_32-C",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-67-21": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-67-21-main",
-        "riverId": "F-67_21",
-        "branch": "main",
-        "cellCount": 9
-      }
-    ],
-    "cellCount": 9,
-    "outlets": [
-      {
-        "riverId": "F-67_21",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-7-23": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-7-23-main",
-        "riverId": "F-7_23",
-        "branch": "main",
-        "cellCount": 7
-      }
-    ],
-    "cellCount": 7,
-    "outlets": [
-      {
-        "riverId": "F-7_23",
-        "type": "junction",
-        "targetRiverId": "Mississippi"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Rivière Sablomuere_B",
-          "F-7_23"
-        ]
-      }
-    ]
-  },
-  "f-8-87-a": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-8-87-a-main",
-        "riverId": "F-8_87-A",
-        "branch": "main",
-        "cellCount": 5
-      },
-      {
-        "courseId": "f-8-87-a-a2",
-        "riverId": "F-8_87-A2",
-        "branch": "a2",
-        "cellCount": 3
-      },
-      {
-        "courseId": "f-8-87-a-a3",
-        "riverId": "F-8_87-A3",
-        "branch": "a3",
-        "cellCount": 2
       }
     ],
     "cellCount": 8,
     "outlets": [
       {
-        "riverId": "F-8_87-A2",
-        "type": "sea"
+        "courseId": "cooper",
+        "type": "sea",
+        "cellKey": "11_88",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "F-8_87-A",
-        "type": "sea"
+        "courseId": "cooper",
+        "type": "sea",
+        "cellKey": "12_87",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "F-8_87-A3",
-        "type": "sea"
+        "courseId": "cooper",
+        "type": "sea",
+        "cellKey": "12_88",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
+    "relations": []
+  },
+  "copanama": {
+    "name": "Copanama",
+    "branches": [
       {
-        "type": "separate",
-        "riverIds": [
-          "F-8_87-A2",
-          "F-8_87-B"
+        "courseId": "copanama",
+        "name": "Copanama",
+        "branch": "main",
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "copanama--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 8,
+    "outlets": [
+      {
+        "courseId": "copanama",
+        "type": "sea",
+        "cellKey": "106_164",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "coqueto": {
+    "name": "Rio Coqueto",
+    "branches": [
+      {
+        "courseId": "coqueto",
+        "name": "Rio Coqueto",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "coqueto--axe",
+            "geometry": "axe"
+          }
         ]
       },
       {
-        "type": "fork",
-        "fromRiverId": "F-8_87-A",
-        "toRiverId": "F-8_87-A2"
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "F-8_87-A2",
-        "toRiverId": "F-8_87-A3"
-      }
-    ]
-  },
-  "f-8-87-b": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-8-87-b-main",
-        "riverId": "F-8_87-B",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "F-8_87-B",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-8_87-A2",
-          "F-8_87-B"
+        "courseId": "coqueto-b",
+        "name": "Rio Coqueto",
+        "branch": "b",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "coqueto-b--axe",
+            "geometry": "axe"
+          }
         ]
-      }
-    ]
-  },
-  "f-8-87-c": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-8-87-c-main",
-        "riverId": "F-8_87-C",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "F-8_87-C",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-8-87-d": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-8-87-d-main",
-        "riverId": "F-8_87-D",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "F-8_87-D",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-82-39": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-82-39-main",
-        "riverId": "F-82_39",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "F-82_39",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-92-100": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-92-100-main",
-        "riverId": "F-92_100",
-        "branch": "main",
-        "cellCount": 7
-      }
-    ],
-    "cellCount": 7,
-    "outlets": [
-      {
-        "riverId": "F-92_100",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena"
-      }
-    ],
-    "relations": []
-  },
-  "f-93-119": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-93-119-main",
-        "riverId": "F-93_119",
-        "branch": "main",
-        "cellCount": 7
-      }
-    ],
-    "cellCount": 7,
-    "outlets": [
-      {
-        "riverId": "F-93_119",
-        "type": "junction",
-        "targetRiverId": "Lac Maracaibo"
-      }
-    ],
-    "relations": []
-  },
-  "f-95-143-a": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-95-143-a-main",
-        "riverId": "F-95_143-A",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "F-95_143-A",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-95-143-c": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-95-143-c-main",
-        "riverId": "F-95_143-C",
-        "branch": "main",
-        "cellCount": 7
-      }
-    ],
-    "cellCount": 7,
-    "outlets": [
-      {
-        "riverId": "F-95_143-C",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-95_143-C",
-          "Caturi Voari River"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-95_143-C",
-          "Caturi Voari River"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Caturi Voari River",
-          "F-95_143-C"
-        ]
-      }
-    ]
-  },
-  "f-98-73-a": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-98-73-a-main",
-        "riverId": "F-98_73-A",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "F-98_73-A",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "F-98_73-A",
-          "F-98_73-C"
-        ]
-      }
-    ]
-  },
-  "f-98-73-b": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-98-73-b-main",
-        "riverId": "F-98_73-B",
-        "branch": "main",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 4,
-    "outlets": [
-      {
-        "riverId": "F-98_73-B",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "f-98-73-c": {
-    "name": null,
-    "branches": [
-      {
-        "courseId": "f-98-73-c-main",
-        "riverId": "F-98_73-C",
-        "branch": "main",
-        "cellCount": 6
       }
     ],
     "cellCount": 6,
     "outlets": [
       {
-        "riverId": "F-98_73-C",
+        "courseId": "coqueto",
+        "type": "sea",
+        "cellKey": "98_78",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "coqueto-b",
         "type": "junction",
-        "targetRiverId": "Chagre R."
+        "targetCourseId": "coqueto",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "F-98_73-A",
-          "F-98_73-C"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "coqueto-b",
+        "sourceSvgId": "coqueto-b--axe",
+        "extremite": "end",
+        "targetCourseId": "coqueto",
+        "targetSvgId": null,
+        "status": "declaree"
       }
     ]
   },
-  "gold-river": {
-    "name": "Gold River",
+  "corobana": {
+    "name": "Rio Corobana",
     "branches": [
       {
-        "courseId": "gold-river-main",
-        "riverId": "Gold River",
+        "courseId": "corobana",
+        "name": "Rio Corobana",
         "branch": "main",
-        "cellCount": 6
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "corobana--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [],
+    "relations": []
+  },
+  "corretine": {
+    "name": "Corentyne",
+    "branches": [
+      {
+        "courseId": "corretine",
+        "name": "Corentyne",
+        "branch": "main",
+        "cellCount": 12,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "corretine--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "corretine--surface",
+            "geometry": "surface",
+            "featureName": "Corentyne"
+          }
+        ]
       },
       {
-        "courseId": "gold-river-b",
-        "riverId": "Gold River_B",
+        "courseId": "corretine-b",
+        "name": "Corentyne",
         "branch": "b",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 9,
-    "outlets": [
-      {
-        "riverId": "Gold River",
-        "type": "sea"
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "corretine-b--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "riverId": "Gold River_B",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Gold River",
-          "Gold River_B"
+        "courseId": "corretine-c",
+        "name": "Corentyne",
+        "branch": "c",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "corretine-c--axe",
+            "geometry": "axe"
+          }
         ]
       }
-    ]
-  },
-  "lac-de-caslipa": {
-    "name": "Lac de Caslipa",
-    "branches": [
-      {
-        "courseId": "lac-de-caslipa-main",
-        "riverId": "Lac de Caslipa",
-        "branch": "main",
-        "cellCount": 18
-      }
     ],
-    "cellCount": 18,
+    "cellCount": 17,
     "outlets": [
       {
-        "riverId": "Lac de Caslipa",
+        "courseId": "corretine",
+        "type": "sea",
+        "cellKey": "107_161",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "coyrama": {
+    "name": "Rio Coyrama",
+    "branches": [
+      {
+        "courseId": "coyrama",
+        "name": "Rio Coyrama",
+        "branch": "main",
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "coyrama--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "coyrama-b",
+        "name": "Rio Coyrama",
+        "branch": "b",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "coyrama-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 8,
+    "outlets": [],
+    "relations": []
+  },
+  "coyuquilla": {
+    "name": "Rio Coyuquilla",
+    "branches": [
+      {
+        "courseId": "coyuquilla",
+        "name": "Rio Coyuquilla",
+        "branch": "main",
+        "cellCount": 11,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "coyuquilla--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 11,
+    "outlets": [
+      {
+        "courseId": "coyuquilla",
+        "type": "sea",
+        "cellKey": "66_14",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "cuyutlan": {
+    "name": "Rio de Cuyutlán",
+    "branches": [
+      {
+        "courseId": "cuyutlan",
+        "name": "Rio de Cuyutlán",
+        "branch": "main",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "cuyutlan--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "cuyutlan",
+        "type": "sea",
+        "cellKey": "59_5",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "david": {
+    "name": "Rio David",
+    "branches": [
+      {
+        "courseId": "david",
+        "name": "Rio David",
+        "branch": "main",
+        "cellCount": 1,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "david--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 1,
+    "outlets": [
+      {
+        "courseId": "david",
+        "type": "sea",
+        "cellKey": "102_71",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "de-aluerado": {
+    "name": "Rio de Aluerado",
+    "branches": [
+      {
+        "courseId": "de-aluerado",
+        "name": "Rio de Aluerado",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-aluerado--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "de-aluerado",
+        "type": "sea",
+        "cellKey": "63_27",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "de-carare": {
+    "name": "Rio de Carare",
+    "branches": [
+      {
+        "courseId": "de-carare",
+        "name": "Rio de Carare",
+        "branch": "main",
+        "cellCount": 20,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-carare--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "de-carare-b",
+        "name": "Rio de Carare",
+        "branch": "b",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-carare-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 24,
+    "outlets": [
+      {
+        "courseId": "de-carare",
         "type": "junction",
-        "targetRiverId": "Orénoque"
+        "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "fork",
-        "fromRiverId": "Orénoque",
-        "toRiverId": "Lac de Caslipa"
+        "type": "declared-contact",
+        "sourceCourseId": "de-carare",
+        "sourceSvgId": "de-carare--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "lac-de-mexico": {
-    "name": "Lac de Mexico",
+  "de-costaricha": {
+    "name": "Rio de Costaricha",
     "branches": [
       {
-        "courseId": "lac-de-mexico-main",
-        "riverId": "Lac de Mexico",
+        "courseId": "de-costaricha",
+        "name": "Rio de Costaricha",
         "branch": "main",
-        "cellCount": 3
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-costaricha--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "de-costaricha",
+        "type": "junction",
+        "targetCourseId": "colorado",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "de-costaricha",
+        "sourceSvgId": "de-costaricha--axe",
+        "extremite": "end",
+        "targetCourseId": "colorado",
+        "targetSvgId": "colorado--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "de-los-redes": {
+    "name": "Rio de los Redes",
+    "branches": [
+      {
+        "courseId": "de-los-redes",
+        "name": "Rio de los Redes",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-los-redes--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 3,
     "outlets": [
       {
-        "riverId": "Lac de Mexico",
-        "type": "junction",
-        "targetRiverId": "Barania R_B"
+        "courseId": "de-los-redes",
+        "type": "sea",
+        "cellKey": "106_90",
+        "source": "ocean-a-reconcilier"
       }
     ],
+    "relations": []
+  },
+  "de-los-yopes": {
+    "name": "Rio de los Yopes",
+    "branches": [
+      {
+        "courseId": "de-los-yopes",
+        "name": "Rio de los Yopes",
+        "branch": "main",
+        "cellCount": 24,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-los-yopes--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 24,
+    "outlets": [
+      {
+        "courseId": "de-los-yopes",
+        "type": "sea",
+        "cellKey": "70_17",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "de-medelin": {
+    "name": "Rio de Medelin",
+    "branches": [
+      {
+        "courseId": "de-medelin",
+        "name": "Rio de Medelin",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-medelin--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "de-medelin",
+        "type": "sea",
+        "cellKey": "62_26",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "de-vera-cruz": {
+    "name": "Rio de Vera Cruz",
+    "branches": [
+      {
+        "courseId": "de-vera-cruz",
+        "name": "Rio de Vera Cruz",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "de-vera-cruz--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "de-vera-cruz",
+        "type": "sea",
+        "cellKey": "61_23",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "del-canaveral": {
+    "name": "Rio del Canaveral",
+    "branches": [
+      {
+        "courseId": "del-canaveral",
+        "name": "Rio del Canaveral",
+        "branch": "main",
+        "cellCount": 12,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "del-canaveral--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 12,
+    "outlets": [
+      {
+        "courseId": "del-canaveral",
+        "type": "sea",
+        "cellKey": "17_50",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "del-spirito-sancto": {
+    "name": "Rio del Spirito Sancto",
+    "branches": [
+      {
+        "courseId": "del-spirito-sancto",
+        "name": "Rio del Spirito Sancto",
+        "branch": "main",
+        "cellCount": 14,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "del-spirito-sancto--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 14,
+    "outlets": [
+      {
+        "courseId": "del-spirito-sancto",
+        "type": "sea",
+        "cellKey": "18_70",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "dulce": {
+    "name": "Rio Dulce",
+    "branches": [
+      {
+        "courseId": "dulce",
+        "name": "Rio Dulce",
+        "branch": "main",
+        "cellCount": 15,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "dulce--axe-amont-izabal",
+            "geometry": "axe"
+          },
+          {
+            "id": "dulce--axe-aval-golfete",
+            "geometry": "axe"
+          },
+          {
+            "id": "dulce--axe-izabal-golfete",
+            "geometry": "axe"
+          },
+          {
+            "id": "dulce--surface-el-golfete",
+            "geometry": "surface",
+            "featureName": "El Golfete"
+          },
+          {
+            "id": "dulce--surface-izabal",
+            "geometry": "surface",
+            "featureName": "Lago de Izabal"
+          }
+        ]
+      }
+    ],
+    "cellCount": 15,
+    "outlets": [
+      {
+        "courseId": "dulce",
+        "type": "sea",
+        "cellKey": "74_45",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "dulce-1": {
+    "name": "Rio Dulce",
+    "branches": [
+      {
+        "courseId": "dulce-1",
+        "name": "Rio Dulce",
+        "branch": "1",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "dulce-1--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "dulce-1",
+        "type": "junction",
+        "targetCourseId": "dulce",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "dulce-1",
+        "sourceSvgId": "dulce-1--axe",
+        "extremite": "end",
+        "targetCourseId": "dulce",
+        "targetSvgId": "dulce--axe-amont-izabal",
+        "status": "declaree"
+      }
+    ]
+  },
+  "dulce-2": {
+    "name": "Rio Dulce",
+    "branches": [
+      {
+        "courseId": "dulce-2",
+        "name": "Rio Dulce",
+        "branch": "2",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "dulce-2--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "dulce-2",
+        "type": "junction",
+        "targetCourseId": "dulce",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "dulce-2",
+        "sourceSvgId": "dulce-2--axe",
+        "extremite": "end",
+        "targetCourseId": "dulce",
+        "targetSvgId": "dulce--axe-amont-izabal",
+        "status": "declaree"
+      }
+    ]
+  },
+  "dulce-3": {
+    "name": "Rio Dulce",
+    "branches": [
+      {
+        "courseId": "dulce-3",
+        "name": "Rio Dulce",
+        "branch": "3",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "dulce-3--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "dulce-3",
+        "type": "junction",
+        "targetCourseId": "dulce",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "dulce-3",
+        "sourceSvgId": "dulce-3--axe",
+        "extremite": "end",
+        "targetCourseId": "dulce",
+        "targetSvgId": "dulce--axe-amont-izabal",
+        "status": "declaree"
+      }
+    ]
+  },
+  "dulce-4": {
+    "name": "Rio Dulce",
+    "branches": [
+      {
+        "courseId": "dulce-4",
+        "name": "Rio Dulce",
+        "branch": "4",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "dulce-4--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "dulce-4",
+        "type": "junction",
+        "targetCourseId": "dulce",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "dulce-4",
+        "sourceSvgId": "dulce-4--axe",
+        "extremite": "end",
+        "targetCourseId": "dulce",
+        "targetSvgId": "dulce--axe-amont-izabal",
+        "status": "declaree"
+      }
+    ]
+  },
+  "dulce-5": {
+    "name": "Rio Dulce",
+    "branches": [
+      {
+        "courseId": "dulce-5",
+        "name": "Rio Dulce",
+        "branch": "5",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "dulce-5--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "dulce-5",
+        "type": "junction",
+        "targetCourseId": "dulce",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "dulce-5",
+        "sourceSvgId": "dulce-5--axe",
+        "extremite": "end",
+        "targetCourseId": "dulce",
+        "targetSvgId": "dulce--axe-izabal-golfete",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "escambia": {
+    "name": "Rio Escambia",
+    "branches": [
+      {
+        "courseId": "escambia",
+        "name": "Rio Escambia",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "escambia--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "escambia",
+        "type": "sea",
+        "cellKey": "19_35",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "essequebe": {
+    "name": "Essequibo",
+    "branches": [
+      {
+        "courseId": "essequebe",
+        "name": "Essequibo",
+        "branch": "main",
+        "cellCount": 16,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "essequebe--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "essequebe--surface",
+            "geometry": "surface",
+            "featureName": "Essequibo"
+          }
+        ]
+      }
+    ],
+    "cellCount": 16,
+    "outlets": [
+      {
+        "courseId": "essequebe",
+        "type": "sea",
+        "cellKey": "105_158",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "europa": {
+    "name": "Rio Europa",
+    "branches": [
+      {
+        "courseId": "europa",
+        "name": "Rio Europa",
+        "branch": "main",
+        "cellCount": 16,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "europa--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 16,
+    "outlets": [
+      {
+        "courseId": "europa",
+        "type": "sea",
+        "cellKey": "98_147",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "five-fathom-creek": {
+    "name": "Five Fathom Creek",
+    "branches": [
+      {
+        "courseId": "five-fathom-creek",
+        "name": "Five Fathom Creek",
+        "branch": "main",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "five-fathom-creek--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "five-fathom-creek",
+        "type": "sea",
+        "cellKey": "10_90",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "flores": {
+    "name": "Rio Flores",
+    "branches": [
+      {
+        "courseId": "flores",
+        "name": "Rio Flores",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "flores--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [
+      {
+        "courseId": "flores",
+        "type": "sea",
+        "cellKey": "17_52",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "folly": {
+    "name": "Folly River",
+    "branches": [
+      {
+        "courseId": "folly",
+        "name": "Folly River",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "folly--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "galer": {
+    "name": "Rio Galer",
+    "branches": [
+      {
+        "courseId": "galer",
+        "name": "Rio Galer",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "galer--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "galer",
+        "type": "sea",
+        "cellKey": "72_26",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "granda": {
+    "name": "Rio Granda",
+    "branches": [
+      {
+        "courseId": "granda",
+        "name": "Rio Granda",
+        "branch": "main",
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "granda--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 8,
+    "outlets": [
+      {
+        "courseId": "granda",
+        "type": "sea",
+        "cellKey": "74_62",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "grande-de-cocle": {
+    "name": "Rio Grande de Coclé",
+    "branches": [
+      {
+        "courseId": "grande-de-cocle",
+        "name": "Rio Grande de Coclé",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-cocle--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "grande-de-cocle",
+        "type": "sea",
+        "cellKey": "104_78",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "grande-de-la-madalena": {
+    "name": "Rio Grande de la Madalena",
+    "branches": [
+      {
+        "courseId": "grande-de-la-madalena",
+        "name": "Rio Grande de la Madalena",
+        "branch": "main",
+        "cellCount": 36,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-la-madalena--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "grande-de-la-madalena--surface",
+            "geometry": "surface",
+            "featureName": "Rio Grande de la Madalena"
+          }
+        ]
+      },
+      {
+        "courseId": "grande-de-la-madalena-b",
+        "name": "Rio Grande de la Madalena",
+        "branch": "b",
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-la-madalena-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "grande-de-la-madalena-c",
+        "name": "Rio Grande de la Madalena",
+        "branch": "c",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-la-madalena-c--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "grande-de-la-madalena-d",
+        "name": "Rio Grande de la Madalena",
+        "branch": "d",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-la-madalena-d--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "grande-de-la-madalena-e",
+        "name": "Rio Grande de la Madalena",
+        "branch": "e",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-la-madalena-e--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 54,
+    "outlets": [
+      {
+        "courseId": "grande-de-la-madalena",
+        "type": "sea",
+        "cellKey": "92_100",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "grande-de-la-madalena-b",
+        "type": "sea",
+        "cellKey": "91_103",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "grande-de-la-madalena-c",
+        "type": "junction",
+        "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "grande-de-la-madalena-d",
+        "type": "junction",
+        "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "grande-de-la-madalena-e",
+        "type": "junction",
+        "targetCourseId": "grande-de-la-madalena-d",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "grande-de-la-madalena-c",
+        "sourceSvgId": "grande-de-la-madalena-c--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "grande-de-la-madalena-d",
+        "sourceSvgId": "grande-de-la-madalena-d--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "grande-de-la-madalena-e",
+        "sourceSvgId": "grande-de-la-madalena-e--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena-d",
+        "targetSvgId": "grande-de-la-madalena-d--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "grande-de-santa-martha": {
+    "name": "Rio Grande de Santa Martha",
+    "branches": [
+      {
+        "courseId": "grande-de-santa-martha",
+        "name": "Rio Grande de Santa Martha",
+        "branch": "main",
+        "cellCount": 23,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-santa-martha--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "grande-de-santa-martha-b",
+        "name": "Rio Grande de Santa Martha",
+        "branch": "b",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-de-santa-martha-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 25,
+    "outlets": [
+      {
+        "courseId": "grande-de-santa-martha-b",
+        "type": "junction",
+        "targetCourseId": "grande-de-santa-martha",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "grande-de-santa-martha-b",
+        "sourceSvgId": "grande-de-santa-martha-b--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-santa-martha",
+        "targetSvgId": "grande-de-santa-martha--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "grande-del-darien": {
+    "name": "Rio Grande del Darien",
+    "branches": [
+      {
+        "courseId": "grande-del-darien",
+        "name": "Rio Grande del Darien",
+        "branch": "main",
+        "cellCount": 10,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "grande-del-darien--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 10,
+    "outlets": [
+      {
+        "courseId": "grande-del-darien",
+        "type": "sea",
+        "cellKey": "108_90",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "green-creek": {
+    "name": "Green Creek",
+    "branches": [
+      {
+        "courseId": "green-creek",
+        "name": "Green Creek",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "green-creek--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": [
+      {
+        "type": "declared-origin",
+        "sourceCourseId": "green-creek",
+        "sourceSvgId": "green-creek--axe",
+        "extremite": "start",
+        "targetCourseId": "stono",
+        "targetSvgId": null,
+        "status": "origine-declaree-sans-interface-geometrique"
+      }
+    ]
+  },
+  "guaiapo": {
+    "name": "Rio Guaiapo",
+    "branches": [
+      {
+        "courseId": "guaiapo",
+        "name": "Rio Guaiapo",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "guaiapo--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "guaiapo",
+        "type": "junction",
+        "targetCourseId": "granda",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "guaiapo",
+        "sourceSvgId": "guaiapo--axe",
+        "extremite": "end",
+        "targetCourseId": "granda",
+        "targetSvgId": null,
+        "status": "declaree"
+      }
+    ]
+  },
+  "guazacoalco-ou-guashigwalp": {
+    "name": "Rio Guazacoalco",
+    "branches": [
+      {
+        "courseId": "guazacoalco-ou-guashigwalp",
+        "name": "Rio Guazacoalco",
+        "branch": "main",
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "guazacoalco-ou-guashigwalp--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 8,
+    "outlets": [
+      {
+        "courseId": "guazacoalco-ou-guashigwalp",
+        "type": "sea",
+        "cellKey": "66_33",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "indio": {
+    "name": "Rio Indio",
+    "branches": [
+      {
+        "courseId": "indio",
+        "name": "Rio Indio",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "indio--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "indio",
+        "type": "junction",
+        "targetCourseId": "chagre",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "indio",
+        "sourceSvgId": "indio--axe",
+        "extremite": "end",
+        "targetCourseId": "chagre",
+        "targetSvgId": null,
+        "status": "declaree"
+      }
+    ]
+  },
+  "jiboa": {
+    "name": "Rio Jiboa",
+    "branches": [
+      {
+        "courseId": "jiboa",
+        "name": "Rio Jiboa",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "jiboa--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "jiboa",
+        "type": "sea",
+        "cellKey": "84_39",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "lac-de-caslipa": {
+    "name": "Lac de Caslipa",
+    "branches": [
+      {
+        "courseId": "lac-de-caslipa",
+        "name": "Lac de Caslipa",
+        "branch": "main",
+        "cellCount": 18,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "lac-de-caslipa--surface",
+            "geometry": "surface",
+            "featureName": "Lac de Caslipa"
+          }
+        ]
+      }
+    ],
+    "cellCount": 18,
+    "outlets": [],
+    "relations": []
+  },
+  "lac-de-mexico": {
+    "name": "Lac de Mexico",
+    "branches": [
+      {
+        "courseId": "lac-de-mexico",
+        "name": "Lac de Mexico",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "lac-de-mexico--surface",
+            "geometry": "surface",
+            "featureName": "Lac de Mexico"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [],
     "relations": []
   },
   "lac-maracaibo": {
     "name": "Lac Maracaibo",
     "branches": [
       {
-        "courseId": "lac-maracaibo-main",
-        "riverId": "Lac Maracaibo",
+        "courseId": "lac-maracaibo",
+        "name": "Lac Maracaibo",
         "branch": "main",
-        "cellCount": 19
+        "cellCount": 19,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "lac-maracaibo--surface",
+            "geometry": "surface",
+            "featureName": "Lac Maracaibo"
+          }
+        ]
       }
     ],
     "cellCount": 19,
     "outlets": [
       {
-        "riverId": "Lac Maracaibo",
-        "type": "sea"
+        "courseId": "lac-maracaibo",
+        "type": "sea",
+        "cellKey": "93_119",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
@@ -1473,108 +3600,408 @@ const FLEUVES_DATA = {
     "name": "Lac Nicaragua",
     "branches": [
       {
-        "courseId": "lac-nicaragua-main",
-        "riverId": "Lac Nicaragua",
+        "courseId": "lac-nicaragua",
+        "name": "Lac Nicaragua",
         "branch": "main",
-        "cellCount": 46
-      },
-      {
-        "courseId": "lac-nicaragua-bras-1",
-        "riverId": "Nicaragua_1",
-        "branch": "bras-1",
-        "cellCount": 3
-      },
-      {
-        "courseId": "lac-nicaragua-bras-2",
-        "riverId": "Nicaragua_2",
-        "branch": "bras-2",
-        "cellCount": 3
-      },
-      {
-        "courseId": "lac-nicaragua-bras-3",
-        "riverId": "Nicaragua_3",
-        "branch": "bras-3",
-        "cellCount": 5
-      },
-      {
-        "courseId": "lac-nicaragua-bras-4",
-        "riverId": "Nicaragua_4",
-        "branch": "bras-4",
-        "cellCount": 6
-      },
-      {
-        "courseId": "lac-nicaragua-bras-5",
-        "riverId": "Nicaragua_5",
-        "branch": "bras-5",
-        "cellCount": 3
+        "cellCount": 46,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "lac-nicaragua--surface",
+            "geometry": "surface",
+            "featureName": "Lac Nicaragua"
+          }
+        ]
       }
     ],
-    "cellCount": 61,
+    "cellCount": 46,
+    "outlets": [],
+    "relations": []
+  },
+  "lac-nicaragua-bras-1": {
+    "name": "Affluent du lac Nicaragua",
+    "branches": [
+      {
+        "courseId": "lac-nicaragua-bras-1",
+        "name": "Affluent du lac Nicaragua",
+        "branch": "bras-1",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "lac-nicaragua-bras-1--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [],
+    "relations": []
+  },
+  "lac-nicaragua-bras-2": {
+    "name": "Affluent du lac Nicaragua",
+    "branches": [
+      {
+        "courseId": "lac-nicaragua-bras-2",
+        "name": "Affluent du lac Nicaragua",
+        "branch": "bras-2",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "lac-nicaragua-bras-2--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [],
+    "relations": []
+  },
+  "lac-nicaragua-bras-3": {
+    "name": "Affluent du lac Nicaragua",
+    "branches": [
+      {
+        "courseId": "lac-nicaragua-bras-3",
+        "name": "Affluent du lac Nicaragua",
+        "branch": "bras-3",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "lac-nicaragua-bras-3--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [],
+    "relations": []
+  },
+  "lac-nicaragua-bras-4": {
+    "name": "Affluent du lac Nicaragua",
+    "branches": [
+      {
+        "courseId": "lac-nicaragua-bras-4",
+        "name": "Affluent du lac Nicaragua",
+        "branch": "bras-4",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "lac-nicaragua-bras-4--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [],
+    "relations": []
+  },
+  "lac-nicaragua-bras-5": {
+    "name": "Affluent du lac Nicaragua",
+    "branches": [
+      {
+        "courseId": "lac-nicaragua-bras-5",
+        "name": "Affluent du lac Nicaragua",
+        "branch": "bras-5",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "lac-nicaragua-bras-5--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [],
+    "relations": []
+  },
+  "laguna-termina": {
+    "name": "Laguna Termina",
+    "branches": [
+      {
+        "courseId": "laguna-termina",
+        "name": "Laguna Termina",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "laguna-termina--surface",
+            "geometry": "surface",
+            "featureName": "Laguna Termina"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
     "outlets": [
       {
-        "riverId": "Nicaragua_5",
-        "type": "junction",
-        "targetRiverId": "Lac Nicaragua"
+        "courseId": "laguna-termina",
+        "type": "sea",
+        "cellKey": "67_41",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Nicaragua_4",
-        "type": "junction",
-        "targetRiverId": "Lac Nicaragua"
+        "courseId": "laguna-termina",
+        "type": "sea",
+        "cellKey": "66_42",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Nicaragua_3",
-        "type": "junction",
-        "targetRiverId": "Lac Nicaragua"
-      },
-      {
-        "riverId": "Nicaragua_2",
-        "type": "junction",
-        "targetRiverId": "Lac Nicaragua"
-      },
-      {
-        "riverId": "Nicaragua_1",
-        "type": "junction",
-        "targetRiverId": "Lac Nicaragua"
-      },
-      {
-        "riverId": "Lac Nicaragua",
-        "type": "junction",
-        "targetRiverId": "Rio San Juan"
+        "courseId": "laguna-termina",
+        "type": "sea",
+        "cellKey": "66_41",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "logwood-creek": {
-    "name": "Logwood Creek",
+  "lempa": {
+    "name": "Rio Lempa",
     "branches": [
       {
-        "courseId": "logwood-creek-main",
-        "riverId": "Logwood Creek",
+        "courseId": "lempa",
+        "name": "Rio Lempa",
         "branch": "main",
-        "cellCount": 5
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "lempa--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 5,
+    "cellCount": 4,
     "outlets": [
       {
-        "riverId": "Logwood Creek",
-        "type": "sea"
+        "courseId": "lempa",
+        "type": "sea",
+        "cellKey": "86_42",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "marateka": {
+    "name": "Marateka",
+    "branches": [
+      {
+        "courseId": "marateka",
+        "name": "Marateka",
+        "branch": "main",
+        "cellCount": 15,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "marateka--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "marateka-b",
+        "name": "Marateka",
+        "branch": "b",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "marateka-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "marateka-d",
+        "name": "Marateka",
+        "branch": "d",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "marateka-d--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 17,
+    "outlets": [
+      {
+        "courseId": "marateka",
+        "type": "sea",
+        "cellKey": "106_164",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "marateka",
+        "type": "sea",
+        "cellKey": "107_162",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "marateka-b",
+        "type": "junction",
+        "targetCourseId": "marateka",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "marateka-d",
+        "type": "junction",
+        "targetCourseId": "marateka-b",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R_F",
-          "Logwood Creek"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "marateka-b",
+        "sourceSvgId": "marateka-b--axe",
+        "extremite": "end",
+        "targetCourseId": "marateka",
+        "targetSvgId": "marateka--axe",
+        "status": "declaree-verifiee"
       },
       {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R_E",
-          "Logwood Creek"
+        "type": "declared-contact",
+        "sourceCourseId": "marateka-d",
+        "sourceSvgId": "marateka-d--axe",
+        "extremite": "start",
+        "targetCourseId": "copanama",
+        "targetSvgId": "copanama--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "marateka-d",
+        "sourceSvgId": "marateka-d--axe",
+        "extremite": "end",
+        "targetCourseId": "marateka-b",
+        "targetSvgId": "marateka-b--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "maritere": {
+    "name": "Rio Maritere",
+    "branches": [
+      {
+        "courseId": "maritere",
+        "name": "Rio Maritere",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "maritere--axe",
+            "geometry": "axe"
+          }
         ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "maritere",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "maritere",
+        "sourceSvgId": "maritere--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface",
+        "status": "declaree-verifiee"
       }
     ]
   },
@@ -1582,75 +4009,296 @@ const FLEUVES_DATA = {
     "name": "Marpequeue",
     "branches": [
       {
-        "courseId": "marpequeue-main",
-        "riverId": "Marpequeue",
+        "courseId": "marpequeue",
+        "name": "Marpequeue",
         "branch": "main",
-        "cellCount": 4
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "marpequeue--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 4,
     "outlets": [
       {
-        "riverId": "Marpequeue",
-        "type": "sea"
+        "courseId": "marpequeue",
+        "type": "sea",
+        "cellKey": "14_43",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "matapec-r": {
-    "name": "Matapec R.",
+  "marrawini": {
+    "name": "Marrawini",
     "branches": [
       {
-        "courseId": "matapec-r-main",
-        "riverId": "Matapec R.",
+        "courseId": "marrawini",
+        "name": "Marrawini",
         "branch": "main",
-        "cellCount": 7
+        "cellCount": 17,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "marrawini--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "marrawini--surface",
+            "geometry": "surface",
+            "featureName": "Marrawini"
+          }
+        ]
+      },
+      {
+        "courseId": "marrawini-b",
+        "name": "Marrawini [B]",
+        "branch": "b",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "marrawini-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 17,
+    "outlets": [
+      {
+        "courseId": "marrawini",
+        "type": "sea",
+        "cellKey": "106_169",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "maryowapaneko": {
+    "name": "Maryowapaneko",
+    "branches": [
+      {
+        "courseId": "maryowapaneko",
+        "name": "Maryowapaneko",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "maryowapaneko--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "maryowapaneko-b",
+        "name": "Maryowapaneko",
+        "branch": "b",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "maryowapaneko-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [],
+    "relations": []
+  },
+  "matapec": {
+    "name": "Rio Matapec",
+    "branches": [
+      {
+        "courseId": "matapec",
+        "name": "Rio Matapec",
+        "branch": "main",
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "matapec--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 7,
     "outlets": [
       {
-        "riverId": "Matapec R.",
-        "type": "sea"
+        "courseId": "matapec",
+        "type": "sea",
+        "cellKey": "70_22",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "may-r": {
-    "name": "May R.",
+  "may": {
+    "name": "Rivière de May",
     "branches": [
       {
-        "courseId": "may-r-main",
-        "riverId": "May R.",
+        "courseId": "may",
+        "name": "Rivière de May",
         "branch": "main",
-        "cellCount": 2
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "may--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 2,
     "outlets": [
       {
-        "riverId": "May R.",
-        "type": "sea"
+        "courseId": "may",
+        "type": "sea",
+        "cellKey": "20_82",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "meracaybo-river": {
+  "meracaybo": {
     "name": "Meracaybo River",
     "branches": [
       {
-        "courseId": "meracaybo-river-main",
-        "riverId": "Meracaybo River",
+        "courseId": "meracaybo",
+        "name": "Meracaybo River",
         "branch": "main",
-        "cellCount": 8
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "meracaybo--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 8,
     "outlets": [
       {
-        "riverId": "Meracaybo River",
+        "courseId": "meracaybo",
         "type": "junction",
-        "targetRiverId": "Lac Maracaibo"
+        "targetCourseId": "lac-maracaibo",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "meracaybo",
+        "sourceSvgId": "meracaybo--axe",
+        "extremite": "end",
+        "targetCourseId": "lac-maracaibo",
+        "targetSvgId": null,
+        "status": "declaree"
+      }
+    ]
+  },
+  "michataya": {
+    "name": "Rio Michataya",
+    "branches": [
+      {
+        "courseId": "michataya",
+        "name": "Rio Michataya",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "michataya--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "michataya--surface-amuitan",
+            "geometry": "surface",
+            "featureName": "Lac Amuitan"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "michataya",
+        "type": "sea",
+        "cellKey": "80_34",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
@@ -1659,281 +4307,457 @@ const FLEUVES_DATA = {
     "name": "Mississippi",
     "branches": [
       {
-        "courseId": "mississippi-main",
-        "riverId": "Mississippi",
+        "courseId": "mississippi",
+        "name": "Mississippi",
         "branch": "main",
-        "cellCount": 51
+        "cellCount": 52,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "mississippi--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "mississippi--surface",
+            "geometry": "surface",
+            "featureName": "Mississippi"
+          }
+        ]
       },
       {
         "courseId": "mississippi-b",
-        "riverId": "Mississippi_B",
+        "name": "Mississippi",
         "branch": "b",
-        "cellCount": 4
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "mississippi-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 52,
     "outlets": [
       {
-        "riverId": "Mississippi",
-        "type": "sea"
+        "courseId": "mississippi",
+        "type": "sea",
+        "cellKey": "31_24",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Mississippi_B",
-        "type": "sea"
+        "courseId": "mississippi",
+        "type": "sea",
+        "cellKey": "30_25",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Mississippi",
-          "Mississippi_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Mississippi",
-          "Mississippi_B"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Mississippi",
-        "toRiverId": "Mississippi_B"
-      }
-    ]
+    "relations": []
   },
-  "n-segovia-river": {
+  "n-segovia": {
     "name": "N. Segovia River",
     "branches": [
       {
-        "courseId": "n-segovia-river-main",
-        "riverId": "N. Segovia River",
+        "courseId": "n-segovia",
+        "name": "N. Segovia River",
         "branch": "main",
-        "cellCount": 15
+        "cellCount": 15,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "n-segovia--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "n-segovia-river-b",
-        "riverId": "N. Segovia River_B",
+        "courseId": "n-segovia-b",
+        "name": "N. Segovia River",
         "branch": "b",
-        "cellCount": 9
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "n-segovia-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 22,
     "outlets": [
       {
-        "riverId": "N. Segovia River",
+        "courseId": "n-segovia",
         "type": "junction",
-        "targetRiverId": "Yare R."
+        "targetCourseId": "yare",
+        "source": "svg-declaration"
       },
       {
-        "riverId": "N. Segovia River_B",
+        "courseId": "n-segovia-b",
         "type": "junction",
-        "targetRiverId": "N. Segovia River"
+        "targetCourseId": "n-segovia",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Yare R.",
-          "N. Segovia River"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "n-segovia",
+        "sourceSvgId": "n-segovia--axe",
+        "extremite": "end",
+        "targetCourseId": "yare",
+        "targetSvgId": "yare--axe",
+        "status": "declaree-verifiee"
       },
       {
-        "type": "separate",
-        "riverIds": [
-          "N. Segovia River",
-          "N. Segovia River_B"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "n-segovia-b",
+        "sourceSvgId": "n-segovia-b--axe",
+        "extremite": "end",
+        "targetCourseId": "n-segovia",
+        "targetSvgId": "n-segovia--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "nieves-r": {
-    "name": "Nieves R.",
+  "negro": {
+    "name": "Rio Negro",
     "branches": [
       {
-        "courseId": "nieves-r-main",
-        "riverId": "Nieves R.",
+        "courseId": "negro",
+        "name": "Rio Negro",
         "branch": "main",
-        "cellCount": 18
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "negro--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "negro",
+        "type": "sea",
+        "cellKey": "104_90",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "nieves": {
+    "name": "Rio Nieves",
+    "branches": [
+      {
+        "courseId": "nieves",
+        "name": "Rio Nieves",
+        "branch": "main",
+        "cellCount": 18,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "nieves--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 18,
     "outlets": [
       {
-        "riverId": "Nieves R.",
-        "type": "sea"
+        "courseId": "nieves",
+        "type": "sea",
+        "cellKey": "18_58",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "ochio-ou-belle-riviere": {
-    "name": "Ochio ou Belle Rivière",
+  "ochio": {
+    "name": "Ochio River",
     "branches": [
       {
-        "courseId": "ochio-ou-belle-riviere-main",
-        "riverId": "Ochio ou Belle Rivière",
+        "courseId": "ochio",
+        "name": "Ochio River",
         "branch": "main",
-        "cellCount": 26
+        "cellCount": 26,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ochio--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "ochio-ou-belle-riviere-b",
-        "riverId": "Ochio ou Belle Rivière_B",
+        "courseId": "ochio-b",
+        "name": "Ochio River",
         "branch": "b",
-        "cellCount": 15
+        "cellCount": 15,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ochio-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 39,
     "outlets": [
       {
-        "riverId": "Ochio ou Belle Rivière",
+        "courseId": "ochio-b",
         "type": "junction",
-        "targetRiverId": "Mississippi"
-      },
-      {
-        "riverId": "Ochio ou Belle Rivière_B",
-        "type": "junction",
-        "targetRiverId": "Mississippi"
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Ochio ou Belle Rivière",
-          "Ochio ou Belle Rivière_B"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "ochio-b",
+        "sourceSvgId": "ochio-b--axe",
+        "extremite": "start",
+        "targetCourseId": "ochio",
+        "targetSvgId": null,
+        "status": "declaree"
       },
       {
-        "type": "fork",
-        "fromRiverId": "Ochio ou Belle Rivière",
-        "toRiverId": "Ochio ou Belle Rivière_B"
+        "type": "declared-contact",
+        "sourceCourseId": "ochio-b",
+        "sourceSvgId": "ochio-b--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--axe",
+        "status": "declaree-verifiee"
       }
     ]
+  },
+  "ochlockonee": {
+    "name": "Ochlockonee River",
+    "branches": [
+      {
+        "courseId": "ochlockonee",
+        "name": "Ochlockonee River",
+        "branch": "main",
+        "cellCount": 12,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ochlockonee--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 12,
+    "outlets": [
+      {
+        "courseId": "ochlockonee",
+        "type": "sea",
+        "cellKey": "18_64",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
   },
   "orenoque": {
     "name": "Orénoque",
     "branches": [
       {
-        "courseId": "orenoque-delta-1",
-        "riverId": "Delta_Orénoque_1",
-        "branch": "delta-1",
-        "cellCount": 2
-      },
-      {
-        "courseId": "orenoque-delta-2",
-        "riverId": "Delta_Orénoque_2",
-        "branch": "delta-2",
-        "cellCount": 2
-      },
-      {
-        "courseId": "orenoque-delta-3",
-        "riverId": "Delta_Orénoque_3",
-        "branch": "delta-3",
-        "cellCount": 2
-      },
-      {
-        "courseId": "orenoque-main",
-        "riverId": "Orénoque",
+        "courseId": "orenoque",
+        "name": "Orénoque",
         "branch": "main",
-        "cellCount": 35
+        "cellCount": 39,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "orenoque--axe-amont",
+            "geometry": "axe"
+          },
+          {
+            "id": "orenoque--axe-aval",
+            "geometry": "axe"
+          },
+          {
+            "id": "orenoque--surface",
+            "geometry": "surface",
+            "featureName": "Orénoque"
+          }
+        ]
       },
       {
         "courseId": "orenoque-b",
-        "riverId": "Orénoque_B",
+        "name": "Orénoque",
         "branch": "b",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "orenoque-b--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
         "courseId": "orenoque-c",
-        "riverId": "Orénoque_C",
+        "name": "Orénoque",
         "branch": "c",
-        "cellCount": 2
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "orenoque-c--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
         "courseId": "orenoque-d",
-        "riverId": "Orénoque_D",
+        "name": "Orénoque",
         "branch": "d",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "orenoque-d--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 43,
+    "cellCount": 44,
     "outlets": [
       {
-        "riverId": "Delta_Orénoque_1",
-        "type": "sea"
+        "courseId": "orenoque",
+        "type": "sea",
+        "cellKey": "100_150",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Delta_Orénoque_2",
-        "type": "sea"
+        "courseId": "orenoque",
+        "type": "sea",
+        "cellKey": "100_151",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Delta_Orénoque_3",
-        "type": "sea"
+        "courseId": "orenoque",
+        "type": "sea",
+        "cellKey": "100_152",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Orénoque",
-        "type": "sea"
+        "courseId": "orenoque",
+        "type": "sea",
+        "cellKey": "100_153",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Orénoque_B",
+        "courseId": "orenoque-d",
         "type": "junction",
-        "targetRiverId": "Orénoque"
-      },
-      {
-        "riverId": "Orénoque_C",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
-      },
-      {
-        "riverId": "Orénoque_D",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "fork",
-        "fromRiverId": "Orénoque",
-        "toRiverId": "Delta_Orénoque_3"
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Orénoque",
-        "toRiverId": "Delta_Orénoque_1"
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Orénoque",
-        "toRiverId": "Delta_Orénoque_2"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Delta_Orénoque_1",
-          "Delta_Orénoque_2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Delta_Orénoque_1",
-          "R. Maryowapaneko"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Delta_Orénoque_2",
-          "R. Maryowapaneko"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Orénoque",
-        "toRiverId": "Lac de Caslipa"
+        "type": "declared-contact",
+        "sourceCourseId": "orenoque-d",
+        "sourceSvgId": "orenoque-d--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--axe-aval",
+        "status": "declaree-verifiee"
       }
     ]
   },
@@ -1941,170 +4765,379 @@ const FLEUVES_DATA = {
     "name": "Ostras",
     "branches": [
       {
-        "courseId": "ostras-main",
-        "riverId": "Ostras",
+        "courseId": "ostras",
+        "name": "Ostras",
         "branch": "main",
-        "cellCount": 5
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ostras--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 5,
     "outlets": [
       {
-        "riverId": "Ostras",
-        "type": "sea"
+        "courseId": "ostras",
+        "type": "sea",
+        "cellKey": "16_40",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "ovarabiche-r": {
-    "name": "Ovarabiche R.",
+  "ouachita": {
+    "name": "Rivière Ouachita",
     "branches": [
       {
-        "courseId": "ovarabiche-r-b",
-        "riverId": "Ovarabiche R_B",
-        "branch": "b",
-        "cellCount": 4
-      },
-      {
-        "courseId": "ovarabiche-r-main",
-        "riverId": "Ovarabiche R.",
+        "courseId": "ouachita",
+        "name": "Rivière Ouachita",
         "branch": "main",
-        "cellCount": 12
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ouachita--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 7,
+    "outlets": [],
+    "relations": []
+  },
+  "ovarabiche": {
+    "name": "Rio Ovarabiche",
+    "branches": [
+      {
+        "courseId": "ovarabiche",
+        "name": "Rio Ovarabiche",
+        "branch": "main",
+        "cellCount": 14,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "multiple"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "ovarabiche--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 14,
     "outlets": [
       {
-        "riverId": "Ovarabiche R.",
-        "type": "sea"
+        "courseId": "ovarabiche",
+        "type": "sea",
+        "cellKey": "95_144",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Ovarabiche R_B",
-        "type": "sea"
+        "courseId": "ovarabiche",
+        "type": "sea",
+        "cellKey": "96_145",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Ovarabiche R.",
-          "Ovarabiche R_B"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Ovarabiche R.",
-        "toRiverId": "Ovarabiche R_B"
-      }
-    ]
+    "relations": []
   },
-  "pacific": {
-    "name": null,
+  "palmas-dos-bogas": {
+    "name": "Rio Palmas dos Bogas",
     "branches": [
       {
-        "courseId": "pacific-1",
-        "riverId": "Pacific_1",
-        "branch": "1",
-        "cellCount": 4
+        "courseId": "palmas-dos-bogas",
+        "name": "Rio Palmas dos Bogas",
+        "branch": "main",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "palmas-dos-bogas--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
-    "cellCount": 4,
+    "cellCount": 2,
     "outlets": [
       {
-        "riverId": "Pacific_1",
-        "type": "sea"
+        "courseId": "palmas-dos-bogas",
+        "type": "sea",
+        "cellKey": "66_36",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
   "panuco": {
-    "name": "Panuco",
+    "name": "Rio Pánuco",
     "branches": [
       {
-        "courseId": "panuco-main",
-        "riverId": "Panuco",
+        "courseId": "panuco",
+        "name": "Rio Pánuco",
         "branch": "main",
-        "cellCount": 29
+        "cellCount": 28,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "panuco--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "panuco--surface",
+            "geometry": "surface",
+            "featureName": "Rio Pánuco"
+          }
+        ]
       },
       {
         "courseId": "panuco-b",
-        "riverId": "Panuco_B",
+        "name": "Rio Pánuco",
         "branch": "b",
-        "cellCount": 5
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "panuco-b--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "panuco-b--surface-1",
+            "geometry": "surface",
+            "featureName": "Rio Pánuco"
+          },
+          {
+            "id": "panuco-b--surface-2",
+            "geometry": "surface",
+            "featureName": "Rio Pánuco"
+          }
+        ]
       },
       {
         "courseId": "panuco-c",
-        "riverId": "Panuco_C",
+        "name": "Rio Pánuco",
         "branch": "c",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "panuco-c--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 34,
     "outlets": [
       {
-        "riverId": "Panuco",
-        "type": "sea"
-      },
-      {
-        "riverId": "Panuco_B",
-        "type": "junction",
-        "targetRiverId": "Panuco"
-      },
-      {
-        "riverId": "Panuco_C",
-        "type": "junction",
-        "targetRiverId": "F-12_4-A"
+        "courseId": "panuco",
+        "type": "sea",
+        "cellKey": "46_24",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": [
       {
-        "type": "fork",
-        "fromRiverId": "Panuco",
-        "toRiverId": "Panuco_C"
+        "type": "declared-contact",
+        "sourceCourseId": "panuco-b",
+        "sourceSvgId": "panuco-b--axe",
+        "extremite": "start",
+        "targetCourseId": "panuco-b",
+        "targetSvgId": "panuco-b--surface-1",
+        "status": "declaree-verifiee"
       },
       {
-        "type": "fork",
-        "fromRiverId": "Panuco",
-        "toRiverId": "Panuco_C"
+        "type": "declared-contact",
+        "sourceCourseId": "panuco-b",
+        "sourceSvgId": "panuco-b--axe",
+        "extremite": "end",
+        "targetCourseId": "panuco-b",
+        "targetSvgId": "panuco-b--surface-2",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "pato-r": {
-    "name": "Pato R.",
+  "pato": {
+    "name": "Rio Pato",
     "branches": [
       {
-        "courseId": "pato-r-b",
-        "riverId": "Pato R_B",
-        "branch": "b",
-        "cellCount": 7
+        "courseId": "pato",
+        "name": "Rio Pato",
+        "branch": "main",
+        "cellCount": 21,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "pato--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "pato-r-main",
-        "riverId": "Pato R.",
-        "branch": "main",
-        "cellCount": 21
+        "courseId": "pato-b",
+        "name": "Rio Pato",
+        "branch": "b",
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "pato-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 26,
     "outlets": [
       {
-        "riverId": "Pato R.",
+        "courseId": "pato",
         "type": "junction",
-        "targetRiverId": "Bariquicometo R."
-      },
-      {
-        "riverId": "Pato R_B",
-        "type": "junction",
-        "targetRiverId": "Pato R."
+        "targetCourseId": "bariquicometo",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Pato R.",
-          "Pato R_B"
+        "type": "declared-contact",
+        "sourceCourseId": "pato",
+        "sourceSvgId": "pato--axe",
+        "extremite": "end",
+        "targetCourseId": "bariquicometo",
+        "targetSvgId": "bariquicometo--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "pech": {
+    "name": "Rio Pech",
+    "branches": [
+      {
+        "courseId": "pech",
+        "name": "Rio Pech",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "pech--axe",
+            "geometry": "axe"
+          }
         ]
+      },
+      {
+        "courseId": "pech-b",
+        "name": "Rio Pech",
+        "branch": "b",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "pech-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 11,
+    "outlets": [
+      {
+        "courseId": "pech",
+        "type": "sea",
+        "cellKey": "75_45",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "pech-b",
+        "type": "junction",
+        "targetCourseId": "pech",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "pech-b",
+        "sourceSvgId": "pech-b--axe",
+        "extremite": "end",
+        "targetCourseId": "pech",
+        "targetSvgId": null,
+        "status": "declaree"
       }
     ]
   },
@@ -2112,1607 +5145,846 @@ const FLEUVES_DATA = {
     "name": "Perdido",
     "branches": [
       {
-        "courseId": "perdido-main",
-        "riverId": "Perdido",
+        "courseId": "perdido",
+        "name": "Perdido",
         "branch": "main",
-        "cellCount": 4
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "perdido--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 4,
     "outlets": [
       {
-        "riverId": "Perdido",
-        "type": "sea"
+        "courseId": "perdido",
+        "type": "sea",
+        "cellKey": "20_34",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "r-amacuro": {
-    "name": "R. Amacuro",
+  "poumaron": {
+    "name": "Pomeroon",
     "branches": [
       {
-        "courseId": "r-amacuro-main",
-        "riverId": "R. Amacuro",
+        "courseId": "poumaron",
+        "name": "Pomeroon",
         "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "R. Amacuro",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-auzuelos": {
-    "name": "R. Auzuelos",
-    "branches": [
-      {
-        "courseId": "r-auzuelos-main",
-        "riverId": "R. Auzuelos",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "R. Auzuelos",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-belem": {
-    "name": "R. Belem",
-    "branches": [
-      {
-        "courseId": "r-belem-main",
-        "riverId": "R. Belem",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "R. Belem",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-berbice": {
-    "name": "R. Berbice",
-    "branches": [
-      {
-        "courseId": "r-berbice-main",
-        "riverId": "R. Berbice",
-        "branch": "main",
-        "cellCount": 9
-      }
-    ],
-    "cellCount": 9,
-    "outlets": [
-      {
-        "riverId": "R. Berbice",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Berbice",
-          "R. Corretine"
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "poumaron--axe",
+            "geometry": "axe"
+          }
         ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Berbice",
-          "R. Corretine_B"
-        ]
-      }
-    ]
-  },
-  "r-buchia": {
-    "name": "R. Buchia",
-    "branches": [
-      {
-        "courseId": "r-buchia-main",
-        "riverId": "R. Buchia",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "R. Buchia",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-caranaco": {
-    "name": "R. Caranaco",
-    "branches": [
-      {
-        "courseId": "r-caranaco-main",
-        "riverId": "R. Caranaco",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "R. Caranaco",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-copanama": {
-    "name": "R. Copanama",
-    "branches": [
-      {
-        "courseId": "r-copanama-main",
-        "riverId": "R. Copanama",
-        "branch": "main",
-        "cellCount": 8
-      }
-    ],
-    "cellCount": 8,
-    "outlets": [
-      {
-        "riverId": "R. Copanama",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka_C",
-          "R. Copanama"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka_C",
-          "R. Copanama"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Copanama",
-          "Suriname_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka_C",
-          "R. Copanama"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Copanama",
-          "Suriname_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Copanama",
-          "R. Marateka_C"
-        ]
-      }
-    ]
-  },
-  "r-coqueto": {
-    "name": "R. Coqueto",
-    "branches": [
-      {
-        "courseId": "r-coqueto-main",
-        "riverId": "R. Coqueto",
-        "branch": "main",
-        "cellCount": 4
-      },
-      {
-        "courseId": "r-coqueto-b",
-        "riverId": "R. Coqueto_B",
-        "branch": "b",
-        "cellCount": 3
       }
     ],
     "cellCount": 6,
     "outlets": [
       {
-        "riverId": "R. Coqueto",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. Coqueto_B",
-        "type": "junction",
-        "targetRiverId": "R. Coqueto"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Chagre R.",
-          "R. Coqueto"
-        ]
-      }
-    ]
-  },
-  "r-corretine": {
-    "name": "R. Corretine",
-    "branches": [
-      {
-        "courseId": "r-corretine-main",
-        "riverId": "R. Corretine",
-        "branch": "main",
-        "cellCount": 12
-      },
-      {
-        "courseId": "r-corretine-b",
-        "riverId": "R. Corretine_B",
-        "branch": "b",
-        "cellCount": 4
-      },
-      {
-        "courseId": "r-corretine-c",
-        "riverId": "R. Corretine_C",
-        "branch": "c",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 17,
-    "outlets": [
-      {
-        "riverId": "R. Corretine",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. Corretine_B",
-        "type": "junction",
-        "targetRiverId": "R. Corretine"
-      },
-      {
-        "riverId": "R. Corretine_C",
-        "type": "junction",
-        "targetRiverId": "R. Corretine"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Berbice",
-          "R. Corretine"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Berbice",
-          "R. Corretine_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Corretine",
-          "R. Corretine_C"
-        ]
-      }
-    ]
-  },
-  "r-de-costaricha": {
-    "name": "R. de Costaricha",
-    "branches": [
-      {
-        "courseId": "r-de-costaricha-main",
-        "riverId": "R. de Costaricha",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "R. de Costaricha",
-        "type": "junction",
-        "targetRiverId": "Rio San Juan"
+        "courseId": "poumaron",
+        "type": "sea",
+        "cellKey": "103_157",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "r-de-los-yopes": {
-    "name": "R de los Yopes",
+  "quemades": {
+    "name": "Rio Quemades",
     "branches": [
       {
-        "courseId": "r-de-los-yopes-main",
-        "riverId": "R de los Yopes",
+        "courseId": "quemades",
+        "name": "Rio Quemades",
         "branch": "main",
-        "cellCount": 24
-      }
-    ],
-    "cellCount": 24,
-    "outlets": [
-      {
-        "riverId": "R de los Yopes",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R de los Yopes",
-          "Cempel R."
+        "cellCount": 1,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "quemades--axe",
+            "geometry": "axe"
+          }
         ]
-      }
-    ]
-  },
-  "r-de-medelin": {
-    "name": "R. de Medelin",
-    "branches": [
-      {
-        "courseId": "r-de-medelin-main",
-        "riverId": "R. de Medelin",
-        "branch": "main",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 4,
-    "outlets": [
-      {
-        "riverId": "R. de Medelin",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-de-vera-cruz": {
-    "name": "R. de Vera Cruz",
-    "branches": [
-      {
-        "courseId": "r-de-vera-cruz-main",
-        "riverId": "R. de Vera Cruz",
-        "branch": "main",
-        "cellCount": 6
-      }
-    ],
-    "cellCount": 6,
-    "outlets": [
-      {
-        "riverId": "R. de Vera Cruz",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-dulce": {
-    "name": "R. Dulce",
-    "branches": [
-      {
-        "courseId": "r-dulce-main",
-        "riverId": "R. Dulce",
-        "branch": "main",
-        "cellCount": 15
-      },
-      {
-        "courseId": "r-dulce-1",
-        "riverId": "R. Dulce_1",
-        "branch": "1",
-        "cellCount": 3
-      },
-      {
-        "courseId": "r-dulce-2",
-        "riverId": "R. Dulce_2",
-        "branch": "2",
-        "cellCount": 5
-      },
-      {
-        "courseId": "r-dulce-3",
-        "riverId": "R. Dulce_3",
-        "branch": "3",
-        "cellCount": 2
-      },
-      {
-        "courseId": "r-dulce-4",
-        "riverId": "R. Dulce_4",
-        "branch": "4",
-        "cellCount": 5
-      },
-      {
-        "courseId": "r-dulce-5",
-        "riverId": "R. Dulce_5",
-        "branch": "5",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 27,
-    "outlets": [
-      {
-        "riverId": "R. Dulce",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. Dulce_3",
-        "type": "junction",
-        "targetRiverId": "R. Dulce"
-      },
-      {
-        "riverId": "R. Dulce_2",
-        "type": "junction",
-        "targetRiverId": "R. Dulce"
-      },
-      {
-        "riverId": "R. Dulce_1",
-        "type": "junction",
-        "targetRiverId": "R. Dulce"
-      },
-      {
-        "riverId": "R. Dulce_5",
-        "type": "junction",
-        "targetRiverId": "R. Dulce"
-      },
-      {
-        "riverId": "R. Dulce_4",
-        "type": "junction",
-        "targetRiverId": "R. Dulce"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Dulce_1",
-          "R. Dulce_2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Dulce",
-          "R. Dulce_2"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Dulce",
-          "R. Dulce_4"
-        ]
-      }
-    ]
-  },
-  "r-essequebe": {
-    "name": "R. Essequebe",
-    "branches": [
-      {
-        "courseId": "r-essequebe-main",
-        "riverId": "R. Essequebe",
-        "branch": "main",
-        "cellCount": 16
-      }
-    ],
-    "cellCount": 16,
-    "outlets": [
-      {
-        "riverId": "R. Essequebe",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-flores": {
-    "name": "R. Flores",
-    "branches": [
-      {
-        "courseId": "r-flores-main",
-        "riverId": "R. Flores",
-        "branch": "main",
-        "cellCount": 9
-      }
-    ],
-    "cellCount": 9,
-    "outlets": [
-      {
-        "riverId": "R. Flores",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-galer": {
-    "name": "R. Galer",
-    "branches": [
-      {
-        "courseId": "r-galer-main",
-        "riverId": "R. Galer",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "R. Galer",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-granda": {
-    "name": "R. Granda",
-    "branches": [
-      {
-        "courseId": "r-granda-main",
-        "riverId": "R. Granda",
-        "branch": "main",
-        "cellCount": 8
-      }
-    ],
-    "cellCount": 8,
-    "outlets": [
-      {
-        "riverId": "R. Granda",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Granda",
-          "R. Guaiapo"
-        ]
-      }
-    ]
-  },
-  "r-guaiapo": {
-    "name": "R. Guaiapo",
-    "branches": [
-      {
-        "courseId": "r-guaiapo-main",
-        "riverId": "R. Guaiapo",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "R. Guaiapo",
-        "type": "junction",
-        "targetRiverId": "R. Granda"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Granda",
-          "R. Guaiapo"
-        ]
-      }
-    ]
-  },
-  "r-guazacoalco-ou-guashigwalp": {
-    "name": "R. Guazacoalco - ou Guashigwalp",
-    "branches": [
-      {
-        "courseId": "r-guazacoalco-ou-guashigwalp-main",
-        "riverId": "R. Guazacoalco - ou Guashigwalp",
-        "branch": "main",
-        "cellCount": 8
-      }
-    ],
-    "cellCount": 8,
-    "outlets": [
-      {
-        "riverId": "R. Guazacoalco - ou Guashigwalp",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-lempa": {
-    "name": "R. Lempa",
-    "branches": [
-      {
-        "courseId": "r-lempa-main",
-        "riverId": "R. Lempa",
-        "branch": "main",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 4,
-    "outlets": [
-      {
-        "riverId": "R. Lempa",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-marateka": {
-    "name": "R. Marateka",
-    "branches": [
-      {
-        "courseId": "r-marateka-main",
-        "riverId": "R. Marateka",
-        "branch": "main",
-        "cellCount": 8
-      },
-      {
-        "courseId": "r-marateka-b",
-        "riverId": "R. Marateka_B",
-        "branch": "b",
-        "cellCount": 6
-      },
-      {
-        "courseId": "r-marateka-c",
-        "riverId": "R. Marateka_C",
-        "branch": "c",
-        "cellCount": 7
-      },
-      {
-        "courseId": "r-marateka-d",
-        "riverId": "R. Marateka_D",
-        "branch": "d",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 17,
-    "outlets": [
-      {
-        "riverId": "R. Marateka_C",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. Marateka",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. Marateka_B",
-        "type": "junction",
-        "targetRiverId": "R. Marateka"
-      },
-      {
-        "riverId": "R. Marateka_D",
-        "type": "junction",
-        "targetRiverId": "R. Marateka_C"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka_C",
-          "R. Copanama"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka_C",
-          "R. Copanama"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka",
-          "R. Marateka_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka_C",
-          "R. Copanama"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka",
-          "R. Marateka_D"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka",
-          "R. Marateka_B"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "R. Marateka_B",
-        "toRiverId": "R. Marateka_D"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Marateka",
-          "R. Marateka_B"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Copanama",
-          "R. Marateka_C"
-        ]
-      }
-    ]
-  },
-  "r-marrawini": {
-    "name": "R. Marrawini",
-    "branches": [
-      {
-        "courseId": "r-marrawini-main",
-        "riverId": "R. Marrawini",
-        "branch": "main",
-        "cellCount": 12
-      }
-    ],
-    "cellCount": 12,
-    "outlets": [
-      {
-        "riverId": "R. Marrawini",
-        "type": "junction",
-        "targetRiverId": "Suriname"
-      }
-    ],
-    "relations": []
-  },
-  "r-maryowapaneko": {
-    "name": "R. Maryowapaneko",
-    "branches": [
-      {
-        "courseId": "r-maryowapaneko-main",
-        "riverId": "R. Maryowapaneko",
-        "branch": "main",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "R. Maryowapaneko",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Delta_Orénoque_1",
-          "R. Maryowapaneko"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Delta_Orénoque_2",
-          "R. Maryowapaneko"
-        ]
-      }
-    ]
-  },
-  "r-michataya": {
-    "name": "R Michataya",
-    "branches": [
-      {
-        "courseId": "r-michataya-main",
-        "riverId": "R Michataya",
-        "branch": "main",
-        "cellCount": 6
-      }
-    ],
-    "cellCount": 6,
-    "outlets": [
-      {
-        "riverId": "R Michataya",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-pech": {
-    "name": "R. Pech",
-    "branches": [
-      {
-        "courseId": "r-pech-main",
-        "riverId": "R. Pech",
-        "branch": "main",
-        "cellCount": 9
-      },
-      {
-        "courseId": "r-pech-b",
-        "riverId": "R. Pech_B",
-        "branch": "b",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 11,
-    "outlets": [
-      {
-        "riverId": "R. Pech",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. Pech_B",
-        "type": "junction",
-        "targetRiverId": "R. Pech"
-      }
-    ],
-    "relations": []
-  },
-  "r-poumaron": {
-    "name": "R. Poumaron",
-    "branches": [
-      {
-        "courseId": "r-poumaron-main",
-        "riverId": "R. Poumaron",
-        "branch": "main",
-        "cellCount": 6
-      }
-    ],
-    "cellCount": 6,
-    "outlets": [
-      {
-        "riverId": "R. Poumaron",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-quemades": {
-    "name": "R. Quemades",
-    "branches": [
-      {
-        "courseId": "r-quemades-main",
-        "riverId": "R. Quemades",
-        "branch": "main",
-        "cellCount": 1
       }
     ],
     "cellCount": 1,
     "outlets": [
       {
-        "riverId": "R. Quemades",
-        "type": "sea"
+        "courseId": "quemades",
+        "type": "sea",
+        "cellKey": "96_73",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "r-serapique": {
-    "name": "R. Serapique",
+  "rat-island-creek": {
+    "name": "Rat Island Creek",
     "branches": [
       {
-        "courseId": "r-serapique-main",
-        "riverId": "R. Serapique",
+        "courseId": "rat-island-creek",
+        "name": "Rat Island Creek",
         "branch": "main",
-        "cellCount": 6
-      }
-    ],
-    "cellCount": 6,
-    "outlets": [
-      {
-        "riverId": "R. Serapique",
-        "type": "junction",
-        "targetRiverId": "Rio San Juan"
-      }
-    ],
-    "relations": []
-  },
-  "r-snelo": {
-    "name": "R. Snelo",
-    "branches": [
-      {
-        "courseId": "r-snelo-main",
-        "riverId": "R. Snelo",
-        "branch": "main",
-        "cellCount": 4
-      }
-    ],
-    "cellCount": 4,
-    "outlets": [
-      {
-        "riverId": "R. Snelo",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-st-pedro": {
-    "name": "R. St Pedro",
-    "branches": [
-      {
-        "courseId": "r-st-pedro-main",
-        "riverId": "R. St Pedro",
-        "branch": "main",
-        "cellCount": 16
-      },
-      {
-        "courseId": "r-st-pedro-b",
-        "riverId": "R. St Pedro_B",
-        "branch": "b",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 17,
-    "outlets": [
-      {
-        "riverId": "R. St Pedro",
-        "type": "sea"
-      },
-      {
-        "riverId": "R. St Pedro_B",
-        "type": "junction",
-        "targetRiverId": "R. St Pedro"
-      }
-    ],
-    "relations": []
-  },
-  "r-talamanca": {
-    "name": "R. Talamanca",
-    "branches": [
-      {
-        "courseId": "r-talamanca-main",
-        "riverId": "R. Talamanca",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "R. Talamanca",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-tispe": {
-    "name": "R Tispe",
-    "branches": [
-      {
-        "courseId": "r-tispe-main",
-        "riverId": "R Tispe",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "R Tispe",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-waymy": {
-    "name": "R. Waymy",
-    "branches": [
-      {
-        "courseId": "r-waymy-main",
-        "riverId": "R. Waymy",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "R. Waymy",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "r-yayrepo": {
-    "name": "R Yayrepo",
-    "branches": [
-      {
-        "courseId": "r-yayrepo-main",
-        "riverId": "R Yayrepo",
-        "branch": "main",
-        "cellCount": 9
-      },
-      {
-        "courseId": "r-yayrepo-b",
-        "riverId": "R Yayrepo_B",
-        "branch": "b",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 11,
-    "outlets": [
-      {
-        "riverId": "R Yayrepo",
-        "type": "sea"
-      },
-      {
-        "riverId": "R Yayrepo_B",
-        "type": "junction",
-        "targetRiverId": "Boccades R."
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Trigu R.",
-          "R Yayrepo_B"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "R Yayrepo"
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "R Yayrepo"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R Yayrepo",
-          "Boccades R."
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "R Yayrepo",
-        "toRiverId": "R Yayrepo_B"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R Yayrepo",
-          "Boccades R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R Yayrepo",
-          "Boccades R."
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "rat-island-creek--axe",
+            "geometry": "axe"
+          }
         ]
       }
-    ]
-  },
-  "rio-de-aluerado": {
-    "name": "Rio de Aluerado",
-    "branches": [
-      {
-        "courseId": "rio-de-aluerado-main",
-        "riverId": "Rio de Aluerado",
-        "branch": "main",
-        "cellCount": 5
-      }
     ],
-    "cellCount": 5,
-    "outlets": [
-      {
-        "riverId": "Rio de Aluerado",
-        "type": "sea"
-      }
-    ],
+    "cellCount": 0,
+    "outlets": [],
     "relations": []
-  },
-  "rio-de-carare": {
-    "name": "Rio de Carare",
-    "branches": [
-      {
-        "courseId": "rio-de-carare-main",
-        "riverId": "Rio de Carare",
-        "branch": "main",
-        "cellCount": 20
-      },
-      {
-        "courseId": "rio-de-carare-b",
-        "riverId": "Rio de Carare_B",
-        "branch": "b",
-        "cellCount": 5
-      }
-    ],
-    "cellCount": 24,
-    "outlets": [
-      {
-        "riverId": "Rio de Carare",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena"
-      },
-      {
-        "riverId": "Rio de Carare_B",
-        "type": "junction",
-        "targetRiverId": "Rio de Carare"
-      }
-    ],
-    "relations": []
-  },
-  "rio-de-los-redes": {
-    "name": "Rio de los Redes",
-    "branches": [
-      {
-        "courseId": "rio-de-los-redes-main",
-        "riverId": "Rio de los Redes",
-        "branch": "main",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 3,
-    "outlets": [
-      {
-        "riverId": "Rio de los Redes",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "rio-del-canaveral": {
-    "name": "Rio del Canaveral",
-    "branches": [
-      {
-        "courseId": "rio-del-canaveral-main",
-        "riverId": "Rio del Canaveral",
-        "branch": "main",
-        "cellCount": 12
-      }
-    ],
-    "cellCount": 12,
-    "outlets": [
-      {
-        "riverId": "Rio del Canaveral",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "rio-del-spirito-sancto": {
-    "name": "Rio del Spirito Sancto",
-    "branches": [
-      {
-        "courseId": "rio-del-spirito-sancto-main",
-        "riverId": "Rio del Spirito Sancto",
-        "branch": "main",
-        "cellCount": 14
-      }
-    ],
-    "cellCount": 14,
-    "outlets": [
-      {
-        "riverId": "Rio del Spirito Sancto",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "rio-grande-de-la-madalena": {
-    "name": "Rio Grande de la Madalena",
-    "branches": [
-      {
-        "courseId": "rio-grande-de-la-madalena-main",
-        "riverId": "Rio Grande de la Madalena",
-        "branch": "main",
-        "cellCount": 36
-      },
-      {
-        "courseId": "rio-grande-de-la-madalena-b",
-        "riverId": "Rio Grande de la Madalena_B",
-        "branch": "b",
-        "cellCount": 7
-      },
-      {
-        "courseId": "rio-grande-de-la-madalena-c",
-        "riverId": "Rio Grande de la Madalena_C",
-        "branch": "c",
-        "cellCount": 6
-      },
-      {
-        "courseId": "rio-grande-de-la-madalena-d",
-        "riverId": "Rio Grande de la Madalena_D",
-        "branch": "d",
-        "cellCount": 6
-      },
-      {
-        "courseId": "rio-grande-de-la-madalena-e",
-        "riverId": "Rio Grande de la Madalena_E",
-        "branch": "e",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 53,
-    "outlets": [
-      {
-        "riverId": "Rio Grande de la Madalena_B",
-        "type": "sea"
-      },
-      {
-        "riverId": "Rio Grande de la Madalena",
-        "type": "sea"
-      },
-      {
-        "riverId": "Rio Grande de la Madalena_C",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena"
-      },
-      {
-        "riverId": "Rio Grande de la Madalena_D",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena"
-      },
-      {
-        "riverId": "Rio Grande de la Madalena_E",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena_D"
-      }
-    ],
-    "relations": [
-      {
-        "type": "fork",
-        "fromRiverId": "Rio Grande de la Madalena",
-        "toRiverId": "Rio Grande de la Madalena_B"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Rio Grande de la Madalena",
-          "Rio Grande de la Madalena_D"
-        ]
-      }
-    ]
-  },
-  "rio-grande-de-santa-martha": {
-    "name": "Rio Grande de Santa Martha",
-    "branches": [
-      {
-        "courseId": "rio-grande-de-santa-martha-main",
-        "riverId": "Rio Grande de Santa Martha",
-        "branch": "main",
-        "cellCount": 23
-      },
-      {
-        "courseId": "rio-grande-de-santa-martha-b",
-        "riverId": "Rio Grande de Santa Martha_B",
-        "branch": "b",
-        "cellCount": 3
-      }
-    ],
-    "cellCount": 25,
-    "outlets": [
-      {
-        "riverId": "Rio Grande de Santa Martha",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de la Madalena"
-      },
-      {
-        "riverId": "Rio Grande de Santa Martha_B",
-        "type": "junction",
-        "targetRiverId": "Rio Grande de Santa Martha"
-      }
-    ],
-    "relations": []
-  },
-  "rio-grande-del-darien": {
-    "name": "Rio Grande del Darién",
-    "branches": [
-      {
-        "courseId": "rio-grande-del-darien-main",
-        "riverId": "Rio Grande del Darién",
-        "branch": "main",
-        "cellCount": 10
-      }
-    ],
-    "cellCount": 10,
-    "outlets": [
-      {
-        "riverId": "Rio Grande del Darién",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "rio-negro": {
-    "name": "Rio Negro",
-    "branches": [
-      {
-        "courseId": "rio-negro-main",
-        "riverId": "Rio Negro",
-        "branch": "main",
-        "cellCount": 6
-      }
-    ],
-    "cellCount": 6,
-    "outlets": [
-      {
-        "riverId": "Rio Negro",
-        "type": "sea"
-      }
-    ],
-    "relations": []
-  },
-  "rio-palmas-dos-bogas": {
-    "name": "Rio Palmas dos Bogas",
-    "branches": [
-      {
-        "courseId": "rio-palmas-dos-bogas-main",
-        "riverId": "Rio Palmas dos Bogas",
-        "branch": "main",
-        "cellCount": 2
-      }
-    ],
-    "cellCount": 2,
-    "outlets": [
-      {
-        "riverId": "Rio Palmas dos Bogas",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Rio Palmas dos Bogas",
-          "St Anns"
-        ]
-      }
-    ]
-  },
-  "rio-san-juan": {
-    "name": "Rio San Juan",
-    "branches": [
-      {
-        "courseId": "rio-san-juan-main",
-        "riverId": "Rio San Juan",
-        "branch": "main",
-        "cellCount": 16
-      }
-    ],
-    "cellCount": 16,
-    "outlets": [
-      {
-        "riverId": "Rio San Juan",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "R Yayrepo"
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "R Yayrepo"
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Boccades R."
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Trigu R."
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Trigu R."
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Rio San Juan",
-          "Boccades R."
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Boccades R_B"
-      }
-    ]
   },
   "riviere-aux-vaches": {
     "name": "Rivière aux Vaches",
     "branches": [
       {
-        "courseId": "riviere-aux-vaches-main",
-        "riverId": "Rivière aux Vaches",
+        "courseId": "riviere-aux-vaches",
+        "name": "Rivière aux Vaches",
         "branch": "main",
-        "cellCount": 18
+        "cellCount": 18,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "riviere-aux-vaches--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 18,
     "outlets": [
       {
-        "riverId": "Rivière aux Vaches",
-        "type": "sea"
+        "courseId": "riviere-aux-vaches",
+        "type": "sea",
+        "cellKey": "35_24",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "riviere-sablomuere": {
+  "sabana": {
+    "name": "Rio de la Sabana",
+    "branches": [
+      {
+        "courseId": "sabana",
+        "name": "Rio de la Sabana",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sabana--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [
+      {
+        "courseId": "sabana",
+        "type": "sea",
+        "cellKey": "70_19",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "sablomuere": {
     "name": "Rivière Sablomuere",
     "branches": [
       {
-        "courseId": "riviere-sablomuere-main",
-        "riverId": "Rivière Sablomuere",
+        "courseId": "sablomuere",
+        "name": "Rivière Sablomuere",
         "branch": "main",
-        "cellCount": 19
+        "cellCount": 19,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sablomuere--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "riviere-sablomuere-b",
-        "riverId": "Rivière Sablomuere_B",
+        "courseId": "sablomuere-b",
+        "name": "Rivière Sablomuere",
         "branch": "b",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sablomuere-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "sablomuere-c",
+        "name": "Rivière Sablomuere",
+        "branch": "c",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sablomuere-c--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 21,
     "outlets": [
       {
-        "riverId": "Rivière Sablomuere",
+        "courseId": "sablomuere",
         "type": "junction",
-        "targetRiverId": "Mississippi"
-      },
-      {
-        "riverId": "Rivière Sablomuere_B",
-        "type": "junction",
-        "targetRiverId": "Mississippi"
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "fork",
-        "fromRiverId": "Rivière Sablomuere",
-        "toRiverId": "Rivière Sablomuere_B"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Rivière Sablomuere_B",
-          "F-7_23"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "sablomuere",
+        "sourceSvgId": "sablomuere--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "s-maria-river": {
-    "name": "S. Maria River",
+  "sal": {
+    "name": "Rio Sal",
     "branches": [
       {
-        "courseId": "s-maria-river-main",
-        "riverId": "S. Maria River",
+        "courseId": "sal",
+        "name": "Rio Sal",
         "branch": "main",
-        "cellCount": 13
-      }
-    ],
-    "cellCount": 13,
-    "outlets": [
-      {
-        "riverId": "S. Maria River",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Congo R.",
-          "S. Maria River"
+        "cellCount": 13,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sal--axe",
+            "geometry": "axe"
+          }
         ]
-      }
-    ]
-  },
-  "sal-r": {
-    "name": "Sal R",
-    "branches": [
-      {
-        "courseId": "sal-r-main",
-        "riverId": "Sal R",
-        "branch": "main",
-        "cellCount": 13
       },
       {
-        "courseId": "sal-r-b",
-        "riverId": "Sal R_B",
+        "courseId": "sal-b",
+        "name": "Rio Sal",
         "branch": "b",
-        "cellCount": 4
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sal-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 16,
     "outlets": [
       {
-        "riverId": "Sal R",
-        "type": "sea"
+        "courseId": "sal",
+        "type": "sea",
+        "cellKey": "76_50",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Sal R_B",
+        "courseId": "sal-b",
         "type": "junction",
-        "targetRiverId": "Sal R"
+        "targetCourseId": "sal",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "sal-b",
+        "sourceSvgId": "sal-b--axe",
+        "extremite": "end",
+        "targetCourseId": "sal",
+        "targetSvgId": "sal--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "salinas": {
     "name": "Salinas",
     "branches": [
       {
-        "courseId": "salinas-main",
-        "riverId": "Salinas",
+        "courseId": "salinas",
+        "name": "Salinas",
         "branch": "main",
-        "cellCount": 7
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "salinas--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 7,
     "outlets": [
       {
-        "riverId": "Salinas",
-        "type": "sea"
+        "courseId": "salinas",
+        "type": "sea",
+        "cellKey": "76_29",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "sampoval-r": {
-    "name": "Sampoval R",
+  "sampoval": {
+    "name": "Rio Sampoval",
     "branches": [
       {
-        "courseId": "sampoval-r-main",
-        "riverId": "Sampoval R",
+        "courseId": "sampoval",
+        "name": "Rio Sampoval",
         "branch": "main",
-        "cellCount": 8
+        "cellCount": 8,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sampoval--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 8,
     "outlets": [
       {
-        "riverId": "Sampoval R",
-        "type": "sea"
+        "courseId": "sampoval",
+        "type": "sea",
+        "cellKey": "56_23",
+        "source": "ocean-a-reconcilier"
       }
     ],
+    "relations": []
+  },
+  "san-jorge": {
+    "name": "Rio San Jorge",
+    "branches": [
+      {
+        "courseId": "san-jorge",
+        "name": "Rio San Jorge",
+        "branch": "main",
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "san-jorge--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 7,
+    "outlets": [],
+    "relations": []
+  },
+  "san-juan-monagas": {
+    "name": "Rio San Juan (Monagas)",
+    "branches": [
+      {
+        "courseId": "san-juan-monagas",
+        "name": "Rio San Juan (Monagas)",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "san-juan-monagas--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "san-juan-monagas",
+        "type": "sea",
+        "cellKey": "98_145",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "san-pedro": {
+    "name": "Rio San Pedro",
+    "branches": [
+      {
+        "courseId": "san-pedro",
+        "name": "Rio San Pedro",
+        "branch": "main",
+        "cellCount": 16,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "san-pedro--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "san-pedro--surface",
+            "geometry": "surface",
+            "featureName": "Rio San Pedro"
+          }
+        ]
+      },
+      {
+        "courseId": "san-pedro-b",
+        "name": "Rio San Pedro",
+        "branch": "b",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "san-pedro-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 17,
+    "outlets": [
+      {
+        "courseId": "san-pedro",
+        "type": "sea",
+        "cellKey": "53_23",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "san-pedro-y-san-pablo": {
+    "name": "San Pedro y San Pablo River",
+    "branches": [
+      {
+        "courseId": "san-pedro-y-san-pablo",
+        "name": "San Pedro y San Pablo River",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "san-pedro-y-san-pablo--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "san-pedro-y-san-pablo",
+        "type": "junction",
+        "targetCourseId": "usumacinta",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "san-pedro-y-san-pablo",
+        "sourceSvgId": "san-pedro-y-san-pablo--axe",
+        "extremite": "end",
+        "targetCourseId": "usumacinta",
+        "targetSvgId": "usumacinta--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "santa-maria": {
+    "name": "S. Maria River",
+    "branches": [
+      {
+        "courseId": "santa-maria",
+        "name": "S. Maria River",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "santa-maria--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [
+      {
+        "courseId": "santa-maria",
+        "type": "sea",
+        "cellKey": "107_84",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "saramacca": {
+    "name": "Rio Saramacca",
+    "branches": [
+      {
+        "courseId": "saramacca",
+        "name": "Rio Saramacca",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "saramacca--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "sarstun": {
+    "name": "Rio Sarstún",
+    "branches": [
+      {
+        "courseId": "sarstun",
+        "name": "Rio Sarstún",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sarstun--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "sarstun",
+        "type": "sea",
+        "cellKey": "72_42",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "sebarrima": {
+    "name": "Rio Sebarrima",
+    "branches": [
+      {
+        "courseId": "sebarrima",
+        "name": "Rio Sebarrima",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sebarrima--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [],
+    "relations": []
+  },
+  "serapique": {
+    "name": "Rio Serapique",
+    "branches": [
+      {
+        "courseId": "serapique",
+        "name": "Rio Serapique",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "serapique--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [],
     "relations": []
   },
   "sholes": {
     "name": "Sholes",
     "branches": [
       {
-        "courseId": "sholes-main",
-        "riverId": "Sholes",
+        "courseId": "sholes",
+        "name": "Sholes",
         "branch": "main",
-        "cellCount": 4
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "sholes--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 4,
     "outlets": [
       {
-        "riverId": "Sholes",
-        "type": "sea"
+        "courseId": "sholes",
+        "type": "sea",
+        "cellKey": "103_84",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "snelo": {
+    "name": "Rio Snelo",
+    "branches": [
+      {
+        "courseId": "snelo",
+        "name": "Rio Snelo",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "snelo--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "snelo",
+        "type": "sea",
+        "cellKey": "22_33",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "spruyt": {
+    "name": "Spruyt",
+    "branches": [
+      {
+        "courseId": "spruyt",
+        "name": "Spruyt",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "spruyt--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "spruyt",
+        "type": "sea",
+        "cellKey": "101_156",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
@@ -3721,63 +5993,179 @@ const FLEUVES_DATA = {
     "name": "St Anns",
     "branches": [
       {
-        "courseId": "st-anns-main",
-        "riverId": "St Anns",
+        "courseId": "st-anns",
+        "name": "St Anns",
         "branch": "main",
-        "cellCount": 3
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "st-anns--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "st-anns--surface",
+            "geometry": "surface",
+            "featureName": "St Anns"
+          }
+        ]
       }
     ],
     "cellCount": 3,
     "outlets": [
       {
-        "riverId": "St Anns",
-        "type": "sea"
+        "courseId": "st-anns",
+        "type": "sea",
+        "cellKey": "66_35",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
+    "relations": []
+  },
+  "st-marks": {
+    "name": "St Marks River",
+    "branches": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Rio Palmas dos Bogas",
-          "St Anns"
+        "courseId": "st-marks",
+        "name": "St Marks River",
+        "branch": "main",
+        "cellCount": 10,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "st-marks--axe",
+            "geometry": "axe"
+          }
         ]
       }
-    ]
+    ],
+    "cellCount": 10,
+    "outlets": [
+      {
+        "courseId": "st-marks",
+        "type": "sea",
+        "cellKey": "17_66",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "stono": {
+    "name": "Stono River",
+    "branches": [
+      {
+        "courseId": "stono",
+        "name": "Stono River",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "stono--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "stono",
+        "type": "sea",
+        "cellKey": "10_89",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
   },
   "subutla": {
     "name": "Subutla",
     "branches": [
       {
-        "courseId": "subutla-main",
-        "riverId": "Subutla",
+        "courseId": "subutla",
+        "name": "Subutla",
         "branch": "main",
-        "cellCount": 1
+        "cellCount": 1,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "subutla--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 1,
     "outlets": [
       {
-        "riverId": "Subutla",
-        "type": "sea"
+        "courseId": "subutla",
+        "type": "sea",
+        "cellKey": "60_8",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "suere-ou-blewfield-river": {
-    "name": "Suere ou Blewfield River",
+  "suere-ou-blewfield": {
+    "name": "Suere",
     "branches": [
       {
-        "courseId": "suere-ou-blewfield-river-main",
-        "riverId": "Suere ou Blewfield River",
+        "courseId": "suere-ou-blewfield",
+        "name": "Suere",
         "branch": "main",
-        "cellCount": 6
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "suere-ou-blewfield--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 6,
     "outlets": [
       {
-        "riverId": "Suere ou Blewfield River",
-        "type": "sea"
+        "courseId": "suere-ou-blewfield",
+        "type": "sea",
+        "cellKey": "94_71",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
@@ -3786,375 +6174,1144 @@ const FLEUVES_DATA = {
     "name": "Suriname",
     "branches": [
       {
-        "courseId": "suriname-main",
-        "riverId": "Suriname",
+        "courseId": "suriname",
+        "name": "Suriname",
         "branch": "main",
-        "cellCount": 6
-      },
-      {
-        "courseId": "suriname-b",
-        "riverId": "Suriname_B",
-        "branch": "b",
-        "cellCount": 10
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "suriname--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "suriname--surface",
+            "geometry": "surface",
+            "featureName": "Suriname"
+          }
+        ]
       }
     ],
-    "cellCount": 15,
+    "cellCount": 6,
     "outlets": [
       {
-        "riverId": "Suriname_B",
-        "type": "sea"
-      },
-      {
-        "riverId": "Suriname",
-        "type": "sea"
+        "courseId": "suriname",
+        "type": "sea",
+        "cellKey": "106_166",
+        "source": "ocean-a-reconcilier"
       }
     ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Copanama",
-          "Suriname_B"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Suriname",
-        "toRiverId": "Suriname_B"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "R. Copanama",
-          "Suriname_B"
-        ]
-      }
-    ]
+    "relations": []
   },
-  "tabasco-r": {
-    "name": "Tabasco R.",
+  "tabasco": {
+    "name": "Rio Tabasco",
     "branches": [
       {
-        "courseId": "tabasco-r-b",
-        "riverId": "Tabasco R_B",
-        "branch": "b",
-        "cellCount": 4
+        "courseId": "tabasco",
+        "name": "Rio Tabasco",
+        "branch": "main",
+        "cellCount": 14,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tabasco--axe",
+            "geometry": "axe"
+          }
+        ],
+        "modernNames": [
+          "Rio Grijalva"
+        ]
       },
       {
-        "courseId": "tabasco-r-c",
-        "riverId": "Tabasco R_C",
+        "courseId": "tabasco-b",
+        "name": "Rio Tabasco",
+        "branch": "b",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tabasco-b--axe",
+            "geometry": "axe"
+          }
+        ],
+        "modernNames": [
+          "Rio Grijalva"
+        ]
+      },
+      {
+        "courseId": "tabasco-c",
+        "name": "Rio Tabasco",
         "branch": "c",
-        "cellCount": 6
-      },
-      {
-        "courseId": "tabasco-r-d",
-        "riverId": "Tabasco R_D",
-        "branch": "d",
-        "cellCount": 2
-      },
-      {
-        "courseId": "tabasco-r-e",
-        "riverId": "Tabasco R_E",
-        "branch": "e",
-        "cellCount": 4
-      },
-      {
-        "courseId": "tabasco-r-f",
-        "riverId": "Tabasco R_F",
-        "branch": "f",
-        "cellCount": 3
-      },
-      {
-        "courseId": "tabasco-r-main",
-        "riverId": "Tabasco R.",
-        "branch": "main",
-        "cellCount": 15
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tabasco-c--axe",
+            "geometry": "axe"
+          }
+        ],
+        "modernNames": [
+          "Rio Grijalva"
+        ]
       }
     ],
-    "cellCount": 26,
+    "cellCount": 16,
     "outlets": [
       {
-        "riverId": "Tabasco R.",
-        "type": "sea"
+        "courseId": "tabasco",
+        "type": "sea",
+        "cellKey": "66_39",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Tabasco R_E",
-        "type": "sea"
-      },
-      {
-        "riverId": "Tabasco R_F",
-        "type": "sea"
-      },
-      {
-        "riverId": "Tabasco R_C",
+        "courseId": "tabasco-b",
         "type": "junction",
-        "targetRiverId": "Tabasco R."
+        "targetCourseId": "tabasco",
+        "source": "svg-declaration"
       },
       {
-        "riverId": "Tabasco R_D",
+        "courseId": "tabasco-c",
         "type": "junction",
-        "targetRiverId": "Tabasco R_C"
-      },
-      {
-        "riverId": "Tabasco R_B",
-        "type": "junction",
-        "targetRiverId": "Tabasco R."
+        "targetCourseId": "tabasco",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R_F",
-          "Logwood Creek"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "tabasco-b",
+        "sourceSvgId": "tabasco-b--axe",
+        "extremite": "end",
+        "targetCourseId": "tabasco",
+        "targetSvgId": "tabasco--axe",
+        "status": "declaree-verifiee"
       },
       {
-        "type": "fork",
-        "fromRiverId": "Tabasco R_E",
-        "toRiverId": "Tabasco R_F"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R.",
-          "Tabasco R_C"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R.",
-          "Tabasco R_E"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Tabasco R_C",
-        "toRiverId": "Tabasco R_E"
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R_E",
-          "Logwood Creek"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R.",
-          "Tabasco R_C"
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Tabasco R.",
-          "Tabasco R_B"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "tabasco-c",
+        "sourceSvgId": "tabasco-c--axe",
+        "extremite": "end",
+        "targetCourseId": "tabasco",
+        "targetSvgId": "tabasco--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "tondelo": {
-    "name": "Tondelo",
+  "talamanca": {
+    "name": "Rio Talamanca",
     "branches": [
       {
-        "courseId": "tondelo-main",
-        "riverId": "Tondelo",
+        "courseId": "talamanca",
+        "name": "Rio Talamanca",
         "branch": "main",
-        "cellCount": 2
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "talamanca--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 2,
     "outlets": [
       {
-        "riverId": "Tondelo",
-        "type": "sea"
+        "courseId": "talamanca",
+        "type": "sea",
+        "cellKey": "95_72",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "trigu-r": {
-    "name": "Trigu R.",
+  "tamesi": {
+    "name": "Rio Tamesí",
     "branches": [
       {
-        "courseId": "trigu-r-main",
-        "riverId": "Trigu R.",
+        "courseId": "tamesi",
+        "name": "Rio Tamesí",
         "branch": "main",
-        "cellCount": 5
+        "cellCount": 17,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "tamesi--axe",
+            "geometry": "axe"
+          },
+          {
+            "id": "tamesi--surface",
+            "geometry": "surface",
+            "featureName": "Rio Tamesí"
+          }
+        ]
       }
     ],
-    "cellCount": 5,
+    "cellCount": 17,
     "outlets": [
       {
-        "riverId": "Trigu R.",
-        "type": "sea"
-      }
-    ],
-    "relations": [
-      {
-        "type": "separate",
-        "riverIds": [
-          "Boccades R.",
-          "Trigu R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Trigu R.",
-          "R Yayrepo_B"
-        ]
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Trigu R."
-      },
-      {
-        "type": "fork",
-        "fromRiverId": "Rio San Juan",
-        "toRiverId": "Trigu R."
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Boccades R.",
-          "Trigu R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Trigu R.",
-          "Boccades R_B"
-        ]
-      }
-    ]
-  },
-  "varacoyari-river": {
-    "name": "Varacoyari River",
-    "branches": [
-      {
-        "courseId": "varacoyari-river-main",
-        "riverId": "Varacoyari River",
-        "branch": "main",
-        "cellCount": 10
-      }
-    ],
-    "cellCount": 10,
-    "outlets": [
-      {
-        "riverId": "Varacoyari River",
-        "type": "junction",
-        "targetRiverId": "Orénoque"
+        "courseId": "tamesi",
+        "type": "sea",
+        "cellKey": "44_24",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "veragua-r": {
-    "name": "Veragua R.",
+  "testa": {
+    "name": "Rio Testa",
     "branches": [
       {
-        "courseId": "veragua-r-main",
-        "riverId": "Veragua R.",
+        "courseId": "testa",
+        "name": "Rio Testa",
         "branch": "main",
-        "cellCount": 3
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "testa--axe",
+            "geometry": "axe"
+          }
+        ],
+        "modernNames": [
+          "Rio Chiquito"
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "testa",
+        "type": "sea",
+        "cellKey": "93_48",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "tispe": {
+    "name": "Rio Tispe",
+    "branches": [
+      {
+        "courseId": "tispe",
+        "name": "Rio Tispe",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tispe--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 3,
     "outlets": [
       {
-        "riverId": "Veragua R.",
-        "type": "sea"
+        "courseId": "tispe",
+        "type": "sea",
+        "cellKey": "50_23",
+        "source": "ocean-a-reconcilier"
       }
     ],
     "relations": []
   },
-  "xagua-r": {
-    "name": "Xagua R.",
+  "tondelo": {
+    "name": "Tondelo",
     "branches": [
       {
-        "courseId": "xagua-r-b",
-        "riverId": "Xagua R_B",
-        "branch": "b",
-        "cellCount": 4
+        "courseId": "tondelo",
+        "name": "Tondelo",
+        "branch": "main",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tondelo--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "tondelo",
+        "type": "sea",
+        "cellKey": "66_34",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "trigu": {
+    "name": "Rio Trigu",
+    "branches": [
+      {
+        "courseId": "trigu",
+        "name": "Rio Trigu",
+        "branch": "main",
+        "cellCount": 5,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "trigu--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "trigu",
+        "type": "sea",
+        "cellKey": "90_69",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "tucuti": {
+    "name": "Río Tucutí",
+    "branches": [
+      {
+        "courseId": "tucuti",
+        "name": "Río Tucutí",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tucuti--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "tucuti",
+        "type": "sea",
+        "cellKey": "108_85",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "tuira": {
+    "name": "Rio Tuira",
+    "branches": [
+      {
+        "courseId": "tuira",
+        "name": "Rio Tuira",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tuira--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "tuira",
+        "type": "sea",
+        "cellKey": "108_85",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "tuquesa": {
+    "name": "Rio Tuquesa",
+    "branches": [
+      {
+        "courseId": "tuquesa",
+        "name": "Rio Tuquesa",
+        "branch": "main",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "tuquesa--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "tuquesa",
+        "type": "junction",
+        "targetCourseId": "santa-maria",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "tuquesa",
+        "sourceSvgId": "tuquesa--axe",
+        "extremite": "end",
+        "targetCourseId": "santa-maria",
+        "targetSvgId": null,
+        "status": "declaree"
+      }
+    ]
+  },
+  "turbo": {
+    "name": "Rio Turbo",
+    "branches": [
+      {
+        "courseId": "turbo",
+        "name": "Rio Turbo",
+        "branch": "main",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "turbo--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "turbo",
+        "type": "sea",
+        "cellKey": "107_90",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "uracoa": {
+    "name": "Rio Uracoa",
+    "branches": [
+      {
+        "courseId": "uracoa",
+        "name": "Rio Uracoa",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "uracoa--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "usumacinta": {
+    "name": "Rio Usumacinta",
+    "branches": [
+      {
+        "courseId": "usumacinta",
+        "name": "Rio Usumacinta",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "usumacinta--axe",
+            "geometry": "axe"
+          }
+        ]
       },
       {
-        "courseId": "xagua-r-main",
-        "riverId": "Xagua R.",
+        "courseId": "usumacinta-b",
+        "name": "Rio Usumacinta",
+        "branch": "b",
+        "cellCount": 2,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "usumacinta-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "usumacinta-c",
+        "name": "Rio Usumacinta",
+        "branch": "c",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "usumacinta-c--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 9,
+    "outlets": [
+      {
+        "courseId": "usumacinta",
+        "type": "sea",
+        "cellKey": "66_40",
+        "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "usumacinta-b",
+        "type": "junction",
+        "targetCourseId": "tabasco",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "usumacinta-b",
+        "sourceSvgId": "usumacinta-b--axe",
+        "extremite": "start",
+        "targetCourseId": "usumacinta",
+        "targetSvgId": "usumacinta--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "usumacinta-b",
+        "sourceSvgId": "usumacinta-b--axe",
+        "extremite": "end",
+        "targetCourseId": "tabasco",
+        "targetSvgId": "tabasco--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "usumacinta-c",
+        "sourceSvgId": "usumacinta-c--axe",
+        "extremite": "start",
+        "targetCourseId": "usumacinta",
+        "targetSvgId": "usumacinta--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "valladolid": {
+    "name": "Rio Valladolid",
+    "branches": [
+      {
+        "courseId": "valladolid",
+        "name": "Rio Valladolid",
         "branch": "main",
-        "cellCount": 10
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "valladolid--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "valladolid",
+        "type": "sea",
+        "cellKey": "59_56",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "varacoyari": {
+    "name": "Rio Varacoyari",
+    "branches": [
+      {
+        "courseId": "varacoyari",
+        "name": "Rio Varacoyari",
+        "branch": "main",
+        "cellCount": 10,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe",
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "varacoyari--axe-amont",
+            "geometry": "axe"
+          },
+          {
+            "id": "varacoyari--axe-aval",
+            "geometry": "axe"
+          },
+          {
+            "id": "varacoyari--surface",
+            "geometry": "surface",
+            "featureName": "Rio Varacoyari"
+          }
+        ]
+      }
+    ],
+    "cellCount": 10,
+    "outlets": [
+      {
+        "courseId": "varacoyari",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "varacoyari",
+        "sourceSvgId": "varacoyari--axe-aval",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--axe-aval",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "veragua": {
+    "name": "Rio Veragua",
+    "branches": [
+      {
+        "courseId": "veragua",
+        "name": "Rio Veragua",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "veragua--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "veragua",
+        "type": "sea",
+        "cellKey": "98_74",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "vergues": {
+    "name": "Rio Vergues",
+    "branches": [
+      {
+        "courseId": "vergues",
+        "name": "Rio Vergues",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "vergues--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "vergues",
+        "type": "sea",
+        "cellKey": "93_69",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "wando": {
+    "name": "Wando River",
+    "branches": [
+      {
+        "courseId": "wando",
+        "name": "Wando River",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "wando--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "waymy": {
+    "name": "R. Waymy",
+    "branches": [
+      {
+        "courseId": "waymy",
+        "name": "R. Waymy",
+        "branch": "main",
+        "cellCount": 1,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "waymy--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 1,
+    "outlets": [
+      {
+        "courseId": "waymy",
+        "type": "sea",
+        "cellKey": "101_156",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "xagua": {
+    "name": "Rio Xagua",
+    "branches": [
+      {
+        "courseId": "xagua",
+        "name": "Rio Xagua",
+        "branch": "main",
+        "cellCount": 10,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "xagua--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "xagua-b",
+        "name": "Rio Xagua",
+        "branch": "b",
+        "cellCount": 4,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "xagua-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 13,
     "outlets": [
       {
-        "riverId": "Xagua R.",
-        "type": "sea"
+        "courseId": "xagua",
+        "type": "sea",
+        "cellKey": "76_56",
+        "source": "ocean-a-reconcilier"
       },
       {
-        "riverId": "Xagua R_B",
+        "courseId": "xagua-b",
         "type": "junction",
-        "targetRiverId": "Xagua R."
+        "targetCourseId": "xagua",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Xagua R.",
-          "Yare R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Xagua R.",
-          "Yare R."
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "xagua-b",
+        "sourceSvgId": "xagua-b--axe",
+        "extremite": "end",
+        "targetCourseId": "xagua",
+        "targetSvgId": "xagua--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
-  "yare-r": {
-    "name": "Yare R.",
+  "yare": {
+    "name": "Rio Yare",
     "branches": [
       {
-        "courseId": "yare-r-main",
-        "riverId": "Yare R.",
+        "courseId": "yare",
+        "name": "Rio Yare",
         "branch": "main",
-        "cellCount": 22
+        "cellCount": 22,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "yare--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 22,
     "outlets": [
       {
-        "riverId": "Yare R.",
-        "type": "sea"
+        "courseId": "yare",
+        "type": "sea",
+        "cellKey": "85_69",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "yayrepo": {
+    "name": "Rio Yayrepo",
+    "branches": [
+      {
+        "courseId": "yayrepo",
+        "name": "Rio Yayrepo",
+        "branch": "main",
+        "cellCount": 9,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "yayrepo--axe",
+            "geometry": "axe"
+          }
+        ]
+      },
+      {
+        "courseId": "yayrepo-b",
+        "name": "Rio Yayrepo",
+        "branch": "b",
+        "cellCount": 3,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "yayrepo-b--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 11,
+    "outlets": [
+      {
+        "courseId": "yayrepo",
+        "type": "sea",
+        "cellKey": "87_68",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "yellow": {
+    "name": "Yellow River",
+    "branches": [
+      {
+        "courseId": "yellow",
+        "name": "Yellow River",
+        "branch": "main",
+        "cellCount": 6,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "yellow--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "yellow",
+        "type": "sea",
+        "cellKey": "15_43",
+        "source": "ocean-a-reconcilier"
+      }
+    ],
+    "relations": []
+  },
+  "zacatula": {
+    "name": "Rio Zacatula",
+    "branches": [
+      {
+        "courseId": "zacatula",
+        "name": "Rio Zacatula",
+        "branch": "main",
+        "cellCount": 0,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "unresolved",
+          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "zacatula--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 0,
+    "outlets": [],
+    "relations": []
+  },
+  "zuata": {
+    "name": "Rio Zuata",
+    "branches": [
+      {
+        "courseId": "zuata",
+        "name": "Rio Zuata",
+        "branch": "main",
+        "cellCount": 7,
+        "oceanTopologyPending": true,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "zuata--axe",
+            "geometry": "axe"
+          }
+        ]
+      }
+    ],
+    "cellCount": 7,
+    "outlets": [
+      {
+        "courseId": "zuata",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
       {
-        "type": "separate",
-        "riverIds": [
-          "Xagua R.",
-          "Yare R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Xagua R.",
-          "Yare R."
-        ]
-      },
-      {
-        "type": "separate",
-        "riverIds": [
-          "Yare R.",
-          "N. Segovia River"
-        ]
+        "type": "declared-contact",
+        "sourceCourseId": "zuata",
+        "sourceSvgId": "zuata--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--axe-aval",
+        "status": "declaree-verifiee"
       }
     ]
   }

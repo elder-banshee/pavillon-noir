@@ -101,3 +101,14 @@ Les exemples plus anciens de ce document restent compréhensibles via le manifes
 Dossier de liaison : `Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Harmonisation/RAPPORT-TRANSMISSION-CLAUDE.md`, CSV distincts pour les courseId et les objets, manifeste JSON avant/après. La table `correspondance-courseids-svg-ocean.json` compose les anciens identifiants directement vers les nouvelles identités ; la répartition Tabasco/Usumacinta reste une exception par objet/cellule.
 
 Aucune migration OCEAN/index appliquée. **La navigation surfacique reste à implémenter dans l’import et le routage.**
+
+
+## Mise à jour de watercourseId et du registre — après migration de l’index
+
+La décision du 17 décembre qui suit l’harmonisation remplace la conservation provisoire des anciens `data-watercourse-id` : les 213 cours/bras utilisent désormais la table exhaustive `familles-watercourse-id.json` (167 familles), répercutée dans le SVG et le registre. Les bras recensés partagent leur radical ; les affluents numérotés de Dulce et du lac Nicaragua restent chacun une famille indépendante. Les deux bras Colorado appartiennent à colorado. Partager une famille ne fusionne ni courseId, ni objets, ni géométries, ni interfaces.
+
+Les champs de provenance et `data-registry-target-course-id` anciens restent historiques et ne constituent pas des clés actives du nouveau registre. Les noms d’affichage viennent du SVG. Le registre conserve son champ `riverId` comme nom ; les 1594 courants n’ont plus ce champ et référencent seulement `courseId`.
+
+Le registre est en version 3 avec 213 identités canoniques et une entrée transitoire tabasco-r-main (vingt courants non répartis). Cette exception ne doit pas être aliasée globalement vers tabasco, ni présentée comme un cours supplémentaire. Les ancrages et conditions physiques restent hérités jusqu’à la réconciliation géographique. Détails : `Audit-OCEAN/Migration-index/MIGRATION-INDEX.md`.
+
+La navigation surfacique reste à implémenter dans l’import et le routage.

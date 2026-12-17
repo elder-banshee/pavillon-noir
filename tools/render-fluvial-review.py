@@ -4,6 +4,23 @@ import math,json,sys,xml.etree.ElementTree as ET
 from PIL import Image,ImageDraw,ImageFont
 from svgpathtools import parse_path
 
+if '--lot32' in sys.argv:
+ sys.dont_write_bytecode=True
+ from render_tabasco_integration import render
+ render()
+ raise SystemExit(0)
+
+if '--lot31' in sys.argv:
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name('review-tabasco-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot30' in sys.argv:
+ sys.dont_write_bytecode=True
+ from render_tabasco_reconciliation import render
+ render()
+ raise SystemExit(0)
+
 REPO=Path(__file__).resolve().parents[1]
 BASE=REPO.parent/'Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14'
 def image_path(name):

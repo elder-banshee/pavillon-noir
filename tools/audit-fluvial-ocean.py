@@ -21,7 +21,11 @@ planfile=repo/'tools/fluvial-research/corrections-donnees-ocean.json'
 plan=json.loads(planfile.read_text(encoding='utf-8'))
 hashes[str(planfile.relative_to(repo.parent))]=hashlib.sha256(planfile.read_bytes()).hexdigest()
 
-def canonical(k):return aliases.get(k,k)
+def canonical(k):
+ # Une ancienne identité composite ne devient pas arbitrairement son principal.
+ return k if d['courses'].get(k,{}).get('identityMigrationPending') else aliases.get(k,k)
+
+def current_name(v):return d['courses'].get(v.get('courseId'),{}).get('riverId') or v.get('riverId','')
 def norm(v):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',v).encode('ascii','ignore').decode().lower())
 def polys(g):
  if g.geom_type=='Polygon':return [g]
@@ -75,7 +79,8 @@ for key,c in d['cells'].items():
   old=v.get('courseId')
   if not old:
    issue('courant_sans_courseId',cell=key,detail=v.get('riverId',''));continue
-  rawassigned[old].add(key);assigned[canonical(old)].add(key);names[canonical(old)].add(v.get('riverId',''))
+  rawassigned[old].add(key);assigned[canonical(old)].add(key);names[canonical(old)].add(current_name(v))
+  if d['courses'].get(old,{}).get('identityMigrationPending'):issue('identite_courant_a_repartir',old,cell=key,detail='Ancien groupe composite conservé ; réconciliation sectorielle nécessaire.')
 registry=defaultdict(list)
 for cid,meta in d['courses'].items():registry[canonical(cid)].append((cid,meta))
 allgeom=unary_union(list(actual.values()))
@@ -88,7 +93,7 @@ for key,c in d['cells'].items():
  touched_ids=sorted(cid for cid,g in actual.items() if g.intersects(keygeom[key]) and (g.intersection(keygeom[key]).length>1e-6 or g.intersection(keygeom[key]).area>1e-6))
  if not has_trace:issue('cellule_fluviale_sans_aucun_trace',cell=key,detail='; '.join(sorted({v.get('courseId','') for v in currents})))
  if not currents:issue('cellule_fluviale_sans_courant_nominatif',cell=key,detail='; '.join(touched_ids))
- cell_rows.append({'cellule':key,'courseIdsCourants':'; '.join(sorted({v.get('courseId','') for v in currents})),'nomsCourants':'; '.join(sorted({v.get('riverId','') for v in currents})),'courseIdsSVG':'; '.join(touched_ids),'geometriePresente':has_trace,'natureFluvialeSansCourantNominatif':not currents})
+ cell_rows.append({'cellule':key,'courseIdsCourants':'; '.join(sorted({v.get('courseId','') for v in currents})),'nomsCourants':'; '.join(sorted({current_name(v) for v in currents})),'courseIdsSVG':'; '.join(touched_ids),'geometriePresente':has_trace,'natureFluvialeSansCourantNominatif':not currents})
 course_rows=[]
 for cid in sorted(set(groups)|set(registry)|set(assigned)):
  obs=groups.get(cid,[]);g=actual.get(cid);reg=registry.get(cid,[]);decl=assigned[cid]
@@ -97,7 +102,9 @@ for cid in sorted(set(groups)|set(registry)|set(assigned)):
   other=allgeom.intersection(keygeom[k]);issue('cellule_du_cours_sans_geometrie_correspondante',cid,cell=k,detail='Autre géométrie présente' if not other.is_empty else 'Aucune géométrie fluviale présente')
  for k in extra:issue('geometrie_dans_cellule_sans_courant_du_cours',cid,cell=k,detail='Cellule OCEAN existante ; autre identité ou absence de courant fluvial')
  if obs and not reg:issue('courseId_SVG_absent_registre',cid)
- if reg and not obs:issue('courseId_registre_sans_objet_SVG',cid,detail='Pas de correspondance exacte ni alias explicitement validé ; ne signifie pas nécessairement un cours à dessiner')
+ if reg and not obs:
+  if any(m.get('identityMigrationPending') for _,m in reg):issue('identite_transitoire_a_repartir',cid,detail='Entrée composite de migration ; aucun nouveau dessin à créer.')
+  else:issue('courseId_registre_sans_objet_SVG',cid,detail='Pas de correspondance exacte ni alias explicitement validé ; ne signifie pas nécessairement un cours à dessiner')
  for old,meta in reg:
   if old!=cid:
    split=identity_config.get('repartitionsCourseIds',{}).get(old)
@@ -208,6 +215,11 @@ for kind,title in [('surface_sans_espace_praticable','Surface entièrement exclu
  lines += ['', '### '+title,'']
  lines += ['- `'+i['courseId']+'`'+(' — cellule `'+i['cellule']+'`' if i['cellule'] else '')+(' : '+i['detail'] if i['detail'] else '') for i in issues if i['type']==kind] or ['Aucun cas.']
 lines += ['', '[Inventaire de toutes les cellules fluviales](inventaire-cellules-fluviales.csv) : attribution OCEAN, objets rencontrés et cellules sans aucun tracé. Les différences de noms portés par les courants sont aussi relevées séparément de celles du registre. Les vitesses et directions des courants ne sont pas recalculées ici : leur cohérence hydrologique et le comportement de routage demandent une étape distincte.']
+if d.get('fluvialSchemaVersion',0)>=3:
+ pending_count=sum(bool(d['courses'].get(c.get('courseId'),{}).get('identityMigrationPending')) for cell in d['cells'].values() for c in cell.get('fluvialCurrents',[]))
+ lines += ['', '## Index migré, géographie à réconcilier', '', f'Les 213 identités SVG sont enregistrées, dont les 21 auparavant absentes du registre. Une entrée technique transitoire tabasco-r-main conserve {pending_count} courants composites ; elle n’est ni un cours supplémentaire à dessiner ni un alias global vers tabasco. Les noms des courants sont maintenant résolus dans le registre. Les familles watercourseId sont explicites, y compris les affluents indépendants numérotés de Dulce et Nicaragua.', '', 'Les comparaisons par identité tiennent compte des cellules transitoires restantes : elles ne sont plus attribuées artificiellement au seul principal Tabasco. Aucune géométrie ni cellule n’a été déplacée ; les catégories de conflits ne doivent pas être comparées sans tenir compte de cette exception. Les anciennes embouchures, ancrages et connexions sont conservés pour la réconciliation sectorielle, même lorsque leur nomenclature cible est déjà connue comme obsolète.', '', '[Rapport de migration et suites](Migration-index/MIGRATION-INDEX.md). La table historique de 192 correspondances reste distincte du registre courant de 213 identités canoniques et une entrée transitoire.']
+if d.get('fluvialSchemaVersion',0)>=3 and not pending_count:
+ lines=[v.replace('Une entrée technique transitoire tabasco-r-main conserve 0 courants composites ; elle n’est ni un cours supplémentaire à dessiner ni un alias global vers tabasco.', 'Les vingt courants composites initiaux de Tabasco–Usumacinta sont désormais répartis ; l’entrée transitoire a été supprimée.').replace('213 identités canoniques et une entrée transitoire','213 identités canoniques, sans entrée transitoire') for v in lines]
 (out/'BILAN-RECONCILIATION.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
 annex=['# Identités à réconcilier','', '| Ancien courseId OCEAN | courseId SVG |','| --- | --- |']
 annex += ['| '+a+' | '+v+' |' for a,v in aliases.items()]
