@@ -79,3 +79,25 @@ Pour le lac Nicaragua, un nouveau dessin des rives dans le SVG n’est pas oblig
 ## Polygones lacustres ajoutés le 16 décembre 2026
 
 L’utilisateur a fourni les polygones `lac-nicaragua-main` et `lac-maracaibo-main`, désormais intégrés avec le même `data-course-id` que leur ID et `data-navigation-geometry="surface"`. Le domaine Nicaragua n’est donc plus en attente de sélection : il est explicitement délimité par ce polygone. Après intersection avec le masque navigable, Nicaragua et San Juan/Colorado partagent une frontière linéaire de 27,294688 px, sans imposer de point de franchissement fixe. Les anciens propos sur une sélection sans nouveau dessin restent une possibilité générale, pas une tâche encore requise pour ce lac. La navigation surfacique reste à implémenter dans l’import et le routage.
+
+
+## Déclarations ponctuelles vérifiées du 17 décembre 2026
+
+Les raccords axe–axe et axe–surface inspectés peuvent être stockés sur l’axe avec le préfixe `data-start-connection-` ou `data-end-connection-` : `course` identifie le cours cible, `object` l’objet SVG précis, `point` ses coordonnées x,y, `gap-px` l’écart exact avec l’extrémité de l’axe, `tolerance-px` la limite locale contrôlée, `status="declaree-verifiee"`, `reviewed` la date, `method` le mode de vérification. Pour une cible axiale, `target-segment` (indice de segment à partir de zéro) et `target-t` (paramètre local entre 0 et 1) permettent de revalider la projection sur la courbe exacte.
+
+Ces déclarations explicitent les raccords inspectés sans modifier les courbes. La tolérance est locale à chaque déclaration, généralement 0,5 px ; deux raccords examinés séparément sont limités à 1 px (Marateka D → Marateka B, décision utilisateur, et Bariquicometo → Orénoque, revue de la confluence dessinée). Ne jamais utiliser ces valeurs comme un rayon global de connexion automatique. Si une géométrie change, revalider les coordonnées, le paramètre et l’écart avant de conserver le statut vérifié. Elles ne prouvent pas à elles seules un passage opérationnel : l’import doit les lire, vérifier les objets et le masque, puis construire la connexion.
+
+Les champs ponctuels décrivent uniquement des contacts d’axes. Les interfaces surface–surface restent des lignes ou des zones navigables, jamais un point fixe. Pánuco B peut déclarer une entrée dans B1 et une sortie dans B2 portant le même courseId : seuls les contacts réels avec ces objets précis établissent les passages.
+
+Décisions utilisateur : Marateka D de Copanama vers Marateka B ; Costaricha débouche dans San Juan/Colorado ; Pánuco B de B1 au sud vers B2 au nord. Aucun courant n’est transmis d’un objet à l’autre par ces relations : les cellules OCEAN restent la source des courants.
+
+
+## Identifiants harmonisés — 17 décembre 2026
+
+La convention d’identité est désormais appliquée à tout le SVG : courseId toponymique ASCII à tirets, sans `-main`, suffixes de bras distincts préservés. Un objet graphique est nommé `<courseId>--axe` ou `<courseId>--surface`, avec un suffixe descriptif lorsque plusieurs portions de même rôle partagent une identité. Exemples actuels : `colorado--surface`, `dulce--surface-izabal`, `dulce--surface-el-golfete`, `dulce--axe-izabal-golfete`, `michataya--surface-amuitan`, `laguna-termina--surface`. Les noms historiques lisibles sont conservés dans les métadonnées et étiquettes. `data-branch="main"` reste un rôle valide.
+
+Les exemples plus anciens de ce document restent compréhensibles via le manifeste de migration ; ils ne constituent pas une obligation de rétablir les anciennes clés. `data-watercourse-id`, les champs de provenance et `data-registry-target-course-id` restent historiques. Les références actives de connexions et de portions sont toutes harmonisées.
+
+Dossier de liaison : `Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Harmonisation/RAPPORT-TRANSMISSION-CLAUDE.md`, CSV distincts pour les courseId et les objets, manifeste JSON avant/après. La table `correspondance-courseids-svg-ocean.json` compose les anciens identifiants directement vers les nouvelles identités ; la répartition Tabasco/Usumacinta reste une exception par objet/cellule.
+
+Aucune migration OCEAN/index appliquée. **La navigation surfacique reste à implémenter dans l’import et le routage.**

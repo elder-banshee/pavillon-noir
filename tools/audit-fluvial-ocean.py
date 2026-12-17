@@ -14,11 +14,13 @@ out=base/'Audit-OCEAN';out.mkdir(exist_ok=True)
 svg=base/'pavillon-noir-reference-fluviale.svg';gridfile=base/'diagnostic-reseau-courant.json'
 d=json.loads(gridfile.read_text(encoding='utf-8'));root=ET.parse(svg).getroot()
 parents={c:p for p in root.iter() for c in p}
-hashes={str(p.relative_to(repo.parent)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [svg,repo/'js/ocean-hex-grid.js',repo/'js/zones-data.js']}
-aliases=dict(zip(['f-93-119-main','f-106-90-main','f-98-73-c-main','f-66-32-c-main','f-98-73-a-main','f-98-73-b-main','f-82-39-main','f-11-59-main','f-10-62-main','f-55-5b-main','f-67-21-main'],['r-chama-main','r-turbo-main','r-indio-main','r-carrizal-main','r-grande-de-cocle-main','r-caimito-main','r-jiboa-main','r-ochlockonee-main','r-st_marks-main','r-cuyutlan-main','r-sabana-main']))
-aliases.update({'panuco-main':'r-panuco-main','panuco-b':'r-panuco-b','panuco-c':'r-panuco-c','f-12-4-a-main':'r-tamesi-main','ochio-ou-belle-riviere-main':'r-ochio-main','ochio-ou-belle-riviere-b':'r-ochio-b','riviere-sablomuere-main':'r-sablomuere-main','riviere-sablomuere-b':'r-sablomuere-b','riviere-sablomuere-c':'r-sablomuere-c'})
-aliases.update({'auyamas-main':'rio-auyamas-main','cesar-pompatao-main':'rio-cesar-pompatao-main','f-92-100-main':'rio-san-jorge-main','cenu-main':'rio-cenu-main'})
-aliases.update({'f-59-55-main':'rio-valladolid-main','f-102-68-a-main':'rio-chiriqui-viejo-main','f-102-68-b-main':'rio-chiriqui-main','f-102-68-c-main':'rio-david-main'})
+hashes={str(p.relative_to(repo.parent)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [svg,repo/'js/ocean-hex-grid.js',repo/'js/zones-data.js',repo/'tools/fluvial-research/correspondance-courseids-svg-ocean.json']}
+identity_config=json.loads((repo/'tools/fluvial-research/correspondance-courseids-svg-ocean.json').read_text(encoding='utf-8'))
+aliases=identity_config['aliases']
+planfile=repo/'tools/fluvial-research/corrections-donnees-ocean.json'
+plan=json.loads(planfile.read_text(encoding='utf-8'))
+hashes[str(planfile.relative_to(repo.parent))]=hashlib.sha256(planfile.read_bytes()).hexdigest()
+
 def canonical(k):return aliases.get(k,k)
 def norm(v):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',v).encode('ascii','ignore').decode().lower())
 def polys(g):
@@ -33,9 +35,12 @@ hexes=[Polygon([(d['cells'][k]['x']+radius*math.cos(math.radians(30+i*60)),d['ce
 tree=STRtree(hexes);keygeom=dict(zip(keys,hexes))
 def cells(g,area=False):
  return sorted(keys[int(i)] for i in tree.query(g,predicate='intersects') if (g.intersection(hexes[int(i)]).area>1e-6 if area else g.intersection(hexes[int(i)]).length>1e-6))
-objects=[];groups=defaultdict(list);issues=[]
+objects=[];groups=defaultdict(list);issues=[];exact_curves={}
 def issue(kind,course='',svgid='',cell='',detail=''):
- issues.append({'type':kind,'courseId':course,'svgId':svgid,'cellule':cell,'detail':detail})
+ row={'type':kind,'courseId':course,'svgId':svgid,'cellule':cell,'detail':detail}
+ if kind.startswith(('embouchure_','connexion_')) and course in plan['correctionsNomenclature']:
+  row.update({'nature':'correction-donnees-ocean-nomenclature','noteUtilisateur':plan['correctionsNomenclature'][course]})
+ issues.append(row)
 for e in root.iter():
  if not e.get('data-course-id') or not e.tag.endswith(('}path','}polygon')):continue
  cid=e.get('data-course-id');surface=e.get('data-navigation-geometry')=='surface'
@@ -56,6 +61,9 @@ for e in root.iter():
  effective=raw.intersection(mask) if surface else raw
  rec={'svgId':e.get('id'),'courseId':cid,'nom':e.get('data-river-name') or e.get('data-feature-name') or e.get('{http://www.inkscape.org/namespaces/inkscape}label',''),'geometrie':'surface' if surface else 'axe','statut':e.get('data-status',''),'direction':e.get('data-direction',''),'watercourseId':e.get('data-watercourse-id',''),'legacyCourseId':e.get('data-legacy-course-id',''),'sourceId':e.get('data-source-id',''),'cellulesGeometriques':cells(effective,surface),'cellulesBrutes':cells(raw,surface),'longueurPx':round(raw.length,3) if not surface else None,'aireBrutePx2':round(raw.area,3) if surface else None,'airePraticablePx2':round(effective.area,3) if surface else None,'longueurHorsMasquePx':round(raw.difference(mask).length,3) if not surface else None,'reparationTopologiqueAnalyse':not all(p.is_valid for p in parts) if e.tag.endswith('}path') else False,'_geom':effective,'_raw':raw,'_end':end}
  objects.append(rec);groups[cid].append(rec)
+ if not surface:
+  exact_curves[e.get('id')]=curve;rec['_start']=Point(curve.start.real,curve.start.imag)
+ rec['declarationsConnexions']={side:{key[len('data-'+side+'-connection-'):]:value for key,value in e.attrib.items() if key.startswith('data-'+side+'-connection-')} for side in ['start','end']}
  if surface and effective.area<1e-6:issue('surface_sans_espace_praticable',cid,e.get('id'))
  if not surface and raw.difference(mask).length>0.5:issue('axe_partiellement_hors_masque',cid,e.get('id'),detail=str(rec['longueurHorsMasquePx'])+' px ; diagnostic, ne pas déformer automatiquement')
  for k in ['data-end-connection-course','data-start-connection-course','data-origin-course-id']:
@@ -91,7 +99,10 @@ for cid in sorted(set(groups)|set(registry)|set(assigned)):
  if obs and not reg:issue('courseId_SVG_absent_registre',cid)
  if reg and not obs:issue('courseId_registre_sans_objet_SVG',cid,detail='Pas de correspondance exacte ni alias explicitement validé ; ne signifie pas nécessairement un cours à dessiner')
  for old,meta in reg:
-  if old!=cid:issue('courseId_renomme',cid,detail=old+' → '+cid+' (alias validé, pas de modification de grille)')
+  if old!=cid:
+   split=identity_config.get('repartitionsCourseIds',{}).get(old)
+   if split:issue('courseId_a_repartir',cid,detail=old+' → '+', '.join(split['destinations'])+' ; répartition par objet/embouchure/cellule, pas de remplacement global.')
+   else:issue('courseId_renomme',cid,detail=old+' → '+cid+' (alias validé, pas de modification de grille)')
   svgnames={o['nom'] for o in obs if o['nom']}
   if svgnames and norm(meta.get('riverId','')) not in {norm(n) for n in svgnames}:issue('nomenclature_distincte',cid,detail=meta.get('riverId','')+' / '+', '.join(sorted(svgnames)))
  for old in rawassigned:
@@ -115,7 +126,16 @@ for cid in sorted(set(groups)|set(registry)|set(assigned)):
   for scid,sobs in groups.items():
    if any(o['watercourseId'] and o['watercourseId']==m.get('watercourseId') for o in sobs for _,m in reg):candidates.append(scid)
  course_rows.append({'courseIdSVGouNormalise':cid,'nomsSVG':'; '.join(sorted({o['nom'] for o in obs})),'objetsSVG':'; '.join(o['svgId'] for o in obs),'geometries':'; '.join(sorted({o['geometrie'] for o in obs})),'courseIdsRegistre':'; '.join(k for k,_ in reg),'nomsRegistre':'; '.join(sorted({m.get('riverId','') for _,m in reg})),'nbCellulesAttribuees':len(decl),'nbCellulesTraversees':len(touched),'cellulesAttribueesSansTrace':'; '.join(missing),'cellulesTraceSansAttribution':'; '.join(extra),'rapprochementsSemantiquesNonValides':'; '.join(sorted(candidates))})
+mouths_effective=[]
 for m in d['mouths']:
+ cid=canonical(m['courseId']);validated=plan['embouchuresValidees'].get(cid)
+ if validated is None:mouths_effective.append(m)
+ elif m['cellKey'] not in validated:
+  destination=plan.get('reaffectationsEmbouchures',{}).get(cid,{}).get(m['cellKey'])
+  issue('embouchure_registre_a_reaffecter',cid,cell=m['cellKey'],detail=('Cible validée pour cette cellule : '+destination+'. ' if destination else '')+'Embouchures exclusives de '+cid+' : '+', '.join(validated)+'. Runtime non modifié.')
+for cid,targets in plan['embouchuresValidees'].items():
+ mouths_effective.extend({'courseId':cid,'cellKey':key} for key in targets)
+for m in mouths_effective:
  cid=canonical(m['courseId']);key=m['cellKey'];g=actual.get(cid)
  if g is None:issue('embouchure_sans_objet_correspondant',cid,cell=key);continue
  if key not in keygeom:issue('embouchure_cellule_absente',cid,cell=key);continue
@@ -123,6 +143,23 @@ for m in d['mouths']:
  surfaces=[o['_geom'] for o in groups[cid] if o['geometrie']=='surface']
  ok=any(keygeom[key].covers(p) for p in ends) or any(p.intersection(keygeom[key]).area>1e-6 for p in surfaces)
  if not ok:issue('embouchure_hors_terminaux_ou_surface',cid,cell=key,detail='Plus proche géométrie à '+str(round(g.distance(keygeom[key]),3))+' px ; pas de prolongement automatique')
+by_svg={o['svgId']:o for o in objects};declared_connections=[]
+for source in objects:
+ for side,decl in source['declarationsConnexions'].items():
+  if decl.get('status')!='declaree-verifiee':continue
+  valid=False;detail=''
+  try:
+   target=by_svg[decl['object']];x,y=[float(v) for v in decl['point'].split(',')];point=Point(x,y)
+   origin=source['_start' if side=='start' else '_end'];gap=origin.distance(point);tolerance=float(decl['tolerance-px'])
+   valid=target['courseId']==decl['course'] and 0<tolerance<=1 and gap<=tolerance+1e-8 and abs(gap-float(decl['gap-px']))<1e-6
+   if target['geometrie']=='axe':
+    curve=exact_curves[target['svgId']];p=curve[int(decl['target-segment'])].point(float(decl['target-t']));valid=valid and abs(p-complex(x,y))<1e-6
+   else:valid=valid and target['_geom'].distance(point)<0.001
+   detail='Déclaration locale contrôlée ; écart '+str(round(gap,6))+' px, maximum '+str(tolerance)+' px.'
+  except (KeyError,ValueError,TypeError,IndexError) as error:detail=str(error)
+  row={'sourceSvgId':source['svgId'],'sourceCourseId':source['courseId'],'extremite':side,'targetCourseId':decl.get('course'),'targetSvgId':decl.get('object'),'point':decl.get('point'),'valide':valid,'detail':detail}
+  declared_connections.append(row)
+  if not valid:issue('declaration_connexion_invalide',source['courseId'],source['svgId'],detail=detail)
 connection_rows=[]
 for c in d['connections']:
  if c.get('type')!='junction':continue
@@ -133,8 +170,12 @@ for c in d['connections']:
   distance=ga.distance(gb);inter=ga.intersection(gb);row.update({'distancePx':round(distance,4),'aireInterfacePx2':round(inter.area,4),'longueurContactPx':round(inter.length,4)})
   sa=all(o['geometrie']=='surface' for o in groups[a]);sb=all(o['geometrie']=='surface' for o in groups[b])
   row['diagnostic']='contact_geometrique' if distance<=0.01 else 'proximite_a_verifier' if distance<=0.5 else 'sans_contact'
+  row['contactGeometriqueReel']=distance<=0.01
+  matching=[v for v in declared_connections if v['valide'] and v['sourceCourseId']==a and v['targetCourseId']==b]
+  if matching:
+   row['diagnostic']='connexion_declaree_verifiee';row['declarationsSVG']=matching
   if sa and sb and inter.area<=1e-6 and inter.length<=1e-6:row['diagnostic']='pas_interface_surfacique_praticable'
-  if row['diagnostic']!='contact_geometrique':issue('connexion_'+row['diagnostic'],a,detail=a+' → '+b+' ; distance '+str(round(distance,3))+' px')
+  if row['diagnostic'] not in ['contact_geometrique','connexion_declaree_verifiee']:issue('connexion_'+row['diagnostic'],a,detail=a+' → '+b+' ; distance '+str(round(distance,3))+' px')
  connection_rows.append(row)
 for o in objects:
  for attr,target in o.get('referencesSVG',{}).items():
@@ -149,15 +190,19 @@ writecsv('inventaire-cours.csv',course_rows)
 writecsv('inventaire-objets.csv',[{k:('; '.join(v) if isinstance(v,list) else json.dumps(v,ensure_ascii=False) if isinstance(v,dict) else v) for k,v in public(o).items()} for o in objects])
 writecsv('conflits-cellules-et-identites.csv',issues);writecsv('connexions-registre.csv',connection_rows)
 writecsv('inventaire-cellules-fluviales.csv',cell_rows)
+writecsv('connexions-SVG-declarees.csv',declared_connections)
 counts=Counter(i['type'] for i in issues)
-report={'date':'2026-12-16','sourcesSha256':hashes,'aliasValides':aliases,'statistiques':{'objetsSVG':len(objects),'courseIdsSVG':len(groups),'axes':sum(o['geometrie']=='axe' for o in objects),'surfaces':sum(o['geometrie']=='surface' for o in objects),'coursRegistre':len(d['courses']),'cellulesAvecCourantFluvial':len({k for s in rawassigned.values() for k in s}),'entreesDeConflit':len(issues)},'comptages':dict(counts),'cours':course_rows,'objets':[public(o) for o in objects],'cellulesFluviales':cell_rows,'conflits':issues,'connexions':connection_rows}
+report={'date':'2026-12-17','sourcesSha256':hashes,'aliasValides':aliases,'statistiques':{'objetsSVG':len(objects),'courseIdsSVG':len(groups),'axes':sum(o['geometrie']=='axe' for o in objects),'surfaces':sum(o['geometrie']=='surface' for o in objects),'coursRegistre':len(d['courses']),'cellulesAvecCourantFluvial':len({k for s in rawassigned.values() for k in s}),'entreesDeConflit':len(issues)},'comptages':dict(counts),'cours':course_rows,'objets':[public(o) for o in objects],'cellulesFluviales':cell_rows,'conflits':issues,'connexions':connection_rows,'connexionsSVGDeclarees':declared_connections}
 (out/'audit-complet.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
-lines=['# Réconciliation du réseau fluvial SVG avec OCEAN','', 'État du 16 décembre 2026. Audit en lecture seule ; le dessin utilisateur reste prioritaire. Les résultats signalent des écarts, sans imposer de correction géométrique.','', '## Périmètre et méthode','',f"{len(objects)} objets graphiques, {len(groups)} courseId SVG ; {len(d['courses'])} cours du registre OCEAN. Axes et surfaces sont distingués ; les objets multiples d’un même cours sont regroupés sans supposer leur continuité.",'', 'Courbes échantillonnées par segment à un pas maximal de 0,5 px. Intersection avec les véritables hexagones (pas leur seul centre). Les surfaces sont intersectées avec le masque navigable courant, trous conservés. Une intersection de longueur/aire positive est retenue ; un contact ponctuel seul ne compte pas comme couverture. Les réparations topologiques éventuelles sont limitées à la copie d’analyse et signalées dans l’inventaire. Aucun SVG ni fichier runtime modifié.','', 'Les cellules attribuées viennent exclusivement des entrées fluvialCurrents[].courseId. Les embouchures et connexions sont contrôlées séparément. Une cellule fluviale générique sans courant nominatif ne constitue pas une attribution au cours. Les faibles empiètements de cellules sont listés sans seuil de suppression automatique.','', 'Seuls les renommages explicitement établis sont résolus par alias (voir JSON). Les ressemblances watercourseId sont des suggestions séparées ; notamment Charleston/Paria ne sont pas réaffectés selon leur ancienne position. Les noms différents ne prouvent pas à eux seuls une erreur d’identité.','', '## Comptages des écarts','', '| Type | Nombre d’entrées |','| --- | ---: |']
+lines=['# Réconciliation du réseau fluvial SVG avec OCEAN','', 'État du 17 décembre 2026. Audit en lecture seule ; le dessin utilisateur reste prioritaire. Les résultats signalent des écarts, sans imposer de correction géométrique.','', '## Périmètre et méthode','',f"{len(objects)} objets graphiques, {len(groups)} courseId SVG ; {len(d['courses'])} cours du registre OCEAN. Axes et surfaces sont distingués ; les objets multiples d’un même cours sont regroupés sans supposer leur continuité.",'', 'Courbes échantillonnées par segment à un pas maximal de 0,5 px. Intersection avec les véritables hexagones (pas leur seul centre). Les surfaces sont intersectées avec le masque navigable courant, trous conservés. Une intersection de longueur/aire positive est retenue ; un contact ponctuel seul ne compte pas comme couverture. Les réparations topologiques éventuelles sont limitées à la copie d’analyse et signalées dans l’inventaire. Aucun SVG ni fichier runtime modifié.','', 'Les cellules attribuées viennent exclusivement des entrées fluvialCurrents[].courseId. Les embouchures et connexions sont contrôlées séparément. Une cellule fluviale générique sans courant nominatif ne constitue pas une attribution au cours. Les faibles empiètements de cellules sont listés sans seuil de suppression automatique.','', 'Seuls les renommages explicitement établis sont résolus par alias (voir JSON). Les ressemblances watercourseId sont des suggestions séparées ; notamment Charleston/Paria ne sont pas réaffectés selon leur ancienne position. Les noms différents ne prouvent pas à eux seuls une erreur d’identité.','', '## Comptages des écarts','', '| Type | Nombre d’entrées |','| --- | ---: |']
 lines += [f'| {k} | {v} |' for k,v in sorted(counts.items())]
 lines += ['', 'Une entrée de conflit représente selon le type une cellule, un objet ou une relation ; ces nombres ne sont donc pas des nombres de fleuves et ne se somment pas en nombre de corrections.','', '## Inventaire complet des cours et bras','', '| courseId SVG / registre normalisé | Nom SVG | Objets | ID du registre | Cellules attribuées / traversées | Écarts cellules (sans trace / sans attribution) |','| --- | --- | ---: | --- | ---: | ---: |']
 for row in course_rows:
  lines.append('| '+' | '.join(str(v).replace('|','/') for v in [row['courseIdSVGouNormalise'],row['nomsSVG'] or '—',len(groups.get(row['courseIdSVGouNormalise'],[])),row['courseIdsRegistre'] or '—',str(row['nbCellulesAttribuees'])+' / '+str(row['nbCellulesTraversees']),str(len(row['cellulesAttribueesSansTrace'].split('; ')) if row['cellulesAttribueesSansTrace'] else 0)+' / '+str(len(row['cellulesTraceSansAttribution'].split('; ')) if row['cellulesTraceSansAttribution'] else 0)])+' |')
-lines += ['', '## Fichiers détaillés','', '- [Inventaire des objets SVG](inventaire-objets.csv) : un objet par ligne, géométrie, source, cellules et couverture.', '- [Inventaire des cours et bras](inventaire-cours.csv) : une identité par ligne, avec les listes de cellules exactes.', '- [Conflits détaillés](conflits-cellules-et-identites.csv) : toutes les cellules et identités concernées.', '- [Connexions déclarées](connexions-registre.csv) : contrôle géométrique des relations du registre.', '- [Données complètes et empreintes des sources](audit-complet.json).','', '## Cas connus à traiter avec précaution','', '- Balsas A/B/C : candidats conservés ; aucune assimilation automatique à un cours unique ni priorité aux anciennes cellules de Zacatula.', '- Charleston et Paria : anciennes identités et cellules remises en cause par l’utilisateur ; les absences de correspondance doivent conduire à une révision du registre, pas à un déplacement des tracés.', '- Delta San Juan/Colorado : bras sortants, aucune correction du sens d’après les anciennes jonctions ; surface et bras distincts.', '- Lac Nicaragua : polygone utilisateur désormais présent ; calculer son intersection avec le masque et vérifier ses interfaces, sans imposer de point de passage fixe.', '- Les surfaces ne sont pas opérationnelles dans l’import et le routage. Le contrôle de contacts n’est pas un test de navigation. Les interfaces surface–surface doivent rester des lignes ou des zones navigables, jamais un point fixe.', '- Les axes hors masque peuvent correspondre à un masque non encore réconcilié ; cet audit ne tranche pas leur légitimité.', '', '## Ordre de réconciliation proposé','', '1. Valider la table de correspondance entre identités SVG et ancien registre ; traiter les identités remplacées sans les forcer.', '2. Définir les domaines surfaciques et leurs interfaces, dont Nicaragua, puis les intégrer à l’import/routage.', '3. Réaffecter les cellules et embouchures à partir des tracés validés, en conservant séparément les conditions de courant OCEAN.', '4. Revoir les jonctions et sens du delta, puis tester les passages réels.']
+lines += ['', '## Fichiers détaillés','', '- [Inventaire des objets SVG](inventaire-objets.csv) : un objet par ligne, géométrie, source, cellules et couverture.', '- [Inventaire des cours et bras](inventaire-cours.csv) : une identité par ligne, avec les listes de cellules exactes.', '- [Conflits détaillés](conflits-cellules-et-identites.csv) : toutes les cellules et identités concernées.', '- [Connexions déclarées](connexions-registre.csv) : contrôle géométrique des relations du registre.', '- [Données complètes et empreintes des sources](audit-complet.json).','', '## Cas connus à traiter avec précaution','', '- Balsas/Zacatula : balsas-a et balsas (ancien B) validés ; ancien C désormais zacatula, cours distinct validé. Les anciennes cellules erronées de Zacatula restent à réconcilier.', '- Charleston et Paria : anciennes identités et cellules remises en cause par l’utilisateur ; les absences de correspondance doivent conduire à une révision du registre, pas à un déplacement des tracés.', '- Delta San Juan/Colorado : bras sortants, aucune correction du sens d’après les anciennes jonctions ; surface et bras distincts.', '- Lac Nicaragua : polygone utilisateur désormais présent ; calculer son intersection avec le masque et vérifier ses interfaces, sans imposer de point de passage fixe.', '- Les surfaces ne sont pas opérationnelles dans l’import et le routage. Le contrôle de contacts n’est pas un test de navigation. Les interfaces surface–surface doivent rester des lignes ou des zones navigables, jamais un point fixe.', '- Les axes hors masque peuvent correspondre à un masque non encore réconcilié ; cet audit ne tranche pas leur légitimité.', '', '## Ordre de réconciliation proposé','', '1. Valider la table de correspondance entre identités SVG et ancien registre ; traiter les identités remplacées sans les forcer.', '2. Définir les domaines surfaciques et leurs interfaces, dont Nicaragua, puis les intégrer à l’import/routage.', '3. Réaffecter les cellules et embouchures à partir des tracés validés, en conservant séparément les conditions de courant OCEAN.', '4. Revoir les jonctions et sens du delta, puis tester les passages réels.']
+lines += ['', '## Passe technique du SVG', '', 'Le masque incorporé est synchronisé avec ZONES_OCEAN_BOUNDS. Les 88 sens précédemment non revalidés sont examinés, avec six inversions sans changement de forme et trois décisions utilisateur explicites. Les 25 raccords proches sont déclarés individuellement dans le SVG ; l’audit vérifie leurs points projetés et tolérances locales. Une déclaration validée est distinguée d’un contact géométrique exact et ne prouve pas une navigation opérationnelle. Voir [le suivi technique](passe-technique-suivi.json), [les 88 sens](revue-sens-88.csv) et [les déclarations SVG contrôlées](connexions-SVG-declarees.csv).']
+lines += ['', '## Corrections utilisateur à porter dans OCEAN', '', 'Les embouchures sont contrôlées selon les cibles validées : Ovarabiche exclusivement 96_145, Caño Bariquen 95_144. L’affectation ancienne 95_144 à Ovarabiche reste signalée comme correction de données, sans mutation du registre. Charleston (Stono, Cooper, Ashley) et Marateka sont des conflits de nomenclature côté OCEAN, annotés comme tels dans le CSV ; ne pas déformer leurs géométries pour les résoudre.']
+lines += ['', '## Révision Tabasco / Usumacinta', '', 'L’ancien tabasco-r-main représentait trois débouchés : 66_39 reste au nouveau tabasco, 66_40 appartient désormais à usumacinta et 66_41 à usumacinta-c. Les géométries et noms utilisateur sont intégrés ; les courants de l’ancien courseId ne sont pas redistribués automatiquement. Voir [le suivi de révision](revision-tabasco-usumacinta-suivi.json) et la table de correspondance pour la répartition par objet/cellule. Les anciennes jonctions San Pedro/Tabasco et Usumacinta B/San Pedro sont des corrections de données à préparer.']
 lines += ['', '## Points précis à examiner','', 'Les cellules ci-dessous sont celles du registre, pas de nouvelles positions proposées.']
 for kind,title in [('surface_sans_espace_praticable','Surface entièrement exclue par le masque'),('embouchure_hors_terminaux_ou_surface','Embouchures en désaccord'),('connexion_sans_contact','Jonctions sans contact'),('reference_SVG_sans_courseId_cible','Références SVG sans cible')]:
  lines += ['', '### '+title,'']
