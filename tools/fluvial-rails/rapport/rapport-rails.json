@@ -1,0 +1,2060 @@
+{
+ "genereLe": "2026-12-19T21:32:23.949Z",
+ "sources": {
+  "svgSha256": "6d10c3140fdebf522a2ca73dea126c6e7d3874d801cec24bfd30023d4efbea6d",
+  "svg": "pavillon-noir-reference-fluviale.svg",
+  "schemaFluvialOcean": 3
+ },
+ "noeudsParType": {
+  "bascule": 56,
+  "entree-surface": 76,
+  "source": 177,
+  "embouchure": 99
+ },
+ "anomaliesParType": {
+  "relation-exclue": 3
+ },
+ "anomalies": [
+  {
+   "type": "relation-exclue",
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "barania-b",
+    "fromCellKey": "48_12",
+    "toCourseId": "barania",
+    "toCellKey": "48_12"
+   }
+  },
+  {
+   "type": "relation-exclue",
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "barania-c",
+    "fromCellKey": "49_12",
+    "toCourseId": "barania-b",
+    "toCellKey": "49_12"
+   }
+  },
+  {
+   "type": "relation-exclue",
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-de-mexico",
+    "fromCellKey": "49_13",
+    "toCourseId": "barania-b",
+    "toCellKey": "49_13"
+   }
+  }
+ ],
+ "informations": [
+  {
+   "type": "axe-entierement-dans-une-surface",
+   "axe": "commewijne--axe"
+  },
+  {
+   "type": "axe-entierement-dans-une-surface",
+   "axe": "mississippi--axe"
+  },
+  {
+   "type": "axe-entierement-dans-une-surface",
+   "axe": "mississippi-b--axe"
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n3",
+   "cours": [
+    "amachara",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n4",
+   "cours": [
+    "sebarrima",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n5",
+   "cours": [
+    "commewijne",
+    "suriname"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n6",
+   "cours": [
+    "panuco-c",
+    "tamesi"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n7",
+   "cours": [
+    "lac-nicaragua-bras-5",
+    "lac-nicaragua"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n8",
+   "cours": [
+    "serapique",
+    "colorado"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n9",
+   "cours": [
+    "lac-nicaragua-bras-3",
+    "lac-nicaragua"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n10",
+   "cours": [
+    "lac-nicaragua-bras-2",
+    "lac-nicaragua"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n12",
+   "cours": [
+    "de-costaricha",
+    "colorado"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n14",
+   "cours": [
+    "meracaybo",
+    "lac-maracaibo"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n25",
+   "cours": [
+    "coyrama",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n27",
+   "cours": [
+    "orenoque-c",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n30",
+   "cours": [
+    "orenoque-d",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n33",
+   "cours": [
+    "caturi-voari",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n34",
+   "cours": [
+    "zuata",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n37",
+   "cours": [
+    "capuri",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n72",
+   "cours": [
+    "bariquicometo",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n78",
+   "cours": [
+    "candelaria",
+    "laguna-termina"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n80",
+   "cours": [
+    "usumacinta-c",
+    "laguna-termina"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n81",
+   "cours": [
+    "ashley",
+    "charleston-harbor"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n82",
+   "cours": [
+    "cooper",
+    "charleston-harbor"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n83",
+   "cours": [
+    "wando",
+    "charleston-harbor"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n93",
+   "cours": [
+    "marrawini-b",
+    "marrawini"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n95",
+   "cours": [
+    "corobana",
+    "orenoque"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n100",
+   "cours": [
+    "grande-de-la-madalena",
+    "grande-de-la-madalena-b"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n101",
+   "cours": [
+    "mississippi",
+    "mississippi-b"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n102",
+   "cours": [
+    "mississippi-b",
+    "mississippi"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n103",
+   "cours": [
+    "lac-nicaragua-bras-4",
+    "lac-nicaragua"
+   ]
+  },
+  {
+   "type": "noeud-absorbe-par-surface",
+   "noeud": "n105",
+   "cours": [
+    "san-pedro-b",
+    "san-pedro"
+   ]
+  }
+ ],
+ "contacts": [
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "yayrepo-b",
+    "fromCellKey": "89_68",
+    "toCourseId": "boccades",
+    "toCellKey": "89_68"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1759,
+   "point": [
+    3417.77,
+    3834.53
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "maritere",
+    "fromCellKey": "100_153",
+    "toCourseId": "orenoque",
+    "toCellKey": "100_153"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0.0707,
+   "point": [
+    7624.2,
+    4334.9
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "amachara",
+    "fromCellKey": "100_154",
+    "toCourseId": "orenoque",
+    "toCellKey": "100_154"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7663.8,
+    4303.2
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "sebarrima",
+    "fromCellKey": "101_152",
+    "toCourseId": "orenoque",
+    "toCellKey": "101_152"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7590.1,
+    4359.3
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "commewijne",
+    "fromCellKey": "106_166",
+    "toCourseId": "suriname",
+    "toCellKey": "106_166"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0245,
+   "point": [
+    8239.22,
+    4600.1
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "panuco-c",
+    "fromCellKey": "44_23",
+    "toCourseId": "tamesi",
+    "toCellKey": "44_23"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1155.3,
+    1920.9
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua-bras-5",
+    "fromCellKey": "89_59",
+    "toCourseId": "lac-nicaragua",
+    "toCellKey": "89_59"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2968.8,
+    3859.8
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "colorado",
+    "fromCellKey": "91_66",
+    "toCourseId": "yayrepo",
+    "toCellKey": "91_66"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "serapique",
+    "fromCellKey": "92_66",
+    "toCourseId": "colorado",
+    "toCellKey": "92_66"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    3301.3,
+    3981.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua-bras-3",
+    "fromCellKey": "93_56",
+    "toCourseId": "lac-nicaragua",
+    "toCellKey": "93_56"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2802.8,
+    4005.1
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua-bras-2",
+    "fromCellKey": "93_58",
+    "toCourseId": "lac-nicaragua",
+    "toCellKey": "93_58"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2928.4,
+    4009.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua-bras-1",
+    "fromCellKey": "93_59",
+    "toCourseId": "lac-nicaragua",
+    "toCellKey": "93_59"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2975.2,
+    4021
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "de-costaricha",
+    "fromCellKey": "93_64",
+    "toCourseId": "colorado",
+    "toCellKey": "93_64"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    3237.8,
+    4012.3
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "chama",
+    "fromCellKey": "98_120",
+    "toCourseId": "lac-maracaibo",
+    "toCellKey": "98_120"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0.0316,
+   "point": [
+    5946.7,
+    4232.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "meracaybo",
+    "fromCellKey": "99_121",
+    "toCourseId": "lac-maracaibo",
+    "toCellKey": "99_121"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    6038.88,
+    4288.53
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "ochio",
+    "fromCellKey": "8_25",
+    "toCourseId": "mississippi",
+    "toCellKey": "8_25"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1253.55,
+    365.03
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "ochio-b",
+    "fromCellKey": "10_23",
+    "toCourseId": "mississippi",
+    "toCellKey": "10_23"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1152.81,
+    472.95
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "ochio",
+    "fromCellKey": "11_30",
+    "toCourseId": "ochio-b",
+    "toCellKey": "11_30"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1386,
+   "point": [
+    1535.01,
+    488.94
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "sablomuere",
+    "fromCellKey": "26_19",
+    "toCourseId": "sablomuere-b",
+    "toCellKey": "26_19"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0443,
+   "point": [
+    963.9,
+    1153.14
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "sablomuere",
+    "fromCellKey": "26_20",
+    "toCourseId": "mississippi",
+    "toCellKey": "26_20"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1034.4,
+    1145.8
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "sablomuere-b",
+    "fromCellKey": "27_20",
+    "toCourseId": "mississippi",
+    "toCellKey": "27_20"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1041.98,
+    1189.96
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "ouachita",
+    "fromCellKey": "27_20",
+    "toCourseId": "mississippi",
+    "toCellKey": "27_20"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1055.44,
+    1194.15
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "panuco",
+    "fromCellKey": "45_21",
+    "toCourseId": "panuco-c",
+    "toCellKey": "45_21"
+   },
+   "methode": "projection",
+   "ecartPx": 0.5888,
+   "point": [
+    1107.19,
+    1968.26
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "colorado",
+    "fromCellKey": "90_67",
+    "toCourseId": "trigu",
+    "toCellKey": "90_67"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "colorado",
+    "fromCellKey": "90_67",
+    "toCourseId": "boccades-b",
+    "toCellKey": "90_67"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "san-jorge",
+    "fromCellKey": "97_98",
+    "toCourseId": "grande-de-la-madalena",
+    "toCellKey": "97_98"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    4921.98,
+    4201.71
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "grande-de-santa-martha",
+    "fromCellKey": "99_99",
+    "toCourseId": "grande-de-la-madalena",
+    "toCellKey": "99_99"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    4934.6,
+    4276.66
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "coyrama",
+    "fromCellKey": "101_148",
+    "toCourseId": "orenoque",
+    "toCellKey": "101_148"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0717,
+   "point": [
+    7383.01,
+    4349.77
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "orenoque-b",
+    "fromCellKey": "102_146",
+    "toCourseId": "orenoque",
+    "toCellKey": "102_146"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7281.82,
+    4397.55
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "orenoque-c",
+    "fromCellKey": "103_145",
+    "toCourseId": "orenoque",
+    "toCellKey": "103_145"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0974,
+   "point": [
+    7233.45,
+    4454.92
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "auyamas",
+    "fromCellKey": "104_109",
+    "toCourseId": "cesar-pompatao",
+    "toCellKey": "104_109"
+   },
+   "methode": "projection",
+   "ecartPx": 0.3264,
+   "point": [
+    5429.67,
+    4505.42
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "varacoyari",
+    "fromCellKey": "104_145",
+    "toCourseId": "orenoque",
+    "toCellKey": "104_145"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7197.82,
+    4474.08
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "orenoque-d",
+    "fromCellKey": "105_143",
+    "toCourseId": "orenoque",
+    "toCellKey": "105_143"
+   },
+   "methode": "projection",
+   "ecartPx": 0.2816,
+   "point": [
+    7123.82,
+    4541.44
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "cesar-pompatao",
+    "fromCellKey": "106_102",
+    "toCourseId": "grande-de-la-madalena",
+    "toCellKey": "106_102"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    5066.69,
+    4560.37
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "bariquicometo-b",
+    "fromCellKey": "106_127",
+    "toCourseId": "bariquicometo",
+    "toCellKey": "106_127"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0811,
+   "point": [
+    6318.75,
+    4550.46
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "caturi-voari",
+    "fromCellKey": "106_143",
+    "toCourseId": "orenoque",
+    "toCellKey": "106_143"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0047,
+   "point": [
+    7119,
+    4592.5
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "zuata",
+    "fromCellKey": "106_143",
+    "toCourseId": "orenoque",
+    "toCellKey": "106_143"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0318,
+   "point": [
+    7123.63,
+    4566.29
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "grande-de-santa-martha-b",
+    "fromCellKey": "107_96",
+    "toCourseId": "grande-de-santa-martha",
+    "toCellKey": "107_96"
+   },
+   "methode": "projection",
+   "ecartPx": 0.2649,
+   "point": [
+    4806.36,
+    4628.78
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "buria-o-de-san-pedro",
+    "fromCellKey": "107_131",
+    "toCourseId": "bariquicometo",
+    "toCellKey": "107_131"
+   },
+   "methode": "projection",
+   "ecartPx": 0.223,
+   "point": [
+    6542.79,
+    4624.42
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "capuri",
+    "fromCellKey": "108_143",
+    "toCourseId": "orenoque",
+    "toCellKey": "108_143"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0943,
+   "point": [
+    7130.69,
+    4648.68
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-de-caslipa",
+    "fromCellKey": "108_144",
+    "toCourseId": "orenoque",
+    "toCellKey": "108_144"
+   },
+   "methode": "surface-vers-axe",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "marateka-b",
+    "fromCellKey": "108_162",
+    "toCourseId": "marateka",
+    "toCellKey": "108_162"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0377,
+   "point": [
+    8060.66,
+    4643.89
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "de-carare",
+    "fromCellKey": "109_102",
+    "toCourseId": "grande-de-la-madalena",
+    "toCellKey": "109_102"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    5094.66,
+    4721.04
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "orenoque",
+    "fromCellKey": "109_143",
+    "toCourseId": "lac-de-caslipa",
+    "toCellKey": "109_143"
+   },
+   "methode": "axe-vers-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "corretine-b",
+    "fromCellKey": "111_160",
+    "toCourseId": "corretine",
+    "toCellKey": "111_160"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0252,
+   "point": [
+    7994.83,
+    4805.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "grande-de-la-madalena-c",
+    "fromCellKey": "112_102",
+    "toCourseId": "grande-de-la-madalena",
+    "toCellKey": "112_102"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0896,
+   "point": [
+    5096.72,
+    4830.64
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "de-carare-b",
+    "fromCellKey": "112_109",
+    "toCourseId": "de-carare",
+    "toCellKey": "112_109"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0988,
+   "point": [
+    5412.87,
+    4821.3
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "corretine-c",
+    "fromCellKey": "112_161",
+    "toCourseId": "corretine",
+    "toCellKey": "112_161"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0709,
+   "point": [
+    8009.87,
+    4847.42
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "grande-de-la-madalena-d",
+    "fromCellKey": "113_102",
+    "toCourseId": "grande-de-la-madalena",
+    "toCellKey": "113_102"
+   },
+   "methode": "projection",
+   "ecartPx": 0.2257,
+   "point": [
+    5100.21,
+    4903.13
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "pato",
+    "fromCellKey": "113_136",
+    "toCourseId": "bariquicometo",
+    "toCellKey": "113_136"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1596,
+   "point": [
+    6774.79,
+    4894.67
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "pato-b",
+    "fromCellKey": "114_129",
+    "toCourseId": "pato",
+    "toCellKey": "114_129"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1729,
+   "point": [
+    6418.01,
+    4938.13
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "bariquicometo",
+    "fromCellKey": "114_139",
+    "toCourseId": "capuri",
+    "toCellKey": "114_139"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0632,
+   "point": [
+    6907.21,
+    4914.16
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "bariquicometo-c",
+    "fromCellKey": "114_141",
+    "toCourseId": "bariquicometo",
+    "toCellKey": "114_141"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7032.15,
+    4920
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "grande-de-la-madalena-e",
+    "fromCellKey": "116_104",
+    "toCourseId": "grande-de-la-madalena-d",
+    "toCellKey": "116_104"
+   },
+   "methode": "projection",
+   "ecartPx": 0.093,
+   "point": [
+    5170.61,
+    4982.18
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "tabasco-b",
+    "fromCellKey": "70_37",
+    "toCourseId": "tabasco",
+    "toCellKey": "70_37"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0765,
+   "point": [
+    1861.64,
+    3021.06
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "dulce-3",
+    "fromCellKey": "74_37",
+    "toCourseId": "dulce",
+    "toCellKey": "74_37"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0337,
+   "point": [
+    1855.99,
+    3195.33
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "dulce-2",
+    "fromCellKey": "74_39",
+    "toCourseId": "dulce",
+    "toCellKey": "74_39"
+   },
+   "methode": "intersection",
+   "ecartPx": 0,
+   "point": [
+    1934.1,
+    3217.3
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "dulce-1",
+    "fromCellKey": "74_40",
+    "toCourseId": "dulce",
+    "toCellKey": "74_40"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0322,
+   "point": [
+    1989.01,
+    3218.63
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "dulce-5",
+    "fromCellKey": "74_41",
+    "toCourseId": "dulce",
+    "toCellKey": "74_41"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0709,
+   "point": [
+    2062.1,
+    3221.93
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "dulce-4",
+    "fromCellKey": "75_38",
+    "toCourseId": "dulce",
+    "toCellKey": "75_38"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0209,
+   "point": [
+    1943.81,
+    3228.69
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "guaiapo",
+    "fromCellKey": "77_61",
+    "toCourseId": "granda",
+    "toCellKey": "77_61"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0642,
+   "point": [
+    3082.24,
+    3352.87
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "pech-b",
+    "fromCellKey": "78_44",
+    "toCourseId": "pech",
+    "toCellKey": "78_44"
+   },
+   "methode": "projection",
+   "ecartPx": 0,
+   "point": [
+    2199.2,
+    3364.4
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "xagua-b",
+    "fromCellKey": "79_56",
+    "toCourseId": "xagua",
+    "toCellKey": "79_56"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1251,
+   "point": [
+    2824.59,
+    3391.06
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "sal-b",
+    "fromCellKey": "80_50",
+    "toCourseId": "sal",
+    "toCellKey": "80_50"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0265,
+   "point": [
+    2506.22,
+    3449.78
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "n-segovia",
+    "fromCellKey": "84_66",
+    "toCourseId": "yare",
+    "toCellKey": "84_66"
+   },
+   "methode": "projection",
+   "ecartPx": 0.4593,
+   "point": [
+    3278.86,
+    3613.66
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "n-segovia-b",
+    "fromCellKey": "85_63",
+    "toCourseId": "n-segovia",
+    "toCellKey": "85_63"
+   },
+   "methode": "projection",
+   "ecartPx": 0.2325,
+   "point": [
+    3180.32,
+    3672.97
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "yayrepo",
+    "fromCellKey": "88_67",
+    "toCourseId": "yayrepo-b",
+    "toCellKey": "88_67"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0506,
+   "point": [
+    3341.25,
+    3793.69
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "boccades-b",
+    "fromCellKey": "89_67",
+    "toCourseId": "boccades",
+    "toCellKey": "89_67"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0169,
+   "point": [
+    3358.9,
+    3848.42
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "coqueto-b",
+    "fromCellKey": "99_76",
+    "toCourseId": "coqueto",
+    "toCellKey": "99_76"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1425,
+   "point": [
+    3804.98,
+    4290.35
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "indio",
+    "fromCellKey": "99_78",
+    "toCourseId": "chagre",
+    "toCellKey": "99_78"
+   },
+   "methode": "projection",
+   "ecartPx": 0.028,
+   "point": [
+    3893.94,
+    4288.49
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "chagre-c",
+    "fromCellKey": "99_80",
+    "toCourseId": "chagre-b",
+    "toCellKey": "99_80"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0094,
+   "point": [
+    4001.84,
+    4293.99
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "chepo-b",
+    "fromCellKey": "99_83",
+    "toCourseId": "chepo",
+    "toCellKey": "99_83"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0175,
+   "point": [
+    4146.82,
+    4288.31
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "chagre-b",
+    "fromCellKey": "100_80",
+    "toCourseId": "chagre",
+    "toCellKey": "100_80"
+   },
+   "methode": "intersection",
+   "ecartPx": 0,
+   "point": [
+    4008.04,
+    4316.61
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "chico",
+    "fromCellKey": "107_86",
+    "toCourseId": "santa-maria",
+    "toCellKey": "107_86"
+   },
+   "methode": "projection",
+   "ecartPx": 0.034,
+   "point": [
+    4312.79,
+    4599.37
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "panuco-b",
+    "fromCellKey": "47_23",
+    "toCourseId": "panuco",
+    "toCellKey": "46_24"
+   },
+   "methode": "interface-surfaces",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "sablomuere-c",
+    "fromCellKey": "26_20",
+    "toCourseId": "mississippi",
+    "toCellKey": "26_20"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1031,
+    1162.88
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "sablomuere-b",
+    "fromCellKey": "27_19",
+    "toCourseId": "sablomuere-c",
+    "toCellKey": "27_19"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0243,
+   "point": [
+    991.58,
+    1171.52
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "marrawini",
+    "fromCellKey": "107_168",
+    "toCourseId": "commewijne",
+    "toCellKey": "107_168",
+    "eventId": "connection-event-1"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "marrawini",
+    "fromCellKey": "108_168",
+    "toCourseId": "commewijne",
+    "toCellKey": "108_168",
+    "eventId": "connection-event-1"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "bariquicometo",
+    "fromCellKey": "114_143",
+    "toCourseId": "orenoque",
+    "toCellKey": "114_143",
+    "eventId": "connection-event-2"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0545,
+   "point": [
+    7114.96,
+    4894.43
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "bariquicometo",
+    "fromCellKey": "113_142",
+    "toCourseId": "orenoque",
+    "toCellKey": "113_142",
+    "eventId": "connection-event-2"
+   },
+   "methode": "interface-surfaces",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "maryowapaneko",
+    "fromCellKey": "102_150",
+    "toCourseId": "orenoque",
+    "toCellKey": "101_150",
+    "eventId": "connection-event-3"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7453.91,
+    4375.82
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "maryowapaneko",
+    "fromCellKey": "102_150",
+    "toCourseId": "orenoque",
+    "toCellKey": "101_149",
+    "eventId": "connection-event-3"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7453.91,
+    4375.82
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "san-pedro-y-san-pablo",
+    "fromCellKey": "69_39",
+    "toCourseId": "usumacinta",
+    "toCellKey": "69_39"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0624,
+   "point": [
+    1957.64,
+    2995.28
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "usumacinta",
+    "fromCellKey": "68_39",
+    "toCourseId": "usumacinta-b",
+    "toCellKey": "68_39"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0582,
+   "point": [
+    1973.57,
+    2947.55
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "usumacinta-b",
+    "fromCellKey": "67_38",
+    "toCourseId": "tabasco",
+    "toCellKey": "67_38"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0468,
+   "point": [
+    1932.55,
+    2906.4
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "usumacinta",
+    "fromCellKey": "67_39",
+    "toCourseId": "usumacinta-c",
+    "toCellKey": "67_39"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0088,
+   "point": [
+    1992.99,
+    2899.2
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "candelaria",
+    "fromCellKey": "67_41",
+    "toCourseId": "laguna-termina",
+    "toCellKey": "67_41"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2100,
+    2894.7
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "tabasco-c",
+    "fromCellKey": "70_37",
+    "toCourseId": "tabasco",
+    "toCellKey": "70_37"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0269,
+   "point": [
+    1850.5,
+    3034.27
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "usumacinta-c",
+    "fromCellKey": "66_41",
+    "toCourseId": "laguna-termina",
+    "toCellKey": "66_41"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2039.7,
+    2878.2
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "ashley",
+    "fromCellKey": "10_88",
+    "toCourseId": "charleston-harbor",
+    "toCellKey": "10_88"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    4388.8,
+    478.4
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "cooper",
+    "fromCellKey": "10_89",
+    "toCourseId": "charleston-harbor",
+    "toCellKey": "10_89"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    4417.4,
+    450
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "wando",
+    "fromCellKey": "10_89",
+    "toCourseId": "charleston-harbor",
+    "toCellKey": "10_89"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    4422.9,
+    453.7
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "stono",
+    "fromCellKey": "11_86",
+    "toCourseId": "green-creek",
+    "toCellKey": "11_86"
+   },
+   "methode": "projection",
+   "ecartPx": 0.4104,
+   "point": [
+    4326.64,
+    512.11
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "green-creek",
+    "fromCellKey": "11_87",
+    "toCourseId": "folly",
+    "toCellKey": "11_87"
+   },
+   "methode": "projection",
+   "ecartPx": 0.3729,
+   "point": [
+    4359.36,
+    517.19
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "charleston-harbor",
+    "fromCellKey": "11_88",
+    "toCourseId": "folly",
+    "toCellKey": "11_88"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "folly",
+    "fromCellKey": "11_88",
+    "toCourseId": "rat-island-creek",
+    "toCellKey": "11_88"
+   },
+   "methode": "projection",
+   "ecartPx": 0.4862,
+   "point": [
+    4395.69,
+    504.55
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "zacatula",
+    "fromCellKey": "62_11",
+    "toCourseId": "atoyac",
+    "toCellKey": "62_11"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0599,
+   "point": [
+    573.75,
+    2677.63
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "atoyac",
+    "fromCellKey": "62_11",
+    "toCourseId": "zacatula-harbor",
+    "toCellKey": "62_11"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0.0122,
+   "point": [
+    568,
+    2680.9
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "balsas",
+    "fromCellKey": "62_11",
+    "toCourseId": "zacatula-harbor",
+    "toCellKey": "62_11"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0.0106,
+   "point": [
+    559.6,
+    2677.5
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "balsas-b",
+    "fromCellKey": "62_10",
+    "toCourseId": "zacatula-harbor",
+    "toCellKey": "62_10"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0.032,
+   "point": [
+    541.2,
+    2683.2
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "copanama-b",
+    "fromCellKey": "110_163",
+    "toCourseId": "marateka-b",
+    "toCellKey": "110_163"
+   },
+   "methode": "projection",
+   "ecartPx": 0.595,
+   "point": [
+    8105.94,
+    4744.55
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "copanama",
+    "fromCellKey": "110_164",
+    "toCourseId": "copanama-b",
+    "toCellKey": "110_164"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0202,
+   "point": [
+    8150.98,
+    4744.79
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "marrawini-b",
+    "fromCellKey": "110_167",
+    "toCourseId": "marrawini",
+    "toCellKey": "110_167"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    8292.4,
+    4768.9
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "ovarabiche",
+    "fromCellKey": "97_142",
+    "toCourseId": "cano-bariquen",
+    "toCellKey": "97_142"
+   },
+   "methode": "intersection",
+   "ecartPx": 0,
+   "point": [
+    7067.2,
+    4183.7
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "corobana",
+    "fromCellKey": "102_152",
+    "toCourseId": "orenoque",
+    "toCellKey": "102_152"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    7537.3,
+    4395.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "coyrama-b",
+    "fromCellKey": "104_149",
+    "toCourseId": "coyrama",
+    "toCellKey": "104_149"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0487,
+   "point": [
+    7402.95,
+    4497.29
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "maryowapaneko-b",
+    "fromCellKey": "103_150",
+    "toCourseId": "maryowapaneko",
+    "toCellKey": "103_150"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0056,
+   "point": [
+    7478.01,
+    4449.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "uracoa",
+    "fromCellKey": "101_143",
+    "toCourseId": "europa",
+    "toCellKey": "101_144"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0824,
+   "point": [
+    7158.13,
+    4363.75
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "cesar-pompatao-b",
+    "fromCellKey": "97_108",
+    "toCourseId": "cesar-pompatao",
+    "toCellKey": "97_108"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0408,
+   "point": [
+    5381.24,
+    4197.18
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "grande-de-la-madalena",
+    "fromCellKey": "95_99",
+    "toCourseId": "grande-de-la-madalena-b",
+    "toCellKey": "95_99"
+   },
+   "methode": "projection",
+   "ecartPx": 0.2399,
+   "point": [
+    4959.77,
+    4108.05
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "mississippi",
+    "fromCellKey": "8_24",
+    "toCourseId": "mississippi-b",
+    "toCellKey": "8_24"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0543,
+   "point": [
+    1236.3,
+    365.65
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "mississippi-b",
+    "fromCellKey": "10_22",
+    "toCourseId": "mississippi",
+    "toCellKey": "10_22"
+   },
+   "methode": "projection",
+   "ecartPx": 0.1271,
+   "point": [
+    1131.57,
+    474.48
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua",
+    "fromCellKey": "93_61",
+    "toCourseId": "colorado",
+    "toCellKey": "93_62",
+    "eventId": "connection-event-4"
+   },
+   "methode": "interface-surfaces",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua",
+    "fromCellKey": "92_62",
+    "toCourseId": "colorado",
+    "toCellKey": "93_62",
+    "eventId": "connection-event-4"
+   },
+   "methode": "interface-surfaces",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "lac-nicaragua-bras-4",
+    "fromCellKey": "89_57",
+    "toCourseId": "lac-nicaragua",
+    "toCellKey": "90_58"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    2884.1,
+    3872.1
+   ]
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "colorado",
+    "fromCellKey": "91_66",
+    "toCourseId": "boccades",
+    "toCellKey": "90_66"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "colorado",
+    "fromCellKey": "91_67",
+    "toCourseId": "colorado-bras-1",
+    "toCellKey": "91_68"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "fork",
+    "fromCourseId": "colorado",
+    "fromCellKey": "91_68",
+    "toCourseId": "colorado-bras-2",
+    "toCellKey": "91_68"
+   },
+   "methode": "sortie-surface",
+   "ecartPx": null
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "tuquesa",
+    "fromCellKey": "105_87",
+    "toCourseId": "santa-maria",
+    "toCellKey": "106_87"
+   },
+   "methode": "projection",
+   "ecartPx": 0.0043,
+   "point": [
+    4340.19,
+    4553.62
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "san-pedro-b",
+    "fromCellKey": "53_22",
+    "toCourseId": "san-pedro",
+    "toCellKey": "53_22"
+   },
+   "methode": "fin-sur-bord-surface",
+   "ecartPx": 0,
+   "point": [
+    1122.5,
+    2293.6
+   ]
+  }
+ ]
+}

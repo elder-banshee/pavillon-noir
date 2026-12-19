@@ -1,0 +1,20 @@
+// Chemins et parametres du generateur de rails fluviaux.
+'use strict';
+const path = require('path');
+
+const RACINE = path.resolve(__dirname, '..', '..');
+
+module.exports = {
+  RACINE,
+  // SVG principal de reference fluviale (hors depot). Surcharge possible par la
+  // variable d'environnement PN_SVG_FLUVIAL.
+  SVG_PRINCIPAL: process.env.PN_SVG_FLUVIAL || path.resolve(RACINE, '..',
+    'Accessoires site pavillon noir', 'Sources SVG', 'Reference-fluviale-2026-12-14',
+    'pavillon-noir-reference-fluviale.svg'),
+  SORTIE_JS: path.join(RACINE, 'js', 'fleuves-rails.js'),
+  DOSSIER_RAPPORT: path.join(__dirname, 'rapport'),
+  // Pas d'aplatissement des courbes de Bezier (px).
+  PAS_APLATISSEMENT_PX: 2,
+  // Cours declares inaccessibles et non navigables par Ronan (masque 60).
+  EXCLUSIONS: ['barania', 'barania-b', 'barania-c', 'lac-de-mexico'],
+};

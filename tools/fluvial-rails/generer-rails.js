@@ -1,0 +1,362 @@
+#!/usr/bin/env node
+// Generateur des rails fluviaux du pilote automatique (REPRISE_88, section 8).
+//
+//   node tools/fluvial-rails/generer-rails.js [--sans-ecriture]
+//
+// Sources : SVG principal de reference fluviale (geometrie : axes, surfaces) et
+// grille OCEAN (topologie : relations fork/junction, embouchures, politiques).
+// Sortie : js/fleuves-rails.js (derive), rapport JSON et apercu SVG dans
+// tools/fluvial-rails/rapport/. Le SVG et la grille ne sont jamais modifies.
+//
+// Regles appliquees (decisions du 19/12/2026) :
+// - OCEAN fait foi pour les raccords ; le SVG donne le point exact de bascule.
+// - Coupe logique : junction A->B, A s'arrete au point de rencontre ; fork A->B,
+//   B commence au point de depart ; partie d'un axe interieure a une surface de son
+//   cours ou d'un cours relie : ignoree (la surface prend le relais).
+// - Aucune bascule sans relation OCEAN ; une relation sans contact est signalee.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const G = require('./geometrie');
+const CFG = require('./config');
+const { creerPilote, globale } = require('../pilote-corpus/harness');
+
+const ecrire = !process.argv.includes('--sans-ecriture');
+const TOL_RACCORD_PX = 1.0; // tolerance locale maximale documentee (convention axe/surface)
+const ECHELLE_ZONE = 1.15;  // marge autour des hexagones declares par la relation
+
+// ── Chargement ───────────────────────────────────────────────────────────────
+const svgTexte = fs.readFileSync(CFG.SVG_PRINCIPAL, 'utf8');
+const svgSha = crypto.createHash('sha256').update(svgTexte).digest('hex');
+creerPilote({ niveau: 5 });
+const grille = globale('OCEAN_HEX_GRID');
+const cours = grille.fluvialCourses;
+const anomalies = [];
+const informations = [];
+const signaler = (type, detail) => anomalies.push({ type, ...detail });
+const exclu = id => CFG.EXCLUSIONS.includes(id);
+
+const axes = new Map();      // id -> { id, courseId, pts, s, L }
+const surfaces = new Map();  // id -> { id, courseId, pts }
+const parCours = new Map();  // courseId -> { axes: [], surfaces: [] }
+const entree = id => { if (!parCours.has(id)) parCours.set(id, { axes: [], surfaces: [] }); return parCours.get(id); };
+
+for (const { balise, attrs } of G.elementsFluviaux(svgTexte)) {
+  const courseId = attrs['data-course-id'];
+  const id = attrs.id;
+  if (exclu(courseId)) continue;
+  if (!cours[courseId]) signaler('objet-hors-registre', { objet: id, courseId });
+  const surface = attrs['data-navigation-geometry'] === 'surface';
+  let sc = balise === 'path' ? G.aplatirChemin(attrs.d, CFG.PAS_APLATISSEMENT_PX) : [G.pointsPolygone(attrs.points)];
+  if (sc.length > 1) {
+    const continus = sc.every((p, k) => k === 0 || Math.hypot(p[0][0] - sc[k - 1].at(-1)[0], p[0][1] - sc[k - 1].at(-1)[1]) < 0.01);
+    if (continus) sc = [sc.flatMap((p, k) => (k === 0 ? p : p.slice(1)))];
+    else signaler('sous-chemins-disjoints', { objet: id, nombre: sc.length });
+  }
+  if (surface) {
+    const s = { id, courseId, pts: sc[0] };
+    surfaces.set(id, s); entree(courseId).surfaces.push(s);
+  } else {
+    const pts = sc[0]; const s = G.abscisses(pts);
+    const a = { id, courseId, pts, s, L: s.at(-1) };
+    axes.set(id, a); entree(courseId).axes.push(a);
+  }
+}
+
+// ── Zones de contact (hexagones declares par OCEAN) ─────────────────────────
+function hexDeCellule(cle) {
+  const c = grille.cells[cle];
+  if (c) return G.hexagone(c.x, c.y, grille.radiusPx * ECHELLE_ZONE);
+  const [r, q] = cle.split('_').map(Number); // cellule supprimee : centre recalcule (odd-r)
+  const x = grille.widthPx * (q + 0.5 * (r & 1)) + grille.widthPx / 2;
+  const y = grille.centerSpacingPx.y * r + grille.radiusPx;
+  return G.hexagone(x, y, grille.radiusPx * ECHELLE_ZONE);
+}
+const dansZone = (p, zone) => zone.some(h => G.dansPolygone(p, h));
+
+// ── Contacts des relations OCEAN ────────────────────────────────────────────
+// Pour chaque axe : intervalles conserves, coupures (noeuds internes), extremites.
+const etat = new Map();
+for (const a of axes.values()) etat.set(a.id, { garder: [[0, a.L]], coupes: [], liees: new Set() });
+const contacts = [];
+
+function candidatsAxeAxe(a, b, zone, extremiteA, extremiteB) {
+  const out = G.intersectionsPolylignes(a.pts, a.s, b.pts, b.s)
+    .filter(x => dansZone(x.point, zone))
+    .map(x => ({ ...x, ecart: 0, methode: 'intersection' }));
+  // Contact sans croisement : extremite de l'axe qui se raccorde, projetee sur l'autre.
+  const pa = extremiteA === 'fin' ? a.pts.at(-1) : extremiteA === 'debut' ? a.pts[0] : null;
+  if (pa) {
+    const pr = G.projeter(b.pts, b.s, pa);
+    if (pr.distance <= TOL_RACCORD_PX && dansZone(pa, zone)) {
+      out.push({ point: pr.point, absA: extremiteA === 'fin' ? a.L : 0, absB: pr.abs, ecart: pr.distance, methode: 'projection' });
+    }
+  }
+  const pb = extremiteB === 'debut' ? b.pts[0] : null;
+  if (pb) {
+    const pr = G.projeter(a.pts, a.s, pb);
+    if (pr.distance <= TOL_RACCORD_PX && dansZone(pb, zone)) {
+      out.push({ point: pr.point, absA: pr.abs, absB: 0, ecart: pr.distance, methode: 'projection' });
+    }
+  }
+  return out;
+}
+
+// Un axe touche-t-il une surface dans la zone de la relation (traversee, interieur ou bord) ?
+function axeTouche(a, S, zone) {
+  if (G.intervallesDans(a.pts, a.s, S.pts).some(([d0, d1]) => dansZone(G.pointA(a.pts, a.s, d0), zone)
+    || dansZone(G.pointA(a.pts, a.s, d1), zone))) return true;
+  return [a.pts[0], a.pts.at(-1)].some(p => G.distanceBord(p, S.pts) <= TOL_RACCORD_PX && dansZone(p, zone));
+}
+
+for (const rel of grille.fluvialConnections) {
+  const { type, fromCourseId: A, toCourseId: B } = rel;
+  if (exclu(A) || exclu(B)) { signaler('relation-exclue', { relation: rel }); continue; }
+  const zone = [...new Set([rel.fromCellKey, rel.toCellKey])].map(hexDeCellule);
+  const gA = parCours.get(A) || { axes: [], surfaces: [] };
+  const gB = parCours.get(B) || { axes: [], surfaces: [] };
+  const cands = [];
+  if (type === 'junction') {
+    // A se jette dans B : fin de A sur un axe de B, ou entree de A dans une surface de B.
+    for (const a of gA.axes) {
+      for (const b of gB.axes) {
+        candidatsAxeAxe(a, b, zone, 'fin', null).forEach(c => cands.push({ ...c, axeA: a, axeB: b, distFin: a.L - c.absA }));
+      }
+      for (const S of gB.surfaces) {
+        etat.get(a.id).liees.add(S.id);
+        G.intervallesDans(a.pts, a.s, S.pts).forEach(([d0]) => {
+          const p = G.pointA(a.pts, a.s, d0);
+          if (d0 > 1e-6 && dansZone(p, zone)) cands.push({ point: p, absA: d0, surface: S, axeA: a, ecart: 0, methode: 'entree-surface', distFin: a.L - d0 });
+        });
+        // Affluent coupe exactement sur le bord de la surface receptrice (lots 46, 48, 49).
+        const fin = a.pts.at(-1);
+        const ecart = G.dansPolygone(fin, S.pts) ? 0 : G.distanceBord(fin, S.pts);
+        if (ecart <= TOL_RACCORD_PX && dansZone(fin, zone)) {
+          cands.push({ point: fin, absA: a.L, surface: S, axeA: a, ecart, methode: 'fin-sur-bord-surface', distFin: 0 });
+        }
+      }
+    }
+    // A sans axe (lac, baie) qui se deverse dans un axe de B : B part de la surface de A.
+    if (!gA.axes.length) {
+      for (const b of gB.axes) for (const S of gA.surfaces) {
+        etat.get(b.id).liees.add(S.id);
+        if (axeTouche(b, S, zone)) cands.push({ methode: 'surface-vers-axe' });
+      }
+    }
+  } else if (type === 'fork') {
+    // B se detache de A : debut de B sur un axe de A, ou sortie de B d'une surface de A.
+    for (const b of gB.axes) {
+      for (const a of gA.axes) {
+        candidatsAxeAxe(b, a, zone, 'debut', null).forEach(c => cands.push({
+          point: c.point, absA: c.absB, absB: c.absA, ecart: c.ecart, methode: c.methode, axeA: a, axeB: b, distDebut: c.absA,
+        }));
+      }
+      for (const S of gA.surfaces) {
+        etat.get(b.id).liees.add(S.id);
+        if (axeTouche(b, S, zone)) cands.push({ methode: 'sortie-surface' });
+      }
+    }
+    if (!gB.axes.length) {
+      for (const a of gA.axes) for (const S of gB.surfaces) {
+        etat.get(a.id).liees.add(S.id);
+        if (axeTouche(a, S, zone)) cands.push({ methode: 'axe-vers-surface' });
+      }
+    }
+  }
+  // Interface purement surfacique (ex. Panuco B / Panuco) : franchissement libre, aucun noeud.
+  if (!cands.some(c => c.point) && gA.surfaces.some(p => gB.surfaces.some(q => G.polygonesContigus(p.pts, q.pts, TOL_RACCORD_PX)))) {
+    cands.push({ methode: 'interface-surfaces' });
+  }
+  // Choix : contact geometrique le plus proche de l'extremite qui se raccorde.
+  const geom = cands.filter(c => c.point);
+  let choisi = null;
+  if (type === 'junction') choisi = geom.sort((x, y) => x.distFin - y.distFin)[0] || null;
+  else choisi = geom.sort((x, y) => x.distDebut - y.distDebut)[0] || null;
+  if (!choisi) {
+    const surfacique = cands.find(c => !c.point);
+    if (surfacique) { contacts.push({ relation: rel, methode: surfacique.methode }); continue; }
+    signaler('relation-sans-contact', { relation: rel });
+    continue;
+  }
+  contacts.push({ relation: rel, choisi });
+}
+
+// ── Application des coupes ───────────────────────────────────────────────────
+const noeuds = new Map();
+let compteurNoeud = 0;
+function noeud(point, type, extra = {}) {
+  const cle = `${point[0].toFixed(3)},${point[1].toFixed(3)}`;
+  if (!noeuds.has(cle)) noeuds.set(cle, { id: `n${++compteurNoeud}`, type, x: +point[0].toFixed(2), y: +point[1].toFixed(2), courseIds: new Set(), ...extra });
+  const n = noeuds.get(cle);
+  if (n.type !== type && type === 'bascule') n.type = 'bascule';
+  return n;
+}
+
+for (const c of contacts) {
+  const ch = c.choisi;
+  if (!ch) continue;
+  const { type, fromCourseId: A, toCourseId: B } = c.relation;
+  if (ch.surface) {
+    // junction A -> surface de B : A s'arrete a l'entree dans la surface.
+    const e = etat.get(ch.axeA.id);
+    e.garder = G.soustraire(e.garder, [[ch.absA + 1e-9, Infinity]]);
+    const n = noeud(ch.point, 'entree-surface', { surfaceId: ch.surface.id });
+    n.courseIds.add(A); n.courseIds.add(B);
+    e.finVers = { abs: ch.absA, noeud: n };
+    continue;
+  }
+  const n = noeud(ch.point, 'bascule', { relations: [] });
+  n.courseIds.add(A); n.courseIds.add(B);
+  n.relations.push(`${type}:${A}->${B}`);
+  if (type === 'junction') {
+    const ea = etat.get(ch.axeA.id);
+    ea.garder = G.soustraire(ea.garder, [[ch.absA, Infinity]]);
+    ea.finVers = { abs: ch.absA, noeud: n };
+    etat.get(ch.axeB.id).coupes.push({ abs: ch.absB, noeud: n });
+  } else {
+    const eb = etat.get(ch.axeB.id);
+    eb.garder = G.soustraire(eb.garder, [[-Infinity, ch.absB]]);
+    eb.debutDe = { abs: ch.absB, noeud: n };
+    etat.get(ch.axeA.id).coupes.push({ abs: ch.absA, noeud: n });
+  }
+}
+
+// Surfaces du propre cours de chaque axe, et surfaces des cours relies.
+for (const a of axes.values()) {
+  const e = etat.get(a.id);
+  for (const S of entree(a.courseId).surfaces) e.liees.add(S.id);
+  e.retraitsSurface = [];
+  for (const sid of e.liees) {
+    const S = surfaces.get(sid);
+    for (const iv of G.intervallesDans(a.pts, a.s, S.pts)) e.retraitsSurface.push({ iv, surface: S });
+  }
+  e.garder = G.soustraire(e.garder, e.retraitsSurface.map(r => r.iv));
+}
+
+// ── Construction des aretes ──────────────────────────────────────────────────
+const aretes = [];
+const embouchuresParCours = new Map();
+for (const m of grille.fluvialMouths) {
+  if (!embouchuresParCours.has(m.courseId)) embouchuresParCours.set(m.courseId, []);
+  embouchuresParCours.get(m.courseId).push(m.cellKey);
+}
+
+function typeExtremite(a, e, abs, cote) {
+  const p = G.pointA(a.pts, a.s, abs);
+  if (cote === 'fin' && e.finVers && Math.abs(e.finVers.abs - abs) < 1e-6) return e.finVers.noeud;
+  if (cote === 'debut' && e.debutDe && Math.abs(e.debutDe.abs - abs) < 1e-6) return e.debutDe.noeud;
+  // Bord d'une surface retiree, ou extremite posee sur le bord d'une surface liee.
+  const r = e.retraitsSurface.find(x => Math.abs((cote === 'fin' ? x.iv[0] : x.iv[1]) - abs) < 1e-6);
+  const bord = r ? r.surface : [...e.liees].map(id => surfaces.get(id))
+    .find(S => G.distanceBord(p, S.pts) <= TOL_RACCORD_PX);
+  if (bord) {
+    const n = noeud(p, 'entree-surface', { surfaceId: bord.id });
+    n.surfaceId = n.surfaceId || bord.id;
+    return n;
+  }
+  if (cote === 'debut') return noeud(p, abs < 1e-6 ? 'source' : 'coupure');
+  // Fin d'axe libre : embouchure si le cours debouche en mer dans cette cellule.
+  const politique = cours[a.courseId]?.terminalPolicy?.type;
+  const bouches = embouchuresParCours.get(a.courseId) || [];
+  if (abs >= a.L - 1e-6 && politique === 'sea') {
+    if (bouches.some(cle => dansZone(p, [hexDeCellule(cle)]))) return noeud(p, 'embouchure', { cellKeys: bouches });
+    signaler('embouchure-hors-cellule', { axe: a.id, point: p.map(v => +v.toFixed(1)), cellules: bouches });
+    return noeud(p, 'embouchure', { cellKeys: bouches, horsCellule: true });
+  }
+  if (abs >= a.L - 1e-6 && politique === 'junction') signaler('fin-junction-sans-contact', { axe: a.id, point: p.map(v => +v.toFixed(1)) });
+  return noeud(p, abs >= a.L - 1e-6 ? 'fin-libre' : 'coupure');
+}
+
+for (const a of axes.values()) {
+  const e = etat.get(a.id);
+  for (const [g0, g1] of e.garder) {
+    const n0 = typeExtremite(a, e, g0, 'debut');
+    const n1 = typeExtremite(a, e, g1, 'fin');
+    const internes = e.coupes.filter(c => c.abs > g0 + 1e-6 && c.abs < g1 - 1e-6).sort((x, y) => x.abs - y.abs);
+    const bornes = [{ abs: g0, noeud: n0 }, ...internes, { abs: g1, noeud: n1 }];
+    for (let k = 1; k < bornes.length; k++) {
+      const pts = G.extraire(a.pts, a.s, bornes[k - 1].abs, bornes[k].abs);
+      const nd = bornes[k - 1].noeud; const nf = bornes[k].noeud;
+      pts[0] = [nd.x, nd.y]; pts[pts.length - 1] = [nf.x, nf.y];
+      [nd, nf].forEach(n => n.courseIds.add(a.courseId));
+      aretes.push({
+        id: `${a.id}#${aretes.length}`, courseId: a.courseId, axeId: a.id, de: nd.id, a: nf.id,
+        longueurPx: +(bornes[k].abs - bornes[k - 1].abs).toFixed(2),
+        points: pts.map(p => [+p[0].toFixed(1), +p[1].toFixed(1)]),
+      });
+    }
+  }
+  if (!e.garder.length) informations.push({ type: 'axe-entierement-dans-une-surface', axe: a.id });
+}
+
+// Noeuds sans arete : contact calcule sur une portion d'axe ensuite absorbee par une
+// surface (la surface assure alors le raccord). Retires de la sortie.
+const utilises = new Set(aretes.flatMap(a => [a.de, a.a]));
+for (const [cle, n] of noeuds) {
+  if (!utilises.has(n.id)) { informations.push({ type: 'noeud-absorbe-par-surface', noeud: n.id, cours: [...n.courseIds] }); noeuds.delete(cle); }
+}
+
+// ── Connexite : chaque composante doit rejoindre la mer ─────────────────────
+// Union des noeuds par aretes, par surface commune et par interfaces surfaciques.
+const parent = new Map();
+const racine = x => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
+const unir = (x, y) => { [x, y].forEach(k => { if (!parent.has(k)) parent.set(k, k); }); parent.set(racine(x), racine(y)); };
+for (const n of noeuds.values()) unir(n.id, n.id);
+for (const a of aretes) unir(a.de, a.a);
+for (const n of noeuds.values()) if (n.surfaceId) unir(n.id, `S:${n.surfaceId}`);
+for (const c of contacts) {
+  if (c.methode !== 'interface-surfaces') continue;
+  const sA = (parCours.get(c.relation.fromCourseId)?.surfaces || []); const sB = (parCours.get(c.relation.toCourseId)?.surfaces || []);
+  sA.forEach(p => sB.forEach(q => { if (G.polygonesContigus(p.pts, q.pts, TOL_RACCORD_PX)) unir(`S:${p.id}`, `S:${q.id}`); }));
+}
+// Surfaces d'un meme cours : contigues ou non, elles appartiennent au meme cours (relie par ses axes).
+const composantes = new Map();
+for (const k of parent.keys()) {
+  const r = racine(k);
+  if (!composantes.has(r)) composantes.set(r, { noeuds: [], surfaces: [] });
+  if (k.startsWith('S:')) composantes.get(r).surfaces.push(k.slice(2));
+  else composantes.get(r).noeuds.push(k);
+}
+const parId = new Map([...noeuds.values()].map(n => [n.id, n]));
+const coursMer = id => cours[id]?.terminalPolicy?.type === 'sea';
+let composantesIsolees = 0;
+for (const c of composantes.values()) {
+  const mer = c.noeuds.some(id => parId.get(id).type === 'embouchure')
+    || c.surfaces.some(sid => coursMer(surfaces.get(sid).courseId));
+  if (!mer) {
+    composantesIsolees++;
+    const coursConcernes = [...new Set(c.noeuds.flatMap(id => [...parId.get(id).courseIds]))];
+    signaler('composante-sans-acces-mer', { cours: coursConcernes, noeuds: c.noeuds.length, surfaces: c.surfaces });
+  }
+}
+console.log(`${composantes.size} composantes connexes, ${composantesIsolees} sans acces a la mer`);
+
+// ── Sorties ──────────────────────────────────────────────────────────────────
+const listeNoeuds = [...noeuds.values()].map(n => ({ ...n, courseIds: [...n.courseIds] }));
+const parType = listeNoeuds.reduce((m, n) => ((m[n.type] = (m[n.type] || 0) + 1), m), {});
+const anomaliesParType = anomalies.reduce((m, a) => ((m[a.type] = (m[a.type] || 0) + 1), m), {});
+const donnees = {
+  version: 1,
+  genereLe: new Date().toISOString(),
+  sources: { svgSha256: svgSha, svg: path.basename(CFG.SVG_PRINCIPAL), schemaFluvialOcean: grille.fluvialSchemaVersion },
+  exclusions: CFG.EXCLUSIONS,
+  noeuds: listeNoeuds,
+  aretes,
+  surfaces: [...surfaces.values()].map(S => ({ id: S.id, courseId: S.courseId, points: S.pts.map(p => [+p[0].toFixed(1), +p[1].toFixed(1)]) })),
+};
+console.log(`${axes.size} axes, ${surfaces.size} surfaces -> ${aretes.length} aretes, ${listeNoeuds.length} noeuds ${JSON.stringify(parType)}`);
+console.log(`${contacts.length} relations traitees ; anomalies : ${JSON.stringify(anomaliesParType)}`);
+fs.mkdirSync(CFG.DOSSIER_RAPPORT, { recursive: true });
+fs.writeFileSync(path.join(CFG.DOSSIER_RAPPORT, 'rapport-rails.json'), JSON.stringify({
+  genereLe: donnees.genereLe, sources: donnees.sources, noeudsParType: parType, anomaliesParType, anomalies, informations,
+  contacts: contacts.map(c => ({ relation: c.relation, methode: c.choisi?.methode || c.methode, ecartPx: c.choisi ? +c.choisi.ecart.toFixed(4) : null, point: c.choisi?.point?.map(v => +v.toFixed(2)) })),
+}, null, 1) + '\n');
+if (ecrire) {
+  const entete = '// fleuves-rails.js - DERIVE, ne pas editer a la main.\n'
+    + '// Genere par tools/fluvial-rails/generer-rails.js depuis le SVG de reference fluviale\n'
+    + '// (geometrie) et OCEAN_HEX_GRID (topologie). Rails de guidage du pilote automatique.\n';
+  fs.writeFileSync(CFG.SORTIE_JS, `${entete}const FLEUVES_RAILS = ${JSON.stringify(donnees)};\n`);
+  console.log(`Ecrit : ${path.relative(CFG.RACINE, CFG.SORTIE_JS)} (${(fs.statSync(CFG.SORTIE_JS).size / 1024).toFixed(0)} Ko)`);
+}
+module.exports = { donnees, anomalies };
