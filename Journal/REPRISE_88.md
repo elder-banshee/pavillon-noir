@@ -1,4 +1,345 @@
-# Reprise 88 — proposition du prochain secteur OCEAN
+# REPRISE_88 — Synthèse générale du réseau fluvial, des géométries axe/surface au masque 61
+
+<!-- SYNTHESE-GENERALE-RESEAU-FLUVIAL -->
+
+**Document général de continuité consolidé en fin de session. État de référence : clôture des affectations au lot 59, puis masque 61.** Il couvre le travail des sessions précédentes et de celle-ci, depuis la création du SVG principal et l’adoption des géométries « axe » / « surface ». La chronologie détaillée36–61 est conservée après la synthèse ; la reprise 87 conserve les étapes antérieures. Les anciennes mentions « en attente », anciens identifiants et compteurs intermédiaires sont historiques lorsque cet état final les remplace.
+
+## 1. Lecture immédiate et point d’arrêt
+
+- **Réconciliation des associations cours/cellule OCEAN terminée : zéro affectation restant à arbitrer.** Aucun conflit d’embouchure ni raccord sans contact ;79 déclarations SVG vérifiées.
+- Harmonisation des identifiants et migration du registre/Zone Editor acquises. Ne pas les recommencer ni réouvrir les secteurs clos pour supprimer des diagnostics de bord déjà acceptés.
+- **Masque 61 intégré au SVG principal** depuis les dernières coordonnées utilisateur. Hors secteurs non navigables : aucune lacune franche selon le triage,48 candidats à qualification sans retouche et57 cas encore à examiner (15 décalages longitudinaux,42 écarts locaux). Ces propositions ne sont pas toutes appliquées.
+- **Exploitation par le pilote à implémenter.** Axes, polygones, contacts et métadonnées ne rendent pas le nouveau réseau opérationnel pour le calculateur. Cadrage arrêté le 19 décembre 2026 (section 8) : axes comme rails invisibles prioritaires sur le masque, surfaces en navigation classique, topologie lue dans OCEAN, dépassements des axes coupés logiquement à l’import et non dans le SVG.
+- **Point découvert lors de cette clôture documentaire : `js/fleuves-data.js` conserve des données dérivées anciennes.**25 enregistrements de compteurs `cellCount`,41 indicateurs `oceanTopologyPending` et une liste d’objets (surface terminale Spirito Sancto) sont périmés. Régénération contrôlée à prévoir ; aucune effectuée pendant cette clôture documentaire, voir section 9.
+- Aucun commit, déploiement ou envoi à Claude réalisé dans ce travail. Dépôt encore très modifié, avec de nombreux outils et cette reprise non suivis par Git.
+
+**Lecture conseillée :** cette synthèse, le rapport Masque 61 pour le travail restant, puis la clôture59 pour les décisions d’affectation. N’ouvrir les archives historiques que pour la question précise qui l’exige ; ne pas relancer tous les audits/intégrateurs.
+
+[Dernier rapport du masque — état61](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Masque-61/MASQUE-61.md>)
+
+[Clôture des affectations — lot 59](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Cloture-OCEAN-59/CLOTURE-OCEAN.md>)
+
+[Historique antérieur — reprise 87](<REPRISE_87.md>)
+
+## 2. État vérifié des sources autoritaires
+
+| Élément | État après masque 61 |
+| --- | ---: |
+| Schéma fluvial OCEAN | 3 |
+| Cellules OCEAN totales | 14 688 |
+| Courants fluviaux nominatifs | 1 573 |
+| Cellules avec au moins un courant fluvial | 1 393 |
+| Cours/bras `courseId` du registre | 214 |
+| Familles explicites `watercourseId` | 168 |
+| Objets fluviaux SVG | 243 |
+| Axes / surfaces | 210 / 33 |
+| Déclarations SVG vérifiées | 79 |
+| Affectations restant à arbitrer | 0 |
+| Conflits de bouche / raccords sans contact | 0 / 0 |
+
+Une cellule peut porter plusieurs courants/identités. Les243 objets sont les objets fluviaux, pas tous les éléments XML ou repères du SVG.
+
+L’audit courant conserve **241 diagnostics bruts** :108 axes partiellement hors masque,32 cellules fluviales sans aucun tracé,2 sans courant nominatif,26 diagnostics de géométrie hors de toute cellule OCEAN,35 associations avec courant sans géométrie correspondante et38 avec géométrie sans courant du cours. Les73 associations des deux dernières catégories sont toutes qualifiées ; elles n’ont pas été effacées artificiellement. Ne pas sommer ces catégories comme autant d’arbitrages indépendants.
+
+Les73 qualifications sont :34 précisions de bord/historiques,7 terminaux/interfaces,30 recouvrements purement surfaciques sans courant,1 passage axial sans courant confirmé (Vergues94_69),1 traversée Bézier exacte (Coyuq/Coyuquilla61_14). Le décompte courant vient de `summarize-ocean-reconciliation.py`, pas de la seule somme des conflits bruts.
+
+Le registre comporte147 identités avec un statut `cellReconciliation` commençant par `valide-utilisateur-`. **Zéro association en attente ne signifie pas que les214 fiches ont été uniformément réétiquetées « validées »**, ni que la topologie est importée/routable. Les identités sans diagnostic ou exclues n’ont pas toutes reçu une validation sectorielle artificielle.
+
+## 3. Sources et responsabilités
+
+Répertoire documentaire de référence, noté **D** ci-dessous :
+
+`C:/AI/Site Pavillon Noir/Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14`
+
+[SVG principal](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/pavillon-noir-reference-fluviale.svg>)
+
+[Grille et registre OCEAN](<../js/ocean-hex-grid.js>)
+
+[Contours ZONES_OCEAN_BOUNDS](<../js/zones-data.js>)
+
+[Dérivé léger FLEUVES_DATA](<../js/fleuves-data.js>)
+
+- `D/pavillon-noir-reference-fluviale.svg` : unique principal à poursuivre, repère8500×5320, fond Jaillot incorporé et métadonnées conservés.
+- `js/ocean-hex-grid.js` : grille native et registre actuels, courants/natures/domaines/cours/bouches/relations. Un export complet d’un secteur n’est jamais autoritaire sur les autres sans comparaison exhaustive.
+- `js/zones-data.js` / `ZONES_OCEAN_BOUNDS` : masque de référence pour le calcul ; le masque incorporé au SVG est synchronisé sur ces coordonnées. Les corrections de rives/îles/obstacles portent sur ce masque.
+- `D/diagnostic-reseau-courant.json` : instantané exporté des JS courants, destiné aux contrôles. Les autres diagnostics anciens ne sont pas des sources courantes indépendantes.
+- `D/Audit-OCEAN/audit-complet.json` : audit courant avec empreintes des sources. `Masque-61/bilan-restant.json` donne les associations restantes ; `Masque-61/triage-propose.json` et CSV donnent le triage du masque.
+- `js/fleuves-data.js` : dérivé léger des identités/familles/topologies déclarées, sans autorité sur géométries/courants/décisions natives ; fraîcheur à rétablir, section 9.
+- `tools/assets/oceanbounds-mask.svg` : calque visuel historique du Zone Editor, distinct des contours JS et du masque du principal. Ne pas le réimporter sur les JS ni supposer qu’il représente la passe 61.
+- Le SVG de corrections, le backup utilisateur et `ocean-hex-grid→corrections.js` actuellement présents sont à préserver. Les anciens exports sectoriels ne sont plus tous à la racine ; les archives gzip conservent les versions exactes intégrées.
+- `SUIVI-REPERCUSSION-CLAUDE.md` est un suivi local, pas la preuve d’une transmission à une autre personne/application.
+
+**Les bases `ocean-hex-grid-...base-integree-N.js` des rapports sont historiques.** Même la base de clôture59 précède les mises à jour d’empreinte SVG60/61. Continuer depuis les fichiers natifs actuels, jamais écraser le natif avec une ancienne base complète.
+
+## 4. Modèle géométrique et conventions à conserver
+
+### Identités et objets
+
+- `courseId` : cours ou bras ; `watercourseId` : famille explicite ; `id` SVG : objet graphique précis. Nom lisible dans `fluvialCourses[courseId].riverId` et métadonnées SVG.
+- Clés canoniques toponymiques ASCII à tirets, sans préfixes `r-`/`rio-` ni suffixe générique `-main`. Bras B/C distincts, par exemple `balsas-b`, `copanama-b`. `data-branch="main"` reste un rôle valide.
+- Objets `<courseId>--axe` / `<courseId>--surface`, suffixes descriptifs pour les portions multiples. Exemple : trois axes/deux surfaces Dulce ; deux surfaces Pánuco B reliées par son axe.
+- Même identité, famille, nom ou cellule ne suffit jamais à fusionner des géométries ou établir un passage.
+- Familles définies par `tools/fluvial-research/familles-watercourse-id.json`, pas par retrait automatique d’un suffixe. Les affluents numérotés de Dulce et du lac Nicaragua sont indépendants ; les bras Colorado appartiennent à Colorado.
+- Anciens IDs conservés dans manifestes/provenances/alias, sans les rétablir comme clés actives. Les suffixes techniques Illustrator `_1_`, `_2_` se rapprochent d’objets stables, sans créer de nouveau cours.
+
+### Axes, surfaces et masque
+
+Sans `data-navigation-geometry`, l’objet est axial par défaut. Avec `data-navigation-geometry="surface"`, son espace praticable est **le polygone intersecté avec le masque courant**, en conservant trous, îles, obstacles et composantes séparées. Ne pas déformer le polygone utilisateur pour suivre toutes les rives du masque.
+
+Une surface peut dépasser le masque brut sans exiger une correction : sa politique d’intersection est déclarée. Les33 surfaces actuelles ont une aire praticable positive dans l’analyse. Pas de courant à inventer pour chaque minuscule recouvrement hexagonal ; conserver les absences approuvées.
+
+Les axes portent un sens amont→aval après revue individuelle. Inverser le sens d’une courbe autorisée ne signifie pas déplacer sa forme. Vitesses, directions et vecteurs proviennent d’OCEAN ; le dessin ne les fabrique pas. Une tangente moyenne est un indicateur de vérification, pas une valeur à imposer.
+
+### Raccords
+
+| Interface | Représentation |
+| --- | --- |
+| Axe–axe | Intersection réelle ou raccord local explicitement vérifié. |
+| Axe–surface | Entrée/sortie réelle dans l’espace praticable, pas le centre d’un hexagone. |
+| Surface–surface | Frontière commune de longueur utile ou recouvrement navigable ; franchissement libre sur son étendue, sans centre/médiane/point unique imposé. |
+
+Un contact surfacique limité à un sommet n’ouvre pas un passage de largeur nulle. L’interface doit être praticable des deux côtés et restreinte par le masque. Les déclarations `data-start-connection-*` / `data-end-connection-*` stockent cible, objet, point de contrôle, écart, méthode et tolérance locale ; segment/paramètre peuvent permettre une revalidation exacte sur courbe. Le point de contrôle n’est pas un point de routage surfacique obligatoire.
+
+Tolérances **locales et documentées**, généralement0,5 px, exceptionnellement1 px après revue individuelle historique. Aucune tolérance globale de connexion ou masque activée. Revalider après changement de géométrie/masque cible : exemple récent Orénoque B en 60, écart0,04213 px et même limite0,5 px.
+
+[Convention détaillée et historique axe/surface](<../tools/fluvial-research/convention-geometries-navigation-svg.md>)
+
+## 5. Rétrospective générale et décisions acquises
+
+### Genèse et adoption des surfaces
+
+Le prototype `centerlines` comportait241 chemins anonymes ouverts, regroupés géographiquement, sans identité de cours exploitable. Un SVG autonome de travail a été créé le 14 décembre2026 : fond Jaillot incorporé, masque exporté des JS sans simplification, objets `axe-a-identifier-NNN`, couches et provenance. Des chemins littoraux figuraient dans le prototype ; ils ont été qualifiés au lieu d’être tous assimilés à des fleuves.
+
+Les lots 01–19 ont identifié, retouché ou écarté progressivement les objets avec validation utilisateur : Pánuco/Tamesí, Dulce/Izabal/Golfete, Caraïbes, Panama–Darién, Maracaibo, Guyanes/Paria, golfe nord, Pacifique mexicain et Nicaragua. Côtes/repères n’ont pas été réintroduits comme passages fluviaux.
+
+L’adoption explicite axe/surface commence notamment avec Colorado, puis Guyanes, St Ann, San Pedro, Dulce/Michataya et polygones Nicaragua/Maracaibo. Les objets d’îles redondants ont été retirés lorsque le masque devait porter l’obstacle. Commewijne–Suriname, Pánuco B et Nicaragua–Colorado conservent des interfaces réelles, pas une connexion implicite par identité.
+
+Les compléments20–26 ont ajouté les derniers grands ensembles, vérifié bouches/jonctions, noms et couverture de l’ancien registre. La passe 27 a revu88 sens non revalidés, conservé82 et inversé6 après contrôle. La révision28 a séparé Tabasco, Usumacinta et San Pedro y San Pablo ; Laguna Termina a remplacé l’ancien nom Logwood pour la surface concernée.
+
+### Harmonisation et migration, déjà réalisées
+
+Le lot 29 a harmonisé213 identités (203 renommées) et234 objets fluviaux (209 axes/25 surfaces), sans changer les formes. Noms historiques lisibles conservés, tables et manifestes avant/après disponibles.
+
+La migration a appliqué le schéma fluvial3 : noms centralisés au registre, suppression des1594 champs `riverId` dupliqués dans les courants de l’époque, familles explicites, lecture des anciens exports conservée. L’entrée composite transitoire Tabasco a ensuite été répartie sectoriellement et supprimée ; aucun courant transitoire aujourd’hui.
+
+Zone Editor lit les noms du registre, conserve les identités SVG sans courant et sait éditer/créer/renommer une clé technique sans réécrire les vecteurs ou renommer tous les bras d’une famille. Les tests exécutent le vrai code d’édition dans un DOM minimal ; ce n’est pas une validation visuelle complète du navigateur.
+
+Alias modernes explicitement maintenus : Tabasco→Grijalva, Ovarabiche→Caño Guariquén, Europa River→Caño Manamo. Ne pas moderniser les noms historiques ni déduire d’autres alias par ressemblance.
+
+### Clôtures et étapes sectorielles
+
+Les résultats acquis sont résumés ci-dessous. Les revues intermédiaires non intégrées restent historiques ; les rapports d’intégration sont les références par secteur.
+
+| Étapes | Secteur / phase | Résultat et décisions principales | Référence |
+| --- | --- | --- | --- |
+| 01–19 | Qualification initiale | Axes anonymes, surfaces et repères progressivement qualifiés ; corrections utilisateur et convention axe/surface adoptée. | [Rapport / historique](<REPRISE_87.md>) |
+| 20–26 | Compléments géométriques | Mississippi/Pánuco/Tamesí, Nouvelle-Grenade, Orénoque, six cours/deux lacs, Testa/Waymy, bouches et Balsas/Zacatula. | [Rapport / historique](<REPRISE_87.md>) |
+| 27–29 | Conventions, sens, identifiants | 88 sens revus, projections locales contrôlées ; révision Tabasco–Usumacinta et harmonisation des213 identités sans altérer les formes. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Harmonisation/RAPPORT-TRANSMISSION-CLAUDE.md>) |
+| Migration | Index et Zone Editor | Schéma3, familles explicites, noms centralisés, sélection/édition/création/renommage adaptés ; composite Tabasco réparti ensuite. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Migration-index/MIGRATION-INDEX.md>) |
+| 30–33 | Tabasco–Usumacinta | Composite réparti, bouches/raccords et masque corrigés ;66_43 reste côtière calme, Candelaria67_42 confirmée. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Cloture-Tabasco-33/CLOTURE-TABASCO.md>) |
+| 34–35 | Charleston | Folly12_88 déclaré, Cooper retiré de8_88 ; baie rognée en 11_89, sept déclarations ajoutées. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Charleston-35/INTEGRATION-CHARLESTON.md>) |
+| 36–38 | Balsas–Atoyac–Zacatula | Baie zacatula-harbor ajoutée, Balsas A→B, Zacatula rejoint Atoyac ;61_9 supprimée, Balsas B57_7 confirmé. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Balsas-38/INTEGRATION-BALSAS.md>) |
+| 39–40 | Marateka–Copanama–Saramacca | Marateka tronqué à107_162,106_162 sans courant ; Marateka D→Copanama B, bouches corrigées et Marrawini B placé. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Marateka-40/INTEGRATION-MARATEKA.md>) |
+| 41–42 | Ovarabiche–Caño Bariquen | Masque synchronisé et fork Ovarabiche→Caño Bariquen97_142 intégré ; ancrages obsolètes nettoyés. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Ovarabiche-42/INTEGRATION-OVARABICHE.md>) |
+| 43–46 | Orénoque élargi | Surfaces de largeur, alias modernes, corrections-01 intégrées, quatre coupes exactes, Uracoa→Europa corrigé,99 ancrages retirés. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Orenoque-46/INTEGRATION-ORENOQUE.md>) |
+| 47–48 | Madalena élargie | Nouvelle surface grande-de-la-madalena--surface-2 ; coupes Cesar/Carare/Santa Martha/San Jorge ;102_100 à235°, vides/ancrages nettoyés, calque connexions-a-declarer retiré. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Madalena-48/INTEGRATION-MADALENA.md>) |
+| 49–50 | Mississippi principal/B | Surfaces de largeur, trois réattributions et six coupes ;7_23→B, fork8_24, jonction10_22 ; bouches30_25/31_24 conservées. Affluents restés ouverts, clos en 58. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Mississippi-50/INTEGRATION-MISSISSIPPI.md>) |
+| 51 | Nicaragua–San Juan/Colorado | Trigu89_68 et Yayrepo89_65 confirmés, fork91_65 retiré, vides et89 ancrages nettoyés ; aucun courant ajouté aux surfaces. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Nicaragua-51/INTEGRATION-NICARAGUA.md>) |
+| 52 | Panama–Darién | Axes Negro/Tucuti actualisés ; Coclé103_76, Negro103_91, Tuira108_87/109_86 confirmés ; deux vides et34 ancrages nettoyés. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Panama-52/INTEGRATION-PANAMA.md>) |
+| 53 | Nettoyage automatique certain | 448 mouthCellKey obsolètes retirés,305 légitimes conservés ; surfaces Mississippi et traversée Bézier exacte Coyuquilla61_14 qualifiées sans déformer le dessin. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Triage-automatique-53/TRIAGE-AUTOMATIQUE.md>) |
+| 54 | Guyanes élargies | Tracés/surface Commewijne actualisés ; Corretine111_161 confirmé ; aucun courant Essequebe105_157 ni Commewijne107_165 ajouté. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Guyanes-54/INTEGRATION-GUYANES.md>) |
+| 55 | Pánuco–Tamesí–San Pedro | Raccord San Pedro B, quatre vides, directions Pánuco/Tamesí et compléments Brave North/Rivière aux Vaches ; delta sans courant principal conservé. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Panuco-55/INTEGRATION-PANUCO.md>) |
+| 56 | Dulce–Honduras–Nicaragua nord | Axes Xagua/B, Granda/Guaiapo exacts, projection Xagua B actualisée ; cinq vides, directions Pech77_43/Segovia85_64, trois bords confirmés, masque Granda. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Dulce-56/INTEGRATION-DULCE.md>) |
+| 57 | Floride élargie | Axes Marpequeue/Spirito, surface terminale Spirito et masque intégrés ; Spirito19_70 couvert, Nieves16_58 à45°, trois vides supprimés. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Floride-57/INTEGRATION-FLORIDE.md>) |
+| 58 | Affluents Mississippi | Ochio/B, Sablomuere/B/C, Ouachita : neuf raccords, cinq bords confirmés, Sablomuere25_17 à96°, quatre vides supprimés. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Integration-Affluents-Mississippi-58/INTEGRATION-AFFLUENTS-MISSISSIPPI.md>) |
+| 59 | Clôture des associations | Treize derniers cas : trois retraits, sept confirmations de bord, trois absences confirmées ; bilan13→0. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Cloture-OCEAN-59/CLOTURE-OCEAN.md>) |
+| 60–61 | Masque et exclusions | Contours utilisateur synchronisés ; Barania/B/C et lac de Mexico non navigables ; projection Orénoque B actualisée en 60 ; après 61 aucune lacune franche selon le triage. | [Rapport / historique](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Masque-61/MASQUE-61.md>) |
+
+Le calque `connexions-a-declarer` et ses quatre cercles visuels Dulce ont été retirés au lot 48 après archivage. Les déclarations effectives sur les axes et interfaces restent présentes. Ne pas recréer ce calque comme condition de validité des raccords.
+
+Les coupes ont été limitées aux cas autorisés : débord au-delà d’un terminal retenu ou entrée d’un affluent dans une nouvelle surface. Elles ont été vérifiées sur les courbes, sans redessiner des secteurs pour obtenir artificiellement une couverture hexagonale.
+
+## 6. Nettoyages et qualifications à ne pas annuler
+
+- Supprimer uniquement les cellules strictement vides, sans nature/domaine utile ni référence de bouche/connexion. Une cellule côtière calme ou volontairement fluviale sans courant n’est pas vide.
+- Les `mouthCellKey` incompatibles avec les bouches/politiques du registre ont été nettoyés par lots, dont448 champs au nettoyage53. Ancrages légitimes conservés : pas de suppression aveugle de tous les champs.
+- Valeurs physiques de chaque export final accepté conservées exactement, y compris les vecteurs arrondis par l’utilisateur. Les signaux angulaires ont donné lieu à ses corrections/confirmations, pas à une génération arbitraire.
+- Coyuquilla61_14 est une traversée Bézier exacte extrêmement courte, démontrée au lot 53 ; ne pas la reclasser comme écart à corriger avec un buffer.
+- Les faibles contacts terminaux, absences de courant surfacique et bords confirmés restent documentés. L’audit brut peut les signaler à nouveau : consulter les qualifications avant de demander un nouvel arbitrage.
+- Les treize derniers cas de59 sont clos : courants retirés Carrizal67_31, de los Yopes58_17, Pato115_134 et trois vides supprimés ; sept présences confirmées Barania50_9, Brave North32_18, Coyuquilla64_14, Meracaybo101_119, Pato114_132/115_129, Testa92_49 ; absences confirmées lac Maracaibo92_119/92_120 et Vergues94_69. Auzuelos94_69 demeure distinct et présent.
+
+## 7. Masque : état final61 et travail restant
+
+L’analyse initiale après 59 mesurait116 axes signalés. Après60 puis61,108 diagnostics axiaux bruts subsistent ;3 concernent Barania/B/C, explicitement exclus. Le lac de Mexico est aussi exclu mais c’est une surface, pas un quatrième axe à retrancher.
+
+**Barania, Barania B, Barania C et lac de Mexico sont inaccessibles/non navigables selon l’utilisateur.** Décision enregistrée dans `tools/fluvial-research/qualifications-masque-ocean.json`. Cette configuration qualifie le triage/audit ; elle ne supprime pas les courants historiques et n’ajoute pas un filtrage runtime de routage. Le futur import devra respecter ces exclusions et ne pas leur donner accès du seul fait de leur présence dans le registre.
+
+Les105 axes signalés hors exclusions se répartissent ainsi :
+
+| Catégorie | Nombre | Portée |
+| --- | ---: | --- |
+| Lacune franche dans les cellules attribuées | 0 | Aucune au-delà du niveau de gravité retenu (>5 px). |
+| Candidats à qualification sans retouche | 48 | Propositions, pas toutes appliquées ; bords sous-pixel ou parties hors cellules attribuées. |
+| Décalages longitudinaux | 15 | Bandes parfois longues à vérifier pour la continuité d’un chenal. |
+| Autres écarts locaux | 42 | Contrôle ciblé, sans élargissement automatique. |
+
+Bariquicometo C, Palmas dos Bogas, Candelaria et De Aluerado sont entièrement couverts. Restent Tondelo0,522 px dans 67_34 (6,898 px cumulés), Meracaybo0,659 px dans 102_119/102_120 (7,378 px cumulés, terminal99_121 résolu), San Juan Monagas0,040 px dans 98_143 (2,003 px cumulés).
+
+Prochains écarts les plus marqués, **distances maximales sur les portions recoupant des cellules attribuées** :
+
+| Cours | Cellules | Distance max approximative |
+| --- | --- | ---: |
+| Grande del Darién | 109_89,109_90,112_91,116_91 | 3,00 px |
+| Xagua | 80_57,82_57 | 2,83 px |
+| Chequapeque | 67_37,68_37 | 2,66 px |
+| Ovarabiche | 98_138 | 2,56 px |
+| Nieves | 8_54 | 2,50 px |
+| Guazacoalco / Guashigwalp | 66_33,70_32,70_33,71_32 | 2,40 px |
+| Tabasco B | 69_35,69_36,70_36,70_37 | 2,32 px |
+| Tabasco principal | 70_36,70_37,71_33,71_36,72_36,72_34,72_35 | 2,23 px |
+| Del Canaveral | 10_46 | 2,23 px |
+
+Brave North934,84→128,19 px cumulés hors masque (max actuel~1,23 px dans ses cellules) ; Rivière aux Vaches conserve~191,29 px pour~1,14 px latéral. Une grande longueur cumulée peut n’être qu’une mince bande, mais un faible écart latéral ne prouve pas un passage continu. Les15 décalages et42 écarts locaux sont tous listés dans le rapport/CSV61.
+
+Seuils documentaires, pas tolérances runtime. Mesures sur courbes échantillonnées0,2 px et portions échantillonnées0,25 px : sous-estimation sur polyligne au plus0,125 px, hors erreur Bézier. Les cas proches d’un seuil et toute connexion critique demandent inspection locale ; ne pas qualifier uniquement à partir d’un nombre arrondi.
+
+**Topologie historique :** le Pacifique conserve un trou hors de sa coque extérieure, index91, premier point697,2134, emprise694–743 /2129–2192, aire2393,5 px², secteur lac de Mexico. Déjà présent avant 60, non modifié en 61. `make_valid` est limité à l’analyse ; aucune réparation silencieuse des coordonnées utilisateur. Un nettoyage ultérieur peut retirer cet anneau extérieur de la liste des trous tout en gardant le lac non navigable ; ne pas traiter ce point comme une demande de rendre le secteur accessible.
+
+[Rapport exhaustif et cellules — masque 61](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Masque-61/MASQUE-61.md>)
+
+[Inventaire de triage CSV — masque 61](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Masque-61/triage-masque.csv>)
+
+[Planche des quatorze détails du masque](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Audit-OCEAN/Masque-61/triage-masque-planche.png>)
+
+[Contrôle fluvial de clôture59](<../../Accessoires site pavillon noir/Sources SVG/Reference-fluviale-2026-12-14/Controles/controle-lot-59.png>)
+
+## 8. Exploitation du nouveau réseau : cadrage décidé le 19 décembre 2026
+
+**Ce cadrage remplace le plan en six étapes rédigé à la clôture du masque 61.** Il a été arrêté avec Ronan le 19 décembre 2026, avant toute implémentation. Le chantier n’est pas commencé ; aucune navigation par rails n’est livrée.
+
+### Finalité
+
+Le réseau géométrique répond à deux besoins que la grille OCEAN ne couvre pas seule :
+
+1. lever l’ambiguïté des cellules partagées : deux cours présents dans une même cellule peuvent être parallèles ou communiquer ;
+2. fournir des trajectoires valides dans les cours étroits, où le calcul par approches de 12 px / 8 px dans un masque très mince est fragile, coûteux et visuellement heurté.
+
+Il ne s’agit pas d’un second moteur de routage concurrent. En haute mer et sur le littoral, rien ne change.
+
+### Une source de vérité par question
+
+| Question | Source qui fait foi |
+| --- | --- |
+| Vitesse, direction du courant, conditions | OCEAN uniquement ; le dessin ne fabrique aucune valeur physique. |
+| Quels cours se raccordent et dans quelle cellule | OCEAN : relations `fork` / `junction` de la grille. |
+| Trajectoire sur une portion axiale | L’axe SVG, utilisé comme **rail de guidage invisible**. |
+| Trajectoire en mer et dans les surfaces | Le moteur classique, dans le masque (intersecté avec le polygone pour une surface). |
+
+Le SVG a servi à vérifier et compléter la grille ; **désormais OCEAN fait foi pour la topologie.** Les déclarations `data-*-connection-*` du SVG deviennent un contrôle dérivé, recalculable à chaque mise à jour du SVG. Cycle de mise à jour : retouche du SVG → audit → correction d’OCEAN si nécessaire → nouvel import.
+
+### Règles décidées
+
+- **Le rail prime sur le masque sur les portions axiales.** Le masque n’est pas revérifié le long d’un rail : les débords de bord qualifiés (108 diagnostics axiaux) ne sont pas des obstacles. Le masque s’applique en mer et dans les surfaces.
+- **Les surfaces sont des zones de navigation ordinaires dès la première version.** Plusieurs trajectoires y sont possibles ; le moteur classique choisit librement dans polygone ∩ masque. La surface sert à indiquer le cours de la portion (donc le courant OCEAN à lire) et d’interface : la bascule rail ↔ surface se fait là où l’axe entre dans le polygone. Pas de point fixe imposé.
+- **Les points de bascule entre rails sont calculés à l’import** : pour chaque relation OCEAN (A, B, cellule X), intersection des deux axes dans X, ou entrée de l’axe dans la surface. Une relation sans contact géométrique dans sa cellule est signalée par l’import, jamais inventée.
+- **Les exclusions non navigables** (Barania, Barania B, Barania C, lac de Mexico) sont absentes du graphe.
+
+### Graphe de navigation fluviale
+
+- Arêtes : tronçons d’axes entre deux nœuds ; nœuds : embouchures, points de bascule, entrées de surface, sources amont.
+- Coût d’une arête : temps de parcours, avec courant OCEAN échantillonné le long du rail ; remonter coûte plus que descendre.
+- Itinéraire type : route maritime jusqu’à l’embouchure, parcours du graphe, éventuel retour en mer. Environ 210 axes : recherche quasi instantanée.
+
+### Dépassements volontaires des axes : conservés dans le SVG
+
+Les axes dessinés au-delà de leurs croisements, ou chevauchant les surfaces mitoyennes, **ne sont pas coupés dans la source.** Le croisement franc rend le raccord robuste ; une coupe au ras ramènerait des contacts à quelques centièmes de pixel, fragiles à chaque retouche. La coupe est **logique, à l’import**, déduite du sens amont→aval et du type de relation OCEAN :
+
+- `junction` A → B : la partie de A au-delà du point de rencontre est ignorée ;
+- `fork` A → B : la partie de B en amont du point de départ est ignorée ;
+- axe entrant dans une surface : la partie intérieure est ignorée, la surface prend le relais.
+
+Seuls les tronçons utiles entrent dans le graphe ; toute extrémité libre restante est une source amont ou une embouchure, jamais un moignon. Aucune bascule n’existe sans relation OCEAN : deux axes qui se croisent sans relation restent indépendants, le pilote ne peut donc ni s’accrocher à un excédent ni hésiter entre deux rails à un croisement. Aucune « jolie » carte des axes coupés n’est demandée ; un dérivé pourra être généré si un besoin apparaît, sans toucher au principal.
+
+**Point à traiter à l’implémentation :** le rattachement d’un départ ou d’une arrivée situés en pleine rivière, quand plusieurs rails coexistent dans la cellule ; le résoudre par le cours du lieu (port, repère) puis par proximité, en n’offrant que les tronçons du graphe.
+
+Les coupes déjà réalisées aux lots 46, 48 et 49 (débords au-delà d’un terminal validé) restent valables ; elles ne sont pas généralisées aux raccords.
+
+### Ordre de travail retenu
+
+1. Aligner le pilote sur OCEAN comme moteur unique et préparer le retrait de la grille carrée et du comparateur.
+2. Constituer le corpus de routes témoins (maritimes, côtières, fluviales, impossibles) avec mesures de référence.
+3. Implémenter l’import des rails et le graphe fluvial selon ce cadrage, puis rejouer le corpus.
+
+Ne pas transformer une qualification de bord de l’audit en tolérance générale du calculateur hors des portions axiales.
+
+## 9. Dérivé léger à rafraîchir : constat nouveau de fin de session
+
+Contrôle en lecture seule du natif et de `FLEUVES_DATA`, effectué pour cette synthèse : familles/cours et noms alignés, mais **25 enregistrements de `cellCount` divergent** (comptes de familles et branches, pas 25 cours distincts), **41 booléens `oceanTopologyPending` divergent** de l’état natif, et **une liste d’objets est périmée** : `del-spirito-sancto` ne contient dans le dérivé que l’axe, alors que le registre possède aussi `del-spirito-sancto--surface`.
+
+Exemples : Carrizal : 3→2 cellules, de los Yopes : 24→23, Dulce 4 : 5→4, Granda : 8→7. Aucun nom erroné trouvé dans cette comparaison. Ce décalage ne rouvre pas les décisions d’affectation et ne justifie aucun écrasement du SVG ou des courants.
+
+Action conseillée : régénérer ce dérivé depuis les sources natives après conservation de leurs empreintes ; contrôler diff, compteurs, objets, statuts et tests existants. L’entrée actuelle est `node tools/generate-fleuves-current.js`, qui appelle `tools/prepare-fluvial-index.py`. Ce préparateur peut réécrire le principal si une famille diffère : vérifier les familles avant/après et exiger que géométries/fond/masque restent inchangés. Ne pas relancer une ancienne harmonisation ou l’inventaire de juillet pour « corriger » le dérivé.
+
+Les contrôles d’identité/Zone Editor avaient réussi ; ils ne couvraient pas la fraîcheur de tous les compteurs/statuts du fichier léger. Cette limite est désormais explicitée. Aucune régénération ni modification fonctionnelle supplémentaire pendant la préparation de cette reprise.
+
+## 10. Procédure sûre de reprise et outils actuels
+
+Commencer par une lecture locale simple, cette reprise (dernier suffixe vérifié numériquement :88), `AGENTS.md` et `git status --short`. Les sources autoritaires ont été revérifiées par empreintes contre l’audit et le manifeste masque 61 lors de cette clôture documentaire.
+
+Avant une reprise importante de la carte, depuis le dépôt :
+
+```powershell
+node --check .\js\carte.js
+node --check .\js\navigation-jaillot.js
+node --check .\js\carte-mobile.js
+node .\tools\audit-text-integrity.js
+git status --short
+```
+
+Outils à employer selon l’action, pas tous systématiquement :
+
+| Outil | Usage et précaution |
+| --- | --- |
+| `tools/verify-fluvial-index.py` | Entrée de contrôle courante, connaît la chaîne jusqu’au masque 61 et sélectionne le dernier vérificateur indépendant. |
+| `tools/test-fluvial-index-migration.js` | Chaîne exhaustive de migration/intégration et tests réels d’édition/création/renommage Zone Editor. |
+| `tools/export-fluvial-review-current.js` | Réexport du diagnostic depuis les JS natifs, préalable à un audit pertinent. |
+| `tools/audit-fluvial-ocean.py` | Audit courant en lecture des sources ; régénère ses rapports. Après changement pertinent, pas pour relire l’historique. |
+| `tools/summarize-ocean-reconciliation.py` | Distingue diagnostics bruts et qualifications utilisateur ; état courant écrit dans Masque-61. |
+| `tools/triage-ocean-mask.py --lot61` | Mesures du masque après vérification des empreintes ; analyse61. |
+| `tools/render-ocean-mask-triage.py --lot61` | Images de diagnostic du masque, contours et débords ; quatorze détails et planche. |
+| `tools/render-fluvial-review.py --lot59` | Exemple récent de contrôle fluvial complet (Jaillot, grille, noms, terminaux, courants), distinct du rendu de masque. |
+| `tools/generate-fleuves-current.js` | Régénération du dérivé léger, précautions en section 9. |
+
+Les intégrateurs `integrate-*`, `sync-ocean-mask-*` et certains préparateurs sont ponctuels, avec garde anti-rejeu. **Ne pas les rejouer sur le natif pour restaurer un état ancien.** Les vérificateurs de lots isolés peuvent être attachés à leur instantané et à des exports déplacés/retirés ; utiliser l’entrée courante et les archives nécessaires, sans invalider une modification ultérieure légitime.
+
+Pour tout export complet : archive avant changement, comparaison exhaustive de toutes les cellules/registres, détection des régressions hors périmètre, conservation des valeurs utilisateur, suppression uniquement des vides stricts non référencés, nettoyage des seuls ancrages obsolètes démontrés. Préserver les sources de corrections et ne reporter au principal que les géométries autorisées.
+
+Les PNG doivent être ouverts/inspectés, avec détails lisibles. Les vues de masque ne remplacent pas un contrôle des courants ; les anciennes revues non intégrées restent historiques. Le prochain numéro après 61 est62, à vérifier libre et à prendre en charge explicitement dans le renderer si nécessaire ; aucun lot 62 réservé ou préparé.
+
+## 11. Documents, archives et état Git
+
+- La reprise 87 conserve genèse et lots 01–35 ; celle-ci consolide toute la trajectoire puis conserve ci-dessous le journal détaillé36–61.
+- `Prompts/RELAIS-RECONCILIATION-OCEAN-APRES-CHARLESTON.md` décrit historiquement le lot 35 ; un avertissement le renvoie désormais vers cette synthèse. Ne pas prendre1607 courants/44 déclarations de cet ancien relais comme état courant.
+- Rapports/archives dans D/Audit-OCEAN, contrôles fluviaux dans D/Controles, vues récentes de masque dans D/Audit-OCEAN/Masque-61. Empreintes et archives `.json.gz` permettent de revoir les preuves sans relancer les anciens scripts.
+- `REPRISE_88.md` est le fichier de reprise de cette session et reste non suivi dans l’état Git observé. Le conserver et l’inclure dans un futur versionnement autorisé avec les outils/documents utiles ; ne pas le déplacer hors dépôt comme seule copie.
+- Dépôt non propre : modifications historiques conservées, nombreux scripts nouveaux et un cache Python non suivi. Aucun tri, suppression, commit ou déploiement pour clore cette session. Examiner les fichiers à inclure dans un futur commit, notamment les caches, sans détruire le travail utilisateur.
+- UTF-8 sans BOM, fins de ligne LF. Derniers contrôles texte sans erreur ; seul avertissement historique `tools/fluvial-research/staging/_master_table.txt` sans saut final. `git diff --check` sans erreur. Vérifications de sources de clôture en lecture seule ; aucun audit historique ou nouveau calcul de routes lancé pour produire cette synthèse.
+
+## 12. Prochaines actions, sans rouvrir les acquis
+
+1. Lire l’état61 et protéger les fichiers non commités ; rafraîchir le dérivé léger de façon contrôlée si cette tâche est reprise.
+2. Si poursuite du masque : traiter les prochains secteurs précis du tableau/CSV61, ou obtenir les confirmations de qualification des résidus. Conserver les quatre exclusions, ne pas déplacer les tracés pour faire disparaître les indicateurs.
+3. Développement du pilote (choix du 19 décembre 2026) : suivre l’ordre de la section 8 — moteur OCEAN unique, corpus de routes témoins, puis graphe fluvial à rails avec topologie OCEAN et surfaces en navigation classique. Ne pas annoncer ce comportement comme déjà livré.
+4. Toute publication/commit relève d’une étape ultérieure autorisée ; cette session s’arrête avec sources, preuves et reprises conservées localement.
+
+<!-- FIN-SYNTHESE-GENERALE-RESEAU-FLUVIAL -->
+
+---
+
+## Journal détaillé de cette session — historique des lots 36 à61
+
+**Les sections ci-dessous sont conservées comme historique chronologique. Les compteurs et attentes intermédiaires y sont liés à leur étape ; la synthèse générale ci-dessus décrit l’état final et prévaut pour la reprise.**
+
 
 18 décembre 2026. Relais après Charleston et dernières sections de REPRISE_87 lus ; AGENTS.md respecté, git status --short vérifié. Dépôt déjà modifié par les lots précédents, changements préservés.
 
