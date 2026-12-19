@@ -1021,3 +1021,22 @@ Seul contour Atlantique de ZONES_OCEAN_BOUNDS modifié et synchronisé exactemen
 Bariquicometo C, Palmas dos Bogas, Candelaria et De Aluerado entièrement couverts. Restes Tondelo6,898 px cumulés/0,522 px latéral en67_34 ; Meracaybo7,378 px/0,659 px en102_119/102_120, terminal99_121 résolu ; SanJuanMonagas2,003 px/0,040 px en98_143. Aucun cas au-delà5 px dans cellules attribuées hors secteurs exclus : plus de lacune franche selon le triage.108 diagnostics axiaux bruts dont3 Barania exclus,105 à suivre :48 candidats à qualification,15 décalages longitudinaux,42 écarts locaux. Priorités suivantes GrandeDelDarien~3,00 px, Xagua2,83, Chequapeque2,66, Ovarabiche2,56, Nieves2,50, Guazacoalco2,40, Tabasco B2,32, puis Tabasco/delCanaveral~2,23 ; cellules détaillées dans Masque-61/MASQUE-61.md et CSV.
 
 Audit courant actualisé une fois, aucun audit historique relancé :241 diagnostics bruts,73 associations qualifiées, zéro affectation à arbitrer, bouche/raccord sans conflit,79 déclarations SVG valides.14688 cellules/1573 courants inchangés. Vérification indépendante, index/provenance, tests de migration/édition, syntaxe/intégrité/diff réussis. Quatorze vues et planche générées, détails Bariquicometo C/Tondelo inspectés. Journal88 et suivis continués ; aucun nouveau journal/commit/envoi/déploiement. Navigation surfacique toujours distincte.
+
+
+## Étape 3b — réseau fluvial intégré au pilote (19/12, commit a2a61df)
+
+- `navigation-jaillot.js` : section « Réseau fluvial ». Les rails sont parcourus sans contrôle de masque, au courant de leur cours. Les surfaces passent par une grille fine de 4 px (polygone ∩ masque), puis un Dijkstra géométrique et un lissage. Les départs et arrivées en rivière sont rattachés au rail le plus proche (12 px au plus) ou à la surface qui les contient.
+- Raccords mer ↔ réseau **précalculés par le générateur** (`raccordsMer`). Le runtime ne calcule que leur physique, ce qui fait passer une route impossible de 33 s à environ 16 s. Le court prolongement entre une embouchure dessinée à terre et l'eau porte le cours du fleuve : plus aucun segment refusé dans le corpus.
+- Une embouchure atteinte depuis la mer ne peut pas relancer vers un autre nœud maritime : le réseau fluvial n'est pas un raccourci entre deux mers.
+- Corpus `rails-v4` (profil complet) :
+  - Toutes les routes maritimes et côtières réussissent, y compris CO-01, qui réussit désormais.
+  - Routes fluviales : FL-01 129 nm, FL-02 268,6 nm, FL-03 (Granada) 390,7 nm, FL-05 86 nm et FL-09 211,4 nm réussissent.
+  - FL-04, 06, 07, 08 et 10 échouent encore. Il leur manque un repère ou une rade (étape 3d).
+- Ouvertures sans raccord mer (5) :
+  - embouchures Ovarabiche (n343) et suere-ou-blewfield (n408) ;
+  - deux petits portails à Charleston ;
+  - un portail à St Anns.
+- Reste à faire :
+  - contrôle visuel avec `rendre-routes.py` ;
+  - coût des échecs exhaustifs, environ 16 s, dont environ 9 s dans `segmentRaccourciUtilisable`, une partie préexistante ;
+  - étape 3d : repères et rades fluviales avec Ronan.
