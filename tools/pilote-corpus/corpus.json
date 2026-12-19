@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "description": "Corpus de routes temoins du pilote automatique. Identifiants de VILLES. attendu : possible | impossible | a-confirmer.",
+  "profils": {
+    "complet": { "niveau": 5, "description": "Mode MJ, tous modificateurs (courants, vent, deventement), navire PJ par defaut, vent dominant de carte-data.js." },
+    "geometrie": { "niveau": 0, "description": "Nav 0 : ni courant ni vent, vitesse naive ; isole la geometrie du routage." }
+  },
+  "routes": [
+    { "id": "HM-01", "categorie": "haute-mer", "depart": "nassau", "arrivee": "charles-town", "attendu": "possible", "note": "Reference historique OCEAN : 733,8 milles." },
+    { "id": "HM-02", "categorie": "haute-mer", "depart": "nassau", "arrivee": "tampico", "attendu": "possible", "note": "Route historique du corpus ; arrivee en bouche du Panuco." },
+    { "id": "HM-03", "categorie": "haute-mer", "depart": "nassau", "arrivee": "cartagena", "attendu": "possible", "note": "Route historique du corpus." },
+    { "id": "HM-04", "categorie": "haute-mer", "depart": "kingston", "arrivee": "portobelo", "attendu": "possible" },
+    { "id": "HM-05", "categorie": "haute-mer", "depart": "la-havane", "arrivee": "veracruz", "attendu": "possible" },
+    { "id": "HM-06", "categorie": "haute-mer", "depart": "santo-domingo", "arrivee": "cumana", "attendu": "possible" },
+    { "id": "HM-07", "categorie": "haute-mer", "depart": "bridgetown", "arrivee": "paramaribo", "attendu": "possible", "note": "Facade atlantique." },
+    { "id": "DE-01", "categorie": "detroit", "depart": "la-havane", "arrivee": "san-agustin", "attendu": "possible", "note": "Detroit de Floride, Gulf Stream." },
+    { "id": "DE-02", "categorie": "detroit", "depart": "kingston", "arrivee": "nassau", "attendu": "possible", "note": "Passage du Vent." },
+    { "id": "DE-03", "categorie": "detroit", "depart": "santo-domingo", "arrivee": "san-juan", "attendu": "possible", "note": "Passage de la Mona." },
+    { "id": "DE-04", "categorie": "detroit", "depart": "cap-francais", "arrivee": "nassau", "attendu": "possible", "note": "Traversee des Bahamas." },
+    { "id": "DE-05", "categorie": "detroit", "depart": "nassau", "arrivee": "harbour-island", "attendu": "possible", "note": "Bancs des Bahamas, hauts-fonds." },
+    { "id": "DE-06", "categorie": "detroit", "depart": "saint-johns-antigua", "arrivee": "fort-royal-martinique", "attendu": "possible", "note": "Chaine des Petites Antilles." },
+    { "id": "DE-07", "categorie": "detroit", "depart": "puerto-espana", "arrivee": "barcelona-venezuela", "attendu": "possible", "note": "Golfe de Paria, Bouches du Dragon." },
+    { "id": "CO-01", "categorie": "cotier", "depart": "willemstad", "arrivee": "maracaibo", "attendu": "possible", "note": "Entree du lac de Maracaibo." },
+    { "id": "CO-02", "categorie": "cotier", "depart": "campeche", "arrivee": "salamanca", "attendu": "possible", "note": "Contournement du Yucatan." },
+    { "id": "CO-03", "categorie": "cotier", "depart": "pensacola", "arrivee": "la-nouvelle-orleans", "attendu": "possible" },
+    { "id": "CO-04", "categorie": "cotier", "depart": "panama-city", "arrivee": "acapulco", "attendu": "possible", "note": "Cote pacifique." },
+    { "id": "CO-05", "categorie": "cotier", "depart": "portobelo", "arrivee": "trujillo", "attendu": "possible" },
+    { "id": "FL-01", "categorie": "fluvial", "depart": "baranca-de-malambo", "arrivee": "mopox", "attendu": "possible", "note": "Remontee de la Madalena." },
+    { "id": "FL-02", "categorie": "fluvial", "depart": "cartagena", "arrivee": "mopox", "attendu": "possible", "note": "Mer puis Madalena." },
+    { "id": "FL-03", "categorie": "fluvial", "depart": "portobelo", "arrivee": "granada-nicaragua", "attendu": "possible", "note": "San Juan / Colorado puis lac Nicaragua." },
+    { "id": "FL-04", "categorie": "fluvial", "depart": "amaligua", "arrivee": "lac-izabal", "attendu": "possible", "note": "Rio Dulce, Golfete, lac Izabal." },
+    { "id": "FL-05", "categorie": "fluvial", "depart": "maracaibo", "arrivee": "truxillo-maracaibo", "attendu": "possible", "note": "Traversee du lac de Maracaibo." },
+    { "id": "FL-06", "categorie": "fluvial", "depart": "puerto-espana", "arrivee": "st-thomas-guayana", "attendu": "possible", "note": "Delta et cours de l'Orenoque." },
+    { "id": "FL-07", "categorie": "fluvial", "depart": "nieuw-middelburg", "arrivee": "fort-kyk-over-al", "attendu": "possible", "note": "Essequibo." },
+    { "id": "FL-08", "categorie": "fluvial", "depart": "fort-san-lorenzo", "arrivee": "venta-de-cruzes", "attendu": "possible", "note": "Remontee du Chagres." },
+    { "id": "FL-09", "categorie": "fluvial", "depart": "campeche", "arrivee": "villahermosa", "attendu": "possible", "note": "Arrivee fluviale cote du golfe." },
+    { "id": "IM-01", "categorie": "impossible", "depart": "nassau", "arrivee": "mexico", "attendu": "impossible", "note": "Lac de Mexico non navigable." },
+    { "id": "IM-02", "categorie": "impossible", "depart": "nassau", "arrivee": "acapulco", "attendu": "impossible", "note": "Pacifique inaccessible depuis l'Atlantique sur cette carte." },
+    { "id": "IM-03", "categorie": "impossible", "depart": "cartagena", "arrivee": "panama-city", "attendu": "impossible", "note": "Isthme de Panama." },
+    { "id": "IM-04", "categorie": "impossible", "depart": "veracruz", "arrivee": "los-angeles", "attendu": "a-confirmer", "note": "Puebla de los Angeles, tres en amont." }
+  ]
+}

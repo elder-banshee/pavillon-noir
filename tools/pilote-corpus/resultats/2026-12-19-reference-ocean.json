@@ -1,0 +1,2803 @@
+{
+ "label": "reference-ocean",
+ "date": "2026-12-19T17:19:29.745Z",
+ "conditions": {
+  "profils": {
+   "complet": {
+    "niveau": 5,
+    "description": "Mode MJ, tous modificateurs (courants, vent, deventement), navire PJ par defaut, vent dominant de carte-data.js."
+   },
+   "geometrie": {
+    "niveau": 0,
+    "description": "Nav 0 : ni courant ni vent, vitesse naive ; isole la geometrie du routage."
+   }
+  },
+  "navire": {
+   "id": "navire-pj",
+   "nom": "Cúchulainn",
+   "navigation": {
+    "encombrementPct": 72,
+    "equipageActuel": 30,
+    "carenage": "ancien"
+   }
+  },
+  "vent": {
+   "id": "alizes-atlantiques",
+   "label": "Alizes atlantiques",
+   "direction": "NNE",
+   "speedKnots": 15,
+   "deventement": {
+    "porteeNm": 24,
+    "demiAngleDeg": 32,
+    "facteurMin": 0.35
+   }
+  },
+  "node": "v20.9.0"
+ },
+ "resultats": [
+  {
+   "id": "HM-01",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "charles-town",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 733.83,
+   "dureeHeures": 228.81,
+   "pointsRoute": 23,
+   "iterations": 466,
+   "noeudsVisites": 390,
+   "froidMs": 1766,
+   "grilleMs": 382,
+   "chaudMs": 204,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4408.6,
+     1615.9
+    ],
+    [
+     4086.7,
+     1487.2
+    ],
+    [
+     4012.4,
+     1358.5
+    ],
+    [
+     4061.9,
+     1358.5
+    ],
+    [
+     4012.4,
+     1272.7
+    ],
+    [
+     4061.9,
+     1272.7
+    ],
+    [
+     4012.4,
+     1186.9
+    ],
+    [
+     4061.9,
+     1186.9
+    ],
+    [
+     4037.1,
+     1144
+    ],
+    [
+     4086.7,
+     1144
+    ],
+    [
+     4061.9,
+     1101.1
+    ],
+    [
+     4111.4,
+     1101.1
+    ],
+    [
+     4086.7,
+     1058.2
+    ],
+    [
+     4136.2,
+     1058.2
+    ],
+    [
+     4111.4,
+     1015.3
+    ],
+    [
+     4210.5,
+     1015.3
+    ],
+    [
+     4161,
+     929.5
+    ],
+    [
+     4284.8,
+     886.6
+    ],
+    [
+     4235.3,
+     800.8
+    ],
+    [
+     4557.2,
+     672.1
+    ],
+    [
+     4426,
+     491
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-02",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "tampico",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1093.6,
+   "dureeHeures": 146.1,
+   "pointsRoute": 8,
+   "iterations": 82,
+   "noeudsVisites": 81,
+   "froidMs": 2363,
+   "grilleMs": 368,
+   "chaudMs": 262,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4408.6,
+     1615.9
+    ],
+    [
+     3987.6,
+     1658.8
+    ],
+    [
+     3987.6,
+     1744.6
+    ],
+    [
+     3541.8,
+     1830.4
+    ],
+    [
+     1192,
+     2024
+    ],
+    [
+     1175,
+     2044
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-03",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "cartagena",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1274.18,
+   "dureeHeures": 206.05,
+   "pointsRoute": 11,
+   "iterations": 296,
+   "noeudsVisites": 206,
+   "froidMs": 1376,
+   "grilleMs": 377,
+   "chaudMs": 124,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4408.6,
+     1615.9
+    ],
+    [
+     4260,
+     1615.9
+    ],
+    [
+     4161,
+     1701.7
+    ],
+    [
+     4235.3,
+     2001.9
+    ],
+    [
+     5126.9,
+     2516.7
+    ],
+    [
+     5077.4,
+     2688.3
+    ],
+    [
+     4458.2,
+     2731.2
+    ],
+    [
+     4309.6,
+     2902.8
+    ],
+    [
+     4799,
+     4090
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-04",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "portobelo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 500.77,
+   "dureeHeures": 84.03,
+   "pointsRoute": 4,
+   "iterations": 30,
+   "noeudsVisites": 30,
+   "froidMs": 2990,
+   "grilleMs": 367,
+   "chaudMs": 323,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     4829.7,
+     3031.5
+    ],
+    [
+     3960,
+     4192
+    ],
+    [
+     3978,
+     4206
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-05",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "veracruz",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 812.84,
+   "dureeHeures": 95.8,
+   "pointsRoute": 7,
+   "iterations": 53,
+   "noeudsVisites": 53,
+   "froidMs": 1680,
+   "grilleMs": 370,
+   "chaudMs": 160,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     3712,
+     2056
+    ],
+    [
+     3632,
+     2040
+    ],
+    [
+     1337.5,
+     2559.6
+    ],
+    [
+     1192,
+     2608
+    ],
+    [
+     1192,
+     2632
+    ],
+    [
+     1195,
+     2631
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-06",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "cumana",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 510.75,
+   "dureeHeures": 94.39,
+   "pointsRoute": 3,
+   "iterations": 42,
+   "noeudsVisites": 39,
+   "froidMs": 963,
+   "grilleMs": 368,
+   "chaudMs": 55,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     6588.2,
+     4018.2
+    ],
+    [
+     6777,
+     4075
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-07",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "bridgetown",
+   "arrivee": "paramaribo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 392.19,
+   "dureeHeures": 50.59,
+   "pointsRoute": 2,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1,
+   "grilleMs": 0,
+   "chaudMs": 0,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     7539,
+     3551
+    ],
+    [
+     8280,
+     4575
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-01",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "san-agustin",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 558.14,
+   "dureeHeures": 168.95,
+   "pointsRoute": 17,
+   "iterations": 479,
+   "noeudsVisites": 400,
+   "froidMs": 1116,
+   "grilleMs": 375,
+   "chaudMs": 45,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     3739.9,
+     2001.9
+    ],
+    [
+     3987.6,
+     1916.1
+    ],
+    [
+     3962.8,
+     1873.3
+    ],
+    [
+     4136.2,
+     1830.4
+    ],
+    [
+     4086.7,
+     1744.6
+    ],
+    [
+     4136.2,
+     1744.6
+    ],
+    [
+     4012.4,
+     1530.1
+    ],
+    [
+     4086.7,
+     1573
+    ],
+    [
+     4136.2,
+     1573
+    ],
+    [
+     4012.4,
+     1358.5
+    ],
+    [
+     4061.9,
+     1358.5
+    ],
+    [
+     4012.4,
+     1272.7
+    ],
+    [
+     4061.9,
+     1272.7
+    ],
+    [
+     4012.4,
+     1186.9
+    ],
+    [
+     4061.9,
+     1186.9
+    ],
+    [
+     4004,
+     1081
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-02",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 844.18,
+   "dureeHeures": 243.39,
+   "pointsRoute": 18,
+   "iterations": 1630,
+   "noeudsVisites": 1336,
+   "froidMs": 3613,
+   "grilleMs": 368,
+   "chaudMs": 372,
+   "deterministe": true,
+   "segmentsRefuses": 2,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     4879.2,
+     2774.1
+    ],
+    [
+     4928.8,
+     2774.1
+    ],
+    [
+     4904,
+     2731.2
+    ],
+    [
+     5027.8,
+     2688.3
+    ],
+    [
+     5151.7,
+     2645.4
+    ],
+    [
+     5126.9,
+     2602.5
+    ],
+    [
+     5176.4,
+     2602.5
+    ],
+    [
+     4978.3,
+     2345.1
+    ],
+    [
+     4284.8,
+     2087.7
+    ],
+    [
+     4136.2,
+     1744.6
+    ],
+    [
+     4185.7,
+     1744.6
+    ],
+    [
+     4136.2,
+     1658.8
+    ],
+    [
+     4235.3,
+     1658.8
+    ],
+    [
+     4210.5,
+     1615.9
+    ],
+    [
+     4458.2,
+     1615.9
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4539,
+     1736
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-03",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "san-juan",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 282.69,
+   "dureeHeures": 125.01,
+   "pointsRoute": 5,
+   "iterations": 339,
+   "noeudsVisites": 307,
+   "froidMs": 2278,
+   "grilleMs": 375,
+   "chaudMs": 262,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     5869.9,
+     2859.9
+    ],
+    [
+     6513.9,
+     2859.9
+    ],
+    [
+     6489.1,
+     2817
+    ],
+    [
+     6555,
+     2705
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-04",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "cap-francais",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 798.47,
+   "dureeHeures": 176.97,
+   "pointsRoute": 16,
+   "iterations": 901,
+   "noeudsVisites": 718,
+   "froidMs": 1841,
+   "grilleMs": 371,
+   "chaudMs": 165,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     5508,
+     2548
+    ],
+    [
+     5504,
+     2536
+    ],
+    [
+     5488,
+     2520
+    ],
+    [
+     5440,
+     2504
+    ],
+    [
+     5424.1,
+     2516.7
+    ],
+    [
+     4161,
+     2044.8
+    ],
+    [
+     4037.1,
+     1830.4
+    ],
+    [
+     4161,
+     1787.5
+    ],
+    [
+     4136.2,
+     1744.6
+    ],
+    [
+     4185.7,
+     1744.6
+    ],
+    [
+     4136.2,
+     1658.8
+    ],
+    [
+     4235.3,
+     1658.8
+    ],
+    [
+     4210.5,
+     1615.9
+    ],
+    [
+     4458.2,
+     1615.9
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4539,
+     1736
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-05",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "harbour-island",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 69.76,
+   "dureeHeures": 27.46,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 2632,
+   "grilleMs": 372,
+   "chaudMs": 398,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4557.2,
+     1701.7
+    ],
+    [
+     4719,
+     1610
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-06",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "saint-johns-antigua",
+   "arrivee": "fort-royal-martinique",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 152.45,
+   "dureeHeures": 23.65,
+   "pointsRoute": 6,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 128,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     7226,
+     2889
+    ],
+    [
+     7224,
+     2916
+    ],
+    [
+     7344,
+     3120
+    ],
+    [
+     7296,
+     3276
+    ],
+    [
+     7320,
+     3312
+    ],
+    [
+     7341,
+     3310
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-07",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "barcelona-venezuela",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 221.47,
+   "dureeHeures": 24.59,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 298,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     7384,
+     4001
+    ],
+    [
+     7380,
+     4020
+    ],
+    [
+     7224,
+     3972
+    ],
+    [
+     6720,
+     4044
+    ],
+    [
+     6719,
+     4066
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-01",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "willemstad",
+   "arrivee": "maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 91.35,
+   "dureeHeures": 15.64,
+   "pointsRoute": 3,
+   "iterations": 3,
+   "noeudsVisites": 3,
+   "froidMs": 3167,
+   "grilleMs": 366,
+   "chaudMs": 349,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     6122,
+     3779
+    ],
+    [
+     6043.3,
+     3932.4
+    ],
+    [
+     5950,
+     4011
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-02",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "salamanca",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 736.9,
+   "dureeHeures": 214.03,
+   "pointsRoute": 20,
+   "iterations": 699,
+   "noeudsVisites": 579,
+   "froidMs": 2974,
+   "grilleMs": 368,
+   "chaudMs": 245,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2272,
+     2600
+    ],
+    [
+     2229.1,
+     2559.6
+    ],
+    [
+     2278.6,
+     2559.6
+    ],
+    [
+     2229.1,
+     2473.8
+    ],
+    [
+     2278.6,
+     2473.8
+    ],
+    [
+     2253.9,
+     2430.9
+    ],
+    [
+     2303.4,
+     2430.9
+    ],
+    [
+     2253.9,
+     2345.1
+    ],
+    [
+     2377.7,
+     2302.2
+    ],
+    [
+     2352.9,
+     2259.3
+    ],
+    [
+     2724.4,
+     2130.6
+    ],
+    [
+     2947.4,
+     2345.1
+    ],
+    [
+     2848.3,
+     2602.5
+    ],
+    [
+     2625.4,
+     2902.8
+    ],
+    [
+     2501.5,
+     2945.7
+    ],
+    [
+     2476.8,
+     2988.6
+    ],
+    [
+     2427.2,
+     2988.6
+    ],
+    [
+     2304,
+     3008
+    ],
+    [
+     2293,
+     3002
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-03",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "pensacola",
+   "arrivee": "la-nouvelle-orleans",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 202.76,
+   "dureeHeures": 34,
+   "pointsRoute": 5,
+   "iterations": 17,
+   "noeudsVisites": 17,
+   "froidMs": 2085,
+   "grilleMs": 373,
+   "chaudMs": 265,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     1717,
+     861
+    ],
+    [
+     1733.7,
+     929.5
+    ],
+    [
+     1436.5,
+     1272.7
+    ],
+    [
+     1344,
+     1320
+    ],
+    [
+     1322,
+     1332
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-04",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "panama-city",
+   "arrivee": "acapulco",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1283.55,
+   "dureeHeures": 232.52,
+   "pointsRoute": 6,
+   "iterations": 323,
+   "noeudsVisites": 282,
+   "froidMs": 2658,
+   "grilleMs": 369,
+   "chaudMs": 194,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4038,
+     4379
+    ],
+    [
+     3987.6,
+     4490.1
+    ],
+    [
+     3938.1,
+     4747.5
+    ],
+    [
+     1436.5,
+     4104
+    ],
+    [
+     944,
+     3056
+    ],
+    [
+     948,
+     3045
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-05",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "trujillo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 556.26,
+   "dureeHeures": 171.61,
+   "pointsRoute": 9,
+   "iterations": 164,
+   "noeudsVisites": 136,
+   "froidMs": 2208,
+   "grilleMs": 367,
+   "chaudMs": 257,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     3978,
+     4206
+    ],
+    [
+     3962.8,
+     4189.8
+    ],
+    [
+     3591.3,
+     3374.7
+    ],
+    [
+     3541.8,
+     3374.7
+    ],
+    [
+     3492.2,
+     3288.9
+    ],
+    [
+     3145.5,
+     3117.3
+    ],
+    [
+     2947.4,
+     3117.3
+    ],
+    [
+     2920,
+     3232
+    ],
+    [
+     2930,
+     3253
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-01",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "baranca-de-malambo",
+   "arrivee": "mopox",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 953,
+   "grilleMs": 368,
+   "chaudMs": 79,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-02",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "cartagena",
+   "arrivee": "mopox",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 761,
+   "grilleMs": 365,
+   "chaudMs": 20,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-03",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "granada-nicaragua",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12284,
+   "noeudsVisites": 9471,
+   "froidMs": 10353,
+   "grilleMs": 373,
+   "chaudMs": 333,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-04",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "amaligua",
+   "arrivee": "lac-izabal",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 84.95,
+   "dureeHeures": 14.9,
+   "pointsRoute": 4,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 1701,
+   "grilleMs": 377,
+   "chaudMs": 408,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     2267,
+     3209
+    ],
+    [
+     2240,
+     3160
+    ],
+    [
+     2229.1,
+     3160.2
+    ],
+    [
+     2028,
+     3209
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-05",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "maracaibo",
+   "arrivee": "truxillo-maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 84.99,
+   "dureeHeures": 14.15,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 2089,
+   "grilleMs": 382,
+   "chaudMs": 266,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     5950,
+     4011
+    ],
+    [
+     5969,
+     4061.1
+    ],
+    [
+     6042,
+     4269
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-06",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "st-thomas-guayana",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1857,
+   "grilleMs": 383,
+   "chaudMs": 197,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-07",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "nieuw-middelburg",
+   "arrivee": "fort-kyk-over-al",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 52.94,
+   "dureeHeures": 9.39,
+   "pointsRoute": 5,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 1676,
+   "grilleMs": 395,
+   "chaudMs": 321,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     7831,
+     4452
+    ],
+    [
+     7840,
+     4448
+    ],
+    [
+     7848,
+     4456
+    ],
+    [
+     7851.3,
+     4490.1
+    ],
+    [
+     7824,
+     4602
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-08",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "fort-san-lorenzo",
+   "arrivee": "venta-de-cruzes",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 74.9,
+   "dureeHeures": 14.85,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 2771,
+   "grilleMs": 408,
+   "chaudMs": 479,
+   "deterministe": true,
+   "segmentsRefuses": 2,
+   "route": [
+    [
+     3900,
+     4259
+    ],
+    [
+     3913.3,
+     4189.8
+    ],
+    [
+     4011,
+     4330
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-09",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "villahermosa",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 211.39,
+   "dureeHeures": 34.07,
+   "pointsRoute": 4,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 260,
+   "grilleMs": 0,
+   "chaudMs": 3,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2280,
+     2604
+    ],
+    [
+     2208,
+     2580
+    ],
+    [
+     1678,
+     2846
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "IM-01",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "mexico",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1012,
+   "grilleMs": 409,
+   "chaudMs": 129,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-02",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "acapulco",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 11512,
+   "noeudsVisites": 9474,
+   "froidMs": 13802,
+   "grilleMs": 422,
+   "chaudMs": 444,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-03",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "cartagena",
+   "arrivee": "panama-city",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 11855,
+   "noeudsVisites": 9471,
+   "froidMs": 10125,
+   "grilleMs": 399,
+   "chaudMs": 233,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-04",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "a-confirmer",
+   "depart": "veracruz",
+   "arrivee": "los-angeles",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 2165,
+   "grilleMs": 438,
+   "chaudMs": 183,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": null
+  },
+  {
+   "id": "HM-01",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "charles-town",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 450.65,
+   "dureeHeures": 127.3,
+   "pointsRoute": 7,
+   "iterations": 40,
+   "noeudsVisites": 37,
+   "froidMs": 1384,
+   "grilleMs": 447,
+   "chaudMs": 186,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4482.9,
+     1658.8
+    ],
+    [
+     4408.6,
+     1615.9
+    ],
+    [
+     4210.5,
+     1444.3
+    ],
+    [
+     4161,
+     1272.7
+    ],
+    [
+     4432,
+     496
+    ],
+    [
+     4426,
+     491
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-02",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "tampico",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1082.62,
+   "dureeHeures": 305.83,
+   "pointsRoute": 8,
+   "iterations": 84,
+   "noeudsVisites": 84,
+   "froidMs": 1863,
+   "grilleMs": 453,
+   "chaudMs": 281,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4408.6,
+     1615.9
+    ],
+    [
+     4037.1,
+     1658.8
+    ],
+    [
+     3913.3,
+     1787.5
+    ],
+    [
+     1208,
+     2016
+    ],
+    [
+     1176,
+     2040
+    ],
+    [
+     1175,
+     2044
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-03",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "cartagena",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1209.01,
+   "dureeHeures": 341.53,
+   "pointsRoute": 8,
+   "iterations": 647,
+   "noeudsVisites": 528,
+   "froidMs": 1585,
+   "grilleMs": 418,
+   "chaudMs": 141,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4408.6,
+     1615.9
+    ],
+    [
+     4260,
+     1615.9
+    ],
+    [
+     3343.6,
+     2173.5
+    ],
+    [
+     3318.9,
+     2302.2
+    ],
+    [
+     4136.2,
+     3632.1
+    ],
+    [
+     4799,
+     4090
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-04",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "portobelo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 500.77,
+   "dureeHeures": 141.46,
+   "pointsRoute": 4,
+   "iterations": 31,
+   "noeudsVisites": 31,
+   "froidMs": 3703,
+   "grilleMs": 414,
+   "chaudMs": 401,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     4829.7,
+     3031.5
+    ],
+    [
+     3960,
+     4192
+    ],
+    [
+     3978,
+     4206
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-05",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "veracruz",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 805.11,
+   "dureeHeures": 227.43,
+   "pointsRoute": 6,
+   "iterations": 54,
+   "noeudsVisites": 54,
+   "froidMs": 2207,
+   "grilleMs": 405,
+   "chaudMs": 187,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     3712,
+     2056
+    ],
+    [
+     3632,
+     2040
+    ],
+    [
+     1882.3,
+     2473.8
+    ],
+    [
+     1200,
+     2632
+    ],
+    [
+     1195,
+     2631
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-06",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "cumana",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 497.78,
+   "dureeHeures": 140.62,
+   "pointsRoute": 3,
+   "iterations": 43,
+   "noeudsVisites": 41,
+   "froidMs": 857,
+   "grilleMs": 391,
+   "chaudMs": 53,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     6613,
+     3889.5
+    ],
+    [
+     6777,
+     4075
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-07",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "bridgetown",
+   "arrivee": "paramaribo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 392.19,
+   "dureeHeures": 110.79,
+   "pointsRoute": 2,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1,
+   "grilleMs": 0,
+   "chaudMs": 0,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     7539,
+     3551
+    ],
+    [
+     8280,
+     4575
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-01",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "san-agustin",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 339.05,
+   "dureeHeures": 95.78,
+   "pointsRoute": 4,
+   "iterations": 47,
+   "noeudsVisites": 47,
+   "froidMs": 695,
+   "grilleMs": 384,
+   "chaudMs": 36,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     4037.1,
+     1658.8
+    ],
+    [
+     4008,
+     1088
+    ],
+    [
+     4004,
+     1081
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-02",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 720.65,
+   "dureeHeures": 203.57,
+   "pointsRoute": 11,
+   "iterations": 815,
+   "noeudsVisites": 637,
+   "froidMs": 3215,
+   "grilleMs": 404,
+   "chaudMs": 375,
+   "deterministe": true,
+   "segmentsRefuses": 2,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     4904,
+     2817
+    ],
+    [
+     5151.7,
+     2559.6
+    ],
+    [
+     4854.5,
+     2302.2
+    ],
+    [
+     4730.6,
+     2259.3
+    ],
+    [
+     4210.5,
+     1959
+    ],
+    [
+     4161,
+     1701.7
+    ],
+    [
+     4309.6,
+     1615.9
+    ],
+    [
+     4458.2,
+     1615.9
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4539,
+     1736
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-03",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "san-juan",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 254.84,
+   "dureeHeures": 71.99,
+   "pointsRoute": 6,
+   "iterations": 17,
+   "noeudsVisites": 17,
+   "froidMs": 2190,
+   "grilleMs": 386,
+   "chaudMs": 273,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     5824,
+     2808
+    ],
+    [
+     5872,
+     2824
+    ],
+    [
+     6216.7,
+     2859.9
+    ],
+    [
+     6489.1,
+     2817
+    ],
+    [
+     6555,
+     2705
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-04",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "cap-francais",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 674.49,
+   "dureeHeures": 190.53,
+   "pointsRoute": 10,
+   "iterations": 906,
+   "noeudsVisites": 705,
+   "froidMs": 1599,
+   "grilleMs": 387,
+   "chaudMs": 164,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     5508,
+     2548
+    ],
+    [
+     5504,
+     2536
+    ],
+    [
+     5448.9,
+     2473.8
+    ],
+    [
+     4730.6,
+     2259.3
+    ],
+    [
+     4210.5,
+     1959
+    ],
+    [
+     4161,
+     1701.7
+    ],
+    [
+     4309.6,
+     1615.9
+    ],
+    [
+     4458.2,
+     1615.9
+    ],
+    [
+     4507.7,
+     1701.7
+    ],
+    [
+     4539,
+     1736
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-05",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "harbour-island",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 69.76,
+   "dureeHeures": 19.7,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 2872,
+   "grilleMs": 384,
+   "chaudMs": 429,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     4539,
+     1736
+    ],
+    [
+     4557.2,
+     1701.7
+    ],
+    [
+     4719,
+     1610
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-06",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "saint-johns-antigua",
+   "arrivee": "fort-royal-martinique",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 143.92,
+   "dureeHeures": 40.65,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 102,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     7226,
+     2889
+    ],
+    [
+     7224,
+     3084
+    ],
+    [
+     7296,
+     3288
+    ],
+    [
+     7332,
+     3312
+    ],
+    [
+     7341,
+     3310
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-07",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "barcelona-venezuela",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 216.54,
+   "dureeHeures": 61.17,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 251,
+   "grilleMs": 0,
+   "chaudMs": 3,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     7384,
+     4001
+    ],
+    [
+     7380,
+     4020
+    ],
+    [
+     7284,
+     3996
+    ],
+    [
+     7044,
+     3972
+    ],
+    [
+     6719,
+     4066
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-01",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "willemstad",
+   "arrivee": "maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 90.25,
+   "dureeHeures": 25.5,
+   "pointsRoute": 3,
+   "iterations": 4,
+   "noeudsVisites": 4,
+   "froidMs": 2969,
+   "grilleMs": 384,
+   "chaudMs": 360,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     6122,
+     3779
+    ],
+    [
+     6018.5,
+     3889.5
+    ],
+    [
+     5950,
+     4011
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-02",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "salamanca",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 594.94,
+   "dureeHeures": 168.06,
+   "pointsRoute": 13,
+   "iterations": 421,
+   "noeudsVisites": 393,
+   "froidMs": 2160,
+   "grilleMs": 384,
+   "chaudMs": 178,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2278.6,
+     2559.6
+    ],
+    [
+     2328.2,
+     2388
+    ],
+    [
+     2526.3,
+     2302.2
+    ],
+    [
+     2922.6,
+     2302.2
+    ],
+    [
+     2947.4,
+     2345.1
+    ],
+    [
+     2749.2,
+     2774.1
+    ],
+    [
+     2551.1,
+     2945.7
+    ],
+    [
+     2501.5,
+     2945.7
+    ],
+    [
+     2476.8,
+     2988.6
+    ],
+    [
+     2427.2,
+     2988.6
+    ],
+    [
+     2304,
+     3008
+    ],
+    [
+     2293,
+     3002
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-03",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "pensacola",
+   "arrivee": "la-nouvelle-orleans",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 203.83,
+   "dureeHeures": 57.58,
+   "pointsRoute": 4,
+   "iterations": 11,
+   "noeudsVisites": 11,
+   "froidMs": 1656,
+   "grilleMs": 383,
+   "chaudMs": 250,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     1717,
+     861
+    ],
+    [
+     1709,
+     972.4
+    ],
+    [
+     1411.8,
+     1315.6
+    ],
+    [
+     1322,
+     1332
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-04",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "panama-city",
+   "arrivee": "acapulco",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1203.2,
+   "dureeHeures": 339.89,
+   "pointsRoute": 8,
+   "iterations": 117,
+   "noeudsVisites": 114,
+   "froidMs": 1585,
+   "grilleMs": 385,
+   "chaudMs": 131,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     4038,
+     4379
+    ],
+    [
+     3938.1,
+     4747.5
+    ],
+    [
+     3715.1,
+     4704.6
+    ],
+    [
+     3393.2,
+     4490.1
+    ],
+    [
+     3294.1,
+     4490.1
+    ],
+    [
+     2798.7,
+     4318.5
+    ],
+    [
+     952,
+     3080
+    ],
+    [
+     948,
+     3045
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-05",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "trujillo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 561.21,
+   "dureeHeures": 158.54,
+   "pointsRoute": 11,
+   "iterations": 242,
+   "noeudsVisites": 166,
+   "froidMs": 1866,
+   "grilleMs": 381,
+   "chaudMs": 246,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     3978,
+     4206
+    ],
+    [
+     3962.8,
+     4189.8
+    ],
+    [
+     3566.5,
+     3417.6
+    ],
+    [
+     3492.2,
+     3288.9
+    ],
+    [
+     3294.1,
+     3117.3
+    ],
+    [
+     2947.4,
+     3117.3
+    ],
+    [
+     2922.6,
+     3160.2
+    ],
+    [
+     2928,
+     3216
+    ],
+    [
+     2912,
+     3240
+    ],
+    [
+     2912,
+     3248
+    ],
+    [
+     2930,
+     3253
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-01",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "baranca-de-malambo",
+   "arrivee": "mopox",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1011,
+   "grilleMs": 384,
+   "chaudMs": 83,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-02",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "cartagena",
+   "arrivee": "mopox",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 655,
+   "grilleMs": 394,
+   "chaudMs": 16,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-03",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "granada-nicaragua",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 10316,
+   "noeudsVisites": 9487,
+   "froidMs": 10817,
+   "grilleMs": 380,
+   "chaudMs": 317,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-04",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "amaligua",
+   "arrivee": "lac-izabal",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 84.95,
+   "dureeHeures": 24,
+   "pointsRoute": 4,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 1576,
+   "grilleMs": 382,
+   "chaudMs": 423,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     2267,
+     3209
+    ],
+    [
+     2240,
+     3160
+    ],
+    [
+     2229.1,
+     3160.2
+    ],
+    [
+     2028,
+     3209
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-05",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "maracaibo",
+   "arrivee": "truxillo-maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 84.99,
+   "dureeHeures": 24.01,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 2207,
+   "grilleMs": 382,
+   "chaudMs": 298,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     5950,
+     4011
+    ],
+    [
+     5969,
+     4061.1
+    ],
+    [
+     6042,
+     4269
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-06",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "st-thomas-guayana",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1155,
+   "grilleMs": 387,
+   "chaudMs": 123,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-07",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "nieuw-middelburg",
+   "arrivee": "fort-kyk-over-al",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 64.76,
+   "dureeHeures": 18.29,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 1552,
+   "grilleMs": 381,
+   "chaudMs": 375,
+   "deterministe": true,
+   "segmentsRefuses": 1,
+   "route": [
+    [
+     7831,
+     4452
+    ],
+    [
+     7876.1,
+     4447.2
+    ],
+    [
+     7824,
+     4602
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-08",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "fort-san-lorenzo",
+   "arrivee": "venta-de-cruzes",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 74.9,
+   "dureeHeures": 21.16,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 2672,
+   "grilleMs": 382,
+   "chaudMs": 505,
+   "deterministe": true,
+   "segmentsRefuses": 2,
+   "route": [
+    [
+     3900,
+     4259
+    ],
+    [
+     3913.3,
+     4189.8
+    ],
+    [
+     4011,
+     4330
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-09",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "villahermosa",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 208.09,
+   "dureeHeures": 58.78,
+   "pointsRoute": 3,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 230,
+   "grilleMs": 0,
+   "chaudMs": 3,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2268,
+     2592
+    ],
+    [
+     1678,
+     2846
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "IM-01",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "mexico",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 874,
+   "grilleMs": 380,
+   "chaudMs": 112,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-02",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "acapulco",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 11269,
+   "noeudsVisites": 9490,
+   "froidMs": 9173,
+   "grilleMs": 381,
+   "chaudMs": 396,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-03",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "cartagena",
+   "arrivee": "panama-city",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 10201,
+   "noeudsVisites": 9487,
+   "froidMs": 9205,
+   "grilleMs": 394,
+   "chaudMs": 242,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-04",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "a-confirmer",
+   "depart": "veracruz",
+   "arrivee": "los-angeles",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 2105,
+   "grilleMs": 383,
+   "chaudMs": 159,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "route": [],
+   "conforme": null
+  }
+ ]
+}
