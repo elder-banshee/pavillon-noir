@@ -37,6 +37,6 @@
     { "id": "IM-01", "categorie": "impossible", "depart": "nassau", "arrivee": "mexico", "attendu": "impossible", "note": "Lac de Mexico non navigable." },
     { "id": "IM-02", "categorie": "impossible", "depart": "nassau", "arrivee": "acapulco", "attendu": "impossible", "note": "Pacifique inaccessible depuis l'Atlantique sur cette carte." },
     { "id": "IM-03", "categorie": "impossible", "depart": "cartagena", "arrivee": "panama-city", "attendu": "impossible", "note": "Isthme de Panama." },
-    { "id": "FL-10", "categorie": "fluvial", "depart": "veracruz", "arrivee": "los-angeles", "attendu": "possible", "note": "Puebla de los Angeles par le Rio de los Yopes (confirme par Ronan le 19/12/2026). Pas encore de point de rade : le point de route est la ville elle-meme." }
+    { "id": "FL-10", "categorie": "fluvial", "depart": "acapulco", "arrivee": "los-angeles", "attendu": "possible", "note": "Puebla de los Angeles par le Rio de los Yopes (confirme par Ronan le 19/12/2026). Le Yopes se jette dans le Pacifique pres d'Acapulco : depart change de Veracruz a Acapulco le 20/12 (Golfe -> Pacifique impossible). Repere fluvial pose le 20/12." }
   ]
 }

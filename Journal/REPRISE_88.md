@@ -1040,3 +1040,32 @@ Audit courant actualisé une fois, aucun audit historique relancé :241 diagnost
   - contrôle visuel avec `rendre-routes.py` ;
   - coût des échecs exhaustifs, environ 16 s, dont environ 9 s dans `segmentRaccourciUtilisable`, une partie préexistante ;
   - étape 3d : repères et rades fluviales avec Ronan.
+
+
+## Étape 3b bis / 3d — physique fluviale, surfaces, lacs maritimes, repères (20/12)
+
+- **Courant sur les rails** : il est lu dans les cellules OCEAN (`fluvialCurrents`). Le rail ne porte que l'identifiant du cours, qui sert à choisir la bonne entrée de la cellule. Audit `audit-courants-rails.js` : 99,9 % de la longueur des rails est couverte. Seule exception, Chiriqui, couvert à 56 % : il faut compléter OCEAN ou recadrer le rail.
+- **Physique fluviale (décision de Ronan)** : sur les rails et dans les surfaces, le vent est ignoré. Vitesse = vitesse moyenne du navire + composante du courant le long du segment, avec un plancher de 1 nœud (touage, halage). Code : `vitesseFluvialeSegmentNoeuds`.
+  - Cause : avant, 258 arêtes sur 295 n'étaient franchissables que dans un sens, faute de pouvoir louvoyer sur un tracé imposé.
+  - Le coefficient fluvial par navire est retenu comme idée, mais pas implémenté.
+- **Grille des surfaces** : le polygone de la surface fait foi pour l'eau. On ignore les terres de ZONES_DATA qui débordent la surface (le continent, qui ignore les fleuves) ; seules les îles qu'elle contient entièrement restent des obstacles. Avant ce changement, Caslipa, l'Orénoque amont, Dulce, etc. avaient une grille vide. Audit : `audit-surfaces.js`.
+- **Lacs maritimes** (`LACS_MARITIMES` : lac-nicaragua, lac-maracaibo, décision de Ronan) :
+  - Leurs surfaces sont marquées `maritime`. Le runtime ne les traite pas comme des surfaces : on y navigue par la grille OCEAN, avec le vent.
+  - Chaque nœud de leur bord reçoit des raccords vers les nœuds macro du lac. Quand l'approche maritime échoue (goulet de Maracaibo), le raccord est tracé dans le polygone du lac.
+  - La règle « pas de rebond mer → ouverture → mer » ne s'applique pas à ces nœuds.
+- **Générateur** : repli `routeFineRegionale` pour les raccords mer. Il ne reste que 3 ouvertures sans raccord : meracaybo n316, deux petits portails à Charleston, et St Anns.
+- **Repères validés et posés** (`rade`) :
+  - lac Izabal [2028, 3209] ;
+  - Santo Tomé de Guayana [7123, 4729] ;
+  - Fort Kyk-Over-Al [7827, 4626] ;
+  - Fort San Lorenzo [3889, 4266] ;
+  - Venta de Cruces [4014, 4321] ;
+  - Puebla [793, 2358].
+- **Corpus** : FL-10 part désormais d'Acapulco. Le Rio de los Yopes se jette dans le Pacifique, donc Veracruz → Puebla est impossible.
+- **Résultats `rails-v7`** (profil complet, plus FL-10) : **toutes les routes possibles réussissent** (28 sur 28 avec FL-10) et les 3 impossibles échouent bien.
+  - Les temps fluviaux augmentent nettement en remontée : FL-01 passe de 24 à 72 h, ce qui est plus réaliste sans vent portant.
+  - Contrôle visuel fait : FL-01 à 07, FL-10, CO-01.
+- **Points à surveiller** :
+  - Dans le lac Nicaragua, la route (par la grille OCEAN, peu dense) fait un détour par la rive sud.
+  - Dans le delta de l'Orénoque, le tracé coupe peut-être des îles qui ne sont ni dans le masque ni des îlots isolés de ZONES_DATA.
+  - Une route impossible met encore environ 15 s à échouer.

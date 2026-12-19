@@ -1,3 +1,4 @@
 .claude/settings.local.json
 # Apercus regenerables du generateur de rails (plusieurs Mo chacun)
 tools/fluvial-rails/rapport/*.png
+tools/pilote-corpus/resultats/*.png

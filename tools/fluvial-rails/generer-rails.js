@@ -29,7 +29,7 @@ const ECHELLE_ZONE = 1.15;  // marge autour des hexagones declares par la relati
 // ── Chargement ───────────────────────────────────────────────────────────────
 const svgTexte = fs.readFileSync(CFG.SVG_PRINCIPAL, 'utf8');
 const svgSha = crypto.createHash('sha256').update(svgTexte).digest('hex');
-creerPilote({ niveau: 5, internes: ['pointDansZoneNavigation', 'oceanCellKey', 'getGrille', 'routeLocaleFine', 'coutSegmentApproche'] });
+creerPilote({ niveau: 5, internes: ['pointDansZoneNavigation', 'oceanCellKey', 'getGrille', 'routeLocaleFine', 'routeFineRegionale', 'coutSegmentApproche', 'cheminsDansSurface'] });
 const NAV = globalThis.NavigationJaillotInternes;
 const grille = globale('OCEAN_HEX_GRID');
 const cours = grille.fluvialCourses;
@@ -444,19 +444,49 @@ function eauLaPlusProche(o) {
   }
   return best;
 }
+// Surface au format du pilote (pour sa grille fine et sa recherche de chemin).
+const surfacePilote = S => {
+  const points = S.pts.map(([x, y]) => ({ x, y }));
+  const xs = points.map(p => p.x); const ys = points.map(p => p.y);
+  return { id: `gen:${S.id}`, courseId: S.courseId, poly: { points },
+    bbox: { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) } };
+};
+// Lacs maritimes : tout noeud de leur bord est une ouverture vers la grille OCEAN du lac.
+const surfaceMaritime = sid => CFG.LACS_MARITIMES.includes(surfaces.get(sid)?.courseId);
+const ouvertureMer = n => n.type === 'embouchure' || n.type === 'portail-mer'
+  || [...(n.surfaceIds || [])].some(surfaceMaritime);
 let raccordsTrouves = 0; let ouverturesSansRaccord = 0; let prolongementMax = 0;
 for (const n of noeuds.values()) {
-  if (n.type !== 'embouchure' && n.type !== 'portail-mer') continue;
+  if (!ouvertureMer(n)) continue;
   const o = { x: n.x, y: n.y };
   const depart = eauNavigable(o) ? o : eauLaPlusProche(o);
   n.raccordsMer = [];
   if (depart) {
     const prolongement = Math.hypot(depart.x - o.x, depart.y - o.y);
     const proches = [];
-    grilleMacro.nodes.forEach(m => { const d = Math.hypot(m.x - depart.x, m.y - depart.y); if (d <= 260) proches.push([d, m]); });
+    // Un grand lac peut n'avoir que quelques noeuds macro, loin de certains bords.
+    const rayon = n.type === 'embouchure' || n.type === 'portail-mer' ? 260 : 500;
+    grilleMacro.nodes.forEach(m => { const d = Math.hypot(m.x - depart.x, m.y - depart.y); if (d <= rayon) proches.push([d, m]); });
     proches.sort((a, b) => a[0] - b[0]);
-    for (const [, m] of proches.slice(0, RACCORDS_PAR_OUVERTURE)) {
-      const approche = Number.isFinite(NAV.coutSegmentApproche(depart, m, depart)) ? [depart, m] : NAV.routeLocaleFine(depart, m, depart);
+    // Bord d'un lac maritime : relier aussi les noeuds macro du lac lui-meme, pour qu'un
+    // goulet (entree du lac de Maracaibo) raccorde la mer exterieure a la grille du lac.
+    const lacs = [...(n.surfaceIds || [])].filter(surfaceMaritime).map(sid => surfaces.get(sid));
+    const choisis = proches.slice(0, RACCORDS_PAR_OUVERTURE);
+    if (lacs.length) {
+      proches.filter(([, m]) => lacs.some(S => G.dansPolygone([m.x, m.y], S.pts)))
+        .slice(0, RACCORDS_PAR_OUVERTURE).forEach(c => { if (!choisis.includes(c)) choisis.push(c); });
+    }
+    for (const [, m] of choisis) {
+      let approche = Number.isFinite(NAV.coutSegmentApproche(depart, m, depart)) ? [depart, m]
+        : (NAV.routeLocaleFine(depart, m, depart) || NAV.routeFineRegionale(depart, m));
+      // Goulet d'un lac maritime trop etroit pour l'approche maritime : trace dans le
+      // polygone du lac (l'eau dessinee par Ronan), comme une surface ordinaire.
+      if (!approche) {
+        for (const L of lacs.filter(S => G.dansPolygone([m.x, m.y], S.pts))) {
+          const v = NAV.cheminsDansSurface(surfacePilote(L), { ...depart, key: '__gen' }, [m]).get(m.key);
+          if (v) { approche = v.chemin.map(p => ({ x: p.x, y: p.y })); break; }
+        }
+      }
       if (!approche) continue;
       const chemin = prolongement > 0 ? [o, ...approche] : approche;
       n.raccordsMer.push({ cellule: m.key, prolongementPx: +prolongement.toFixed(1), chemin: chemin.map(p => [+p.x.toFixed(1), +p.y.toFixed(1)]) });
@@ -493,7 +523,7 @@ const parId = new Map([...noeuds.values()].map(n => [n.id, n]));
 const coursMer = id => cours[id]?.terminalPolicy?.type === 'sea';
 let composantesIsolees = 0;
 for (const c of composantes.values()) {
-  const mer = c.noeuds.some(id => ['embouchure', 'portail-mer'].includes(parId.get(id).type));
+  const mer = c.noeuds.some(id => ouvertureMer(parId.get(id)));
   if (!mer && c.surfaces.some(sid => coursMer(surfaces.get(sid).courseId))) {
     signaler('surface-maritime-sans-portail', { surfaces: c.surfaces });
   }
@@ -518,7 +548,7 @@ const donnees = {
   exclusions: CFG.EXCLUSIONS,
   noeuds: listeNoeuds,
   aretes,
-  surfaces: [...surfaces.values()].map(S => ({ id: S.id, courseId: S.courseId, points: S.pts.map(p => [+p[0].toFixed(1), +p[1].toFixed(1)]) })),
+  surfaces: [...surfaces.values()].map(S => ({ id: S.id, courseId: S.courseId, ...(surfaceMaritime(S.id) ? { maritime: true } : {}), points: S.pts.map(p => [+p[0].toFixed(1), +p[1].toFixed(1)]) })),
 };
 console.log(`${axes.size} axes, ${surfaces.size} surfaces -> ${aretes.length} aretes, ${listeNoeuds.length} noeuds ${JSON.stringify(parType)}`);
 console.log(`${contacts.length} relations traitees ; anomalies : ${JSON.stringify(anomaliesParType)}`);

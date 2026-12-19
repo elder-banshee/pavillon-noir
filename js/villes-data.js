@@ -263,6 +263,7 @@ Loin des côtes, Mexico n'est pas une cible pirate directe. Mais tout ce qui arr
         rang: '2',
         territoire: 'nouvelle-espagne',
         coords: [790, 2342],
+        rade : [793, 2358], // repère fluvial (étape 3d, 20/12/2026)
 
         contexte: [
             {
@@ -1470,6 +1471,7 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
         rang: '2',
         territoire: 'guatemala',
         coords: [2028, 3209],
+        rade : [2028, 3209], // repère fluvial (étape 3d, 20/12/2026)
         // ⚠️ Dessiné sans nom sur la Jaillot mais représenté sans ambiguïté.
         // Le lac Izabal est le plus grand lac du Guatemala actuel, relié à la
         // mer des Caraïbes par El Golfete et le río Dulce.
@@ -2039,6 +2041,7 @@ La vallée de Matina représente la richesse principale de la province : son cac
         rang: '2',
         territoire: 'panama',
         coords: [3900, 4259],
+        rade : [3889, 4266], // repère fluvial (étape 3d, 20/12/2026)
 
         contexte: [
             {
@@ -2220,6 +2223,7 @@ Santa Fe est une ville de l'intérieur, enclavée entre deux versants — Caraï
         rang: '3',
         territoire: 'panama',
         coords: [4011, 4330],
+        rade : [4014, 4321], // repère fluvial (étape 3d, 20/12/2026)
 
         contexte: [
             {
@@ -3789,7 +3793,7 @@ En 1712, le château est encore debout et partiellement en service, bien que la 
         nom: 'Santo Tomé de Guayana',
         label: 'St Thomas',
         type: 'port',
-        rade : [7156, 4747],
+        rade : [7123, 4729],
         rang: '2',
         territoire: 'nouvelle-andalousie',
         coords: [7173, 4736],
@@ -4010,6 +4014,7 @@ La région porte sur la Jaillot la mention "<em>Suriname, aux Anglois et Holland
         rang: '2',
         territoire: 'suriname',
         coords: [7824, 4602],
+        rade : [7827, 4626], // repère fluvial (étape 3d, 20/12/2026)
         // ⚠️ Sur un îlot au confluent de l'Essequibo et du Mazaruni,
         // dans ce qui est aujourd'hui le Guyana — dans le bloc cartographique
         // Suriname de la Jaillot.

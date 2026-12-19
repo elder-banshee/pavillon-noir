@@ -1,4 +1,4 @@
-﻿// Diagnostic : depuis un point fluvial, parcours du graphe fluvial (voisins réels du
+// Diagnostic : depuis un point fluvial, parcours du graphe fluvial (voisins réels du
 // pilote, coûts inclus) jusqu'aux ouvertures sur la mer. Indique où la propagation s'arrête.
 //   node tools/pilote-corpus/diagnostic-fluvial.js x y
 'use strict';

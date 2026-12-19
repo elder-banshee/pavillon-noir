@@ -342,7 +342,18 @@
     };
   }
 
+  // Navigation fluviale (rails et surfaces, décision de Ronan du 20/12) : le vent est
+  // ignoré. Vitesse moyenne du navire, plus le courant du cours le long du segment
+  // (cellules OCEAN), jamais sous le plancher de touage/halage.
+  const VITESSE_PLANCHER_FLUVIAL_NOEUDS = 1;
+  function vitesseFluvialeSegmentNoeuds(a, b, point) {
+    const composantes = composantesCourantSegmentNoeuds(a, b, point);
+    const v = vitesseNavireMoyenneNoeuds() + (composantes ? composantes.parallele : 0);
+    return Math.max(VITESSE_PLANCHER_FLUVIAL_NOEUDS, v);
+  }
+
   function vitesseEffectiveSegmentNoeuds(a, b, point) {
+    if (coursFluvialActif) return vitesseFluvialeSegmentNoeuds(a, b, point);
     const vitesseNavire = vitesseVoileSegmentNoeuds(a, b, point);
     if (vitesseNavire <= CONFIG.vitesseMinSegmentNoeuds) return -Infinity;
     const compensation = compensationCourantSegment(a, b, point, vitesseNavire);
@@ -2600,8 +2611,17 @@
       aretes.set(a.id, ar);
       [a.de, a.a].forEach(id => { if (!incidents.has(id)) incidents.set(id, []); incidents.get(id).push(ar); });
     });
+    // Surfaces maritimes (lacs Nicaragua, Maracaibo) : naviguées comme la mer, par la
+    // grille OCEAN ; leurs nœuds de bord y sont reliés par des raccords précalculés.
     const surfaces = new Map();
+    const maritimes = new Set(src.surfaces.filter(s => s.maritime).map(s => s.id));
+    noeuds.forEach(n => {
+      if (!n.surfaceIds) return;
+      n.lacMaritime = n.surfaceIds.some(sid => maritimes.has(sid));
+      n.surfaceIds = n.surfaceIds.filter(sid => !maritimes.has(sid));
+    });
     src.surfaces.forEach(s => {
+      if (s.maritime) return;
       const points = s.points.map(([x, y]) => ({ x, y }));
       surfaces.set(s.id, { id: s.id, courseId: s.courseId, poly: { points }, bbox: bboxPoints(points) });
     });
@@ -2610,7 +2630,7 @@
       if (!portails.has(sid)) portails.set(sid, []);
       portails.get(sid).push(n);
     }));
-    const ouvertsMer = [...noeuds.values()].filter(n => n.type === 'embouchure' || n.type === 'portail-mer');
+    const ouvertsMer = [...noeuds.values()].filter(n => n.raccordsMer?.length);
     reseauFluvialCache = { actif: true, noeuds, aretes, incidents, surfaces, portails, ouvertsMer, merGrille: null, merParMacro: null };
     return reseauFluvialCache;
   }
@@ -2687,10 +2707,20 @@
     const x0 = Math.floor(S.bbox.minX / pas) * pas;
     const y0 = Math.floor(S.bbox.minY / pas) * pas;
     const noeuds = new Map();
+    // Le polygone de la surface dit où est l'eau : les terres de ZONES_DATA qui le
+    // débordent (le continent, qui ne connaît pas les fleuves) sont ignorées ; seules
+    // comptent celles qu'il contient entièrement (îlots), avec masque, hauts-fonds
+    // et restrictions comme ailleurs.
+    const b = S.bbox;
+    const ilots = getTerres().filter(t => t.bbox && t.bbox.minX >= b.minX && t.bbox.maxX <= b.maxX
+      && t.bbox.minY >= b.minY && t.bbox.maxY <= b.maxY);
     for (let y = y0; y <= S.bbox.maxY; y += pas) {
       for (let x = x0; x <= S.bbox.maxX; x += pas) {
         const p = pointFluvial(x, y);
-        if (pointDansPolygone(p, S.poly) && segmentNavigable(p, p, { margePx: 0 })) noeuds.set(`${x},${y}`, p);
+        if (!pointDansPolygone(p, S.poly)) continue;
+        if (!segmentDansZonesNavigation(p, p, {}) || segmentTraverseHautFond(p, p) || segmentRestrictionInterdite(p, p)) continue;
+        if (ilots.some(t => pointDansPolygone(p, t))) continue;
+        noeuds.set(`${x},${y}`, p);
       }
     }
     const g = { pas, noeuds };
@@ -2829,7 +2859,7 @@
         if (v) out.push({ node: arr, cout: v.cout, chemin: v.chemin, cours: S.courseId });
       }
     }
-    if (n.type === 'embouchure' || n.type === 'portail-mer') {
+    if (n.raccordsMer?.length) {
       indexMer();
       (n.raccords || []).forEach(rc => {
         const rac = raccordMer(n, rc.macro, rc.chemin, rc.prolongement);
@@ -3359,8 +3389,10 @@
       const foyersRoute = [depart, arrivee];
       // Une embouchure ou un portail atteint depuis la mer ne sert pas de relais vers un
       // autre nœud maritime : le réseau fluvial n'est pas un raccourci entre deux mers.
+      // Exception : le bord d'un lac maritime (goulet de Maracaibo), qui relie la mer
+      // extérieure à la grille du lac.
       const parentCourant = nodesByKey.get(cameFrom.get(current.key));
-      const arriveDeLaMer = node.fluvial && parentCourant && !parentCourant.fluvial;
+      const arriveDeLaMer = node.fluvial && !node.lacMaritime && parentCourant && !parentCourant.fluvial;
       voisins(node, foyersRoute).forEach(({ node: next, cout, chemin, cours }) => {
         if (arriveDeLaMer && !next.fluvial) return;
         const nextKey = cleNoeud(next);
