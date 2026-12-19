@@ -2122,8 +2122,14 @@
     // Les anciennes zones maritimes explicites ont été retirées en dev :
     // ZONES_DATA continue donc d'autoriser la mer via le masque historique,
     // en plus de servir aux collisions terre, au déventement et aux distances de côte.
+    // Les hauts-fonds (ZONES_SHOAL) partagent ZONES_DATA mais ne sont pas des terres :
+    // leur franchissement depend du navire et du niveau Nav (segmentTraverseHautFond).
     const source = typeof ZONES_DATA !== 'undefined' ? ZONES_DATA : {};
-    terresCache = Object.values(source).flatMap(contours => {
+    const hautsFonds = typeof ZONES_SHOAL !== 'undefined' ? ZONES_SHOAL : {};
+    terresCache = Object.entries(source)
+      .filter(([id]) => !Object.prototype.hasOwnProperty.call(hautsFonds, id))
+      .map(([, contours]) => contours)
+      .flatMap(contours => {
       if (!Array.isArray(contours)) return [];
       return contours.map(normaliserContour).filter(points => points && points.length >= 3);
     }).map(points => {
@@ -2503,19 +2509,15 @@
   }
 
   function plusProcheNoeudNavigable(point, options = {}) {
+    // Seul un noeud relie au point par un segment navigable est retenu ;
+    // sans lui, la route echoue plutot que de traverser la terre.
     const grille = getGrille();
     let meilleur = null;
     let meilleurDist = Infinity;
-    let fallback = null;
-    let fallbackDist = Infinity;
     const rayonMax = options.rayonMaxPx ?? Infinity;
     grille.nodes.forEach(node => {
       const d = distance(point, node);
       if (d > rayonMax) return;
-      if (d < fallbackDist) {
-        fallback = node;
-        fallbackDist = d;
-      }
       if (d < meilleurDist && segmentNavigable(point, node, {
         ignorerDepartDansTerre: true,
         margePx: Math.max(1, CONFIG.margeCotePx - 2),
@@ -2524,7 +2526,7 @@
         meilleurDist = d;
       }
     });
-    return meilleur || fallback;
+    return meilleur;
   }
 
   class MinHeap {
@@ -3002,13 +3004,15 @@
     });
     const candidats = [];
     preselection.sort((a, b) => a.score - b.score).slice(0, 10).forEach(({ node }) => {
+      // Un candidat n'est retenu que si une approche navigable le relie au point :
+      // jamais de ligne droite non verifiee entre un port et la grille.
       const approche = routeLocaleFine(point, node, point);
-      const routeApproche = approche || [point, node];
-      const cout = approche ? dureeRouteHeures(approche) : coutTransitionTerminaleHeures(point, node);
+      if (!approche) return;
+      const cout = dureeRouteHeures(approche);
       if (!Number.isFinite(cout)) return;
       candidats.push({
         node,
-        approche: routeApproche,
+        approche,
         cout,
         score: cout + heuristiqueTemps(node, autrePoint),
       });
@@ -3031,12 +3035,12 @@
     const candidats = [];
     preselection.sort((a, b) => a.score - b.score).slice(0, 10).forEach(({ node }) => {
       const approche = routeLocaleFine(node, point, point);
-      const routeApproche = approche || [node, point];
-      const cout = approche ? dureeRouteHeures(approche) : coutTransitionTerminaleHeures(node, point);
+      if (!approche) return;
+      const cout = dureeRouteHeures(approche);
       if (!Number.isFinite(cout)) return;
       candidats.push({
         node,
-        approche: routeApproche,
+        approche,
         cout,
         score: cout + heuristiqueTemps(autrePoint, node),
       });

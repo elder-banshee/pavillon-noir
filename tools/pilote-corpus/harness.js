@@ -50,7 +50,12 @@ function creerPilote(conditions = {}) {
   };
   definirConditions(conditions);
   for (const rel of SCRIPTS) {
-    const code = fs.readFileSync(path.join(RACINE, rel), 'utf8');
+    let code = fs.readFileSync(path.join(RACINE, rel), 'utf8');
+    // Diagnostic uniquement : expose des fonctions internes du pilote, sans modifier le fichier.
+    if (rel === 'js/navigation-jaillot.js' && Array.isArray(conditions.internes) && conditions.internes.length) {
+      code = code.replace('window.NavigationJaillot = {',
+        `window.NavigationJaillotInternes = { ${conditions.internes.join(', ')} };\n  window.NavigationJaillot = {`);
+    }
     vm.runInThisContext(code, { filename: rel });
   }
   if (!ctx.NavigationJaillot) throw new Error('NavigationJaillot non expose apres chargement.');
