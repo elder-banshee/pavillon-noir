@@ -4,6 +4,106 @@ import math,json,sys,xml.etree.ElementTree as ET
 from PIL import Image,ImageDraw,ImageFont
 from svgpathtools import parse_path
 
+if '--lot59' in sys.argv or '--lot58' in sys.argv or '--lot57' in sys.argv or '--lot56' in sys.argv or '--lot55' in sys.argv or '--lot54' in sys.argv or '--lot52' in sys.argv or '--lot51' in sys.argv or '--lot50' in sys.argv or '--lot49' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-review-44.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot48' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-review-44.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot47' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-review-44.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot46' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-review-44.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot45' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-review-44.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot44' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-review-44.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot43' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('render-orenoque-surfaces-43.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot42' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('review-ovarabiche-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot41' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('review-ovarabiche-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot40' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('review-marateka-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot39' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('review-marateka-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot38' in sys.argv:
+ sys.dont_write_bytecode=True
+ from render_balsas_proposal import render
+ render(integrated=True)
+ raise SystemExit(0)
+
+if '--lot37' in sys.argv:
+ import runpy
+ sys.dont_write_bytecode=True
+ runpy.run_path(str(Path(__file__).with_name('review-balsas-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot36' in sys.argv:
+ sys.dont_write_bytecode=True
+ from render_balsas_proposal import render
+ render()
+ raise SystemExit(0)
+
+if '--lot35' in sys.argv:
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name('review-charleston-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot34' in sys.argv:
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name('review-charleston-export.py')),run_name='__main__')
+ raise SystemExit(0)
+
+if '--lot33' in sys.argv:
+ sys.dont_write_bytecode=True
+ from render_tabasco_integration import render
+ render(lot=33)
+ raise SystemExit(0)
+
 if '--lot32' in sys.argv:
  sys.dont_write_bytecode=True
  from render_tabasco_integration import render

@@ -10,7 +10,7 @@
     "auyamas": "auyamas",
     "auzuelos": "auzuelos",
     "balsas": "balsas",
-    "balsas-a": "balsas",
+    "balsas-b": "balsas",
     "barania": "barania",
     "barania-b": "barania",
     "barania-c": "barania",
@@ -54,6 +54,7 @@
     "congo": "congo",
     "cooper": "cooper",
     "copanama": "copanama",
+    "copanama-b": "copanama",
     "coqueto": "coqueto",
     "coqueto-b": "coqueto",
     "corobana": "corobana",
@@ -116,7 +117,6 @@
     "lempa": "lempa",
     "marateka": "marateka",
     "marateka-b": "marateka",
-    "marateka-d": "marateka",
     "maritere": "maritere",
     "marpequeue": "marpequeue",
     "marrawini": "marrawini",
@@ -213,6 +213,7 @@
     "yayrepo-b": "yayrepo",
     "yellow": "yellow",
     "zacatula": "zacatula",
+    "zacatula-harbor": "zacatula-harbor",
     "zuata": "zuata"
   },
   "regles": [

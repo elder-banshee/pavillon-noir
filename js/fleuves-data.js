@@ -5,7 +5,7 @@
 // relations contient des contacts déclarés, sans inventer de continuité du seul
 // partage d'identité ; la géométrie des passages reste dans le SVG et le masque.
 // cellCount est indicatif : les affectations OCEAN restent à réconcilier.
-// Les anciennes embouchures/connexions OCEAN ne sont pas certifiées ici.
+// Le statut de réconciliation OCEAN est indiqué par branche et par source.
 // Les courants/vitesses restent dans OCEAN. Aucune coordonnée pixel ici.
 // La navigation surfacique reste à implémenter dans l'import et le routage.
 
@@ -52,8 +52,8 @@ const FLEUVES_DATA = {
         "courseId": "amachara",
         "name": "Rio Amachara",
         "branch": "main",
-        "cellCount": 3,
-        "oceanTopologyPending": true,
+        "cellCount": 2,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -68,9 +68,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 3,
-    "outlets": [],
-    "relations": []
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "amachara",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "amachara",
+        "sourceSvgId": "amachara--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "amacuro": {
     "name": "Rio Amacuro",
@@ -80,7 +97,7 @@ const FLEUVES_DATA = {
         "name": "Rio Amacuro",
         "branch": "main",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -102,7 +119,7 @@ const FLEUVES_DATA = {
         "courseId": "amacuro",
         "type": "sea",
         "cellKey": "100_156",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -149,11 +166,10 @@ const FLEUVES_DATA = {
         "courseId": "ashley",
         "name": "Ashley River",
         "branch": "main",
-        "cellCount": 2,
-        "oceanTopologyPending": true,
+        "cellCount": 1,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "sea",
-          "mouthMode": "single"
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -166,16 +182,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 2,
+    "cellCount": 1,
     "outlets": [
       {
         "courseId": "ashley",
-        "type": "sea",
-        "cellKey": "11_88",
-        "source": "ocean-a-reconcilier"
+        "type": "junction",
+        "targetCourseId": "charleston-harbor",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "ashley",
+        "sourceSvgId": "ashley--axe",
+        "extremite": "end",
+        "targetCourseId": "charleston-harbor",
+        "targetSvgId": "charleston-harbor--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "atoyac": {
     "name": "Rio Atoyac",
@@ -185,10 +211,9 @@ const FLEUVES_DATA = {
         "name": "Rio Atoyac",
         "branch": "main",
         "cellCount": 8,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "sea",
-          "mouthMode": "single"
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -205,12 +230,22 @@ const FLEUVES_DATA = {
     "outlets": [
       {
         "courseId": "atoyac",
-        "type": "sea",
-        "cellKey": "62_11",
-        "source": "ocean-a-reconcilier"
+        "type": "junction",
+        "targetCourseId": "zacatula-harbor",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "atoyac",
+        "sourceSvgId": "atoyac--axe",
+        "extremite": "end",
+        "targetCourseId": "zacatula-harbor",
+        "targetSvgId": "zacatula-harbor--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "auyamas": {
     "name": "Rio Auyamas",
@@ -219,8 +254,8 @@ const FLEUVES_DATA = {
         "courseId": "auyamas",
         "name": "Rio Auyamas",
         "branch": "main",
-        "cellCount": 9,
-        "oceanTopologyPending": true,
+        "cellCount": 8,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -235,7 +270,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 9,
+    "cellCount": 8,
     "outlets": [
       {
         "courseId": "auyamas",
@@ -298,11 +333,10 @@ const FLEUVES_DATA = {
         "courseId": "balsas",
         "name": "Rio Balsas",
         "branch": "main",
-        "cellCount": 24,
-        "oceanTopologyPending": true,
+        "cellCount": 10,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "sea",
-          "mouthMode": "multiple"
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -315,42 +349,60 @@ const FLEUVES_DATA = {
         ]
       },
       {
-        "courseId": "balsas-a",
+        "courseId": "balsas-b",
         "name": "Rio Balsas",
-        "branch": "a",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "branch": "b",
+        "cellCount": 11,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
         ],
         "objects": [
           {
-            "id": "balsas-a--axe",
+            "id": "balsas-b--axe",
             "geometry": "axe"
           }
         ]
       }
     ],
-    "cellCount": 24,
+    "cellCount": 20,
     "outlets": [
       {
         "courseId": "balsas",
-        "type": "sea",
-        "cellKey": "62_10",
-        "source": "ocean-a-reconcilier"
+        "type": "junction",
+        "targetCourseId": "zacatula-harbor",
+        "source": "svg-declaration"
       },
       {
-        "courseId": "balsas",
-        "type": "sea",
-        "cellKey": "62_11",
-        "source": "ocean-a-reconcilier"
+        "courseId": "balsas-b",
+        "type": "junction",
+        "targetCourseId": "zacatula-harbor",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "balsas",
+        "sourceSvgId": "balsas--axe",
+        "extremite": "end",
+        "targetCourseId": "zacatula-harbor",
+        "targetSvgId": "zacatula-harbor--surface",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "balsas-b",
+        "sourceSvgId": "balsas-b--axe",
+        "extremite": "end",
+        "targetCourseId": "zacatula-harbor",
+        "targetSvgId": "zacatula-harbor--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "barania": {
     "name": "Rio Barania",
@@ -442,18 +494,24 @@ const FLEUVES_DATA = {
         "courseId": "bariquicometo",
         "name": "Rio Bariquicometo",
         "branch": "main",
-        "cellCount": 39,
-        "oceanTopologyPending": true,
+        "cellCount": 37,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
         "geometries": [
-          "axe"
+          "axe",
+          "surface"
         ],
         "objects": [
           {
             "id": "bariquicometo--axe",
             "geometry": "axe"
+          },
+          {
+            "id": "bariquicometo--surface",
+            "geometry": "surface",
+            "featureName": "Bariquicometo — largeur aval"
           }
         ]
       },
@@ -461,8 +519,8 @@ const FLEUVES_DATA = {
         "courseId": "bariquicometo-b",
         "name": "Rio Bariquicometo",
         "branch": "b",
-        "cellCount": 4,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -481,7 +539,7 @@ const FLEUVES_DATA = {
         "name": "Rio Bariquicometo",
         "branch": "c",
         "cellCount": 7,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -496,12 +554,24 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 48,
+    "cellCount": 45,
     "outlets": [
       {
         "courseId": "bariquicometo",
         "type": "junction",
         "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "bariquicometo-b",
+        "type": "junction",
+        "targetCourseId": "bariquicometo",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "bariquicometo-c",
+        "type": "junction",
+        "targetCourseId": "bariquicometo",
         "source": "svg-declaration"
       }
     ],
@@ -512,7 +582,25 @@ const FLEUVES_DATA = {
         "sourceSvgId": "bariquicometo--axe",
         "extremite": "end",
         "targetCourseId": "orenoque",
-        "targetSvgId": "orenoque--axe-amont",
+        "targetSvgId": "orenoque--surface-amont",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "bariquicometo-b",
+        "sourceSvgId": "bariquicometo-b--axe",
+        "extremite": "end",
+        "targetCourseId": "bariquicometo",
+        "targetSvgId": "bariquicometo--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "bariquicometo-c",
+        "sourceSvgId": "bariquicometo-c--axe",
+        "extremite": "end",
+        "targetCourseId": "bariquicometo",
+        "targetSvgId": "bariquicometo--surface",
         "status": "declaree-verifiee"
       }
     ]
@@ -559,8 +647,8 @@ const FLEUVES_DATA = {
         "courseId": "berbice",
         "name": "Berbice",
         "branch": "main",
-        "cellCount": 9,
-        "oceanTopologyPending": true,
+        "cellCount": 10,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -576,13 +664,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 9,
+    "cellCount": 10,
     "outlets": [
       {
         "courseId": "berbice",
         "type": "sea",
         "cellKey": "107_160",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -594,8 +682,8 @@ const FLEUVES_DATA = {
         "courseId": "boccades",
         "name": "Rio Boccades",
         "branch": "main",
-        "cellCount": 6,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -615,7 +703,7 @@ const FLEUVES_DATA = {
         "name": "Rio Boccades",
         "branch": "b",
         "cellCount": 2,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -630,13 +718,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 6,
+    "cellCount": 5,
     "outlets": [
       {
         "courseId": "boccades",
         "type": "sea",
         "cellKey": "89_68",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -797,7 +885,7 @@ const FLEUVES_DATA = {
         "courseId": "candelaria",
         "name": "Rio Candelaria",
         "branch": "main",
-        "cellCount": 2,
+        "cellCount": 3,
         "oceanTopologyPending": true,
         "terminalPolicy": {
           "type": "junction"
@@ -813,7 +901,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 2,
+    "cellCount": 3,
     "outlets": [],
     "relations": []
   },
@@ -824,11 +912,11 @@ const FLEUVES_DATA = {
         "courseId": "cano-bariquen",
         "name": "Caño Bariquen",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -841,9 +929,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
-    "relations": []
+    "cellCount": 5,
+    "outlets": [
+      {
+        "courseId": "cano-bariquen",
+        "type": "sea",
+        "cellKey": "95_144",
+        "source": "ocean-reconcilie"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "cano-bariquen",
+        "sourceSvgId": "cano-bariquen--axe",
+        "extremite": "start",
+        "targetCourseId": "ovarabiche",
+        "targetSvgId": "ovarabiche--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "capuri": {
     "name": "Rio Capuri",
@@ -853,7 +958,7 @@ const FLEUVES_DATA = {
         "name": "Rio Capuri",
         "branch": "main",
         "cellCount": 12,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -878,6 +983,15 @@ const FLEUVES_DATA = {
       }
     ],
     "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "capuri",
+        "sourceSvgId": "capuri--axe",
+        "extremite": "start",
+        "targetCourseId": "bariquicometo",
+        "targetSvgId": "bariquicometo--axe",
+        "status": "declaree-verifiee"
+      },
       {
         "type": "declared-contact",
         "sourceCourseId": "capuri",
@@ -966,8 +1080,8 @@ const FLEUVES_DATA = {
         "courseId": "caturi-voari",
         "name": "Rio Caturi Voari",
         "branch": "main",
-        "cellCount": 9,
-        "oceanTopologyPending": true,
+        "cellCount": 8,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -982,9 +1096,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 9,
-    "outlets": [],
-    "relations": []
+    "cellCount": 8,
+    "outlets": [
+      {
+        "courseId": "caturi-voari",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "caturi-voari",
+        "sourceSvgId": "caturi-voari--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface-aval",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "cempel": {
     "name": "Rio Cempel",
@@ -1063,8 +1194,8 @@ const FLEUVES_DATA = {
         "courseId": "cesar-pompatao",
         "name": "Rio Cesar Pompatao",
         "branch": "main",
-        "cellCount": 28,
-        "oceanTopologyPending": true,
+        "cellCount": 22,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1082,11 +1213,10 @@ const FLEUVES_DATA = {
         "courseId": "cesar-pompatao-b",
         "name": "Rio Cesar Pompatao",
         "branch": "b",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -1099,12 +1229,18 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 28,
+    "cellCount": 26,
     "outlets": [
       {
         "courseId": "cesar-pompatao",
         "type": "junction",
         "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "cesar-pompatao-b",
+        "type": "junction",
+        "targetCourseId": "cesar-pompatao",
         "source": "svg-declaration"
       }
     ],
@@ -1115,7 +1251,16 @@ const FLEUVES_DATA = {
         "sourceSvgId": "cesar-pompatao--axe",
         "extremite": "end",
         "targetCourseId": "grande-de-la-madalena",
-        "targetSvgId": "grande-de-la-madalena--axe",
+        "targetSvgId": "grande-de-la-madalena--surface-2",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "cesar-pompatao-b",
+        "sourceSvgId": "cesar-pompatao-b--axe",
+        "extremite": "end",
+        "targetCourseId": "cesar-pompatao",
+        "targetSvgId": "cesar-pompatao--axe",
         "status": "declaree-verifiee"
       }
     ]
@@ -1127,8 +1272,8 @@ const FLEUVES_DATA = {
         "courseId": "chagre",
         "name": "Rio Chagre",
         "branch": "main",
-        "cellCount": 6,
-        "oceanTopologyPending": true,
+        "cellCount": 7,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -1148,7 +1293,7 @@ const FLEUVES_DATA = {
         "name": "Rio Chagre",
         "branch": "b",
         "cellCount": 4,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1167,7 +1312,7 @@ const FLEUVES_DATA = {
         "name": "Rio Chagre",
         "branch": "c",
         "cellCount": 2,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1182,13 +1327,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 10,
+    "cellCount": 11,
     "outlets": [
       {
         "courseId": "chagre",
         "type": "sea",
         "cellKey": "98_78",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "chagre-b",
@@ -1275,11 +1420,11 @@ const FLEUVES_DATA = {
         "courseId": "charleston-harbor",
         "name": "Baie de Charleston",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "surface"
@@ -1293,8 +1438,15 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "charleston-harbor",
+        "type": "sea",
+        "cellKey": "11_88",
+        "source": "ocean-reconcilie"
+      }
+    ],
     "relations": []
   },
   "chepo": {
@@ -1305,7 +1457,7 @@ const FLEUVES_DATA = {
         "name": "Rio Chepo",
         "branch": "main",
         "cellCount": 10,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -1325,7 +1477,7 @@ const FLEUVES_DATA = {
         "name": "Rio Chepo",
         "branch": "b",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1340,13 +1492,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 12,
+    "cellCount": 11,
     "outlets": [
       {
         "courseId": "chepo",
         "type": "sea",
         "cellKey": "101_81",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "chepo-b",
@@ -1410,7 +1562,7 @@ const FLEUVES_DATA = {
         "name": "Rio Chico",
         "branch": "main",
         "cellCount": 5,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1559,7 +1711,7 @@ const FLEUVES_DATA = {
         "name": "San Juan / Colorado",
         "branch": "main",
         "cellCount": 16,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -1579,11 +1731,11 @@ const FLEUVES_DATA = {
         "courseId": "colorado-bras-1",
         "name": "Colorado — bras 1",
         "branch": "1",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 1,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -1599,11 +1751,11 @@ const FLEUVES_DATA = {
         "courseId": "colorado-bras-2",
         "name": "Colorado — bras 2",
         "branch": "2",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 1,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -1622,7 +1774,19 @@ const FLEUVES_DATA = {
         "courseId": "colorado",
         "type": "sea",
         "cellKey": "92_69",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
+      },
+      {
+        "courseId": "colorado-bras-1",
+        "type": "sea",
+        "cellKey": "91_68",
+        "source": "ocean-reconcilie"
+      },
+      {
+        "courseId": "colorado-bras-2",
+        "type": "sea",
+        "cellKey": "91_68",
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -1635,14 +1799,19 @@ const FLEUVES_DATA = {
         "name": "Commewijne",
         "branch": "main",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
         "geometries": [
+          "axe",
           "surface"
         ],
         "objects": [
+          {
+            "id": "commewijne--axe",
+            "geometry": "axe"
+          },
           {
             "id": "commewijne--surface",
             "geometry": "surface",
@@ -1652,8 +1821,34 @@ const FLEUVES_DATA = {
       }
     ],
     "cellCount": 6,
-    "outlets": [],
-    "relations": []
+    "outlets": [
+      {
+        "courseId": "commewijne",
+        "type": "junction",
+        "targetCourseId": "suriname",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "commewijne",
+        "sourceSvgId": "commewijne--axe",
+        "extremite": "start",
+        "targetCourseId": "marrawini",
+        "targetSvgId": "marrawini--surface",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "commewijne",
+        "sourceSvgId": "commewijne--axe",
+        "extremite": "end",
+        "targetCourseId": "suriname",
+        "targetSvgId": "suriname--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "congo": {
     "name": "Rio Congo",
@@ -1697,11 +1892,10 @@ const FLEUVES_DATA = {
         "courseId": "cooper",
         "name": "Cooper River",
         "branch": "main",
-        "cellCount": 8,
-        "oceanTopologyPending": true,
+        "cellCount": 2,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "sea",
-          "mouthMode": "multiple"
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -1714,28 +1908,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 8,
+    "cellCount": 2,
     "outlets": [
       {
         "courseId": "cooper",
-        "type": "sea",
-        "cellKey": "11_88",
-        "source": "ocean-a-reconcilier"
-      },
-      {
-        "courseId": "cooper",
-        "type": "sea",
-        "cellKey": "12_87",
-        "source": "ocean-a-reconcilier"
-      },
-      {
-        "courseId": "cooper",
-        "type": "sea",
-        "cellKey": "12_88",
-        "source": "ocean-a-reconcilier"
+        "type": "junction",
+        "targetCourseId": "charleston-harbor",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "cooper",
+        "sourceSvgId": "cooper--axe",
+        "extremite": "end",
+        "targetCourseId": "charleston-harbor",
+        "targetSvgId": "charleston-harbor--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "copanama": {
     "name": "Copanama",
@@ -1744,8 +1936,8 @@ const FLEUVES_DATA = {
         "courseId": "copanama",
         "name": "Copanama",
         "branch": "main",
-        "cellCount": 8,
-        "oceanTopologyPending": true,
+        "cellCount": 7,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -1759,6 +1951,25 @@ const FLEUVES_DATA = {
             "geometry": "axe"
           }
         ]
+      },
+      {
+        "courseId": "copanama-b",
+        "name": "Copanama",
+        "branch": "b",
+        "cellCount": 2,
+        "oceanTopologyPending": false,
+        "terminalPolicy": {
+          "type": "junction"
+        },
+        "geometries": [
+          "axe"
+        ],
+        "objects": [
+          {
+            "id": "copanama-b--axe",
+            "geometry": "axe"
+          }
+        ]
       }
     ],
     "cellCount": 8,
@@ -1767,10 +1978,35 @@ const FLEUVES_DATA = {
         "courseId": "copanama",
         "type": "sea",
         "cellKey": "106_164",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
+      },
+      {
+        "courseId": "copanama-b",
+        "type": "junction",
+        "targetCourseId": "marateka-b",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "copanama-b",
+        "sourceSvgId": "copanama-b--axe",
+        "extremite": "start",
+        "targetCourseId": "copanama",
+        "targetSvgId": "copanama--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "copanama-b",
+        "sourceSvgId": "copanama-b--axe",
+        "extremite": "end",
+        "targetCourseId": "marateka-b",
+        "targetSvgId": "marateka-b--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "coqueto": {
     "name": "Rio Coqueto",
@@ -1779,8 +2015,8 @@ const FLEUVES_DATA = {
         "courseId": "coqueto",
         "name": "Rio Coqueto",
         "branch": "main",
-        "cellCount": 4,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -1800,7 +2036,7 @@ const FLEUVES_DATA = {
         "name": "Rio Coqueto",
         "branch": "b",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1821,7 +2057,7 @@ const FLEUVES_DATA = {
         "courseId": "coqueto",
         "type": "sea",
         "cellKey": "98_78",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "coqueto-b",
@@ -1849,8 +2085,8 @@ const FLEUVES_DATA = {
         "courseId": "corobana",
         "name": "Rio Corobana",
         "branch": "main",
-        "cellCount": 4,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1865,9 +2101,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 4,
-    "outlets": [],
-    "relations": []
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "corobana",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "corobana",
+        "sourceSvgId": "corobana--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "corretine": {
     "name": "Corentyne",
@@ -1876,11 +2129,11 @@ const FLEUVES_DATA = {
         "courseId": "corretine",
         "name": "Corentyne",
         "branch": "main",
-        "cellCount": 12,
-        "oceanTopologyPending": true,
+        "cellCount": 13,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
-          "mouthMode": "single"
+          "mouthMode": "multiple"
         },
         "geometries": [
           "axe",
@@ -1902,8 +2155,8 @@ const FLEUVES_DATA = {
         "courseId": "corretine-b",
         "name": "Corentyne",
         "branch": "b",
-        "cellCount": 4,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1922,7 +2175,7 @@ const FLEUVES_DATA = {
         "name": "Corentyne",
         "branch": "c",
         "cellCount": 4,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1943,7 +2196,13 @@ const FLEUVES_DATA = {
         "courseId": "corretine",
         "type": "sea",
         "cellKey": "107_161",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
+      },
+      {
+        "courseId": "corretine",
+        "type": "sea",
+        "cellKey": "107_160",
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -1956,7 +2215,7 @@ const FLEUVES_DATA = {
         "name": "Rio Coyrama",
         "branch": "main",
         "cellCount": 8,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -1974,11 +2233,10 @@ const FLEUVES_DATA = {
         "courseId": "coyrama-b",
         "name": "Rio Coyrama",
         "branch": "b",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 2,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -1992,8 +2250,40 @@ const FLEUVES_DATA = {
       }
     ],
     "cellCount": 8,
-    "outlets": [],
-    "relations": []
+    "outlets": [
+      {
+        "courseId": "coyrama",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "coyrama-b",
+        "type": "junction",
+        "targetCourseId": "coyrama",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "coyrama",
+        "sourceSvgId": "coyrama--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface-aval",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "coyrama-b",
+        "sourceSvgId": "coyrama-b--axe",
+        "extremite": "end",
+        "targetCourseId": "coyrama",
+        "targetSvgId": "coyrama--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "coyuquilla": {
     "name": "Rio Coyuquilla",
@@ -2142,8 +2432,8 @@ const FLEUVES_DATA = {
         "courseId": "de-carare",
         "name": "Rio de Carare",
         "branch": "main",
-        "cellCount": 20,
-        "oceanTopologyPending": true,
+        "cellCount": 17,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -2162,7 +2452,7 @@ const FLEUVES_DATA = {
         "name": "Rio de Carare",
         "branch": "b",
         "cellCount": 5,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -2177,12 +2467,18 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 24,
+    "cellCount": 21,
     "outlets": [
       {
         "courseId": "de-carare",
         "type": "junction",
         "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "de-carare-b",
+        "type": "junction",
+        "targetCourseId": "de-carare",
         "source": "svg-declaration"
       }
     ],
@@ -2193,7 +2489,16 @@ const FLEUVES_DATA = {
         "sourceSvgId": "de-carare--axe",
         "extremite": "end",
         "targetCourseId": "grande-de-la-madalena",
-        "targetSvgId": "grande-de-la-madalena--axe",
+        "targetSvgId": "grande-de-la-madalena--surface-2",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "de-carare-b",
+        "sourceSvgId": "de-carare-b--axe",
+        "extremite": "end",
+        "targetCourseId": "de-carare",
+        "targetSvgId": "de-carare--axe",
         "status": "declaree-verifiee"
       }
     ]
@@ -2205,8 +2510,8 @@ const FLEUVES_DATA = {
         "courseId": "de-costaricha",
         "name": "Rio de Costaricha",
         "branch": "main",
-        "cellCount": 5,
-        "oceanTopologyPending": true,
+        "cellCount": 4,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -2221,7 +2526,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 5,
+    "cellCount": 4,
     "outlets": [
       {
         "courseId": "de-costaricha",
@@ -2768,8 +3073,8 @@ const FLEUVES_DATA = {
         "courseId": "essequebe",
         "name": "Essequibo",
         "branch": "main",
-        "cellCount": 16,
-        "oceanTopologyPending": true,
+        "cellCount": 15,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -2791,13 +3096,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 16,
+    "cellCount": 15,
     "outlets": [
       {
         "courseId": "essequebe",
         "type": "sea",
         "cellKey": "105_158",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -2809,8 +3114,8 @@ const FLEUVES_DATA = {
         "courseId": "europa",
         "name": "Rio Europa",
         "branch": "main",
-        "cellCount": 16,
-        "oceanTopologyPending": true,
+        "cellCount": 10,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -2823,16 +3128,19 @@ const FLEUVES_DATA = {
             "id": "europa--axe",
             "geometry": "axe"
           }
+        ],
+        "modernNames": [
+          "Caño Manamo"
         ]
       }
     ],
-    "cellCount": 16,
+    "cellCount": 10,
     "outlets": [
       {
         "courseId": "europa",
         "type": "sea",
         "cellKey": "98_147",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -2845,7 +3153,7 @@ const FLEUVES_DATA = {
         "name": "Five Fathom Creek",
         "branch": "main",
         "cellCount": 2,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -2867,7 +3175,7 @@ const FLEUVES_DATA = {
         "courseId": "five-fathom-creek",
         "type": "sea",
         "cellKey": "10_90",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -2914,11 +3222,11 @@ const FLEUVES_DATA = {
         "courseId": "folly",
         "name": "Folly River",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -2931,9 +3239,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
-    "relations": []
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "folly",
+        "type": "sea",
+        "cellKey": "12_88",
+        "source": "ocean-reconcilie"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "folly",
+        "sourceSvgId": "folly--axe",
+        "extremite": "start",
+        "targetCourseId": "charleston-harbor",
+        "targetSvgId": "charleston-harbor--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "galer": {
     "name": "Rio Galer",
@@ -3012,8 +3337,8 @@ const FLEUVES_DATA = {
         "courseId": "grande-de-cocle",
         "name": "Rio Grande de Coclé",
         "branch": "main",
-        "cellCount": 5,
-        "oceanTopologyPending": true,
+        "cellCount": 4,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -3029,13 +3354,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 5,
+    "cellCount": 4,
     "outlets": [
       {
         "courseId": "grande-de-cocle",
         "type": "sea",
         "cellKey": "104_78",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -3047,8 +3372,8 @@ const FLEUVES_DATA = {
         "courseId": "grande-de-la-madalena",
         "name": "Rio Grande de la Madalena",
         "branch": "main",
-        "cellCount": 36,
-        "oceanTopologyPending": true,
+        "cellCount": 32,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -3066,6 +3391,11 @@ const FLEUVES_DATA = {
             "id": "grande-de-la-madalena--surface",
             "geometry": "surface",
             "featureName": "Rio Grande de la Madalena"
+          },
+          {
+            "id": "grande-de-la-madalena--surface-2",
+            "geometry": "surface",
+            "featureName": "Rio Grande de la Madalena — largeur"
           }
         ]
       },
@@ -3074,7 +3404,7 @@ const FLEUVES_DATA = {
         "name": "Rio Grande de la Madalena",
         "branch": "b",
         "cellCount": 8,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -3094,7 +3424,7 @@ const FLEUVES_DATA = {
         "name": "Rio Grande de la Madalena",
         "branch": "c",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3113,7 +3443,7 @@ const FLEUVES_DATA = {
         "name": "Rio Grande de la Madalena",
         "branch": "d",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3132,7 +3462,7 @@ const FLEUVES_DATA = {
         "name": "Rio Grande de la Madalena",
         "branch": "e",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3147,19 +3477,19 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 54,
+    "cellCount": 50,
     "outlets": [
       {
         "courseId": "grande-de-la-madalena",
         "type": "sea",
         "cellKey": "92_100",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "grande-de-la-madalena-b",
         "type": "sea",
         "cellKey": "91_103",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "grande-de-la-madalena-c",
@@ -3181,6 +3511,15 @@ const FLEUVES_DATA = {
       }
     ],
     "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "grande-de-la-madalena-b",
+        "sourceSvgId": "grande-de-la-madalena-b--axe",
+        "extremite": "start",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--surface-2",
+        "status": "declaree-verifiee"
+      },
       {
         "type": "declared-contact",
         "sourceCourseId": "grande-de-la-madalena-c",
@@ -3217,8 +3556,8 @@ const FLEUVES_DATA = {
         "courseId": "grande-de-santa-martha",
         "name": "Rio Grande de Santa Martha",
         "branch": "main",
-        "cellCount": 23,
-        "oceanTopologyPending": true,
+        "cellCount": 19,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3237,7 +3576,7 @@ const FLEUVES_DATA = {
         "name": "Rio Grande de Santa Martha",
         "branch": "b",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3252,8 +3591,14 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 25,
+    "cellCount": 21,
     "outlets": [
+      {
+        "courseId": "grande-de-santa-martha",
+        "type": "junction",
+        "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
+      },
       {
         "courseId": "grande-de-santa-martha-b",
         "type": "junction",
@@ -3262,6 +3607,15 @@ const FLEUVES_DATA = {
       }
     ],
     "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "grande-de-santa-martha",
+        "sourceSvgId": "grande-de-santa-martha--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--surface-2",
+        "status": "declaree-verifiee"
+      },
       {
         "type": "declared-contact",
         "sourceCourseId": "grande-de-santa-martha-b",
@@ -3315,11 +3669,10 @@ const FLEUVES_DATA = {
         "courseId": "green-creek",
         "name": "Green Creek",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 2,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -3332,17 +3685,33 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
+    "cellCount": 2,
+    "outlets": [
+      {
+        "courseId": "green-creek",
+        "type": "junction",
+        "targetCourseId": "folly",
+        "source": "svg-declaration"
+      }
+    ],
     "relations": [
       {
-        "type": "declared-origin",
+        "type": "declared-contact",
         "sourceCourseId": "green-creek",
         "sourceSvgId": "green-creek--axe",
         "extremite": "start",
         "targetCourseId": "stono",
-        "targetSvgId": null,
-        "status": "origine-declaree-sans-interface-geometrique"
+        "targetSvgId": "stono--axe",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "green-creek",
+        "sourceSvgId": "green-creek--axe",
+        "extremite": "end",
+        "targetCourseId": "folly",
+        "targetSvgId": "folly--axe",
+        "status": "declaree-verifiee"
       }
     ]
   },
@@ -3433,7 +3802,7 @@ const FLEUVES_DATA = {
         "name": "Rio Indio",
         "branch": "main",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3511,8 +3880,8 @@ const FLEUVES_DATA = {
         "courseId": "lac-de-caslipa",
         "name": "Lac de Caslipa",
         "branch": "main",
-        "cellCount": 18,
-        "oceanTopologyPending": true,
+        "cellCount": 19,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3528,7 +3897,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 18,
+    "cellCount": 19,
     "outlets": [],
     "relations": []
   },
@@ -3604,7 +3973,7 @@ const FLEUVES_DATA = {
         "name": "Lac Nicaragua",
         "branch": "main",
         "cellCount": 46,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3631,8 +4000,8 @@ const FLEUVES_DATA = {
         "courseId": "lac-nicaragua-bras-1",
         "name": "Affluent du lac Nicaragua",
         "branch": "bras-1",
-        "cellCount": 3,
-        "oceanTopologyPending": true,
+        "cellCount": 2,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3647,7 +4016,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 3,
+    "cellCount": 2,
     "outlets": [],
     "relations": []
   },
@@ -3659,7 +4028,7 @@ const FLEUVES_DATA = {
         "name": "Affluent du lac Nicaragua",
         "branch": "bras-2",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3685,8 +4054,8 @@ const FLEUVES_DATA = {
         "courseId": "lac-nicaragua-bras-3",
         "name": "Affluent du lac Nicaragua",
         "branch": "bras-3",
-        "cellCount": 5,
-        "oceanTopologyPending": true,
+        "cellCount": 4,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3701,7 +4070,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 5,
+    "cellCount": 4,
     "outlets": [],
     "relations": []
   },
@@ -3712,8 +4081,8 @@ const FLEUVES_DATA = {
         "courseId": "lac-nicaragua-bras-4",
         "name": "Affluent du lac Nicaragua",
         "branch": "bras-4",
-        "cellCount": 6,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3728,7 +4097,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 6,
+    "cellCount": 5,
     "outlets": [],
     "relations": []
   },
@@ -3740,7 +4109,7 @@ const FLEUVES_DATA = {
         "name": "Affluent du lac Nicaragua",
         "branch": "bras-5",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3766,7 +4135,7 @@ const FLEUVES_DATA = {
         "courseId": "laguna-termina",
         "name": "Laguna Termina",
         "branch": "main",
-        "cellCount": 6,
+        "cellCount": 7,
         "oceanTopologyPending": true,
         "terminalPolicy": {
           "type": "sea",
@@ -3784,7 +4153,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 6,
+    "cellCount": 7,
     "outlets": [
       {
         "courseId": "laguna-termina",
@@ -3849,11 +4218,11 @@ const FLEUVES_DATA = {
         "courseId": "marateka",
         "name": "Marateka",
         "branch": "main",
-        "cellCount": 15,
-        "oceanTopologyPending": true,
+        "cellCount": 8,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
-          "mouthMode": "multiple"
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -3870,7 +4239,7 @@ const FLEUVES_DATA = {
         "name": "Marateka",
         "branch": "b",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -3883,51 +4252,20 @@ const FLEUVES_DATA = {
             "geometry": "axe"
           }
         ]
-      },
-      {
-        "courseId": "marateka-d",
-        "name": "Marateka",
-        "branch": "d",
-        "cellCount": 2,
-        "oceanTopologyPending": true,
-        "terminalPolicy": {
-          "type": "junction"
-        },
-        "geometries": [
-          "axe"
-        ],
-        "objects": [
-          {
-            "id": "marateka-d--axe",
-            "geometry": "axe"
-          }
-        ]
       }
     ],
-    "cellCount": 17,
+    "cellCount": 10,
     "outlets": [
       {
         "courseId": "marateka",
         "type": "sea",
-        "cellKey": "106_164",
-        "source": "ocean-a-reconcilier"
-      },
-      {
-        "courseId": "marateka",
-        "type": "sea",
         "cellKey": "107_162",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "marateka-b",
         "type": "junction",
         "targetCourseId": "marateka",
-        "source": "svg-declaration"
-      },
-      {
-        "courseId": "marateka-d",
-        "type": "junction",
-        "targetCourseId": "marateka-b",
         "source": "svg-declaration"
       }
     ],
@@ -3940,24 +4278,6 @@ const FLEUVES_DATA = {
         "targetCourseId": "marateka",
         "targetSvgId": "marateka--axe",
         "status": "declaree-verifiee"
-      },
-      {
-        "type": "declared-contact",
-        "sourceCourseId": "marateka-d",
-        "sourceSvgId": "marateka-d--axe",
-        "extremite": "start",
-        "targetCourseId": "copanama",
-        "targetSvgId": "copanama--axe",
-        "status": "declaree-verifiee"
-      },
-      {
-        "type": "declared-contact",
-        "sourceCourseId": "marateka-d",
-        "sourceSvgId": "marateka-d--axe",
-        "extremite": "end",
-        "targetCourseId": "marateka-b",
-        "targetSvgId": "marateka-b--axe",
-        "status": "declaree-verifiee"
       }
     ]
   },
@@ -3969,7 +4289,7 @@ const FLEUVES_DATA = {
         "name": "Rio Maritere",
         "branch": "main",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4047,7 +4367,7 @@ const FLEUVES_DATA = {
         "courseId": "marrawini",
         "name": "Marrawini",
         "branch": "main",
-        "cellCount": 17,
+        "cellCount": 16,
         "oceanTopologyPending": true,
         "terminalPolicy": {
           "type": "sea",
@@ -4073,11 +4393,10 @@ const FLEUVES_DATA = {
         "courseId": "marrawini-b",
         "name": "Marrawini [B]",
         "branch": "b",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 4,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -4097,9 +4416,25 @@ const FLEUVES_DATA = {
         "type": "sea",
         "cellKey": "106_169",
         "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "marrawini-b",
+        "type": "junction",
+        "targetCourseId": "marrawini",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "marrawini-b",
+        "sourceSvgId": "marrawini-b--axe",
+        "extremite": "end",
+        "targetCourseId": "marrawini",
+        "targetSvgId": "marrawini--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "maryowapaneko": {
     "name": "Maryowapaneko",
@@ -4109,7 +4444,7 @@ const FLEUVES_DATA = {
         "name": "Maryowapaneko",
         "branch": "main",
         "cellCount": 4,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4127,11 +4462,10 @@ const FLEUVES_DATA = {
         "courseId": "maryowapaneko-b",
         "name": "Maryowapaneko",
         "branch": "b",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 2,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -4145,8 +4479,40 @@ const FLEUVES_DATA = {
       }
     ],
     "cellCount": 4,
-    "outlets": [],
-    "relations": []
+    "outlets": [
+      {
+        "courseId": "maryowapaneko",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "maryowapaneko-b",
+        "type": "junction",
+        "targetCourseId": "maryowapaneko",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "maryowapaneko",
+        "sourceSvgId": "maryowapaneko--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface-aval",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "maryowapaneko-b",
+        "sourceSvgId": "maryowapaneko-b--axe",
+        "extremite": "end",
+        "targetCourseId": "maryowapaneko",
+        "targetSvgId": "maryowapaneko--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "matapec": {
     "name": "Rio Matapec",
@@ -4310,7 +4676,7 @@ const FLEUVES_DATA = {
         "courseId": "mississippi",
         "name": "Mississippi",
         "branch": "main",
-        "cellCount": 52,
+        "cellCount": 43,
         "oceanTopologyPending": true,
         "terminalPolicy": {
           "type": "sea",
@@ -4329,6 +4695,11 @@ const FLEUVES_DATA = {
             "id": "mississippi--surface",
             "geometry": "surface",
             "featureName": "Mississippi"
+          },
+          {
+            "id": "mississippi--surface-2",
+            "geometry": "surface",
+            "featureName": "Mississippi — largeur"
           }
         ]
       },
@@ -4336,24 +4707,29 @@ const FLEUVES_DATA = {
         "courseId": "mississippi-b",
         "name": "Mississippi",
         "branch": "b",
-        "cellCount": 0,
+        "cellCount": 6,
         "oceanTopologyPending": true,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
-          "axe"
+          "axe",
+          "surface"
         ],
         "objects": [
           {
             "id": "mississippi-b--axe",
             "geometry": "axe"
+          },
+          {
+            "id": "mississippi-b--surface",
+            "geometry": "surface",
+            "featureName": "Mississippi B — largeur"
           }
         ]
       }
     ],
-    "cellCount": 52,
+    "cellCount": 47,
     "outlets": [
       {
         "courseId": "mississippi",
@@ -4366,9 +4742,34 @@ const FLEUVES_DATA = {
         "type": "sea",
         "cellKey": "30_25",
         "source": "ocean-a-reconcilier"
+      },
+      {
+        "courseId": "mississippi-b",
+        "type": "junction",
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
       }
     ],
-    "relations": []
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "mississippi-b",
+        "sourceSvgId": "mississippi-b--axe",
+        "extremite": "start",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--surface-2",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "mississippi-b",
+        "sourceSvgId": "mississippi-b--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--surface-2",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "n-segovia": {
     "name": "N. Segovia River",
@@ -4456,7 +4857,7 @@ const FLEUVES_DATA = {
         "name": "Rio Negro",
         "branch": "main",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -4478,7 +4879,7 @@ const FLEUVES_DATA = {
         "courseId": "negro",
         "type": "sea",
         "cellKey": "104_90",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -4525,7 +4926,7 @@ const FLEUVES_DATA = {
         "courseId": "ochio",
         "name": "Ochio River",
         "branch": "main",
-        "cellCount": 26,
+        "cellCount": 25,
         "oceanTopologyPending": true,
         "terminalPolicy": {
           "type": "junction"
@@ -4560,8 +4961,14 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 39,
+    "cellCount": 38,
     "outlets": [
+      {
+        "courseId": "ochio",
+        "type": "junction",
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
+      },
       {
         "courseId": "ochio-b",
         "type": "junction",
@@ -4570,6 +4977,15 @@ const FLEUVES_DATA = {
       }
     ],
     "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "ochio",
+        "sourceSvgId": "ochio--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--surface-2",
+        "status": "declaree-verifiee"
+      },
       {
         "type": "declared-contact",
         "sourceCourseId": "ochio-b",
@@ -4585,7 +5001,7 @@ const FLEUVES_DATA = {
         "sourceSvgId": "ochio-b--axe",
         "extremite": "end",
         "targetCourseId": "mississippi",
-        "targetSvgId": "mississippi--axe",
+        "targetSvgId": "mississippi--surface-2",
         "status": "declaree-verifiee"
       }
     ]
@@ -4632,8 +5048,8 @@ const FLEUVES_DATA = {
         "courseId": "orenoque",
         "name": "Orénoque",
         "branch": "main",
-        "cellCount": 39,
-        "oceanTopologyPending": true,
+        "cellCount": 40,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "multiple"
@@ -4655,6 +5071,16 @@ const FLEUVES_DATA = {
             "id": "orenoque--surface",
             "geometry": "surface",
             "featureName": "Orénoque"
+          },
+          {
+            "id": "orenoque--surface-amont",
+            "geometry": "surface",
+            "featureName": "Orénoque — amont"
+          },
+          {
+            "id": "orenoque--surface-aval",
+            "geometry": "surface",
+            "featureName": "Orénoque — aval"
           }
         ]
       },
@@ -4663,7 +5089,7 @@ const FLEUVES_DATA = {
         "name": "Orénoque",
         "branch": "b",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4681,8 +5107,8 @@ const FLEUVES_DATA = {
         "courseId": "orenoque-c",
         "name": "Orénoque",
         "branch": "c",
-        "cellCount": 2,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4701,7 +5127,7 @@ const FLEUVES_DATA = {
         "name": "Orénoque",
         "branch": "d",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4716,31 +5142,49 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 44,
+    "cellCount": 46,
     "outlets": [
+      {
+        "courseId": "orenoque",
+        "type": "junction",
+        "targetCourseId": "lac-de-caslipa",
+        "source": "svg-declaration"
+      },
       {
         "courseId": "orenoque",
         "type": "sea",
         "cellKey": "100_150",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "orenoque",
         "type": "sea",
         "cellKey": "100_151",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "orenoque",
         "type": "sea",
         "cellKey": "100_152",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       },
       {
         "courseId": "orenoque",
         "type": "sea",
         "cellKey": "100_153",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
+      },
+      {
+        "courseId": "orenoque-b",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "orenoque-c",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
       },
       {
         "courseId": "orenoque-d",
@@ -4750,6 +5194,42 @@ const FLEUVES_DATA = {
       }
     ],
     "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "orenoque",
+        "sourceSvgId": "orenoque--axe-amont",
+        "extremite": "end",
+        "targetCourseId": "lac-de-caslipa",
+        "targetSvgId": "lac-de-caslipa--surface",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "orenoque",
+        "sourceSvgId": "orenoque--axe-aval",
+        "extremite": "start",
+        "targetCourseId": "lac-de-caslipa",
+        "targetSvgId": "lac-de-caslipa--surface",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "orenoque-b",
+        "sourceSvgId": "orenoque-b--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface-aval",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "orenoque-c",
+        "sourceSvgId": "orenoque-c--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface-aval",
+        "status": "declaree-verifiee"
+      },
       {
         "type": "declared-contact",
         "sourceCourseId": "orenoque-d",
@@ -4820,8 +5300,25 @@ const FLEUVES_DATA = {
       }
     ],
     "cellCount": 7,
-    "outlets": [],
-    "relations": []
+    "outlets": [
+      {
+        "courseId": "ouachita",
+        "type": "junction",
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "ouachita",
+        "sourceSvgId": "ouachita--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--surface-2",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "ovarabiche": {
     "name": "Rio Ovarabiche",
@@ -4830,11 +5327,11 @@ const FLEUVES_DATA = {
         "courseId": "ovarabiche",
         "name": "Rio Ovarabiche",
         "branch": "main",
-        "cellCount": 14,
-        "oceanTopologyPending": true,
+        "cellCount": 10,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
-          "mouthMode": "multiple"
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -4844,22 +5341,19 @@ const FLEUVES_DATA = {
             "id": "ovarabiche--axe",
             "geometry": "axe"
           }
+        ],
+        "modernNames": [
+          "Caño Guariquén"
         ]
       }
     ],
-    "cellCount": 14,
+    "cellCount": 10,
     "outlets": [
       {
         "courseId": "ovarabiche",
         "type": "sea",
-        "cellKey": "95_144",
-        "source": "ocean-a-reconcilier"
-      },
-      {
-        "courseId": "ovarabiche",
-        "type": "sea",
         "cellKey": "96_145",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -4906,8 +5400,8 @@ const FLEUVES_DATA = {
         "courseId": "panuco",
         "name": "Rio Pánuco",
         "branch": "main",
-        "cellCount": 28,
-        "oceanTopologyPending": true,
+        "cellCount": 26,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -4933,7 +5427,7 @@ const FLEUVES_DATA = {
         "name": "Rio Pánuco",
         "branch": "b",
         "cellCount": 5,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4963,7 +5457,7 @@ const FLEUVES_DATA = {
         "name": "Rio Pánuco",
         "branch": "c",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -4978,13 +5472,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 34,
+    "cellCount": 32,
     "outlets": [
       {
         "courseId": "panuco",
         "type": "sea",
         "cellKey": "46_24",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": [
@@ -5183,8 +5677,8 @@ const FLEUVES_DATA = {
         "courseId": "poumaron",
         "name": "Pomeroon",
         "branch": "main",
-        "cellCount": 6,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -5200,13 +5694,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 6,
+    "cellCount": 5,
     "outlets": [
       {
         "courseId": "poumaron",
         "type": "sea",
         "cellKey": "103_157",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -5253,11 +5747,11 @@ const FLEUVES_DATA = {
         "courseId": "rat-island-creek",
         "name": "Rat Island Creek",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 1,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -5270,9 +5764,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
-    "relations": []
+    "cellCount": 1,
+    "outlets": [
+      {
+        "courseId": "rat-island-creek",
+        "type": "sea",
+        "cellKey": "11_88",
+        "source": "ocean-reconcilie"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "rat-island-creek",
+        "sourceSvgId": "rat-island-creek--axe",
+        "extremite": "start",
+        "targetCourseId": "folly",
+        "targetSvgId": "folly--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "riviere-aux-vaches": {
     "name": "Rivière aux Vaches",
@@ -5412,6 +5923,18 @@ const FLEUVES_DATA = {
         "type": "junction",
         "targetCourseId": "mississippi",
         "source": "svg-declaration"
+      },
+      {
+        "courseId": "sablomuere-b",
+        "type": "junction",
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
+      },
+      {
+        "courseId": "sablomuere-c",
+        "type": "junction",
+        "targetCourseId": "mississippi",
+        "source": "svg-declaration"
       }
     ],
     "relations": [
@@ -5421,7 +5944,25 @@ const FLEUVES_DATA = {
         "sourceSvgId": "sablomuere--axe",
         "extremite": "end",
         "targetCourseId": "mississippi",
-        "targetSvgId": "mississippi--axe",
+        "targetSvgId": "mississippi--surface-2",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "sablomuere-b",
+        "sourceSvgId": "sablomuere-b--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--surface-2",
+        "status": "declaree-verifiee"
+      },
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "sablomuere-c",
+        "sourceSvgId": "sablomuere-c--axe",
+        "extremite": "end",
+        "targetCourseId": "mississippi",
+        "targetSvgId": "mississippi--surface-2",
         "status": "declaree-verifiee"
       }
     ]
@@ -5538,8 +6079,8 @@ const FLEUVES_DATA = {
         "courseId": "sampoval",
         "name": "Rio Sampoval",
         "branch": "main",
-        "cellCount": 8,
-        "oceanTopologyPending": true,
+        "cellCount": 7,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -5555,13 +6096,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 8,
+    "cellCount": 7,
     "outlets": [
       {
         "courseId": "sampoval",
         "type": "sea",
         "cellKey": "56_23",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -5573,8 +6114,8 @@ const FLEUVES_DATA = {
         "courseId": "san-jorge",
         "name": "Rio San Jorge",
         "branch": "main",
-        "cellCount": 7,
-        "oceanTopologyPending": true,
+        "cellCount": 8,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -5589,9 +6130,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 7,
-    "outlets": [],
-    "relations": []
+    "cellCount": 8,
+    "outlets": [
+      {
+        "courseId": "san-jorge",
+        "type": "junction",
+        "targetCourseId": "grande-de-la-madalena",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "san-jorge",
+        "sourceSvgId": "san-jorge--axe",
+        "extremite": "end",
+        "targetCourseId": "grande-de-la-madalena",
+        "targetSvgId": "grande-de-la-madalena--surface-2",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "san-juan-monagas": {
     "name": "Rio San Juan (Monagas)",
@@ -5601,7 +6159,7 @@ const FLEUVES_DATA = {
         "name": "Rio San Juan (Monagas)",
         "branch": "main",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -5623,7 +6181,7 @@ const FLEUVES_DATA = {
         "courseId": "san-juan-monagas",
         "type": "sea",
         "cellKey": "98_145",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -5636,7 +6194,7 @@ const FLEUVES_DATA = {
         "name": "Rio San Pedro",
         "branch": "main",
         "cellCount": 16,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -5661,8 +6219,8 @@ const FLEUVES_DATA = {
         "courseId": "san-pedro-b",
         "name": "Rio San Pedro",
         "branch": "b",
-        "cellCount": 2,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -5683,7 +6241,7 @@ const FLEUVES_DATA = {
         "courseId": "san-pedro",
         "type": "sea",
         "cellKey": "53_23",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -5739,8 +6297,8 @@ const FLEUVES_DATA = {
         "courseId": "santa-maria",
         "name": "S. Maria River",
         "branch": "main",
-        "cellCount": 9,
-        "oceanTopologyPending": true,
+        "cellCount": 8,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -5756,13 +6314,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 9,
+    "cellCount": 8,
     "outlets": [
       {
         "courseId": "santa-maria",
         "type": "sea",
         "cellKey": "107_84",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -5774,11 +6332,11 @@ const FLEUVES_DATA = {
         "courseId": "saramacca",
         "name": "Rio Saramacca",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 6,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "sea",
+          "mouthMode": "single"
         },
         "geometries": [
           "axe"
@@ -5791,8 +6349,15 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "saramacca",
+        "type": "sea",
+        "cellKey": "107_164",
+        "source": "ocean-reconcilie"
+      }
+    ],
     "relations": []
   },
   "sarstun": {
@@ -5838,7 +6403,7 @@ const FLEUVES_DATA = {
         "name": "Rio Sebarrima",
         "branch": "main",
         "cellCount": 4,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -5854,8 +6419,25 @@ const FLEUVES_DATA = {
       }
     ],
     "cellCount": 4,
-    "outlets": [],
-    "relations": []
+    "outlets": [
+      {
+        "courseId": "sebarrima",
+        "type": "junction",
+        "targetCourseId": "orenoque",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "sebarrima",
+        "sourceSvgId": "sebarrima--axe",
+        "extremite": "end",
+        "targetCourseId": "orenoque",
+        "targetSvgId": "orenoque--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "serapique": {
     "name": "Rio Serapique",
@@ -5865,7 +6447,7 @@ const FLEUVES_DATA = {
         "name": "Rio Serapique",
         "branch": "main",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -5961,8 +6543,8 @@ const FLEUVES_DATA = {
         "courseId": "spruyt",
         "name": "Spruyt",
         "branch": "main",
-        "cellCount": 4,
-        "oceanTopologyPending": true,
+        "cellCount": 3,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -5978,13 +6560,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 4,
+    "cellCount": 3,
     "outlets": [
       {
         "courseId": "spruyt",
         "type": "sea",
         "cellKey": "101_156",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6072,8 +6654,8 @@ const FLEUVES_DATA = {
         "courseId": "stono",
         "name": "Stono River",
         "branch": "main",
-        "cellCount": 3,
-        "oceanTopologyPending": true,
+        "cellCount": 5,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -6089,13 +6671,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 3,
+    "cellCount": 5,
     "outlets": [
       {
         "courseId": "stono",
         "type": "sea",
-        "cellKey": "10_89",
-        "source": "ocean-a-reconcilier"
+        "cellKey": "12_87",
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6178,7 +6760,7 @@ const FLEUVES_DATA = {
         "name": "Suriname",
         "branch": "main",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -6206,7 +6788,7 @@ const FLEUVES_DATA = {
         "courseId": "suriname",
         "type": "sea",
         "cellKey": "106_166",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6366,8 +6948,8 @@ const FLEUVES_DATA = {
         "courseId": "tamesi",
         "name": "Rio Tamesí",
         "branch": "main",
-        "cellCount": 17,
-        "oceanTopologyPending": true,
+        "cellCount": 16,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -6389,13 +6971,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 17,
+    "cellCount": 16,
     "outlets": [
       {
         "courseId": "tamesi",
         "type": "sea",
         "cellKey": "44_24",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6515,8 +7097,8 @@ const FLEUVES_DATA = {
         "courseId": "trigu",
         "name": "Rio Trigu",
         "branch": "main",
-        "cellCount": 5,
-        "oceanTopologyPending": true,
+        "cellCount": 4,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -6532,13 +7114,13 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 5,
+    "cellCount": 4,
     "outlets": [
       {
         "courseId": "trigu",
         "type": "sea",
         "cellKey": "90_69",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6551,7 +7133,7 @@ const FLEUVES_DATA = {
         "name": "Río Tucutí",
         "branch": "main",
         "cellCount": 6,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -6573,7 +7155,7 @@ const FLEUVES_DATA = {
         "courseId": "tucuti",
         "type": "sea",
         "cellKey": "108_85",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6586,7 +7168,7 @@ const FLEUVES_DATA = {
         "name": "Rio Tuira",
         "branch": "main",
         "cellCount": 4,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -6608,7 +7190,7 @@ const FLEUVES_DATA = {
         "courseId": "tuira",
         "type": "sea",
         "cellKey": "108_85",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -6621,7 +7203,7 @@ const FLEUVES_DATA = {
         "name": "Rio Tuquesa",
         "branch": "main",
         "cellCount": 2,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -6699,11 +7281,10 @@ const FLEUVES_DATA = {
         "courseId": "uracoa",
         "name": "Rio Uracoa",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 6,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -6716,9 +7297,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
-    "relations": []
+    "cellCount": 6,
+    "outlets": [
+      {
+        "courseId": "uracoa",
+        "type": "junction",
+        "targetCourseId": "europa",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "uracoa",
+        "sourceSvgId": "uracoa--axe",
+        "extremite": "end",
+        "targetCourseId": "europa",
+        "targetSvgId": "europa--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "usumacinta": {
     "name": "Rio Usumacinta",
@@ -6869,8 +7467,8 @@ const FLEUVES_DATA = {
         "courseId": "varacoyari",
         "name": "Rio Varacoyari",
         "branch": "main",
-        "cellCount": 10,
-        "oceanTopologyPending": true,
+        "cellCount": 9,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -6895,7 +7493,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 10,
+    "cellCount": 9,
     "outlets": [
       {
         "courseId": "varacoyari",
@@ -6911,7 +7509,7 @@ const FLEUVES_DATA = {
         "sourceSvgId": "varacoyari--axe-aval",
         "extremite": "end",
         "targetCourseId": "orenoque",
-        "targetSvgId": "orenoque--axe-aval",
+        "targetSvgId": "orenoque--surface-aval",
         "status": "declaree-verifiee"
       }
     ]
@@ -6993,11 +7591,10 @@ const FLEUVES_DATA = {
         "courseId": "wando",
         "name": "Wando River",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 1,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -7010,9 +7607,26 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
-    "relations": []
+    "cellCount": 1,
+    "outlets": [
+      {
+        "courseId": "wando",
+        "type": "junction",
+        "targetCourseId": "charleston-harbor",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "wando",
+        "sourceSvgId": "wando--axe",
+        "extremite": "end",
+        "targetCourseId": "charleston-harbor",
+        "targetSvgId": "charleston-harbor--surface",
+        "status": "declaree-verifiee"
+      }
+    ]
   },
   "waymy": {
     "name": "R. Waymy",
@@ -7162,7 +7776,7 @@ const FLEUVES_DATA = {
         "name": "Rio Yayrepo",
         "branch": "main",
         "cellCount": 9,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "sea",
           "mouthMode": "single"
@@ -7182,7 +7796,7 @@ const FLEUVES_DATA = {
         "name": "Rio Yayrepo",
         "branch": "b",
         "cellCount": 3,
-        "oceanTopologyPending": true,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -7203,7 +7817,7 @@ const FLEUVES_DATA = {
         "courseId": "yayrepo",
         "type": "sea",
         "cellKey": "87_68",
-        "source": "ocean-a-reconcilier"
+        "source": "ocean-reconcilie"
       }
     ],
     "relations": []
@@ -7250,11 +7864,10 @@ const FLEUVES_DATA = {
         "courseId": "zacatula",
         "name": "Rio Zacatula",
         "branch": "main",
-        "cellCount": 0,
-        "oceanTopologyPending": true,
+        "cellCount": 4,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
-          "type": "unresolved",
-          "reason": "Terminaison SVG à réconcilier avec les cellules OCEAN."
+          "type": "junction"
         },
         "geometries": [
           "axe"
@@ -7267,8 +7880,61 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 0,
-    "outlets": [],
+    "cellCount": 4,
+    "outlets": [
+      {
+        "courseId": "zacatula",
+        "type": "junction",
+        "targetCourseId": "atoyac",
+        "source": "svg-declaration"
+      }
+    ],
+    "relations": [
+      {
+        "type": "declared-contact",
+        "sourceCourseId": "zacatula",
+        "sourceSvgId": "zacatula--axe",
+        "extremite": "end",
+        "targetCourseId": "atoyac",
+        "targetSvgId": "atoyac--axe",
+        "status": "declaree-verifiee"
+      }
+    ]
+  },
+  "zacatula-harbor": {
+    "name": "Baie de Zacatula",
+    "branches": [
+      {
+        "courseId": "zacatula-harbor",
+        "name": "Baie de Zacatula",
+        "branch": "main",
+        "cellCount": 3,
+        "oceanTopologyPending": false,
+        "terminalPolicy": {
+          "type": "sea",
+          "mouthMode": "single"
+        },
+        "geometries": [
+          "surface"
+        ],
+        "objects": [
+          {
+            "id": "zacatula-harbor--surface",
+            "geometry": "surface",
+            "featureName": "Baie de Zacatula"
+          }
+        ]
+      }
+    ],
+    "cellCount": 3,
+    "outlets": [
+      {
+        "courseId": "zacatula-harbor",
+        "type": "sea",
+        "cellKey": "63_10",
+        "source": "ocean-reconcilie"
+      }
+    ],
     "relations": []
   },
   "zuata": {
@@ -7278,8 +7944,8 @@ const FLEUVES_DATA = {
         "courseId": "zuata",
         "name": "Rio Zuata",
         "branch": "main",
-        "cellCount": 7,
-        "oceanTopologyPending": true,
+        "cellCount": 6,
+        "oceanTopologyPending": false,
         "terminalPolicy": {
           "type": "junction"
         },
@@ -7294,7 +7960,7 @@ const FLEUVES_DATA = {
         ]
       }
     ],
-    "cellCount": 7,
+    "cellCount": 6,
     "outlets": [
       {
         "courseId": "zuata",

@@ -24,7 +24,7 @@ for (const [cid, identity] of Object.entries(source.courses)) {
   fleuves[family] ||= {name: grid.fluvialCourses[family]?.riverId || registered.riverId, branches: [], cellCount: 0, outlets: [], relations: []};
   const cells = Object.values(grid.cells).filter(cell => (cell.fluvialCurrents || []).some(c => c.courseId === cid));
   fleuves[family].branches.push({courseId: cid, name: registered.riverId, branch: identity.branch,
-    cellCount: cells.length, oceanTopologyPending: true, terminalPolicy: registered.terminalPolicy,
+    cellCount: cells.length, oceanTopologyPending: !String(registered.cellReconciliation || '').startsWith('valide-utilisateur-'), terminalPolicy: registered.terminalPolicy,
     geometries: [...new Set(identity.svgObjects.map(o => o.geometry))],
     objects: identity.svgObjects, ...(identity.modernNames.length ? {modernNames: identity.modernNames} : {})});
   // Ne pas substituer aux déclarations SVG les anciennes relations OCEAN,
@@ -37,7 +37,7 @@ for (const [cid, identity] of Object.entries(source.courses)) {
     }
   }
   for (const mouth of grid.fluvialMouths.filter(m => m.courseId === cid)) {
-    fleuves[family].outlets.push({courseId: cid, type: 'sea', cellKey: mouth.cellKey, source: 'ocean-a-reconcilier'});
+    fleuves[family].outlets.push({courseId: cid, type: 'sea', cellKey: mouth.cellKey, source: String(registered.cellReconciliation || '').startsWith('valide-utilisateur-') ? 'ocean-reconcilie' : 'ocean-a-reconcilier'});
   }
 }
 for (const [family, item] of Object.entries(fleuves)) {
@@ -51,7 +51,7 @@ const header = `// FLEUVES_DATA — identité, familles explicites et topologie 
 // relations contient des contacts déclarés, sans inventer de continuité du seul
 // partage d'identité ; la géométrie des passages reste dans le SVG et le masque.
 // cellCount est indicatif : les affectations OCEAN restent à réconcilier.
-// Les anciennes embouchures/connexions OCEAN ne sont pas certifiées ici.
+// Le statut de réconciliation OCEAN est indiqué par branche et par source.
 // Les courants/vitesses restent dans OCEAN. Aucune coordonnée pixel ici.
 // La navigation surfacique reste à implémenter dans l'import et le routage.
 

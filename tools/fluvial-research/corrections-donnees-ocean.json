@@ -16,6 +16,15 @@
     ],
     "usumacinta-c": [
       "66_41"
+    ],
+    "marateka": [
+      "107_162"
+    ],
+    "saramacca": [
+      "107_164"
+    ],
+    "copanama": [
+      "106_164"
     ]
   },
   "correctionsNomenclature": {
@@ -23,7 +32,7 @@
     "cooper": "Les écarts de Charleston proviennent des anciennes identités et affectations OCEAN ; dessin confirmé, correction côté données.",
     "ashley": "Les écarts de Charleston proviennent des anciennes identités et affectations OCEAN ; dessin confirmé, correction côté données.",
     "marateka": "Région du Suriname : écarts de nomenclature du registre OCEAN, dessin prioritaire.",
-    "marateka-d": "Région du Suriname : la cible de jonction héritée doit être revue côté données ; ne pas déplacer le dessin pour la satisfaire.",
+    "copanama-b": "Ancien Marateka D : Copanama → Copanama B → Marateka B ; relations OCEAN héritées à corriger.",
     "san-pedro-y-san-pablo": "Révision Tabasco : ancienne jonction tabasco-r-c vers Tabasco obsolète ; le nouveau dessin débouche dans rio-usumacinta-main.",
     "usumacinta-b": "Révision Tabasco : ancienne jonction tabasco-r-d vers tabasco-r-c obsolète ; nouvelle liaison Usumacinta principal vers Tabasco principal."
   },

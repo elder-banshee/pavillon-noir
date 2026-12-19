@@ -118,7 +118,7 @@
     "perdido-main": "perdido",
     "r-amacuro-main": "amacuro",
     "r-auzuelos-main": "auzuelos",
-    "r-balsas-a": "balsas-a",
+    "r-balsas-a": "balsas-b",
     "r-balsas-main": "balsas",
     "r-belem-main": "belem",
     "r-berbice-main": "berbice",
@@ -161,7 +161,7 @@
     "r-jiboa-main": "jiboa",
     "r-lempa-main": "lempa",
     "r-marateka-b": "marateka-b",
-    "r-marateka-d": "marateka-d",
+    "r-marateka-d": "copanama-b",
     "r-marateka-main": "marateka",
     "r-marrawani-b": "marrawini-b",
     "r-marrawini-main": "marrawini",
@@ -260,7 +260,9 @@
     "xagua-r-main": "xagua",
     "yare-r-main": "yare",
     "yellow-river-main": "yellow",
-    "zacatula-r-main": "zacatula"
+    "zacatula-r-main": "zacatula",
+    "balsas-a": "balsas-b",
+    "marateka-d": "copanama-b"
   },
   "casNonResolus": {},
   "notes": {
@@ -365,7 +367,7 @@
     "perdido-main": "perdido--axe",
     "r-amacuro-main": "amacuro--axe",
     "r-auzuelos-main": "auzuelos--axe",
-    "r-balsas-a": "balsas-a--axe",
+    "r-balsas-a": "balsas-b--axe",
     "r-balsas-main": "balsas--axe",
     "r-belem-main": "belem--axe",
     "r-berbice-main": "berbice--axe",
@@ -412,7 +414,7 @@
     "r-jiboa-main": "jiboa--axe",
     "r-lempa-main": "lempa--axe",
     "r-marateka-b": "marateka-b--axe",
-    "r-marateka-d": "marateka-d--axe",
+    "r-marateka-d": "copanama-b--axe",
     "r-marateka-main": "marateka--axe",
     "r-marrawani-b": "marrawini-b--axe",
     "r-marrawini-main": "marrawini--axe",
@@ -529,7 +531,7 @@
     "dulce-sortie-golfete": "dulce--repere-sortie-golfete"
   },
   "validationsBalsasZacatula": {
-    "balsas-a": "Rio Balsas, bras A validé",
+    "balsas-b": "Rio Balsas, bras B validé (ancien bras A)",
     "balsas": "Rio Balsas, principal validé",
     "zacatula": "Rio Zacatula, cours distinct validé"
   },

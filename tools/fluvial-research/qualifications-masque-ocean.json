@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-19",
+  "exclusionsNonNavigables": {
+    "barania": "Inaccessible et non navigable, confirmé utilisateur.",
+    "barania-b": "Inaccessible et non navigable, confirmé utilisateur.",
+    "barania-c": "Inaccessible et non navigable, confirmé utilisateur.",
+    "lac-de-mexico": "Inaccessible et non navigable, confirmé utilisateur."
+  },
+  "portee": "Qualification des diagnostics de masque uniquement ; ne modifie ni géométrie, ni courant, ni routage."
+}
