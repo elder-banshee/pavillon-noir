@@ -3392,7 +3392,7 @@
       // Exception : le bord d'un lac maritime (goulet de Maracaibo), qui relie la mer
       // extérieure à la grille du lac.
       const parentCourant = nodesByKey.get(cameFrom.get(current.key));
-      const arriveDeLaMer = node.fluvial && !node.lacMaritime && parentCourant && !parentCourant.fluvial;
+      const arriveDeLaMer = node.fluvial && !(node.lacMaritime && node.type === 'portail-mer') && parentCourant && !parentCourant.fluvial;
       voisins(node, foyersRoute).forEach(({ node: next, cout, chemin, cours }) => {
         if (arriveDeLaMer && !next.fluvial) return;
         const nextKey = cleNoeud(next);
