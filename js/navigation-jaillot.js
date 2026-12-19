@@ -3,7 +3,7 @@
 
 (function () {
   const CONFIG = {
-    grillePx: 50,
+    pasEchantillonnageTempsPx: 50, // pas d'integration vent/courant le long d'un segment
     grilleApprochePx: 8,
     grilleRegionalePx: 12,
     margeCotePx: 4,
@@ -45,10 +45,8 @@
   let terresCache = null;
   let terresIndexCache = null;
   let hautsFondsIndexCache = null;
-  const grillesMacroCache = { carree: null, ocean: null };
-  let moteurGrilleMacro = 'carree';
+  let grilleOceanCache = null;
   let mesureRouteActive = null;
-  let derniereComparaisonGrilles = null;
   const navigabiliteCache = new Map();
   const distanceCoteCache = new Map();
   const courantPointCache = new Map();
@@ -351,7 +349,7 @@
     if (tempsSegmentCache.has(cacheKey)) return tempsSegmentCache.get(cacheKey);
     const px = distance(a, b);
     if (px <= 0) return 0;
-    const parts = Math.max(1, Math.ceil(px / CONFIG.grillePx));
+    const parts = Math.max(1, Math.ceil(px / CONFIG.pasEchantillonnageTempsPx));
     const nmParPart = distanceNm(a, b) / parts;
     let total = 0;
     for (let i = 0; i < parts; i++) {
@@ -2425,42 +2423,9 @@
   // Pathfinding et calcul de route
   // ═══════════════════════════════════════════════════════════════════════════
 
-  function getGrilleCarree() {
-    if (grillesMacroCache.carree) {
-      if (mesureRouteActive) mesureRouteActive.grilleCache = true;
-      return grillesMacroCache.carree;
-    }
-    const debut = maintenantMs();
-    const step = CONFIG.grillePx;
-    const cols = Math.floor(CARTE_IMAGE.width / step) + 1;
-    const rows = Math.floor(CARTE_IMAGE.height / step) + 1;
-    const nodes = new Map();
-
-    for (let y = 0; y <= rows; y++) {
-      for (let x = 0; x <= cols; x++) {
-        const p = {
-          x: Math.min(CARTE_IMAGE.width, x * step),
-          y: Math.min(CARTE_IMAGE.height, y * step),
-          gx: x,
-          gy: y,
-        };
-        if (pointNavigable(p)) nodes.set(pointCle(p), p);
-      }
-    }
-
-    grillesMacroCache.carree = { moteur: 'carree', step, cols, rows, nodes };
-    if (mesureRouteActive) {
-      mesureRouteActive.constructionGrilleMs += maintenantMs() - debut;
-      mesureRouteActive.noeudsGrille = nodes.size;
-    }
-    return grillesMacroCache.carree;
-  }
-
-  function getGrilleOcean() {
-    if (grillesMacroCache.ocean) {
-      if (mesureRouteActive) mesureRouteActive.grilleCache = true;
-      return grillesMacroCache.ocean;
-    }
+  // Grille macro unique : les centres des cellules OCEAN navigables.
+  function getGrille() {
+    if (grilleOceanCache) return grilleOceanCache;
     const debut = maintenantMs();
     const source = sourceOceanGrid();
     const nodes = new Map();
@@ -2477,20 +2442,15 @@
       };
       if (Number.isFinite(p.x) && Number.isFinite(p.y) && pointNavigable(p)) nodes.set(key, p);
     });
-    grillesMacroCache.ocean = {
-      moteur: 'ocean',
-      step: Number(source.widthPx) || CONFIG.grillePx,
+    grilleOceanCache = {
+      step: Number(source.widthPx),
       nodes,
     };
     if (mesureRouteActive) {
       mesureRouteActive.constructionGrilleMs += maintenantMs() - debut;
       mesureRouteActive.noeudsGrille = nodes.size;
     }
-    return grillesMacroCache.ocean;
-  }
-
-  function getGrille() {
-    return moteurGrilleMacro === 'ocean' ? getGrilleOcean() : getGrilleCarree();
+    return grilleOceanCache;
   }
 
   function clesVoisinesOcean(node) {
@@ -2506,26 +2466,9 @@
 
   function voisins(node, foyers = []) {
     const grille = getGrille();
-    if (grille.moteur === 'ocean') {
-      const out = [];
-      clesVoisinesOcean(node).forEach(key => {
-        const voisin = grille.nodes.get(key);
-        if (!voisin) return;
-        const cout = coutSegmentGrille(node, voisin, foyers);
-        if (Number.isFinite(cout)) out.push({ node: voisin, cout });
-      });
-      return out;
-    }
-    const deltas = deltasNavigation();
     const out = [];
-    deltas.forEach(([dx, dy]) => {
-      const p = {
-        x: Math.min(CARTE_IMAGE.width, Math.max(0, (node.gx + dx) * grille.step)),
-        y: Math.min(CARTE_IMAGE.height, Math.max(0, (node.gy + dy) * grille.step)),
-        gx: node.gx + dx,
-        gy: node.gy + dy,
-      };
-      const voisin = grille.nodes.get(pointCle(p));
+    clesVoisinesOcean(node).forEach(key => {
+      const voisin = grille.nodes.get(key);
       if (!voisin) return;
       const cout = coutSegmentGrille(node, voisin, foyers);
       if (Number.isFinite(cout)) out.push({ node: voisin, cout });
@@ -3444,8 +3387,7 @@
     hautsFondsIndexCache = null;
     zonesNavigationIndexCache = null;
     oceanBoundsIndexCache = null;
-    grillesMacroCache.carree = null; // les grilles filtrent les nœuds selon les hauts-fonds
-    grillesMacroCache.ocean = null;
+    grilleOceanCache = null; // la grille filtre les nœuds selon les hauts-fonds
     navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et de la categorie
     ventPointCache.clear();    // le vent est conditionne par modificateurActif(2)
     courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(1)
@@ -3614,14 +3556,6 @@
             <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
           </div>
         </div>
-        <div class="nav-jaillot-test-mj-ligne nav-jaillot-test-mj-ligne--grille">
-          <label class="nav-jaillot-test-mj-label" for="nav-jaillot-moteur-grille">Grille macro</label>
-          <select id="nav-jaillot-moteur-grille">
-            <option value="carree">Carrée 50 px</option>
-            <option value="ocean">OCEAN hex</option>
-          </select>
-          <button type="button" id="nav-jaillot-comparer-grilles">Comparer</button>
-        </div>
       </div>
     `;
     L.DomEvent.disableClickPropagation(panneau);
@@ -3642,12 +3576,6 @@
 
     initChampPort(inputA, panneau.querySelector('#nav-jaillot-a-fantome'), panneau.querySelector('#nav-jaillot-a-suggestions'));
     initChampPort(inputB, panneau.querySelector('#nav-jaillot-b-fantome'), panneau.querySelector('#nav-jaillot-b-suggestions'));
-
-    const selecteurMoteur = panneau.querySelector('#nav-jaillot-moteur-grille');
-    if (selecteurMoteur) {
-      selecteurMoteur.value = moteurGrilleMacro;
-      selecteurMoteur.addEventListener('change', () => setMoteurGrilleMacro(selecteurMoteur.value));
-    }
 
     panneau.querySelector('#nav-jaillot-swap').addEventListener('click', () => {
       [inputA.value, inputB.value] = [inputB.value, inputA.value];
@@ -3683,27 +3611,6 @@
           resultat.textContent = `${formatDureeHeures(duree)} · ${formatDistanceMilles(distance)}`;
         } catch (err) {
           resultat.textContent = err.message || 'Route impossible.';
-        }
-      }, 20);
-    });
-
-    panneau.querySelector('#nav-jaillot-comparer-grilles')?.addEventListener('click', () => {
-      const a = trouverPort(inputA.dataset.portId || inputA.value);
-      const b = trouverPort(inputB.dataset.portId || inputB.value);
-      if (!a || !b) {
-        resultat.textContent = 'Port introuvable.';
-        return;
-      }
-      resultat.textContent = 'Comparaison des grilles…';
-      setTimeout(() => {
-        try {
-          const comparaison = comparerGrilles(pointRoutePort(a), pointRoutePort(b));
-          const resume = mesure => mesure.succes
-            ? `${Math.round(mesure.dureeTotaleMs)} ms · ${mesure.iterationsMacro} it. · ${mesure.noeudsVisitesMacro} nœuds`
-            : `échec · ${mesure.erreur}`;
-          resultat.textContent = `Carrée : ${resume(comparaison.carree)} | OCEAN : ${resume(comparaison.ocean)}`;
-        } catch (err) {
-          resultat.textContent = err?.message || 'Comparaison impossible.';
         }
       }, 20);
     });
@@ -4290,34 +4197,34 @@
     });
   }
 
-  function setMoteurGrilleMacro(moteur) {
-    if (moteur !== 'carree' && moteur !== 'ocean') {
-      throw new Error(`Moteur de grille macro inconnu : ${moteur}.`);
-    }
-    moteurGrilleMacro = moteur;
-    return moteurGrilleMacro;
-  }
+  // ── Mesure d'une route (corpus de routes témoins) ────────────────────────
 
-  function viderCachesMesure(moteur, reconstruireGrille) {
+  function viderCachesMesure(reconstruireGrille) {
     navigabiliteCache.clear();
     distanceCoteCache.clear();
     courantPointCache.clear();
     ventPointCache.clear();
     tempsSegmentCache.clear();
-    if (reconstruireGrille) grillesMacroCache[moteur] = null;
+    if (reconstruireGrille) grilleOceanCache = null;
   }
 
-  function mesurerRouteAvecMoteur(moteur, depart, arrivee, options = {}) {
-    const precedent = moteurGrilleMacro;
-    setMoteurGrilleMacro(moteur);
-    if (options.viderCaches !== false) viderCachesMesure(moteur, options.reconstruireGrille !== false);
+  // Options : viderCaches (defaut true) mesure un demarrage a froid ;
+  // reconstruireGrille (defaut true) inclut la construction de la grille.
+  function mesurerRoute(depart, arrivee, options = {}) {
+    const pointDepart = { x: Number(depart?.x), y: Number(depart?.y) };
+    const pointArrivee = { x: Number(arrivee?.x), y: Number(arrivee?.y) };
+    if (![pointDepart.x, pointDepart.y, pointArrivee.x, pointArrivee.y].every(Number.isFinite)) {
+      throw new Error('Points de mesure invalides.');
+    }
+    if (options.viderCaches !== false) viderCachesMesure(options.reconstruireGrille !== false);
     const mesure = {
-      moteur,
+      depart: pointDepart,
+      arrivee: pointArrivee,
       succes: false,
       dureeTotaleMs: 0,
       constructionGrilleMs: 0,
-      grilleCache: false,
-      noeudsGrille: grillesMacroCache[moteur]?.nodes.size || 0,
+      grilleCache: Boolean(grilleOceanCache), // grille deja construite avant la mesure
+      noeudsGrille: grilleOceanCache?.nodes.size || 0,
       iterationsMacro: 0,
       noeudsVisitesMacro: 0,
       pointsRoute: 0,
@@ -4325,10 +4232,17 @@
       dureeNavigationHeures: null,
       erreur: null,
     };
+    // Index geometriques stables : prepares hors chronometrage, comme dans
+    // les mesures historiques du comparateur de grilles.
+    getIndexTerres();
+    getIndexHautsFonds();
+    getOceanBoundsIndex();
+    getZonesNavigationIndex();
+    getDeventementsIndex();
     mesureRouteActive = mesure;
     const debut = maintenantMs();
     try {
-      const route = calculerRoute(depart, arrivee);
+      const route = calculerRoute(pointDepart, pointArrivee);
       mesure.succes = true;
       mesure.pointsRoute = route.length;
       mesure.distanceNm = distanceRouteNm(route);
@@ -4339,46 +4253,17 @@
     } finally {
       mesure.dureeTotaleMs = maintenantMs() - debut;
       mesureRouteActive = null;
-      setMoteurGrilleMacro(precedent);
     }
     return mesure;
   }
 
-  function comparerGrilles(depart, arrivee, options = {}) {
-    const pointDepart = { x: Number(depart?.x), y: Number(depart?.y) };
-    const pointArrivee = { x: Number(arrivee?.x), y: Number(arrivee?.y) };
-    if (![pointDepart.x, pointDepart.y, pointArrivee.x, pointArrivee.y].every(Number.isFinite)) {
-      throw new Error('Points de comparaison invalides.');
-    }
-    // Les deux moteurs partagent ces sources : les préparer hors chronométrage
-    // évite que le premier exécuté paie seul le warmup géométrique commun.
-    getIndexTerres();
-    getIndexHautsFonds();
-    getOceanBoundsIndex();
-    getZonesNavigationIndex();
-    getDeventementsIndex();
-    const carree = mesurerRouteAvecMoteur('carree', pointDepart, pointArrivee, options);
-    const ocean = mesurerRouteAvecMoteur('ocean', pointDepart, pointArrivee, options);
-    derniereComparaisonGrilles = {
-      depart: pointDepart,
-      arrivee: pointArrivee,
-      options: {
-        viderCaches: options.viderCaches !== false,
-        reconstruireGrille: options.reconstruireGrille !== false,
-      },
-      carree,
-      ocean,
-    };
-    return derniereComparaisonGrilles;
-  }
-
-  function comparerGrillesEntrePorts(depart, arrivee, options = {}) {
+  function mesurerRouteEntrePorts(depart, arrivee, options = {}) {
     const portDepart = trouverPort(depart);
     const portArrivee = trouverPort(arrivee);
     if (!portDepart || !portArrivee) throw new Error('Port de départ ou d’arrivée introuvable.');
     return {
       ports: { depart: portDepart.nom, arrivee: portArrivee.nom },
-      ...comparerGrilles(pointRoutePort(portDepart), pointRoutePort(portArrivee), options),
+      ...mesurerRoute(pointRoutePort(portDepart), pointRoutePort(portArrivee), options),
     };
   }
 
@@ -4451,12 +4336,8 @@
   window.NavigationJaillot = {
     init,
     calculerRoute,
-    comparerGrilles,
-    comparerGrillesEntrePorts,
-    mesurerRouteAvecMoteur,
-    setMoteurGrilleMacro,
-    getMoteurGrilleMacro: () => moteurGrilleMacro,
-    getDerniereComparaisonGrilles: () => derniereComparaisonGrilles,
+    mesurerRoute,
+    mesurerRouteEntrePorts,
     inspecterPointNavigation,
     modeNavigationMaritime,
     segmentNavigable,

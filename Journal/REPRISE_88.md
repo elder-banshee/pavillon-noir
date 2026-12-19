@@ -260,13 +260,14 @@ Les axes dessinés au-delà de leurs croisements, ou chevauchant les surfaces mi
 
 Seuls les tronçons utiles entrent dans le graphe ; toute extrémité libre restante est une source amont ou une embouchure, jamais un moignon. Aucune bascule n’existe sans relation OCEAN : deux axes qui se croisent sans relation restent indépendants, le pilote ne peut donc ni s’accrocher à un excédent ni hésiter entre deux rails à un croisement. Aucune « jolie » carte des axes coupés n’est demandée ; un dérivé pourra être généré si un besoin apparaît, sans toucher au principal.
 
-**Point à traiter à l’implémentation :** le rattachement d’un départ ou d’une arrivée situés en pleine rivière, quand plusieurs rails coexistent dans la cellule ; le résoudre par le cours du lieu (port, repère) puis par proximité, en n’offrant que les tronçons du graphe.
+**Point à traiter à l’implémentation :** le rattachement d’un départ ou d’une arrivée situés en pleine rivière, quand plusieurs rails coexistent dans la cellule ; règle entièrement automatique, sans aucune question au joueur ni au MJ : rail du graphe le plus proche du point exact ; à égalité, cours attaché au lieu (port, repère) ; à égalité persistante, rattachement aux deux rails et conservation de l’itinéraire le plus rapide.
 
 Les coupes déjà réalisées aux lots 46, 48 et 49 (débords au-delà d’un terminal validé) restent valables ; elles ne sont pas généralisées aux raccords.
 
 ### Ordre de travail retenu
 
-1. Aligner le pilote sur OCEAN comme moteur unique et préparer le retrait de la grille carrée et du comparateur.
+1. Aligner le pilote sur OCEAN comme moteur unique et préparer le retrait de la grille carrée et du comparateur. **Réalisé le 19 décembre 2026** : grille carrée, sélecteur « Grille macro », bouton « Comparer » et API de comparaison retirés de `js/navigation-jaillot.js` et `css/carte.css` ; nouvelles API `NavigationJaillot.mesurerRoute(depart, arrivee, options)` et `mesurerRouteEntrePorts(...)` pour le corpus ; `CONFIG.grillePx` renommé `pasEchantillonnageTempsPx` (pas d’intégration du temps sur un segment). Contrôle navigateur par Ronan : Nassau → Charles Town 733,83 milles, 23 points, 466 itérations, 1,2 s à froid, identique à la mesure OCEAN historique.
+   Amélioration retenue pour plus tard, après la mesure de référence du corpus : intégrer le courant en coupant chaque segment aux bords des hexagones OCEAN (courant constant par cellule, pondéré par la longueur réellement parcourue) au lieu du pas fixe de 50 px.
 2. Constituer le corpus de routes témoins (maritimes, côtières, fluviales, impossibles) avec mesures de référence.
 3. Implémenter l’import des rails et le graphe fluvial selon ce cadrage, puis rejouer le corpus.
 
