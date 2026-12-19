@@ -29,7 +29,8 @@ const ECHELLE_ZONE = 1.15;  // marge autour des hexagones declares par la relati
 // ── Chargement ───────────────────────────────────────────────────────────────
 const svgTexte = fs.readFileSync(CFG.SVG_PRINCIPAL, 'utf8');
 const svgSha = crypto.createHash('sha256').update(svgTexte).digest('hex');
-creerPilote({ niveau: 5 });
+creerPilote({ niveau: 5, internes: ['pointDansZoneNavigation', 'oceanCellKey'] });
+const NAV = globalThis.NavigationJaillotInternes;
 const grille = globale('OCEAN_HEX_GRID');
 const cours = grille.fluvialCourses;
 const anomalies = [];
@@ -192,6 +193,13 @@ function noeud(point, type, extra = {}) {
   if (n.type !== type && type === 'bascule') n.type = 'bascule';
   return n;
 }
+// Noeud d'interface rail/surface ; un meme point peut border plusieurs surfaces contigues.
+function noeudSurface(point, surfaceId) {
+  const n = noeud(point, 'entree-surface');
+  if (!n.surfaceIds) n.surfaceIds = new Set();
+  n.surfaceIds.add(surfaceId);
+  return n;
+}
 
 for (const c of contacts) {
   const ch = c.choisi;
@@ -201,7 +209,7 @@ for (const c of contacts) {
     // junction A -> surface de B : A s'arrete a l'entree dans la surface.
     const e = etat.get(ch.axeA.id);
     e.garder = G.soustraire(e.garder, [[ch.absA + 1e-9, Infinity]]);
-    const n = noeud(ch.point, 'entree-surface', { surfaceId: ch.surface.id });
+    const n = noeudSurface(ch.point, ch.surface.id);
     n.courseIds.add(A); n.courseIds.add(B);
     e.finVers = { abs: ch.absA, noeud: n };
     continue;
@@ -222,16 +230,30 @@ for (const c of contacts) {
   }
 }
 
-// Surfaces du propre cours de chaque axe, et surfaces des cours relies.
+// Surfaces des cours relies : la partie d'axe interieure est retiree (la surface du
+// cours recepteur prend le relais). Surfaces du propre cours : l'axe RESTE un rail
+// (double representation axe + surface de largeur, ex. Mississippi, Orenoque,
+// Madalena) ; ses passages de bord deviennent des noeuds d'interface rail/surface.
 for (const a of axes.values()) {
   const e = etat.get(a.id);
-  for (const S of entree(a.courseId).surfaces) e.liees.add(S.id);
+  const propres = entree(a.courseId).surfaces;
+  for (const S of propres) e.liees.delete(S.id);
   e.retraitsSurface = [];
   for (const sid of e.liees) {
     const S = surfaces.get(sid);
     for (const iv of G.intervallesDans(a.pts, a.s, S.pts)) e.retraitsSurface.push({ iv, surface: S });
   }
   e.garder = G.soustraire(e.garder, e.retraitsSurface.map(r => r.iv));
+  e.propres = propres;
+  for (const S of propres) {
+    for (const [d0, d1] of G.intervallesDans(a.pts, a.s, S.pts)) {
+      for (const abs of [d0, d1]) {
+        if (abs < 1e-6 || abs > a.L - 1e-6) continue; // extremite : traitee par typeExtremite
+        const n = noeudSurface(G.pointA(a.pts, a.s, abs), S.id);
+        e.coupes.push({ abs, noeud: n });
+      }
+    }
+  }
 }
 
 // ── Construction des aretes ──────────────────────────────────────────────────
@@ -251,9 +273,18 @@ function typeExtremite(a, e, abs, cote) {
   const bord = r ? r.surface : [...e.liees].map(id => surfaces.get(id))
     .find(S => G.distanceBord(p, S.pts) <= TOL_RACCORD_PX);
   if (bord) {
-    const n = noeud(p, 'entree-surface', { surfaceId: bord.id });
-    n.surfaceId = n.surfaceId || bord.id;
+    const n = noeudSurface(p, bord.id);
+    // Le meme point peut aussi border une surface du propre cours (surfaces contigues).
+    e.propres.filter(S => G.distanceBord(p, S.pts) <= TOL_RACCORD_PX).forEach(S => n.surfaceIds.add(S.id));
     return n;
+  }
+  // Extremite d'un axe dans (ou sur le bord de) une surface de son propre cours :
+  // noeud d'interface, sauf embouchure en mer traitee plus bas.
+  const propre = e.propres.find(S => G.dansPolygone(p, S.pts) || G.distanceBord(p, S.pts) <= TOL_RACCORD_PX);
+  const politiqueMer = cours[a.courseId]?.terminalPolicy?.type === 'sea';
+  if (propre && !(cote === 'fin' && abs >= a.L - 1e-6 && politiqueMer
+    && (embouchuresParCours.get(a.courseId) || []).some(cle => dansZone(p, [hexDeCellule(cle)])))) {
+    return noeudSurface(p, propre.id);
   }
   if (cote === 'debut') return noeud(p, abs < 1e-6 ? 'source' : 'coupure');
   // Fin d'axe libre : embouchure si le cours debouche en mer dans cette cellule.
@@ -290,10 +321,65 @@ for (const a of axes.values()) {
   if (!e.garder.length) informations.push({ type: 'axe-entierement-dans-une-surface', axe: a.id });
 }
 
+// ── Portails mer des surfaces ────────────────────────────────────────────────
+// Portions du bord d'une surface qui donnent sur de l'eau navigable cotiere ou
+// hauturiere (masque, cellule OCEAN non exclusivement fluviale), hors de toute autre
+// surface. Un portail par portion continue, place au milieu, 1 px a l'interieur.
+const PAS_BORD_PX = 2; const SONDE_PX = 3;
+function eauMaritime(p) {
+  if (!NAV.pointDansZoneNavigation({ x: p[0], y: p[1] })) return false;
+  if ([...surfaces.values()].some(S => G.dansPolygone(p, S.pts))) return false;
+  const cle = NAV.oceanCellKey({ x: p[0], y: p[1] });
+  const c = cle ? grille.cells[cle] : null;
+  if (!c) return false;
+  const natures = new Set([c.natureNav, ...(c.naturesNav || [])].filter(Boolean));
+  return natures.size === 0 || natures.has('hauturiere') || natures.has('cotiere');
+}
+let compteurPortails = 0;
+for (const S of surfaces.values()) {
+  const poly = S.pts[0][0] === S.pts.at(-1)[0] && S.pts[0][1] === S.pts.at(-1)[1] ? S.pts : S.pts.concat([S.pts[0]]);
+  const s = G.abscisses(poly);
+  const echantillons = [];
+  for (let abs = 0; abs < s.at(-1); abs += PAS_BORD_PX) {
+    const p = G.pointA(poly, s, abs);
+    const q = G.pointA(poly, s, Math.min(s.at(-1), abs + 0.5));
+    const t = [q[0] - p[0], q[1] - p[1]]; const l = Math.hypot(t[0], t[1]) || 1;
+    const nrm = [-t[1] / l, t[0] / l];
+    let dehors = [p[0] + nrm[0] * SONDE_PX, p[1] + nrm[1] * SONDE_PX];
+    let dedans = [p[0] - nrm[0], p[1] - nrm[1]];
+    if (G.dansPolygone(dehors, S.pts)) { dehors = [p[0] - nrm[0] * SONDE_PX, p[1] - nrm[1] * SONDE_PX]; dedans = [p[0] + nrm[0], p[1] + nrm[1]]; }
+    echantillons.push({ abs, dedans, ouvert: eauMaritime(dehors) });
+  }
+  // Portions continues (le bord est cyclique).
+  const n = echantillons.length;
+  const debutRun = echantillons.findIndex((e, k) => e.ouvert && !echantillons[(k - 1 + n) % n].ouvert);
+  if (debutRun < 0) {
+    if (echantillons.length && echantillons.every(e => e.ouvert)) signaler('surface-entierement-ouverte', { surface: S.id });
+    continue;
+  }
+  for (let k = 0, i = debutRun; k < n; k++, i = (i + 1) % n) {
+    if (!echantillons[i].ouvert || echantillons[(i - 1 + n) % n].ouvert) continue;
+    const run = [];
+    for (let j = i; echantillons[j % n].ouvert && run.length < n; j++) run.push(echantillons[j % n]);
+    const largeur = run.length * PAS_BORD_PX;
+    if (largeur < 4) continue; // contact ponctuel : pas de passage de largeur utile
+    // Ouverture large (delta) : un ancrage tous les 60 px au plus, centres sur la portion.
+    const nbAncrages = Math.max(1, Math.ceil(largeur / 60));
+    for (let a = 0; a < nbAncrages; a++) {
+      const point = run[Math.min(run.length - 1, Math.floor((a + 0.5) * run.length / nbAncrages))].dedans;
+      const nd = noeud(point, 'portail-mer', { largeurPx: largeur });
+      nd.surfaceIds = new Set([S.id]); nd.courseIds.add(S.courseId);
+      compteurPortails++;
+    }
+  }
+}
+console.log(`${compteurPortails} portails mer detectes`);
+
 // Noeuds sans arete : contact calcule sur une portion d'axe ensuite absorbee par une
 // surface (la surface assure alors le raccord). Retires de la sortie.
 const utilises = new Set(aretes.flatMap(a => [a.de, a.a]));
 for (const [cle, n] of noeuds) {
+  if (n.type === 'portail-mer') continue;
   if (!utilises.has(n.id)) { informations.push({ type: 'noeud-absorbe-par-surface', noeud: n.id, cours: [...n.courseIds] }); noeuds.delete(cle); }
 }
 
@@ -304,7 +390,7 @@ const racine = x => { while (parent.get(x) !== x) { parent.set(x, parent.get(par
 const unir = (x, y) => { [x, y].forEach(k => { if (!parent.has(k)) parent.set(k, k); }); parent.set(racine(x), racine(y)); };
 for (const n of noeuds.values()) unir(n.id, n.id);
 for (const a of aretes) unir(a.de, a.a);
-for (const n of noeuds.values()) if (n.surfaceId) unir(n.id, `S:${n.surfaceId}`);
+for (const n of noeuds.values()) for (const sid of n.surfaceIds || []) unir(n.id, `S:${sid}`);
 for (const c of contacts) {
   if (c.methode !== 'interface-surfaces') continue;
   const sA = (parCours.get(c.relation.fromCourseId)?.surfaces || []); const sB = (parCours.get(c.relation.toCourseId)?.surfaces || []);
@@ -322,8 +408,10 @@ const parId = new Map([...noeuds.values()].map(n => [n.id, n]));
 const coursMer = id => cours[id]?.terminalPolicy?.type === 'sea';
 let composantesIsolees = 0;
 for (const c of composantes.values()) {
-  const mer = c.noeuds.some(id => parId.get(id).type === 'embouchure')
-    || c.surfaces.some(sid => coursMer(surfaces.get(sid).courseId));
+  const mer = c.noeuds.some(id => ['embouchure', 'portail-mer'].includes(parId.get(id).type));
+  if (!mer && c.surfaces.some(sid => coursMer(surfaces.get(sid).courseId))) {
+    signaler('surface-maritime-sans-portail', { surfaces: c.surfaces });
+  }
   if (!mer) {
     composantesIsolees++;
     const coursConcernes = [...new Set(c.noeuds.flatMap(id => [...parId.get(id).courseIds]))];
@@ -333,7 +421,9 @@ for (const c of composantes.values()) {
 console.log(`${composantes.size} composantes connexes, ${composantesIsolees} sans acces a la mer`);
 
 // ── Sorties ──────────────────────────────────────────────────────────────────
-const listeNoeuds = [...noeuds.values()].map(n => ({ ...n, courseIds: [...n.courseIds] }));
+const listeNoeuds = [...noeuds.values()].map(n => ({
+  ...n, courseIds: [...n.courseIds], ...(n.surfaceIds ? { surfaceIds: [...n.surfaceIds] } : {}),
+}));
 const parType = listeNoeuds.reduce((m, n) => ((m[n.type] = (m[n.type] || 0) + 1), m), {});
 const anomaliesParType = anomalies.reduce((m, a) => ((m[a.type] = (m[a.type] || 0) + 1), m), {});
 const donnees = {

@@ -5,7 +5,7 @@
 Lit js/fleuves-rails.js et ecrit dans tools/fluvial-rails/rapport/ :
 apercu-ensemble.png et un detail par bassin (apercu-<bassin>.png).
 Legende : surfaces en bleu, rails en vert, bascules en rouge, entrees de surface
-en orange, embouchures en bleu fonce, sources en blanc.
+en orange, embouchures en bleu fonce, sources en blanc, portails mer en cyan.
 """
 import json
 import re
@@ -19,6 +19,7 @@ SORTIE = Path(__file__).resolve().parent / 'rapport'
 COULEURS = {
     'bascule': (220, 30, 30), 'entree-surface': (245, 140, 0),
     'embouchure': (20, 40, 160), 'source': (255, 255, 255),
+    'portail-mer': (0, 220, 230),
 }
 BASSINS = {
     'orenoque': ('orenoque', 'bariquicometo', 'caslipa', 'varacoyari', 'coyrama', 'maryowapaneko', 'europa', 'uracoa', 'zuata', 'capuri', 'caturi'),

@@ -1,15 +1,16 @@
 {
- "genereLe": "2026-12-19T21:32:23.949Z",
+ "genereLe": "2026-12-19T21:53:22.097Z",
  "sources": {
   "svgSha256": "6d10c3140fdebf522a2ca73dea126c6e7d3874d801cec24bfd30023d4efbea6d",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
  "noeudsParType": {
-  "bascule": 56,
-  "entree-surface": 76,
+  "bascule": 67,
+  "entree-surface": 96,
   "source": 177,
-  "embouchure": 99
+  "embouchure": 104,
+  "portail-mer": 34
  },
  "anomaliesParType": {
   "relation-exclue": 3
@@ -48,18 +49,6 @@
  ],
  "informations": [
   {
-   "type": "axe-entierement-dans-une-surface",
-   "axe": "commewijne--axe"
-  },
-  {
-   "type": "axe-entierement-dans-une-surface",
-   "axe": "mississippi--axe"
-  },
-  {
-   "type": "axe-entierement-dans-une-surface",
-   "axe": "mississippi-b--axe"
-  },
-  {
    "type": "noeud-absorbe-par-surface",
    "noeud": "n3",
    "cours": [
@@ -73,14 +62,6 @@
    "cours": [
     "sebarrima",
     "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n5",
-   "cours": [
-    "commewijne",
-    "suriname"
    ]
   },
   {
@@ -141,62 +122,6 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n25",
-   "cours": [
-    "coyrama",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n27",
-   "cours": [
-    "orenoque-c",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n30",
-   "cours": [
-    "orenoque-d",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n33",
-   "cours": [
-    "caturi-voari",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n34",
-   "cours": [
-    "zuata",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n37",
-   "cours": [
-    "capuri",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n72",
-   "cours": [
-    "bariquicometo",
-    "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
    "noeud": "n78",
    "cours": [
     "candelaria",
@@ -249,30 +174,6 @@
    "cours": [
     "corobana",
     "orenoque"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n100",
-   "cours": [
-    "grande-de-la-madalena",
-    "grande-de-la-madalena-b"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n101",
-   "cours": [
-    "mississippi",
-    "mississippi-b"
-   ]
-  },
-  {
-   "type": "noeud-absorbe-par-surface",
-   "noeud": "n102",
-   "cours": [
-    "mississippi-b",
-    "mississippi"
    ]
   },
   {
