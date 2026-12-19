@@ -1,0 +1,7263 @@
+{
+ "label": "rails-v1",
+ "date": "2026-12-19T22:21:25.150Z",
+ "conditions": {
+  "profils": {
+   "complet": {
+    "niveau": 5,
+    "description": "Mode MJ, tous modificateurs (courants, vent, deventement), navire PJ par defaut, vent dominant de carte-data.js."
+   },
+   "geometrie": {
+    "niveau": 0,
+    "description": "Nav 0 : ni courant ni vent, vitesse naive ; isole la geometrie du routage."
+   }
+  },
+  "navire": {
+   "id": "navire-pj",
+   "nom": "Cúchulainn",
+   "navigation": {
+    "encombrementPct": 72,
+    "equipageActuel": 30,
+    "carenage": "ancien"
+   }
+  },
+  "vent": {
+   "id": "alizes-atlantiques",
+   "label": "Alizes atlantiques",
+   "direction": "NNE",
+   "speedKnots": 15,
+   "deventement": {
+    "porteeNm": 24,
+    "demiAngleDeg": 32,
+    "facteurMin": 0.35
+   }
+  },
+  "node": "v20.9.0"
+ },
+ "resultats": [
+  {
+   "id": "HM-01",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "charles-town",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 496.38,
+   "dureeHeures": 197.47,
+   "pointsRoute": 7,
+   "iterations": 963,
+   "noeudsVisites": 735,
+   "froidMs": 2923,
+   "grilleMs": 435,
+   "chaudMs": 142,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4681.1,
+     1573
+    ],
+    [
+     4507.7,
+     1186.9
+    ],
+    [
+     4631.5,
+     1144
+    ],
+    [
+     4482.9,
+     800.8
+    ],
+    [
+     4606.8,
+     757.9
+    ],
+    [
+     4426,
+     491
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-02",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "tampico",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1053.16,
+   "dureeHeures": 126.63,
+   "pointsRoute": 6,
+   "iterations": 71,
+   "noeudsVisites": 70,
+   "froidMs": 3940,
+   "grilleMs": 902,
+   "chaudMs": 212,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4482.9,
+     1744.6
+    ],
+    [
+     4359.1,
+     1701.7
+    ],
+    [
+     3492.2,
+     1830.4
+    ],
+    [
+     1192,
+     2024
+    ],
+    [
+     1175,
+     2044
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-03",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "cartagena",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 835.32,
+   "dureeHeures": 126.89,
+   "pointsRoute": 8,
+   "iterations": 60,
+   "noeudsVisites": 60,
+   "froidMs": 1669,
+   "grilleMs": 860,
+   "chaudMs": 39,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4536,
+     1728
+    ],
+    [
+     4488,
+     1744
+    ],
+    [
+     4480,
+     1752
+    ],
+    [
+     4488,
+     1768
+    ],
+    [
+     5151.7,
+     2559.6
+    ],
+    [
+     4829.7,
+     3803.7
+    ],
+    [
+     4799,
+     4090
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-04",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "portobelo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 490.81,
+   "dureeHeures": 82.76,
+   "pointsRoute": 3,
+   "iterations": 29,
+   "noeudsVisites": 29,
+   "froidMs": 2225,
+   "grilleMs": 846,
+   "chaudMs": 147,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     3960,
+     4192
+    ],
+    [
+     3978,
+     4206
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-05",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "veracruz",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 812.84,
+   "dureeHeures": 95.8,
+   "pointsRoute": 7,
+   "iterations": 53,
+   "noeudsVisites": 53,
+   "froidMs": 3211,
+   "grilleMs": 823,
+   "chaudMs": 175,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     3712,
+     2056
+    ],
+    [
+     3632,
+     2040
+    ],
+    [
+     1337.5,
+     2559.6
+    ],
+    [
+     1192,
+     2608
+    ],
+    [
+     1192,
+     2632
+    ],
+    [
+     1195,
+     2631
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-06",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "cumana",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 510.75,
+   "dureeHeures": 94.39,
+   "pointsRoute": 3,
+   "iterations": 42,
+   "noeudsVisites": 39,
+   "froidMs": 1784,
+   "grilleMs": 822,
+   "chaudMs": 61,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     6588.2,
+     4018.2
+    ],
+    [
+     6777,
+     4075
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-07",
+   "profil": "complet",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "bridgetown",
+   "arrivee": "paramaribo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 392.19,
+   "dureeHeures": 50.59,
+   "pointsRoute": 2,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1,
+   "grilleMs": 0,
+   "chaudMs": 0,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     7539,
+     3551
+    ],
+    [
+     8280,
+     4575
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-01",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "san-agustin",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 488.88,
+   "dureeHeures": 151.78,
+   "pointsRoute": 12,
+   "iterations": 379,
+   "noeudsVisites": 310,
+   "froidMs": 2930,
+   "grilleMs": 1047,
+   "chaudMs": 53,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     3739.9,
+     2001.9
+    ],
+    [
+     3987.6,
+     1916.1
+    ],
+    [
+     3962.8,
+     1873.3
+    ],
+    [
+     4210.5,
+     1787.5
+    ],
+    [
+     4012.4,
+     1358.5
+    ],
+    [
+     4061.9,
+     1358.5
+    ],
+    [
+     4012.4,
+     1272.7
+    ],
+    [
+     4061.9,
+     1272.7
+    ],
+    [
+     4012.4,
+     1186.9
+    ],
+    [
+     4061.9,
+     1186.9
+    ],
+    [
+     4004,
+     1081
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-02",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 574.62,
+   "dureeHeures": 207.48,
+   "pointsRoute": 11,
+   "iterations": 1066,
+   "noeudsVisites": 865,
+   "froidMs": 2978,
+   "grilleMs": 843,
+   "chaudMs": 174,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     4854.5,
+     2902.8
+    ],
+    [
+     5077.4,
+     2859.9
+    ],
+    [
+     4978.3,
+     2688.3
+    ],
+    [
+     5151.7,
+     2645.4
+    ],
+    [
+     5126.9,
+     2602.5
+    ],
+    [
+     5176.4,
+     2602.5
+    ],
+    [
+     4978.3,
+     2173.5
+    ],
+    [
+     4582,
+     1744.6
+    ],
+    [
+     4536,
+     1728
+    ],
+    [
+     4534,
+     1734
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-03",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "san-juan",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 313.52,
+   "dureeHeures": 120.21,
+   "pointsRoute": 7,
+   "iterations": 372,
+   "noeudsVisites": 323,
+   "froidMs": 1616,
+   "grilleMs": 846,
+   "chaudMs": 47,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     5845.2,
+     2817
+    ],
+    [
+     6216.7,
+     2859.9
+    ],
+    [
+     6340.5,
+     2817
+    ],
+    [
+     6266.2,
+     2688.3
+    ],
+    [
+     6489.1,
+     2645.4
+    ],
+    [
+     6555,
+     2705
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-04",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "cap-francais",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 420.14,
+   "dureeHeures": 147.66,
+   "pointsRoute": 9,
+   "iterations": 171,
+   "noeudsVisites": 144,
+   "froidMs": 2028,
+   "grilleMs": 824,
+   "chaudMs": 90,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5508,
+     2548
+    ],
+    [
+     5504,
+     2536
+    ],
+    [
+     5488,
+     2520
+    ],
+    [
+     5440,
+     2504
+    ],
+    [
+     5424.1,
+     2516.7
+    ],
+    [
+     4755.4,
+     2130.6
+    ],
+    [
+     4576,
+     1744
+    ],
+    [
+     4536,
+     1728
+    ],
+    [
+     4534,
+     1734
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-05",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "harbour-island",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 77.11,
+   "dureeHeures": 29.6,
+   "pointsRoute": 4,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 165,
+   "grilleMs": 0,
+   "chaudMs": 9,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4632,
+     1620
+    ],
+    [
+     4716,
+     1596
+    ],
+    [
+     4722,
+     1605
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-06",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "saint-johns-antigua",
+   "arrivee": "fort-royal-martinique",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 152.45,
+   "dureeHeures": 23.65,
+   "pointsRoute": 6,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 118,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     7226,
+     2889
+    ],
+    [
+     7224,
+     2916
+    ],
+    [
+     7344,
+     3120
+    ],
+    [
+     7296,
+     3276
+    ],
+    [
+     7320,
+     3312
+    ],
+    [
+     7341,
+     3310
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-07",
+   "profil": "complet",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "barcelona-venezuela",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 221.47,
+   "dureeHeures": 24.59,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 546,
+   "grilleMs": 0,
+   "chaudMs": 4,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     7384,
+     4001
+    ],
+    [
+     7380,
+     4020
+    ],
+    [
+     7224,
+     3972
+    ],
+    [
+     6720,
+     4044
+    ],
+    [
+     6719,
+     4066
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-01",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "willemstad",
+   "arrivee": "maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 150.34,
+   "dureeHeures": 19.49,
+   "pointsRoute": 6,
+   "iterations": 30,
+   "noeudsVisites": 24,
+   "froidMs": 7044,
+   "grilleMs": 828,
+   "chaudMs": 412,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 8.23,
+   "route": [
+    [
+     6122,
+     3779
+    ],
+    [
+     5869.9,
+     3803.7
+    ],
+    [
+     5894.7,
+     3932.4
+    ],
+    [
+     5942.7,
+     3988.2
+    ],
+    [
+     5944,
+     4008,
+     "lac-maracaibo"
+    ],
+    [
+     5950,
+     4011,
+     "lac-maracaibo"
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-02",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "salamanca",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 736.9,
+   "dureeHeures": 214.03,
+   "pointsRoute": 20,
+   "iterations": 771,
+   "noeudsVisites": 627,
+   "froidMs": 16073,
+   "grilleMs": 844,
+   "chaudMs": 304,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2272,
+     2600
+    ],
+    [
+     2229.1,
+     2559.6
+    ],
+    [
+     2278.6,
+     2559.6
+    ],
+    [
+     2229.1,
+     2473.8
+    ],
+    [
+     2278.6,
+     2473.8
+    ],
+    [
+     2253.9,
+     2430.9
+    ],
+    [
+     2303.4,
+     2430.9
+    ],
+    [
+     2253.9,
+     2345.1
+    ],
+    [
+     2377.7,
+     2302.2
+    ],
+    [
+     2352.9,
+     2259.3
+    ],
+    [
+     2724.4,
+     2130.6
+    ],
+    [
+     2947.4,
+     2345.1
+    ],
+    [
+     2848.3,
+     2602.5
+    ],
+    [
+     2625.4,
+     2902.8
+    ],
+    [
+     2501.5,
+     2945.7
+    ],
+    [
+     2476.8,
+     2988.6
+    ],
+    [
+     2427.2,
+     2988.6
+    ],
+    [
+     2304,
+     3008
+    ],
+    [
+     2293,
+     3002
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-03",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "pensacola",
+   "arrivee": "la-nouvelle-orleans",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 191.16,
+   "dureeHeures": 31.18,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 766,
+   "grilleMs": 0,
+   "chaudMs": 4,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     1728,
+     880
+    ],
+    [
+     1620,
+     1044
+    ],
+    [
+     1452,
+     1236
+    ],
+    [
+     1380,
+     1308
+    ],
+    [
+     1322,
+     1332
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-04",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "panama-city",
+   "arrivee": "acapulco",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1283.55,
+   "dureeHeures": 232.52,
+   "pointsRoute": 6,
+   "iterations": 323,
+   "noeudsVisites": 282,
+   "froidMs": 7099,
+   "grilleMs": 849,
+   "chaudMs": 221,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4038,
+     4379
+    ],
+    [
+     3987.6,
+     4490.1
+    ],
+    [
+     3938.1,
+     4747.5
+    ],
+    [
+     1436.5,
+     4104
+    ],
+    [
+     944,
+     3056
+    ],
+    [
+     948,
+     3045
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-05",
+   "profil": "complet",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "trujillo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 556.26,
+   "dureeHeures": 171.61,
+   "pointsRoute": 9,
+   "iterations": 164,
+   "noeudsVisites": 136,
+   "froidMs": 6948,
+   "grilleMs": 835,
+   "chaudMs": 294,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     3978,
+     4206
+    ],
+    [
+     3962.8,
+     4189.8
+    ],
+    [
+     3591.3,
+     3374.7
+    ],
+    [
+     3541.8,
+     3374.7
+    ],
+    [
+     3492.2,
+     3288.9
+    ],
+    [
+     3145.5,
+     3117.3
+    ],
+    [
+     2947.4,
+     3117.3
+    ],
+    [
+     2920,
+     3232
+    ],
+    [
+     2930,
+     3253
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-01",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "baranca-de-malambo",
+   "arrivee": "mopox",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 129,
+   "dureeHeures": 24.29,
+   "pointsRoute": 230,
+   "iterations": 5,
+   "noeudsVisites": 5,
+   "froidMs": 1994,
+   "grilleMs": 830,
+   "chaudMs": 98,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 129,
+   "route": [
+    [
+     4982,
+     3985
+    ],
+    [
+     4980.2,
+     3991.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3992.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.3,
+     3994.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3996.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.9,
+     3998.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.3,
+     4001.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4003.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977.2,
+     4006.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976.4,
+     4009,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4011.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4013.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.7,
+     4015.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4016.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4019.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4021.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4023.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.6,
+     4025.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.3,
+     4027.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.8,
+     4029.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.2,
+     4030.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4973.5,
+     4032.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.7,
+     4033.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4971.7,
+     4035.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.7,
+     4036.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4969.5,
+     4037.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.2,
+     4039,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4040.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4965.2,
+     4041.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.5,
+     4042.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962.3,
+     4043.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961.3,
+     4044.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4046.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4047.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4049.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.9,
+     4051.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4053.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4056.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4058.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4060.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4063.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.5,
+     4065.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4067.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.8,
+     4069.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.1,
+     4071.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4073.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4075.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.7,
+     4076.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.9,
+     4077.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.1,
+     4078.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.3,
+     4079.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.4,
+     4080.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4081.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4083.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4084.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4086.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4088.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4090.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4093.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4095.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4097.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4100.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4102.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4105.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4107.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4108.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4110.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.7,
+     4112.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957.9,
+     4114.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957,
+     4116.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956,
+     4118.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4121.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.4,
+     4124.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4126.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.6,
+     4128.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4130.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4131.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4132.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.1,
+     4133,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.7,
+     4135.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951,
+     4138.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4140.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4142.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4144.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.1,
+     4146.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.8,
+     4148.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.4,
+     4150.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.9,
+     4152.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.4,
+     4153.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.7,
+     4155.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948,
+     4157.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4947.2,
+     4158.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.3,
+     4159.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4161.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944.5,
+     4162.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4943.4,
+     4163.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.4,
+     4164.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4940.7,
+     4166.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.2,
+     4168,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937.8,
+     4169.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4936.6,
+     4171.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.5,
+     4173.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.7,
+     4175.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4177.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.6,
+     4179,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4180.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4181.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.5,
+     4182.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4183.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4184.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4185.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4187,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4188.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4190.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4192.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.4,
+     4194.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933,
+     4196.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.4,
+     4198.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931.7,
+     4200.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.9,
+     4202.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.8,
+     4204.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.7,
+     4205.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.3,
+     4206.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.3,
+     4208.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.9,
+     4210.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4212.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4213.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4215.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4216.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.5,
+     4217.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.8,
+     4218.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924,
+     4219.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.2,
+     4219.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.5,
+     4220.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.9,
+     4220.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.4,
+     4221.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.9,
+     4222.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.5,
+     4223.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4225.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.5,
+     4226.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.8,
+     4228.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4230.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4233.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928,
+     4235.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.6,
+     4238.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4242.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4243.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.6,
+     4245.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.7,
+     4246.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4248.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4250.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.4,
+     4252.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.9,
+     4254,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.5,
+     4255.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.2,
+     4257.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.1,
+     4259.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931,
+     4261.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.1,
+     4263.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.2,
+     4265.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.4,
+     4267.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.7,
+     4269.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937,
+     4270.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4938.3,
+     4272.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.7,
+     4273.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4941.1,
+     4275.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.6,
+     4276.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944,
+     4278,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4279.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.9,
+     4280.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.3,
+     4281.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.8,
+     4282.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4284,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.5,
+     4285.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4286.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4955.4,
+     4287.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956.9,
+     4289,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.2,
+     4290.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4291.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4293.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962,
+     4294.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.3,
+     4295.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4964.7,
+     4296.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4298.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.7,
+     4299.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.5,
+     4300.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.3,
+     4302.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974,
+     4303.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.5,
+     4304.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977,
+     4305.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4306.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.5,
+     4307.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.5,
+     4308.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.3,
+     4309.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4310.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.4,
+     4311.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.7,
+     4312.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.8,
+     4314.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4315.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4317.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4319.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4321.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4323.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.9,
+     4324.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4326.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4328.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.1,
+     4329.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.8,
+     4331.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4984.6,
+     4333.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4985.6,
+     4336.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.2,
+     4337.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.9,
+     4339.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.4,
+     4340.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.9,
+     4342,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.3,
+     4343.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.7,
+     4344.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4346.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.2,
+     4348,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4349.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.4,
+     4351.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4353.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.1,
+     4355,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4355.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4990,
+     4356,
+     "grande-de-la-madalena"
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-02",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "cartagena",
+   "arrivee": "mopox",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 264.18,
+   "dureeHeures": 77.29,
+   "pointsRoute": 238,
+   "iterations": 112,
+   "noeudsVisites": 98,
+   "froidMs": 4681,
+   "grilleMs": 823,
+   "chaudMs": 30,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 128.08,
+   "route": [
+    [
+     4799,
+     4090
+    ],
+    [
+     4730.6,
+     3975.3
+    ],
+    [
+     4953.5,
+     3932.4
+    ],
+    [
+     4976,
+     3936
+    ],
+    [
+     4984,
+     3944
+    ],
+    [
+     4979.6,
+     3987.8
+    ],
+    [
+     4979.7,
+     3988.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.9,
+     3989,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.1,
+     3990.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3991.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3992.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.3,
+     3994.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3996.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.9,
+     3998.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.3,
+     4001.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4003.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977.2,
+     4006.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976.4,
+     4009,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4011.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4013.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.7,
+     4015.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4016.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4019.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4021.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4023.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.6,
+     4025.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.3,
+     4027.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.8,
+     4029.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.2,
+     4030.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4973.5,
+     4032.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.7,
+     4033.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4971.7,
+     4035.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.7,
+     4036.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4969.5,
+     4037.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.2,
+     4039,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4040.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4965.2,
+     4041.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.5,
+     4042.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962.3,
+     4043.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961.3,
+     4044.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4046.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4047.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4049.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.9,
+     4051.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4053.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4056.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4058.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4060.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4063.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.5,
+     4065.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4067.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.8,
+     4069.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.1,
+     4071.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4073.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4075.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.7,
+     4076.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.9,
+     4077.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.1,
+     4078.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.3,
+     4079.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.4,
+     4080.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4081.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4083.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4084.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4086.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4088.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4090.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4093.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4095.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4097.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4100.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4102.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4105.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4107.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4108.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4110.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.7,
+     4112.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957.9,
+     4114.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957,
+     4116.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956,
+     4118.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4121.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.4,
+     4124.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4126.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.6,
+     4128.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4130.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4131.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4132.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.1,
+     4133,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.7,
+     4135.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951,
+     4138.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4140.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4142.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4144.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.1,
+     4146.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.8,
+     4148.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.4,
+     4150.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.9,
+     4152.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.4,
+     4153.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.7,
+     4155.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948,
+     4157.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4947.2,
+     4158.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.3,
+     4159.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4161.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944.5,
+     4162.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4943.4,
+     4163.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.4,
+     4164.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4940.7,
+     4166.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.2,
+     4168,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937.8,
+     4169.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4936.6,
+     4171.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.5,
+     4173.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.7,
+     4175.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4177.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.6,
+     4179,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4180.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4181.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.5,
+     4182.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4183.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4184.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4185.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4187,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4188.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4190.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4192.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.4,
+     4194.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933,
+     4196.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.4,
+     4198.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931.7,
+     4200.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.9,
+     4202.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.8,
+     4204.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.7,
+     4205.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.3,
+     4206.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.3,
+     4208.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.9,
+     4210.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4212.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4213.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4215.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4216.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.5,
+     4217.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.8,
+     4218.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924,
+     4219.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.2,
+     4219.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.5,
+     4220.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.9,
+     4220.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.4,
+     4221.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.9,
+     4222.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.5,
+     4223.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4225.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.5,
+     4226.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.8,
+     4228.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4230.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4233.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928,
+     4235.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.6,
+     4238.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4242.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4243.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.6,
+     4245.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.7,
+     4246.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4248.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4250.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.4,
+     4252.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.9,
+     4254,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.5,
+     4255.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.2,
+     4257.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.1,
+     4259.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931,
+     4261.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.1,
+     4263.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.2,
+     4265.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.4,
+     4267.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.7,
+     4269.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937,
+     4270.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4938.3,
+     4272.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.7,
+     4273.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4941.1,
+     4275.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.6,
+     4276.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944,
+     4278,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4279.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.9,
+     4280.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.3,
+     4281.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.8,
+     4282.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4284,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.5,
+     4285.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4286.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4955.4,
+     4287.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956.9,
+     4289,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.2,
+     4290.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4291.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4293.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962,
+     4294.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.3,
+     4295.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4964.7,
+     4296.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4298.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.7,
+     4299.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.5,
+     4300.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.3,
+     4302.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974,
+     4303.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.5,
+     4304.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977,
+     4305.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4306.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.5,
+     4307.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.5,
+     4308.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.3,
+     4309.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4310.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.4,
+     4311.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.7,
+     4312.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.8,
+     4314.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4315.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4317.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4319.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4321.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4323.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.9,
+     4324.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4326.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4328.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.1,
+     4329.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.8,
+     4331.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4984.6,
+     4333.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4985.6,
+     4336.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.2,
+     4337.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.9,
+     4339.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.4,
+     4340.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.9,
+     4342,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.3,
+     4343.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.7,
+     4344.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4346.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.2,
+     4348,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4349.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.4,
+     4351.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4353.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.1,
+     4355,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4355.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4990,
+     4356,
+     "grande-de-la-madalena"
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-03",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "granada-nicaragua",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12927,
+   "noeudsVisites": 9947,
+   "froidMs": 65799,
+   "grilleMs": 841,
+   "chaudMs": 377,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-04",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "amaligua",
+   "arrivee": "lac-izabal",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12783,
+   "noeudsVisites": 9947,
+   "froidMs": 75031,
+   "grilleMs": 1005,
+   "chaudMs": 721,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-05",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "maracaibo",
+   "arrivee": "truxillo-maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 85.96,
+   "dureeHeures": 12.75,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 4517,
+   "grilleMs": 1131,
+   "chaudMs": 272,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5950,
+     4011
+    ],
+    [
+     5993.8,
+     4104
+    ],
+    [
+     6040,
+     4272
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-06",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "st-thomas-guayana",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12223,
+   "noeudsVisites": 9947,
+   "froidMs": 74850,
+   "grilleMs": 1182,
+   "chaudMs": 518,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-07",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "nieuw-middelburg",
+   "arrivee": "fort-kyk-over-al",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 3012,
+   "grilleMs": 1046,
+   "chaudMs": 393,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-08",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "fort-san-lorenzo",
+   "arrivee": "venta-de-cruzes",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 4505,
+   "grilleMs": 1057,
+   "chaudMs": 570,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-09",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "villahermosa",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 211.39,
+   "dureeHeures": 34.07,
+   "pointsRoute": 4,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 728,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2280,
+     2604
+    ],
+    [
+     2208,
+     2580
+    ],
+    [
+     1678,
+     2846
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "IM-01",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "mexico",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1228,
+   "grilleMs": 1044,
+   "chaudMs": 28,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-02",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "acapulco",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12749,
+   "noeudsVisites": 9947,
+   "froidMs": 73052,
+   "grilleMs": 1096,
+   "chaudMs": 426,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-03",
+   "profil": "complet",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "cartagena",
+   "arrivee": "panama-city",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12518,
+   "noeudsVisites": 9947,
+   "froidMs": 74011,
+   "grilleMs": 1047,
+   "chaudMs": 308,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "FL-10",
+   "profil": "complet",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "veracruz",
+   "arrivee": "los-angeles",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 4542,
+   "grilleMs": 1080,
+   "chaudMs": 219,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "HM-01",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "charles-town",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 396.97,
+   "dureeHeures": 112.14,
+   "pointsRoute": 4,
+   "iterations": 29,
+   "noeudsVisites": 29,
+   "froidMs": 1847,
+   "grilleMs": 1197,
+   "chaudMs": 74,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4383.9,
+     1401.4
+    ],
+    [
+     4432,
+     496
+    ],
+    [
+     4426,
+     491
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-02",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "tampico",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1052.7,
+   "dureeHeures": 297.37,
+   "pointsRoute": 7,
+   "iterations": 71,
+   "noeudsVisites": 71,
+   "froidMs": 3685,
+   "grilleMs": 1209,
+   "chaudMs": 161,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4458.2,
+     1701.7
+    ],
+    [
+     4185.7,
+     1744.6
+    ],
+    [
+     3442.7,
+     1830.4
+    ],
+    [
+     1208,
+     2016
+    ],
+    [
+     1176,
+     2040
+    ],
+    [
+     1175,
+     2044
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-03",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "cartagena",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 824.8,
+   "dureeHeures": 232.99,
+   "pointsRoute": 7,
+   "iterations": 250,
+   "noeudsVisites": 195,
+   "froidMs": 2451,
+   "grilleMs": 1189,
+   "chaudMs": 55,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4568,
+     1736
+    ],
+    [
+     4568,
+     1768
+    ],
+    [
+     4557.2,
+     1787.5
+    ],
+    [
+     5151.7,
+     2559.6
+    ],
+    [
+     4755.4,
+     4018.2
+    ],
+    [
+     4799,
+     4090
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-04",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "portobelo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 490.81,
+   "dureeHeures": 138.65,
+   "pointsRoute": 3,
+   "iterations": 30,
+   "noeudsVisites": 30,
+   "froidMs": 3018,
+   "grilleMs": 1181,
+   "chaudMs": 176,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     3960,
+     4192
+    ],
+    [
+     3978,
+     4206
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-05",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "veracruz",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 805.11,
+   "dureeHeures": 227.43,
+   "pointsRoute": 6,
+   "iterations": 54,
+   "noeudsVisites": 54,
+   "froidMs": 5397,
+   "grilleMs": 1193,
+   "chaudMs": 217,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     3712,
+     2056
+    ],
+    [
+     3632,
+     2040
+    ],
+    [
+     1882.3,
+     2473.8
+    ],
+    [
+     1200,
+     2632
+    ],
+    [
+     1195,
+     2631
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-06",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "cumana",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 497.78,
+   "dureeHeures": 140.62,
+   "pointsRoute": 3,
+   "iterations": 43,
+   "noeudsVisites": 41,
+   "froidMs": 2324,
+   "grilleMs": 1181,
+   "chaudMs": 67,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     6613,
+     3889.5
+    ],
+    [
+     6777,
+     4075
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "HM-07",
+   "profil": "geometrie",
+   "categorie": "haute-mer",
+   "attendu": "possible",
+   "depart": "bridgetown",
+   "arrivee": "paramaribo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 392.19,
+   "dureeHeures": 110.79,
+   "pointsRoute": 2,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1,
+   "grilleMs": 0,
+   "chaudMs": 0,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     7539,
+     3551
+    ],
+    [
+     8280,
+     4575
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-01",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "la-havane",
+   "arrivee": "san-agustin",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 339.05,
+   "dureeHeures": 95.78,
+   "pointsRoute": 4,
+   "iterations": 47,
+   "noeudsVisites": 47,
+   "froidMs": 2807,
+   "grilleMs": 1200,
+   "chaudMs": 45,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     3716,
+     2059
+    ],
+    [
+     4037.1,
+     1658.8
+    ],
+    [
+     4008,
+     1088
+    ],
+    [
+     4004,
+     1081
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-02",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "kingston",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 487.67,
+   "dureeHeures": 137.76,
+   "pointsRoute": 8,
+   "iterations": 149,
+   "noeudsVisites": 120,
+   "froidMs": 2228,
+   "grilleMs": 1189,
+   "chaudMs": 123,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4819,
+     2891
+    ],
+    [
+     4854.5,
+     2902.8
+    ],
+    [
+     4904,
+     2902.8
+    ],
+    [
+     5151.7,
+     2559.6
+    ],
+    [
+     4557.2,
+     1787.5
+    ],
+    [
+     4568,
+     1752
+    ],
+    [
+     4568,
+     1736
+    ],
+    [
+     4534,
+     1734
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-03",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "santo-domingo",
+   "arrivee": "san-juan",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 259.1,
+   "dureeHeures": 73.19,
+   "pointsRoute": 6,
+   "iterations": 25,
+   "noeudsVisites": 20,
+   "froidMs": 1690,
+   "grilleMs": 1208,
+   "chaudMs": 44,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5810,
+     2796
+    ],
+    [
+     5845.2,
+     2817
+    ],
+    [
+     6216.7,
+     2859.9
+    ],
+    [
+     6365.3,
+     2688.3
+    ],
+    [
+     6544,
+     2696
+    ],
+    [
+     6555,
+     2705
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-04",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "cap-francais",
+   "arrivee": "nassau",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 398.74,
+   "dureeHeures": 112.64,
+   "pointsRoute": 5,
+   "iterations": 28,
+   "noeudsVisites": 28,
+   "froidMs": 2087,
+   "grilleMs": 1211,
+   "chaudMs": 75,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5508,
+     2548
+    ],
+    [
+     5504,
+     2536
+    ],
+    [
+     4978.3,
+     2173.5
+    ],
+    [
+     4568,
+     1736
+    ],
+    [
+     4534,
+     1734
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-05",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "nassau",
+   "arrivee": "harbour-island",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 71.98,
+   "dureeHeures": 20.33,
+   "pointsRoute": 3,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 41,
+   "grilleMs": 0,
+   "chaudMs": 2,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4534,
+     1734
+    ],
+    [
+     4668,
+     1620
+    ],
+    [
+     4722,
+     1605
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-06",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "saint-johns-antigua",
+   "arrivee": "fort-royal-martinique",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 143.92,
+   "dureeHeures": 40.65,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 150,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     7226,
+     2889
+    ],
+    [
+     7224,
+     3084
+    ],
+    [
+     7296,
+     3288
+    ],
+    [
+     7332,
+     3312
+    ],
+    [
+     7341,
+     3310
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "DE-07",
+   "profil": "geometrie",
+   "categorie": "detroit",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "barcelona-venezuela",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 216.54,
+   "dureeHeures": 61.17,
+   "pointsRoute": 5,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 574,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     7384,
+     4001
+    ],
+    [
+     7380,
+     4020
+    ],
+    [
+     7284,
+     3996
+    ],
+    [
+     7044,
+     3972
+    ],
+    [
+     6719,
+     4066
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-01",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "willemstad",
+   "arrivee": "maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 150.34,
+   "dureeHeures": 42.47,
+   "pointsRoute": 6,
+   "iterations": 39,
+   "noeudsVisites": 33,
+   "froidMs": 8710,
+   "grilleMs": 1201,
+   "chaudMs": 431,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 8.23,
+   "route": [
+    [
+     6122,
+     3779
+    ],
+    [
+     5869.9,
+     3803.7
+    ],
+    [
+     5894.7,
+     3932.4
+    ],
+    [
+     5942.7,
+     3988.2
+    ],
+    [
+     5944,
+     4008,
+     "lac-maracaibo"
+    ],
+    [
+     5950,
+     4011,
+     "lac-maracaibo"
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-02",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "salamanca",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 594.94,
+   "dureeHeures": 168.06,
+   "pointsRoute": 13,
+   "iterations": 457,
+   "noeudsVisites": 418,
+   "froidMs": 11931,
+   "grilleMs": 1205,
+   "chaudMs": 221,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2278.6,
+     2559.6
+    ],
+    [
+     2328.2,
+     2388
+    ],
+    [
+     2526.3,
+     2302.2
+    ],
+    [
+     2922.6,
+     2302.2
+    ],
+    [
+     2947.4,
+     2345.1
+    ],
+    [
+     2749.2,
+     2774.1
+    ],
+    [
+     2551.1,
+     2945.7
+    ],
+    [
+     2501.5,
+     2945.7
+    ],
+    [
+     2476.8,
+     2988.6
+    ],
+    [
+     2427.2,
+     2988.6
+    ],
+    [
+     2304,
+     3008
+    ],
+    [
+     2293,
+     3002
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-03",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "pensacola",
+   "arrivee": "la-nouvelle-orleans",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 191.28,
+   "dureeHeures": 54.03,
+   "pointsRoute": 4,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 977,
+   "grilleMs": 0,
+   "chaudMs": 5,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     1728,
+     880
+    ],
+    [
+     1596,
+     1080
+    ],
+    [
+     1380,
+     1308
+    ],
+    [
+     1322,
+     1332
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-04",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "panama-city",
+   "arrivee": "acapulco",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 1203.2,
+   "dureeHeures": 339.89,
+   "pointsRoute": 8,
+   "iterations": 117,
+   "noeudsVisites": 114,
+   "froidMs": 8228,
+   "grilleMs": 1209,
+   "chaudMs": 178,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     4038,
+     4379
+    ],
+    [
+     3938.1,
+     4747.5
+    ],
+    [
+     3715.1,
+     4704.6
+    ],
+    [
+     3393.2,
+     4490.1
+    ],
+    [
+     3294.1,
+     4490.1
+    ],
+    [
+     2798.7,
+     4318.5
+    ],
+    [
+     952,
+     3080
+    ],
+    [
+     948,
+     3045
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "CO-05",
+   "profil": "geometrie",
+   "categorie": "cotier",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "trujillo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 561.21,
+   "dureeHeures": 158.54,
+   "pointsRoute": 11,
+   "iterations": 265,
+   "noeudsVisites": 179,
+   "froidMs": 16726,
+   "grilleMs": 1352,
+   "chaudMs": 354,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     3978,
+     4206
+    ],
+    [
+     3962.8,
+     4189.8
+    ],
+    [
+     3566.5,
+     3417.6
+    ],
+    [
+     3492.2,
+     3288.9
+    ],
+    [
+     3294.1,
+     3117.3
+    ],
+    [
+     2947.4,
+     3117.3
+    ],
+    [
+     2922.6,
+     3160.2
+    ],
+    [
+     2928,
+     3216
+    ],
+    [
+     2912,
+     3240
+    ],
+    [
+     2912,
+     3248
+    ],
+    [
+     2930,
+     3253
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-01",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "baranca-de-malambo",
+   "arrivee": "mopox",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 129,
+   "dureeHeures": 36.44,
+   "pointsRoute": 230,
+   "iterations": 7,
+   "noeudsVisites": 6,
+   "froidMs": 3422,
+   "grilleMs": 1347,
+   "chaudMs": 111,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 129,
+   "route": [
+    [
+     4982,
+     3985
+    ],
+    [
+     4980.2,
+     3991.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3992.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.3,
+     3994.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3996.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.9,
+     3998.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.3,
+     4001.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4003.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977.2,
+     4006.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976.4,
+     4009,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4011.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4013.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.7,
+     4015.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4016.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4019.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4021.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4023.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.6,
+     4025.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.3,
+     4027.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.8,
+     4029.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.2,
+     4030.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4973.5,
+     4032.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.7,
+     4033.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4971.7,
+     4035.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.7,
+     4036.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4969.5,
+     4037.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.2,
+     4039,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4040.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4965.2,
+     4041.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.5,
+     4042.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962.3,
+     4043.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961.3,
+     4044.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4046.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4047.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4049.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.9,
+     4051.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4053.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4056.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4058.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4060.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4063.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.5,
+     4065.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4067.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.8,
+     4069.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.1,
+     4071.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4073.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4075.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.7,
+     4076.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.9,
+     4077.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.1,
+     4078.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.3,
+     4079.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.4,
+     4080.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4081.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4083.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4084.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4086.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4088.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4090.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4093.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4095.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4097.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4100.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4102.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4105.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4107.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4108.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4110.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.7,
+     4112.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957.9,
+     4114.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957,
+     4116.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956,
+     4118.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4121.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.4,
+     4124.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4126.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.6,
+     4128.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4130.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4131.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4132.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.1,
+     4133,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.7,
+     4135.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951,
+     4138.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4140.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4142.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4144.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.1,
+     4146.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.8,
+     4148.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.4,
+     4150.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.9,
+     4152.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.4,
+     4153.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.7,
+     4155.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948,
+     4157.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4947.2,
+     4158.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.3,
+     4159.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4161.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944.5,
+     4162.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4943.4,
+     4163.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.4,
+     4164.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4940.7,
+     4166.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.2,
+     4168,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937.8,
+     4169.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4936.6,
+     4171.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.5,
+     4173.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.7,
+     4175.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4177.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.6,
+     4179,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4180.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4181.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.5,
+     4182.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4183.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4184.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4185.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4187,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4188.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4190.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4192.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.4,
+     4194.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933,
+     4196.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.4,
+     4198.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931.7,
+     4200.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.9,
+     4202.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.8,
+     4204.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.7,
+     4205.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.3,
+     4206.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.3,
+     4208.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.9,
+     4210.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4212.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4213.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4215.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4216.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.5,
+     4217.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.8,
+     4218.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924,
+     4219.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.2,
+     4219.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.5,
+     4220.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.9,
+     4220.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.4,
+     4221.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.9,
+     4222.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.5,
+     4223.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4225.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.5,
+     4226.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.8,
+     4228.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4230.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4233.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928,
+     4235.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.6,
+     4238.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4242.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4243.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.6,
+     4245.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.7,
+     4246.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4248.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4250.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.4,
+     4252.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.9,
+     4254,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.5,
+     4255.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.2,
+     4257.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.1,
+     4259.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931,
+     4261.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.1,
+     4263.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.2,
+     4265.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.4,
+     4267.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.7,
+     4269.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937,
+     4270.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4938.3,
+     4272.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.7,
+     4273.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4941.1,
+     4275.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.6,
+     4276.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944,
+     4278,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4279.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.9,
+     4280.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.3,
+     4281.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.8,
+     4282.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4284,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.5,
+     4285.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4286.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4955.4,
+     4287.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956.9,
+     4289,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.2,
+     4290.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4291.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4293.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962,
+     4294.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.3,
+     4295.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4964.7,
+     4296.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4298.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.7,
+     4299.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.5,
+     4300.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.3,
+     4302.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974,
+     4303.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.5,
+     4304.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977,
+     4305.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4306.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.5,
+     4307.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.5,
+     4308.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.3,
+     4309.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4310.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.4,
+     4311.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.7,
+     4312.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.8,
+     4314.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4315.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4317.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4319.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4321.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4323.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.9,
+     4324.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4326.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4328.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.1,
+     4329.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.8,
+     4331.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4984.6,
+     4333.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4985.6,
+     4336.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.2,
+     4337.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.9,
+     4339.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.4,
+     4340.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.9,
+     4342,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.3,
+     4343.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.7,
+     4344.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4346.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.2,
+     4348,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4349.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.4,
+     4351.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4353.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.1,
+     4355,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4355.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4990,
+     4356,
+     "grande-de-la-madalena"
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-02",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "cartagena",
+   "arrivee": "mopox",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 226.43,
+   "dureeHeures": 63.96,
+   "pointsRoute": 238,
+   "iterations": 39,
+   "noeudsVisites": 34,
+   "froidMs": 4068,
+   "grilleMs": 1377,
+   "chaudMs": 25,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 128.08,
+   "route": [
+    [
+     4799,
+     4090
+    ],
+    [
+     4808,
+     4072
+    ],
+    [
+     4904,
+     3932.4
+    ],
+    [
+     4976,
+     3936
+    ],
+    [
+     4984,
+     3944
+    ],
+    [
+     4979.6,
+     3987.8
+    ],
+    [
+     4979.7,
+     3988.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.9,
+     3989,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.1,
+     3990.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3991.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3992.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.3,
+     3994.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.2,
+     3996.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.9,
+     3998.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.3,
+     4001.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4003.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977.2,
+     4006.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976.4,
+     4009,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4011.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4013.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.7,
+     4015.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.8,
+     4016.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4017.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4019.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4976,
+     4021.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.9,
+     4023.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.6,
+     4025.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.3,
+     4027.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.8,
+     4029.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974.2,
+     4030.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4973.5,
+     4032.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.7,
+     4033.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4971.7,
+     4035.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.7,
+     4036.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4969.5,
+     4037.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.2,
+     4039,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4040.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4965.2,
+     4041.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.5,
+     4042.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962.3,
+     4043.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961.3,
+     4044.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4046.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4047.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4049.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.9,
+     4051.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4053.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4056.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4058.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.3,
+     4060.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.4,
+     4063.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.5,
+     4065.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.6,
+     4067.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.8,
+     4069.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.1,
+     4071.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4073.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4075.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.7,
+     4076.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.9,
+     4077.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.1,
+     4078.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4079.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.3,
+     4079.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.4,
+     4080.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.5,
+     4081.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4083.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4084.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4086.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4088.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4090.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4093.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4961,
+     4095.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.9,
+     4097.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.8,
+     4100.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.6,
+     4102.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.2,
+     4105.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4107.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.8,
+     4108.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.3,
+     4110.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.7,
+     4112.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957.9,
+     4114.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4957,
+     4116.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956,
+     4118.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4121.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.4,
+     4124.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4126.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.6,
+     4128.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4130.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4131.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950,
+     4132.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.1,
+     4133,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.2,
+     4133.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.7,
+     4135.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951,
+     4138.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4140.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.3,
+     4142.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4144.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.1,
+     4146.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.8,
+     4148.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4950.4,
+     4150.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.9,
+     4152.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.4,
+     4153.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.7,
+     4155.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948,
+     4157.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4947.2,
+     4158.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.3,
+     4159.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4161.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944.5,
+     4162.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4943.4,
+     4163.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.4,
+     4164.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4940.7,
+     4166.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.2,
+     4168,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937.8,
+     4169.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4936.6,
+     4171.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.5,
+     4173.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.7,
+     4175.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4177.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.6,
+     4179,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4180.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.3,
+     4181.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.5,
+     4182.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4183.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4184.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4185.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4187,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934,
+     4188.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.9,
+     4190.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.7,
+     4192.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.4,
+     4194.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933,
+     4196.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.4,
+     4198.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931.7,
+     4200.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.9,
+     4202.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.8,
+     4204.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.7,
+     4205.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.3,
+     4206.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.3,
+     4208.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.9,
+     4210.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4212.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4213.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4922.8,
+     4215.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.1,
+     4216.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.5,
+     4217.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4923.8,
+     4218.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924,
+     4219.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.2,
+     4219.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.5,
+     4220.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4924.9,
+     4220.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.4,
+     4221.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4925.9,
+     4222.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.5,
+     4223.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4225.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.5,
+     4226.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.8,
+     4228.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4230.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.1,
+     4233.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928,
+     4235.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.6,
+     4238.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4242.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4243.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.6,
+     4245.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.7,
+     4246.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4926.8,
+     4248.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927,
+     4250.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.4,
+     4252.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4927.9,
+     4254,
+     "grande-de-la-madalena"
+    ],
+    [
+     4928.5,
+     4255.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4929.2,
+     4257.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4930.1,
+     4259.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4931,
+     4261.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4932.1,
+     4263.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4933.2,
+     4265.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4934.4,
+     4267.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4935.7,
+     4269.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4937,
+     4270.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4938.3,
+     4272.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4939.7,
+     4273.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4941.1,
+     4275.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4942.6,
+     4276.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4944,
+     4278,
+     "grande-de-la-madalena"
+    ],
+    [
+     4945.4,
+     4279.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4946.9,
+     4280.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4948.3,
+     4281.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4949.8,
+     4282.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4951.2,
+     4284,
+     "grande-de-la-madalena"
+    ],
+    [
+     4952.5,
+     4285.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4953.9,
+     4286.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4955.4,
+     4287.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4956.9,
+     4289,
+     "grande-de-la-madalena"
+    ],
+    [
+     4958.2,
+     4290.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4959.5,
+     4291.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4960.7,
+     4293.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4962,
+     4294.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4963.3,
+     4295.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4964.7,
+     4296.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4966.7,
+     4298.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4968.7,
+     4299.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4970.5,
+     4300.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4972.3,
+     4302.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4974,
+     4303.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4975.5,
+     4304.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4977,
+     4305.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4978.3,
+     4306.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4979.5,
+     4307.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4980.5,
+     4308.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.3,
+     4309.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4310.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.4,
+     4311.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.7,
+     4312.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.8,
+     4314.2,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4315.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4317.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982,
+     4319.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4321.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.8,
+     4323.3,
+     "grande-de-la-madalena"
+    ],
+    [
+     4981.9,
+     4324.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.2,
+     4326.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4982.6,
+     4328.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.1,
+     4329.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4983.8,
+     4331.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4984.6,
+     4333.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4985.6,
+     4336.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.2,
+     4337.6,
+     "grande-de-la-madalena"
+    ],
+    [
+     4986.9,
+     4339.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.4,
+     4340.5,
+     "grande-de-la-madalena"
+    ],
+    [
+     4987.9,
+     4342,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.3,
+     4343.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4988.7,
+     4344.9,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4346.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.2,
+     4348,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4349.7,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.4,
+     4351.4,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.3,
+     4353.1,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989.1,
+     4355,
+     "grande-de-la-madalena"
+    ],
+    [
+     4989,
+     4355.8,
+     "grande-de-la-madalena"
+    ],
+    [
+     4990,
+     4356,
+     "grande-de-la-madalena"
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-03",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "portobelo",
+   "arrivee": "granada-nicaragua",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 11116,
+   "noeudsVisites": 10007,
+   "froidMs": 95858,
+   "grilleMs": 1359,
+   "chaudMs": 431,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-04",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "amaligua",
+   "arrivee": "lac-izabal",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 10930,
+   "noeudsVisites": 10007,
+   "froidMs": 73316,
+   "grilleMs": 1331,
+   "chaudMs": 892,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-05",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "maracaibo",
+   "arrivee": "truxillo-maracaibo",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 85.96,
+   "dureeHeures": 24.28,
+   "pointsRoute": 3,
+   "iterations": 1,
+   "noeudsVisites": 1,
+   "froidMs": 4996,
+   "grilleMs": 1232,
+   "chaudMs": 348,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     5950,
+     4011
+    ],
+    [
+     5993.8,
+     4104
+    ],
+    [
+     6040,
+     4272
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "FL-06",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "puerto-espana",
+   "arrivee": "st-thomas-guayana",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 10930,
+   "noeudsVisites": 10007,
+   "froidMs": 69173,
+   "grilleMs": 1206,
+   "chaudMs": 424,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-07",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "nieuw-middelburg",
+   "arrivee": "fort-kyk-over-al",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 2990,
+   "grilleMs": 1139,
+   "chaudMs": 421,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-08",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "fort-san-lorenzo",
+   "arrivee": "venta-de-cruzes",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 4387,
+   "grilleMs": 1108,
+   "chaudMs": 597,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  },
+  {
+   "id": "FL-09",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "campeche",
+   "arrivee": "villahermosa",
+   "succes": true,
+   "erreur": null,
+   "distanceNm": 208.09,
+   "dureeHeures": 58.78,
+   "pointsRoute": 3,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 708,
+   "grilleMs": 0,
+   "chaudMs": 4,
+   "deterministe": true,
+   "segmentsRefuses": 0,
+   "longueurFluvialeNm": 0,
+   "route": [
+    [
+     2283,
+     2616
+    ],
+    [
+     2268,
+     2592
+    ],
+    [
+     1678,
+     2846
+    ]
+   ],
+   "conforme": true
+  },
+  {
+   "id": "IM-01",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "mexico",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 1283,
+   "grilleMs": 1123,
+   "chaudMs": 27,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-02",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "nassau",
+   "arrivee": "acapulco",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 12555,
+   "noeudsVisites": 10007,
+   "froidMs": 68252,
+   "grilleMs": 1117,
+   "chaudMs": 372,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "IM-03",
+   "profil": "geometrie",
+   "categorie": "impossible",
+   "attendu": "impossible",
+   "depart": "cartagena",
+   "arrivee": "panama-city",
+   "succes": false,
+   "erreur": "Aucune route maritime trouvee avec la grille actuelle.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 10906,
+   "noeudsVisites": 10007,
+   "froidMs": 71426,
+   "grilleMs": 1118,
+   "chaudMs": 329,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": true
+  },
+  {
+   "id": "FL-10",
+   "profil": "geometrie",
+   "categorie": "fluvial",
+   "attendu": "possible",
+   "depart": "veracruz",
+   "arrivee": "los-angeles",
+   "succes": false,
+   "erreur": "Aucun chenal navigable proche du depart ou de l arrivee.",
+   "distanceNm": null,
+   "dureeHeures": null,
+   "pointsRoute": 0,
+   "iterations": 0,
+   "noeudsVisites": 0,
+   "froidMs": 4940,
+   "grilleMs": 1146,
+   "chaudMs": 176,
+   "deterministe": true,
+   "segmentsRefuses": null,
+   "longueurFluvialeNm": 0,
+   "route": [],
+   "conforme": false
+  }
+ ]
+}

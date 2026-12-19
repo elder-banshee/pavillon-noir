@@ -27,8 +27,11 @@ const nav = creerPilote({ niveau: 5 });
 
 function controleSegments(route) {
   // Segments que le controle de navigabilite standard refuse (indicateur, pas un verdict).
+  // Les segments fluviaux (rail ou surface, point d'arrivee portant coursFluvial) sont
+  // exclus : le rail prime sur le masque par decision du 19/12/2026.
   let refuses = 0;
   for (let i = 0; i < route.length - 1; i++) {
+    if (route[i + 1].coursFluvial) continue;
     if (!nav.segmentNavigable(route[i], route[i + 1], { margePx: 0, ignorerDepartDansTerre: i === 0 })) refuses++;
   }
   return refuses;
@@ -70,7 +73,8 @@ for (const nomProfil of profilsDemandes) {
       chaudMs: Math.round(chaud.dureeTotaleMs),
       deterministe: froid.succes === chaud.succes && arrondi(froid.distanceNm, 4) === arrondi(chaud.distanceNm, 4),
       segmentsRefuses: froid.succes ? controleSegments(route) : null,
-      route: route.map(p => [arrondi(p.x, 1), arrondi(p.y, 1)]),
+      longueurFluvialeNm: arrondi(route.reduce((t, p, k) => (k && p.coursFluvial ? t + nav.distanceNm(route[k - 1], p) : t), 0)),
+      route: route.map(p => (p.coursFluvial ? [arrondi(p.x, 1), arrondi(p.y, 1), p.coursFluvial] : [arrondi(p.x, 1), arrondi(p.y, 1)])),
     };
     ligne.conforme = r.attendu === 'a-confirmer' ? null : (r.attendu === 'possible') === ligne.succes;
     resultats.push(ligne);

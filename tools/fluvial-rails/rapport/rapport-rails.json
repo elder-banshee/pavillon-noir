@@ -1,5 +1,5 @@
 {
- "genereLe": "2026-12-19T21:53:22.097Z",
+ "genereLe": "2026-12-19T22:17:09.675Z",
  "sources": {
   "svgSha256": "6d10c3140fdebf522a2ca73dea126c6e7d3874d801cec24bfd30023d4efbea6d",
   "svg": "pavillon-noir-reference-fluviale.svg",
@@ -10,10 +10,12 @@
   "entree-surface": 96,
   "source": 177,
   "embouchure": 104,
-  "portail-mer": 34
+  "portail-mer": 34,
+  "interface-surfaces": 12
  },
  "anomaliesParType": {
-  "relation-exclue": 3
+  "relation-exclue": 3,
+  "ouverture-sans-raccord-mer": 5
  },
  "anomalies": [
   {
@@ -45,6 +47,66 @@
     "toCourseId": "barania-b",
     "toCellKey": "49_13"
    }
+  },
+  {
+   "type": "ouverture-sans-raccord-mer",
+   "noeud": "n343",
+   "nature": "embouchure",
+   "point": [
+    7183.1,
+    4152.8
+   ],
+   "cours": [
+    "ovarabiche"
+   ]
+  },
+  {
+   "type": "ouverture-sans-raccord-mer",
+   "noeud": "n408",
+   "nature": "embouchure",
+   "point": [
+    3520.7,
+    4077.3
+   ],
+   "cours": [
+    "suere-ou-blewfield"
+   ]
+  },
+  {
+   "type": "ouverture-sans-raccord-mer",
+   "noeud": "n464",
+   "nature": "portail-mer",
+   "point": [
+    4422.02,
+    450.48
+   ],
+   "cours": [
+    "charleston-harbor"
+   ]
+  },
+  {
+   "type": "ouverture-sans-raccord-mer",
+   "noeud": "n465",
+   "nature": "portail-mer",
+   "point": [
+    4412.16,
+    447.43
+   ],
+   "cours": [
+    "charleston-harbor"
+   ]
+  },
+  {
+   "type": "ouverture-sans-raccord-mer",
+   "noeud": "n492",
+   "nature": "portail-mer",
+   "point": [
+    1764.75,
+    2865.35
+   ],
+   "cours": [
+    "st-anns"
+   ]
   }
  ],
  "informations": [

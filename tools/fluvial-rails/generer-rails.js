@@ -29,7 +29,7 @@ const ECHELLE_ZONE = 1.15;  // marge autour des hexagones declares par la relati
 // ── Chargement ───────────────────────────────────────────────────────────────
 const svgTexte = fs.readFileSync(CFG.SVG_PRINCIPAL, 'utf8');
 const svgSha = crypto.createHash('sha256').update(svgTexte).digest('hex');
-creerPilote({ niveau: 5, internes: ['pointDansZoneNavigation', 'oceanCellKey'] });
+creerPilote({ niveau: 5, internes: ['pointDansZoneNavigation', 'oceanCellKey', 'getGrille', 'routeLocaleFine', 'coutSegmentApproche'] });
 const NAV = globalThis.NavigationJaillotInternes;
 const grille = globale('OCEAN_HEX_GRID');
 const cours = grille.fluvialCourses;
@@ -375,13 +375,98 @@ for (const S of surfaces.values()) {
 }
 console.log(`${compteurPortails} portails mer detectes`);
 
+// ── Interfaces surface–surface ───────────────────────────────────────────────
+// Deux surfaces contigues d'un meme cours, ou de cours lies par une relation OCEAN
+// (ex. lac Nicaragua / Colorado), communiquent par leur frontiere commune : ancrages
+// tous les 60 px sur la portion partagee, a l'interieur des deux surfaces.
+const coursLies = new Set();
+for (const rel of grille.fluvialConnections) coursLies.add(`${rel.fromCourseId}|${rel.toCourseId}`).add(`${rel.toCourseId}|${rel.fromCourseId}`);
+let compteurInterfaces = 0;
+const listeSurfaces = [...surfaces.values()];
+for (let i = 0; i < listeSurfaces.length; i++) {
+  for (let j = i + 1; j < listeSurfaces.length; j++) {
+    const A = listeSurfaces[i]; const B = listeSurfaces[j];
+    if (A.courseId !== B.courseId && !coursLies.has(`${A.courseId}|${B.courseId}`)) continue;
+    if (!G.polygonesContigus(A.pts, B.pts, TOL_RACCORD_PX)) continue;
+    const poly = A.pts.concat([A.pts[0]]);
+    const s = G.abscisses(poly);
+    const run = [];
+    const runs = [];
+    for (let abs = 0; abs < s.at(-1); abs += PAS_BORD_PX) {
+      const p = G.pointA(poly, s, abs);
+      const partage = G.dansPolygone(p, B.pts) || G.distanceBord(p, B.pts) <= TOL_RACCORD_PX;
+      if (partage) run.push(p); else if (run.length) { runs.push(run.splice(0)); }
+    }
+    if (run.length) runs.push(run.splice(0));
+    for (const r of runs) {
+      const largeur = r.length * PAS_BORD_PX;
+      if (largeur < 4) continue;
+      const nb = Math.max(1, Math.ceil(largeur / 60));
+      for (let a = 0; a < nb; a++) {
+        const p = r[Math.min(r.length - 1, Math.floor((a + 0.5) * r.length / nb))];
+        const nd = noeud(p, 'interface-surfaces');
+        nd.surfaceIds = new Set([A.id, B.id]);
+        nd.courseIds.add(A.courseId); nd.courseIds.add(B.courseId);
+        compteurInterfaces++;
+      }
+    }
+  }
+}
+console.log(`${compteurInterfaces} ancrages d'interface surface-surface`);
+
 // Noeuds sans arete : contact calcule sur une portion d'axe ensuite absorbee par une
 // surface (la surface assure alors le raccord). Retires de la sortie.
 const utilises = new Set(aretes.flatMap(a => [a.de, a.a]));
 for (const [cle, n] of noeuds) {
-  if (n.type === 'portail-mer') continue;
+  if (n.type === 'portail-mer' || n.type === 'interface-surfaces') continue;
   if (!utilises.has(n.id)) { informations.push({ type: 'noeud-absorbe-par-surface', noeud: n.id, cours: [...n.courseIds] }); noeuds.delete(cle); }
 }
+
+// ── Raccords mer : approches navigables precalculees ────────────────────────
+// Pour chaque embouchure et portail mer, trajet navigable vers les noeuds macro OCEAN
+// les plus proches, calcule avec le code du pilote (segment direct, sinon approche
+// fine). Geometrie seule : le temps de parcours est calcule a l'execution.
+const RACCORDS_PAR_OUVERTURE = 4;
+const PROLONGEMENT_MAX_PX = 40; // une embouchure dessinee sur le trait de cote peut etre a terre
+const grilleMacro = NAV.getGrille();
+// Point d'eau ou demarrer une approche : dans le masque et hors terre avec la marge d'approche.
+const eauNavigable = p => NAV.pointDansZoneNavigation(p) && Number.isFinite(NAV.coutSegmentApproche(p, p, { x: p.x + 1e6, y: p.y }));
+// Point d'eau navigable le plus proche (pas de 2 px) : prolongement du rail jusqu'a la mer.
+function eauLaPlusProche(o) {
+  let best = null; let bd = Infinity;
+  for (let dy = -PROLONGEMENT_MAX_PX; dy <= PROLONGEMENT_MAX_PX; dy += 2) {
+    for (let dx = -PROLONGEMENT_MAX_PX; dx <= PROLONGEMENT_MAX_PX; dx += 2) {
+      const d = Math.hypot(dx, dy);
+      if (d >= bd || d > PROLONGEMENT_MAX_PX) continue;
+      const p = { x: o.x + dx, y: o.y + dy };
+      if (eauNavigable(p)) { bd = d; best = p; }
+    }
+  }
+  return best;
+}
+let raccordsTrouves = 0; let ouverturesSansRaccord = 0; let prolongementMax = 0;
+for (const n of noeuds.values()) {
+  if (n.type !== 'embouchure' && n.type !== 'portail-mer') continue;
+  const o = { x: n.x, y: n.y };
+  const depart = eauNavigable(o) ? o : eauLaPlusProche(o);
+  n.raccordsMer = [];
+  if (depart) {
+    const prolongement = Math.hypot(depart.x - o.x, depart.y - o.y);
+    const proches = [];
+    grilleMacro.nodes.forEach(m => { const d = Math.hypot(m.x - depart.x, m.y - depart.y); if (d <= 260) proches.push([d, m]); });
+    proches.sort((a, b) => a[0] - b[0]);
+    for (const [, m] of proches.slice(0, RACCORDS_PAR_OUVERTURE)) {
+      const approche = Number.isFinite(NAV.coutSegmentApproche(depart, m, depart)) ? [depart, m] : NAV.routeLocaleFine(depart, m, depart);
+      if (!approche) continue;
+      const chemin = prolongement > 0 ? [o, ...approche] : approche;
+      n.raccordsMer.push({ cellule: m.key, prolongementPx: +prolongement.toFixed(1), chemin: chemin.map(p => [+p.x.toFixed(1), +p.y.toFixed(1)]) });
+      prolongementMax = Math.max(prolongementMax, prolongement);
+    }
+  }
+  if (n.raccordsMer.length) raccordsTrouves += n.raccordsMer.length;
+  else { ouverturesSansRaccord++; signaler('ouverture-sans-raccord-mer', { noeud: n.id, nature: n.type, point: [n.x, n.y], cours: [...n.courseIds] }); }
+}
+console.log(`${raccordsTrouves} raccords mer precalcules, ${ouverturesSansRaccord} ouvertures sans raccord, prolongement max ${prolongementMax.toFixed(1)} px`);
 
 // ── Connexite : chaque composante doit rejoindre la mer ─────────────────────
 // Union des noeuds par aretes, par surface commune et par interfaces surfaciques.

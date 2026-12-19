@@ -272,6 +272,11 @@
   }
 
   function vecteurCourantNoeuds(point) {
+    // Sur un rail ou dans une surface fluviale : courant du cours concerné (fluvialCurrents).
+    if (coursFluvialActif && modificateurActif(1)) {
+      const fluvial = courantFluvialVecteur(point, coursFluvialActif);
+      if (fluvial) return fluvial;
+    }
     const courant = courantEnPoint(point);
     if (!courant?.vecteur) return { x: 0, y: 0 };
     return {
@@ -345,7 +350,7 @@
   }
 
   function tempsSegmentHeures(a, b) {
-    const cacheKey = segmentCle(a, b);
+    const cacheKey = coursFluvialActif ? `${coursFluvialActif}|${segmentCle(a, b)}` : segmentCle(a, b);
     if (tempsSegmentCache.has(cacheKey)) return tempsSegmentCache.get(cacheKey);
     const px = distance(a, b);
     if (px <= 0) return 0;
@@ -2471,6 +2476,7 @@
   }
 
   function voisins(node, foyers = []) {
+    if (node.fluvial) return voisinsFluviaux(node);
     const grille = getGrille();
     const out = [];
     clesVoisinesOcean(node).forEach(key => {
@@ -2479,7 +2485,385 @@
       const cout = coutSegmentGrille(node, voisin, foyers);
       if (Number.isFinite(cout)) out.push({ node: voisin, cout });
     });
+    return out.concat(voisinsMerVersFluvial(node));
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Réseau fluvial : rails de guidage et surfaces (FLEUVES_RAILS, REPRISE_88 §8)
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Rails : arêtes du générateur tools/fluvial-rails, parcourues sans contrôle de
+  // masque (le rail prime sur le masque) au courant du cours concerné. Surfaces :
+  // recherche fine libre dans le polygone intersecté avec le masque. Les raccords
+  // entre cours viennent de la topologie OCEAN, résolue par le générateur.
+  const PAS_SURFACE_PX = 4;
+  const RAYON_RAIL_PX = 12;    // rattachement d'un point de route à un rail
+  let reseauFluvialCache = null;
+  let coursFluvialActif = null;
+  let fluvialTemporaires = null; // { depart, arrivee, chemins } pendant un calcul de route
+  const grillesSurfaceCache = new Map();
+  const cheminsSurfaceCache = new Map();
+  const raccordsMerCache = new Map();
+  const tempsAreteCache = new Map();
+
+  function viderCachesFluviaux() {
+    grillesSurfaceCache.clear();
+    cheminsSurfaceCache.clear();
+    raccordsMerCache.clear();
+    tempsAreteCache.clear();
+    if (reseauFluvialCache) reseauFluvialCache.merGrille = null;
+  }
+
+  function avecCours(courseId, fn) {
+    const precedent = coursFluvialActif;
+    coursFluvialActif = courseId || null;
+    try { return fn(); } finally { coursFluvialActif = precedent; }
+  }
+
+  function courantFluvialVecteur(point, courseId) {
+    const grid = sourceOceanGrid();
+    const cle = oceanCellKey(point);
+    const f = cle ? grid.cells[cle]?.fluvialCurrents?.find(c => c.courseId === courseId) : null;
+    if (!f) return null;
+    const x = Number(f.xKnot);
+    const y = Number(f.yKnot);
+    return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
+  }
+
+  function cleNoeud(node) {
+    return node.key || pointCle(node);
+  }
+
+  // Point de tracé fluvial. gx/gy factices : segmentToucheTerminal() ne doit pas le
+  // traiter comme une extrémité de port, sinon un courant trop fort serait ignoré.
+  function pointFluvial(x, y) {
+    return { x, y, gx: -1, gy: -1 };
+  }
+
+  function cumulPolyligne(pts) {
+    const s = [0];
+    for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + distance(pts[i - 1], pts[i]));
+    return s;
+  }
+
+  function pointSurPolyligne(pts, s, abs) {
+    if (abs <= 0) return pointFluvial(pts[0].x, pts[0].y);
+    if (abs >= s[s.length - 1]) return pointFluvial(pts[pts.length - 1].x, pts[pts.length - 1].y);
+    let i = 1;
+    while (s[i] < abs) i++;
+    const t = (abs - s[i - 1]) / ((s[i] - s[i - 1]) || 1);
+    return pointFluvial(pts[i - 1].x + (pts[i].x - pts[i - 1].x) * t, pts[i - 1].y + (pts[i].y - pts[i - 1].y) * t);
+  }
+
+  // Sous-polyligne orientée de l'abscisse a vers l'abscisse b (a > b : sens inverse).
+  function sousPolyligne(pts, s, a, b) {
+    const lo = Math.min(a, b); const hi = Math.max(a, b);
+    const out = [pointSurPolyligne(pts, s, lo)];
+    for (let i = 0; i < pts.length; i++) if (s[i] > lo && s[i] < hi) out.push(pointFluvial(pts[i].x, pts[i].y));
+    out.push(pointSurPolyligne(pts, s, hi));
+    return a <= b ? out : out.reverse();
+  }
+
+  function projeterPolyligne(pts, s, p) {
+    let best = { d: Infinity, abs: 0, point: pts[0] };
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1]; const b = pts[i];
+      const dx = b.x - a.x; const dy = b.y - a.y;
+      const l2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2));
+      const q = { x: a.x + dx * t, y: a.y + dy * t };
+      const d = distance(p, q);
+      if (d < best.d) best = { d, abs: s[i - 1] + (s[i] - s[i - 1]) * t, point: q };
+    }
+    return best;
+  }
+
+  function bboxPoints(pts, marge = 0) {
+    const xs = pts.map(p => p.x); const ys = pts.map(p => p.y);
+    return { minX: Math.min(...xs) - marge, maxX: Math.max(...xs) + marge, minY: Math.min(...ys) - marge, maxY: Math.max(...ys) + marge };
+  }
+  const dansBbox = (p, b) => p.x >= b.minX && p.x <= b.maxX && p.y >= b.minY && p.y <= b.maxY;
+
+  function getReseauFluvial() {
+    if (reseauFluvialCache) return reseauFluvialCache;
+    const src = typeof FLEUVES_RAILS !== 'undefined' ? FLEUVES_RAILS : (typeof window !== 'undefined' ? window.FLEUVES_RAILS : null);
+    if (!src) {
+      reseauFluvialCache = { actif: false };
+      return reseauFluvialCache;
+    }
+    const noeuds = new Map();
+    src.noeuds.forEach(n => noeuds.set(n.id, { ...n, key: `F:${n.id}`, fluvial: true, gx: -1, gy: -1 }));
+    const aretes = new Map();
+    const incidents = new Map();
+    src.aretes.forEach(a => {
+      const pts = a.points.map(([x, y]) => pointFluvial(x, y));
+      const ar = { id: a.id, courseId: a.courseId, de: a.de, a: a.a, pts, s: cumulPolyligne(pts), bbox: bboxPoints(pts, RAYON_RAIL_PX) };
+      aretes.set(a.id, ar);
+      [a.de, a.a].forEach(id => { if (!incidents.has(id)) incidents.set(id, []); incidents.get(id).push(ar); });
+    });
+    const surfaces = new Map();
+    src.surfaces.forEach(s => {
+      const points = s.points.map(([x, y]) => ({ x, y }));
+      surfaces.set(s.id, { id: s.id, courseId: s.courseId, poly: { points }, bbox: bboxPoints(points) });
+    });
+    const portails = new Map();
+    noeuds.forEach(n => (n.surfaceIds || []).forEach(sid => {
+      if (!portails.has(sid)) portails.set(sid, []);
+      portails.get(sid).push(n);
+    }));
+    const ouvertsMer = [...noeuds.values()].filter(n => n.type === 'embouchure' || n.type === 'portail-mer');
+    reseauFluvialCache = { actif: true, noeuds, aretes, incidents, surfaces, portails, ouvertsMer, merGrille: null, merParMacro: null };
+    return reseauFluvialCache;
+  }
+
+  // Nœuds macro OCEAN proches de chaque embouchure ou portail mer (lien mer ↔ réseau).
+  function indexMer() {
+    const r = getReseauFluvial();
+    const grille = getGrille();
+    if (r.merGrille === grille) return r;
+    // Raccords précalculés par le générateur (tracé ouverture → nœud macro) ; un nœud
+    // macro absent de la grille courante (hauts-fonds selon navire/Nav) est ignoré.
+    r.merParMacro = new Map();
+    r.ouvertsMer.forEach(o => {
+      o.raccords = (o.raccordsMer || []).map(rc => ({
+        macro: grille.nodes.get(rc.cellule),
+        chemin: rc.chemin.map(([x, y]) => ({ x, y })),
+        prolongement: (rc.prolongementPx || 0) > 0,
+      })).filter(rc => rc.macro);
+      o.raccords.forEach(rc => {
+        const k = cleNoeud(rc.macro);
+        if (!r.merParMacro.has(k)) r.merParMacro.set(k, []);
+        r.merParMacro.get(k).push({ o, chemin: rc.chemin, prolongement: rc.prolongement });
+      });
+    });
+    r.merGrille = grille;
+    return r;
+  }
+
+  function tempsChemin(pts, courseId) {
+    return avecCours(courseId, () => {
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const h = tempsSegmentHeures(pts[i - 1], pts[i]);
+        if (!Number.isFinite(h)) return Infinity;
+        total += h;
+      }
+      return total;
+    });
+  }
+
+  // Temps de parcours d'un raccord précalculé ouverture ↔ nœud macro (mis en cache).
+  // Le tracé, fixe, vient du générateur ; seule la physique est calculée ici.
+  // Prolongement : une embouchure dessinée sur le trait de côte peut être à terre ; le
+  // court segment qui la relie à l'eau prolonge le rail et en porte le cours.
+  function raccordMer(a, b, chemin, prolongement = false) {
+    const cle = `${cleNoeud(a)}>${cleNoeud(b)}`;
+    if (raccordsMerCache.has(cle)) return raccordsMerCache.get(cle);
+    const pts = chemin.map(p => ({ x: p.x, y: p.y }));
+    pts[0] = { x: a.x, y: a.y }; pts[pts.length - 1] = { x: b.x, y: b.y };
+    if (prolongement && pts.length > 1) {
+      const ouverture = a.fluvial ? a : b;
+      const cours = ouverture.courseIds?.[0] || null;
+      if (a.fluvial) pts[1].coursFluvial = cours;
+      else pts[pts.length - 1].coursFluvial = cours;
+    }
+    const cout = dureeRouteHeures(pts);
+    raccordsMerCache.set(cle, Number.isFinite(cout) ? { chemin: pts, cout } : null);
+    return raccordsMerCache.get(cle);
+  }
+
+  function coutArete(ar, depuisId) {
+    const cle = `${ar.id}|${depuisId === ar.de ? '+' : '-'}`;
+    if (!tempsAreteCache.has(cle)) {
+      const pts = depuisId === ar.de ? ar.pts : ar.pts.slice().reverse();
+      tempsAreteCache.set(cle, tempsChemin(pts, ar.courseId));
+    }
+    return tempsAreteCache.get(cle);
+  }
+
+  // Grille fine d'une surface : points du polygone navigables dans le masque.
+  function grilleSurface(S) {
+    if (grillesSurfaceCache.has(S.id)) return grillesSurfaceCache.get(S.id);
+    const pas = PAS_SURFACE_PX;
+    const x0 = Math.floor(S.bbox.minX / pas) * pas;
+    const y0 = Math.floor(S.bbox.minY / pas) * pas;
+    const noeuds = new Map();
+    for (let y = y0; y <= S.bbox.maxY; y += pas) {
+      for (let x = x0; x <= S.bbox.maxX; x += pas) {
+        const p = pointFluvial(x, y);
+        if (pointDansPolygone(p, S.poly) && segmentNavigable(p, p, { margePx: 0 })) noeuds.set(`${x},${y}`, p);
+      }
+    }
+    const g = { pas, noeuds };
+    grillesSurfaceCache.set(S.id, g);
+    return g;
+  }
+
+  function noeudGrilleSurface(g, p) {
+    const k = `${Math.round(p.x / g.pas) * g.pas},${Math.round(p.y / g.pas) * g.pas}`;
+    return g.noeuds.get(k) || null;
+  }
+
+  // Point de grille le plus proche (rayon 3 pas) pour accrocher un portail ou un port.
+  function accrocheSurface(g, p) {
+    let best = null; let bd = Infinity;
+    const r = g.pas * 3;
+    for (let dy = -r; dy <= r; dy += g.pas) {
+      for (let dx = -r; dx <= r; dx += g.pas) {
+        const q = noeudGrilleSurface(g, { x: p.x + dx, y: p.y + dy });
+        if (q) { const d = distance(p, q); if (d < bd) { bd = d; best = q; } }
+      }
+    }
+    return best;
+  }
+
+  // Segment intérieur à la surface navigable (échantillons sur la grille fine).
+  function segmentDansSurface(g, a, b) {
+    const n = Math.max(1, Math.ceil(distance(a, b) / (g.pas / 2)));
+    for (let i = 1; i < n; i++) {
+      if (!noeudGrilleSurface(g, { x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n })) return false;
+    }
+    return true;
+  }
+
+  function tirerFil(g, pts) {
+    if (pts.length <= 2) return pts;
+    const out = [pts[0]];
+    let i = 0;
+    while (i < pts.length - 1) {
+      let j = pts.length - 1;
+      while (j > i + 1 && !segmentDansSurface(g, pts[i], pts[j])) j--;
+      out.push(pts[j]);
+      i = j;
+    }
     return out;
+  }
+
+  // Chemins libres dans une surface depuis un point vers des cibles (Dijkstra sur grille fine).
+  function cheminsDansSurface(S, source, cibles) {
+    const g = grilleSurface(S);
+    const depart = accrocheSurface(g, source);
+    const res = new Map();
+    if (!depart) return res;
+    const dist = new Map([[cleNoeud(depart), 0]]);
+    const parent = new Map();
+    const tas = new MinHeap();
+    tas.push({ key: cleNoeud(depart), score: 0, p: depart });
+    // Chemin géométrique le plus court dans la surface (libre franchissement) ; la
+    // physique (vent, courant du cours) est appliquée ensuite au seul tracé retenu.
+    const pas = g.pas;
+    const deltas = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
+    while (tas.items.length) {
+      const cur = tas.pop();
+      if (cur.score > (dist.get(cur.key) ?? Infinity)) continue;
+      for (const [dx, dy, l] of deltas) {
+        const q = g.noeuds.get(`${cur.p.x + dx * pas},${cur.p.y + dy * pas}`);
+        if (!q) continue;
+        if (dx && dy && (!g.noeuds.get(`${cur.p.x + dx * pas},${cur.p.y}`) || !g.noeuds.get(`${cur.p.x},${cur.p.y + dy * pas}`))) continue;
+        const k = cleNoeud(q);
+        const t = cur.score + l * pas;
+        if (t < (dist.get(k) ?? Infinity)) { dist.set(k, t); parent.set(k, cur.key); tas.push({ key: k, score: t, p: q }); }
+      }
+    }
+    for (const c of cibles) {
+      const arrivee = accrocheSurface(g, c);
+      if (!arrivee || !dist.has(cleNoeud(arrivee))) continue;
+      const pile = [];
+      for (let k = cleNoeud(arrivee); k; k = parent.get(k)) pile.push(g.noeuds.get(k));
+      const chemin = tirerFil(g, [source, ...pile.reverse(), pointFluvial(c.x, c.y)]);
+      const cout = tempsChemin(chemin, S.courseId);
+      if (Number.isFinite(cout)) res.set(c.key || c.id, { chemin, cout });
+    }
+    return res;
+  }
+
+  // Liaisons depuis un nœud fluvial ou temporaire : arêtes, surfaces, mer.
+  function voisinsFluviaux(n) {
+    const r = getReseauFluvial();
+    const out = [];
+    const arr = fluvialTemporaires?.arrivee || null;
+    const ajouterArrete = (ar, depuisAbs, versNoeud, versAbs, suffixe) => {
+      const chemin = sousPolyligne(ar.pts, ar.s, depuisAbs, versAbs);
+      if (suffixe) chemin.push(suffixe);
+      const cout = tempsChemin(chemin, ar.courseId);
+      if (Number.isFinite(cout)) out.push({ node: versNoeud, cout, chemin, cours: ar.courseId });
+    };
+    if (n.temporaire) {
+      // Départ temporaire : sur un rail et/ou dans des surfaces.
+      if (n.arete) {
+        const ar = n.arete; const L = ar.s[ar.s.length - 1];
+        const prefixe = [{ x: n.x, y: n.y }];
+        [[ar.de, 0], [ar.a, L]].forEach(([id, abs]) => {
+          const chemin = prefixe.concat(sousPolyligne(ar.pts, ar.s, n.abs, abs));
+          const cout = tempsChemin(chemin, ar.courseId);
+          if (Number.isFinite(cout)) out.push({ node: r.noeuds.get(id), cout, chemin, cours: ar.courseId });
+        });
+        if (arr?.arete === ar) {
+          const chemin = prefixe.concat(sousPolyligne(ar.pts, ar.s, n.abs, arr.abs), [{ x: arr.x, y: arr.y }]);
+          const cout = tempsChemin(chemin, ar.courseId);
+          if (Number.isFinite(cout)) out.push({ node: arr, cout, chemin, cours: ar.courseId });
+        }
+      }
+    } else {
+      for (const ar of r.incidents.get(n.id) || []) {
+        const versId = ar.de === n.id ? ar.a : ar.de;
+        const cout = coutArete(ar, n.id);
+        if (Number.isFinite(cout)) {
+          out.push({ node: r.noeuds.get(versId), cout, chemin: ar.de === n.id ? ar.pts : ar.pts.slice().reverse(), cours: ar.courseId });
+        }
+        if (arr?.arete === ar) ajouterArrete(ar, ar.de === n.id ? 0 : ar.s[ar.s.length - 1], arr, arr.abs, { x: arr.x, y: arr.y });
+      }
+    }
+    for (const sid of n.surfaceIds || []) {
+      const S = r.surfaces.get(sid);
+      const cibles = (r.portails.get(sid) || []).filter(p => p !== n);
+      const avecArrivee = arr && arr !== n && arr.surfaceIds.includes(sid);
+      const cleCache = n.temporaire ? null : `${sid}|${n.id}`;
+      let res = cleCache ? cheminsSurfaceCache.get(cleCache) : null;
+      if (!res) {
+        res = cheminsDansSurface(S, n, cibles);
+        if (cleCache) cheminsSurfaceCache.set(cleCache, res);
+      }
+      cibles.forEach(c => { const v = res.get(c.key); if (v) out.push({ node: c, cout: v.cout, chemin: v.chemin, cours: S.courseId }); });
+      if (avecArrivee) {
+        const v = cheminsDansSurface(S, n, [arr]).get(arr.key);
+        if (v) out.push({ node: arr, cout: v.cout, chemin: v.chemin, cours: S.courseId });
+      }
+    }
+    if (n.type === 'embouchure' || n.type === 'portail-mer') {
+      indexMer();
+      (n.raccords || []).forEach(rc => {
+        const rac = raccordMer(n, rc.macro, rc.chemin, rc.prolongement);
+        if (rac) out.push({ node: rc.macro, cout: rac.cout, chemin: rac.chemin, cours: null });
+      });
+    }
+    return out;
+  }
+
+  // Liaisons mer → réseau depuis un nœud macro OCEAN.
+  function voisinsMerVersFluvial(macro) {
+    const r = getReseauFluvial();
+    if (!r.actif) return [];
+    indexMer();
+    return (r.merParMacro.get(cleNoeud(macro)) || []).map(({ o, chemin, prolongement }) => {
+      const rac = raccordMer(macro, o, chemin.slice().reverse(), prolongement);
+      return rac ? { node: o, cout: rac.cout, chemin: rac.chemin, cours: null } : null;
+    }).filter(Boolean);
+  }
+
+  // Nœud temporaire d'un point de route fluvial : rail le plus proche et surfaces.
+  function noeudFluvialTemporaire(point, role) {
+    const r = getReseauFluvial();
+    if (!r.actif) return null;
+    const n = { key: `F:${role}`, id: `__${role}`, type: role, x: point.x, y: point.y, fluvial: true, temporaire: true, surfaceIds: [] };
+    r.surfaces.forEach(S => { if (dansBbox(point, S.bbox) && pointDansPolygone(point, S.poly)) n.surfaceIds.push(S.id); });
+    let best = null;
+    r.aretes.forEach(ar => {
+      if (!dansBbox(point, ar.bbox)) return;
+      const pr = projeterPolyligne(ar.pts, ar.s, point);
+      if (pr.d <= RAYON_RAIL_PX && (!best || pr.d < best.d)) best = { ...pr, arete: ar };
+    });
+    if (best) { n.arete = best.arete; n.abs = best.abs; }
+    return n.arete || n.surfaceIds.length ? n : null;
   }
 
   function margeRoutePourSegment(a, b, foyers = []) {
@@ -2911,10 +3295,25 @@
       if (!Number.isFinite(cout)) cout = coutTransitionTerminaleHeures(goalFallback, arrivee);
       if (Number.isFinite(cout)) goals.push({ node: goalFallback, approche: [goalFallback, arrivee], cout });
     }
+    // Points de route sur un rail ou dans une surface fluviale : rattachement au réseau.
+    const fluvialDepart = noeudFluvialTemporaire(depart, 'depart');
+    const fluvialArrivee = noeudFluvialTemporaire(arrivee, 'arrivee');
+    if (fluvialDepart) starts.push({ node: fluvialDepart, approche: null, cout: 0 });
+    if (fluvialArrivee) goals.push({ node: fluvialArrivee, approche: null, cout: 0 });
     if (!starts.length || !goals.length) throw new Error('Aucun chenal navigable proche du depart ou de l arrivee.');
 
+    fluvialTemporaires = { depart: fluvialDepart, arrivee: fluvialArrivee };
+    try {
+      return rechercheRoute(depart, arrivee, starts, goals);
+    } finally {
+      fluvialTemporaires = null;
+    }
+  }
+
+  function rechercheRoute(depart, arrivee, starts, goals) {
     const open = new MinHeap();
     const cameFrom = new Map();
+    const cheminVers = new Map(); // tracé réel d'une liaison fluviale ou mer↔réseau
     const gScore = new Map();
     const nodesByKey = new Map();
     const closed = new Set();
@@ -2923,16 +3322,16 @@
     const goalKeys = new Set();
 
     goals.forEach(({ node, approche }) => {
-      const key = pointCle(node);
+      const key = cleNoeud(node);
       nodesByKey.set(key, node);
       goalKeys.add(key);
-      approchesArrivee.set(key, approche);
+      if (approche) approchesArrivee.set(key, approche);
     });
 
     starts.forEach(({ node, approche, cout }) => {
-      const key = pointCle(node);
+      const key = cleNoeud(node);
       nodesByKey.set(key, node);
-      approchesDepart.set(key, approche);
+      if (approche) approchesDepart.set(key, approche);
       gScore.set(key, cout);
       const meilleureDistanceBut = goals.reduce((min, goal) => Math.min(min, scoreHeuristiqueTemps(node, goal.node)), Infinity);
       open.push({ key, score: cout + meilleureDistanceBut });
@@ -2947,9 +3346,10 @@
       closed.add(current.key);
       if (goalKeys.has(current.key)) {
         if (mesureRouteActive) mesureRouteActive.noeudsVisitesMacro = closed.size;
-        let route = reconstruire(cameFrom, current.key, nodesByKey);
-        const approcheDepart = approchesDepart.get(pointCle(route[0]));
-        const approcheArrivee = approchesArrivee.get(pointCle(route[route.length - 1]));
+        let route = reconstruireRoute(cameFrom, cheminVers, current.key, nodesByKey);
+        const approcheDepart = approchesDepart.get(route.cleDepart);
+        const approcheArrivee = approchesArrivee.get(current.key);
+        route = route.points;
         if (approcheDepart) route = approcheDepart.slice(0, -1).concat(route);
         if (approcheArrivee) route = route.concat(approcheArrivee.slice(1));
         return simplifierRoute(route, [depart, arrivee]);
@@ -2957,14 +3357,22 @@
 
       const node = nodesByKey.get(current.key);
       const foyersRoute = [depart, arrivee];
-      voisins(node, foyersRoute).forEach(({ node: next, cout }) => {
-        const nextKey = pointCle(next);
+      // Une embouchure ou un portail atteint depuis la mer ne sert pas de relais vers un
+      // autre nœud maritime : le réseau fluvial n'est pas un raccourci entre deux mers.
+      const parentCourant = nodesByKey.get(cameFrom.get(current.key));
+      const arriveDeLaMer = node.fluvial && parentCourant && !parentCourant.fluvial;
+      voisins(node, foyersRoute).forEach(({ node: next, cout, chemin, cours }) => {
+        if (arriveDeLaMer && !next.fluvial) return;
+        const nextKey = cleNoeud(next);
         nodesByKey.set(nextKey, next);
         let fromKey = current.key;
         let fromNode = node;
+        // Raccourci parent → suivant : réservé au maritime pur (jamais à travers un rail,
+        // une surface ou un raccord mer↔réseau).
         const parentKey = cameFrom.get(current.key);
         const parentNode = parentKey ? nodesByKey.get(parentKey) : null;
-        if (parentNode && segmentRaccourciUtilisable(parentNode, next, foyersRoute)) {
+        const maritimePur = !chemin && !node.fluvial && !next.fluvial && !cheminVers.has(current.key);
+        if (maritimePur && parentNode && !parentNode.fluvial && segmentRaccourciUtilisable(parentNode, next, foyersRoute)) {
           fromKey = parentKey;
           fromNode = parentNode;
         }
@@ -2981,6 +3389,8 @@
         const tentative = (gScore.get(fromKey) ?? Infinity) + coutDepuisFrom;
         if (tentative >= (gScore.get(nextKey) ?? Infinity)) return;
         cameFrom.set(nextKey, fromKey);
+        if (chemin) cheminVers.set(nextKey, { chemin, cours });
+        else cheminVers.delete(nextKey);
         gScore.set(nextKey, tentative);
         const meilleureDistanceBut = goals.reduce((min, goal) => Math.min(min, scoreHeuristiqueTemps(next, goal.node)), Infinity);
         open.push({ key: nextKey, score: tentative + meilleureDistanceBut });
@@ -2989,6 +3399,27 @@
 
     if (mesureRouteActive) mesureRouteActive.noeudsVisitesMacro = closed.size;
     throw new Error('Aucune route maritime trouvee avec la grille actuelle.');
+  }
+
+  // Reconstitue la route en déroulant les tracés réels des liaisons fluviales. Les points
+  // de ces tracés sont marqués `approche` (jamais supprimés par simplifierRoute) et portent
+  // le cours dont le courant s'applique au segment qui y arrive.
+  function reconstruireRoute(cameFrom, cheminVers, cleFin, nodesByKey) {
+    const cles = [];
+    for (let k = cleFin; k; k = cameFrom.get(k)) cles.push(k);
+    cles.reverse();
+    const premier = nodesByKey.get(cles[0]);
+    const points = [{ x: premier.x, y: premier.y, gx: premier.gx, gy: premier.gy }];
+    for (let i = 1; i < cles.length; i++) {
+      const liaison = cheminVers.get(cles[i]);
+      if (liaison) {
+        liaison.chemin.slice(1).forEach(p => points.push({ ...pointFluvial(p.x, p.y), approche: true, coursFluvial: p.coursFluvial ?? liaison.cours ?? null }));
+      } else {
+        const n = nodesByKey.get(cles[i]);
+        points.push({ x: n.x, y: n.y, gx: n.gx, gy: n.gy });
+      }
+    }
+    return { points, cleDepart: cles[0] };
   }
 
   function candidatsNoeudPassage(point, autrePoint) {
@@ -3144,7 +3575,8 @@
   function dureeRouteHeures(points) {
     let total = 0;
     for (let i = 1; i < points.length; i++) {
-      const heures = tempsSegmentHeures(points[i - 1], points[i]);
+      // Un segment fluvial porte le cours de son point d'arrivée (rail ou surface).
+      const heures = avecCours(points[i].coursFluvial, () => tempsSegmentHeures(points[i - 1], points[i]));
       if (!Number.isFinite(heures)) return Infinity;
       total += heures;
     }
@@ -3396,6 +3828,7 @@
     ventPointCache.clear();    // le vent est conditionne par modificateurActif(2)
     courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(1)
     tempsSegmentCache.clear(); // les temps de segment integrent vent et courant
+    viderCachesFluviaux();     // grilles de surface et temps de rails dependent des memes regles
   }
   window.invaliderCacheHautsFonds = invaliderCacheHautsFonds;
 
@@ -4209,6 +4642,7 @@
     courantPointCache.clear();
     ventPointCache.clear();
     tempsSegmentCache.clear();
+    viderCachesFluviaux();
     if (reconstruireGrille) grilleOceanCache = null;
   }
 
