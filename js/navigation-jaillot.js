@@ -3480,6 +3480,150 @@
     return window.PiloteMaillage.bassinsDuPoint(getReseauMaillage(), point);
   }
 
+  // ── Calcul hors du fil principal (Web Worker, js/pilote-worker.js) ──────────
+  // Avec le moteur à maillage, les calculs lancés depuis l'interface passent par un
+  // worker qui exécute le même code. Une seule demande à la fois : une nouvelle
+  // demande annule la précédente (le worker est arrêté puis relancé). Sans Worker
+  // (fichier ouvert en local, harnais Node) ou si le worker échoue, le calcul se fait
+  // sur le fil principal comme auparavant.
+  let workerPilote = null;
+  let workerEnPanne = false;
+  let jetonCalculRoute = 0; // dernier calcul demandé par l'interface (les plus anciens sont ignorés)
+  let demandeWorker = null; // { id, resoudre, rejeter }
+  let compteurDemandesWorker = 0;
+
+  function workerUtilisable() {
+    return !workerEnPanne && typeof Worker !== 'undefined' && typeof document !== 'undefined'
+      && typeof location !== 'undefined' && location.protocol !== 'file:';
+  }
+
+  function conditionsCalcul() {
+    return {
+      modeMJ: typeof modeMJ !== 'undefined' && !!modeMJ,
+      niveauNavigation: typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0,
+      testNiveauNavActif: typeof testNiveauNavActif !== 'undefined' && !!testNiveauNavActif,
+      categorieTailleTest: typeof categorieTailleTest !== 'undefined' ? categorieTailleTest : 0,
+      navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
+    };
+  }
+
+  function erreurAnnulation() {
+    const err = new Error('Calcul annulé par une nouvelle demande.');
+    err.annule = true;
+    return err;
+  }
+
+  function arreterWorker() {
+    if (workerPilote) workerPilote.terminate();
+    workerPilote = null;
+  }
+
+  function getWorkerPilote() {
+    if (workerPilote) return workerPilote;
+    workerPilote = new Worker('js/pilote-worker.js');
+    workerPilote.addEventListener('message', (evenement) => {
+      const { id, ok, resultat, message } = evenement.data || {};
+      if (!demandeWorker || demandeWorker.id !== id) return; // réponse d'une demande annulée
+      const { resoudre, rejeter } = demandeWorker;
+      demandeWorker = null;
+      if (ok) resoudre(resultat); else rejeter(new Error(message));
+    });
+    workerPilote.addEventListener('error', (evenement) => {
+      // Worker inutilisable (script introuvable, erreur au chargement) : repli définitif
+      // sur le fil principal, la demande en cours est rejouée par l'appelant.
+      evenement.preventDefault?.();
+      workerEnPanne = true;
+      arreterWorker();
+      if (demandeWorker) {
+        const { rejeter } = demandeWorker;
+        demandeWorker = null;
+        const err = new Error('Worker du pilote indisponible.');
+        err.repli = true;
+        rejeter(err);
+      }
+    });
+    return workerPilote;
+  }
+
+  function demanderAuWorker(message) {
+    if (!workerUtilisable()) {
+      const err = new Error('Worker du pilote indisponible.');
+      err.repli = true;
+      return Promise.reject(err);
+    }
+    if (demandeWorker?.prechauffage && message.type !== 'prechauffer') {
+      // Le préchauffage prépare le worker : l'attendre plutôt que de l'interrompre.
+      return demandeWorker.promesse.catch(() => {}).then(() => demanderAuWorker(message));
+    }
+    if (demandeWorker) {
+      // Une demande est en cours : l'arrêter vraiment (un calcul ne s'interrompt pas).
+      const { rejeter } = demandeWorker;
+      demandeWorker = null;
+      arreterWorker();
+      rejeter(erreurAnnulation());
+    }
+    const id = ++compteurDemandesWorker;
+    const demande = { id, prechauffage: message.type === 'prechauffer' };
+    demande.promesse = new Promise((resoudre, rejeter) => {
+      demande.resoudre = resoudre;
+      demande.rejeter = rejeter;
+    });
+    demandeWorker = demande;
+    getWorkerPilote().postMessage({ ...message, id, conditions: conditionsCalcul() });
+    return demande.promesse;
+  }
+
+  function avecRepli(demande, calculLocal) {
+    return demande().catch(err => {
+      if (err.repli) return calculLocal();
+      throw err;
+    });
+  }
+
+  // Laisse le navigateur afficher « Calcul… » avant un calcul sur le fil principal.
+  function plusTard(fn) {
+    return new Promise((resoudre, rejeter) => setTimeout(() => {
+      try { resoudre(fn()); } catch (err) { rejeter(err); }
+    }, 20));
+  }
+
+  function calculerRouteAsync(depart, arrivee) {
+    if (getMoteurPilote() !== 'maillage' || !workerUtilisable()) return plusTard(() => calculerRoute(depart, arrivee));
+    if (typeof pointInMapBounds === 'function') {
+      if (!pointInMapBounds(depart.x, depart.y))
+        return Promise.reject(new Error('Le port de départ est hors des limites de la carte.'));
+      if (!pointInMapBounds(arrivee.x, arrivee.y))
+        return Promise.reject(new Error('Le port d\'arrivée est hors des limites de la carte.'));
+    }
+    return avecRepli(
+      () => demanderAuWorker({ type: 'route', depart: { x: depart.x, y: depart.y }, arrivee: { x: arrivee.x, y: arrivee.y } })
+        .then(r => {
+          const points = r.points;
+          points.moteur = 'maillage';
+          points.distanceNmMoteur = r.distanceNm;
+          points.dureeHeuresMoteur = r.heures;
+          points.detailMoteur = r.detail;
+          return points;
+        }),
+      () => plusTard(() => calculerRoute(depart, arrivee))
+    );
+  }
+
+  function premierPointHorsBassinAsync(points) {
+    if (getMoteurPilote() !== 'maillage' || !workerUtilisable()) return plusTard(() => premierPointHorsBassin(points));
+    return avecRepli(
+      () => demanderAuWorker({ type: 'bassins', points: points.map(p => ({ x: p.x, y: p.y })) }),
+      () => plusTard(() => premierPointHorsBassin(points))
+    );
+  }
+
+  // Prépare le worker (chargement des scripts et index du maillage) dès que le
+  // moteur à maillage est choisi, pour que la première route ne paie pas ce coût.
+  function prechaufferWorker() {
+    if (getMoteurPilote() !== 'maillage' || !workerUtilisable() || demandeWorker) return;
+    demanderAuWorker({ type: 'prechauffer' }).catch(() => { /* repli géré au premier calcul */ });
+  }
+
   function calculerRoute(depart, arrivee) {
     if (typeof pointInMapBounds === 'function') {
       if (!pointInMapBounds(depart.x, depart.y))
@@ -4048,7 +4192,7 @@
       if (optionMaillage && !moteurMaillageDisponible()) optionMaillage.disabled = true;
       choixMoteur.value = getMoteurPilote();
       choixMoteur.addEventListener('change', () => {
-        try { setMoteurPilote(choixMoteur.value); } catch (err) { choixMoteur.value = getMoteurPilote(); }
+        try { setMoteurPilote(choixMoteur.value); prechaufferWorker(); } catch (err) { choixMoteur.value = getMoteurPilote(); }
       });
     }
   }
@@ -4282,17 +4426,19 @@
       inputB.value = b.nom;
       inputB.dataset.portId = b.id;
       resultat.textContent = 'Calcul...';
-      setTimeout(() => {
-        try {
-          const route = calculerRoute(pointRoutePort(a), pointRoutePort(b));
+      const jeton = ++jetonCalculRoute;
+      calculerRouteAsync(pointRoutePort(a), pointRoutePort(b))
+        .then(route => {
+          if (jeton !== jetonCalculRoute) return; // une demande plus récente a pris la main
           tracer(route);
           const duree = dureeRouteHeures(route);
           const distance = distanceRouteNm(route);
           resultat.textContent = `${formatDureeHeures(duree)} · ${formatDistanceMilles(distance)}`;
-        } catch (err) {
+        })
+        .catch(err => {
+          if (err.annule || jeton !== jetonCalculRoute) return;
           resultat.textContent = err.message || 'Route impossible.';
-        }
-      }, 20);
+        });
     });
   }
 
@@ -4811,7 +4957,8 @@
     const resultatPrincipal = document.getElementById('nav-jaillot-resultat');
     if (resultat) resultat.textContent = 'Calcul en cours…';
 
-    setTimeout(() => {
+    const jeton = ++jetonCalculRoute;
+    (async () => {
       try {
         // Calculer chaque segment et concaténer
         let routeComplete = [];
@@ -4819,17 +4966,19 @@
         let dureeTotaleH = 0;
 
         // Garde-fou : un point dans un bassin isolé des autres (Pacifique) → aucun calcul.
-        const horsBassin = premierPointHorsBassin(ports.map(pointRoutePort));
+        const horsBassin = await premierPointHorsBassinAsync(ports.map(pointRoutePort));
+        if (jeton !== jetonCalculRoute) return; // une demande plus récente a pris la main
         if (horsBassin >= 0) {
           const p = ports[horsBassin];
           throw new Error(`Itinéraire impossible : ${p.nom || p.label || p.id || 'une étape'} se trouve dans un bassin sans communication avec ${horsBassin === 0 ? 'les autres points' : 'les points précédents'}.`);
         }
 
         for (let i = 0; i < ports.length - 1; i++) {
-          const segment = calculerRoute(
+          const segment = await calculerRouteAsync(
             pointRoutePort(ports[i]),
             pointRoutePort(ports[i + 1])
           );
+          if (jeton !== jetonCalculRoute) return;
           if (i === 0) {
             routeComplete = segment;
           } else {
@@ -4849,11 +4998,12 @@
         afficherResultatOutils(dureeTotaleH, distanceTotaleNm, ports.length - 1);
 
       } catch (err) {
+        if (err.annule || jeton !== jetonCalculRoute) return;
         const msg = err.message || 'Route impossible.';
         if (resultat) resultat.textContent = msg;
         if (resultatPrincipal) resultatPrincipal.textContent = msg;
       }
-    }, 20);
+    })();
   }
 
   let modaleInitialisee = false;
@@ -4967,6 +5117,7 @@
     initOutilsPilote();
     initModale();
     initModaleNavire();
+    prechaufferWorker(); // moteur à maillage déjà choisi : préparer le worker en arrière-plan
     window.addEventListener('navigation-level-change', () => {
       initUI();
       initOutilsPilote();

@@ -1,0 +1,66 @@
+// Teste js/pilote-worker.js sous Node : le script est exécuté dans un worker_thread
+// avec un environnement de Web Worker minimal (self, importScripts, postMessage).
+// Compare ses réponses au calcul direct du pilote (moteur maillage) sur quelques cas.
+//   node tools/pilote-maillage/tester-worker.js
+'use strict';
+const path = require('path');
+const { Worker } = require('worker_threads');
+const { creerPilote, definirConditions, globale, RACINE } = require('../pilote-corpus/harness');
+
+const amorce = `
+const { parentPort } = require('worker_threads');
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const dossier = ${JSON.stringify(path.join(RACINE, 'js'))};
+const ecouteurs = [];
+globalThis.self = globalThis;
+globalThis.location = { search: '', protocol: 'http:' };
+globalThis.importScripts = (...fichiers) => fichiers.forEach(f =>
+  vm.runInThisContext(fs.readFileSync(path.join(dossier, f), 'utf8'), { filename: f }));
+globalThis.postMessage = (m) => parentPort.postMessage(m);
+globalThis.addEventListener = (type, fn) => { if (type === 'message') ecouteurs.push(fn); };
+globalThis.dispatchEvent = () => {};
+globalThis.CustomEvent = class { constructor(t, i) { this.type = t; this.detail = i?.detail; } };
+parentPort.on('message', data => ecouteurs.forEach(fn => fn({ data })));
+vm.runInThisContext(fs.readFileSync(path.join(dossier, 'pilote-worker.js'), 'utf8'), { filename: 'pilote-worker.js' });
+`;
+
+const worker = new Worker(amorce, { eval: true });
+const attente = new Map();
+let compteur = 0;
+worker.on('message', m => { attente.get(m.id)?.(m); attente.delete(m.id); });
+worker.on('error', e => { console.error('Erreur du worker :', e); process.exit(1); });
+const demander = msg => new Promise(r => { const id = ++compteur; attente.set(id, r); worker.postMessage({ ...msg, id }); });
+
+const nav = creerPilote({ niveau: 5 });
+nav.setMoteurPilote('maillage');
+const V = globale('VILLES');
+const port = id => { const v = V.find(x => x.id === id); const c = v.rade || v.coords; return { x: c[0], y: c[1] }; };
+const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNiveauNavActif: niveau < 5, categorieTailleTest: 0, navireId: globale('CARTE_NAVIRE').navireId });
+
+(async () => {
+  let ok = 0, ko = 0;
+  const t0 = performance.now();
+  const pre = await demander({ type: 'prechauffer', conditions: conditionsDe(5) });
+  console.log('prechauffage', pre.ok, Math.round(performance.now() - t0), 'ms');
+  for (const [a, b, niveau] of [['nassau', 'charles-town', 5], ['cartagena', 'mopox', 5], ['puerto-espana', 'st-thomas-guayana', 0],
+    ['portobelo', 'granada-nicaragua', 5], ['nassau', 'acapulco', 5]]) {
+    const t = performance.now();
+    const m = await demander({ type: 'route', depart: port(a), arrivee: port(b), conditions: conditionsDe(niveau) });
+    const ms = Math.round(performance.now() - t);
+    definirConditions({ niveau });
+    let attendu;
+    try { const r = nav.calculerRoute(port(a), port(b)); attendu = { ok: true, heures: nav.dureeRouteHeures(r), nm: nav.distanceRouteNm(r), n: r.length }; }
+    catch (e) { attendu = { ok: false, message: e.message }; }
+    const pareil = m.ok === attendu.ok && (m.ok
+      ? Math.abs(m.resultat.heures - attendu.heures) < 1e-9 && Math.abs(m.resultat.distanceNm - attendu.nm) < 1e-9 && m.resultat.points.length === attendu.n
+      : m.message === attendu.message);
+    pareil ? ok++ : ko++;
+    console.log(`${a} -> ${b} (Nav ${niveau}) : ${m.ok ? m.resultat.heures.toFixed(2) + ' h' : m.message} [${ms} ms] ${pareil ? 'identique' : 'ECART ' + JSON.stringify(attendu)}`);
+  }
+  const b = await demander({ type: 'bassins', points: ['cartagena', 'nassau', 'acapulco'].map(port), conditions: conditionsDe(5) });
+  const bOk = b.ok && b.resultat === 2; bOk ? ok++ : ko++;
+  console.log('bassins Cartagena/Nassau/Acapulco ->', b.resultat, bOk ? 'identique' : 'ECART');
+  console.log(`${ok} identiques, ${ko} ecarts`);
+  await worker.terminate();
+  process.exit(ko ? 1 : 0);
+})();
