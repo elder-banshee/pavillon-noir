@@ -2,3 +2,5 @@
 # Apercus regenerables du generateur de rails (plusieurs Mo chacun)
 tools/fluvial-rails/rapport/*.png
 tools/pilote-corpus/resultats/*.png
+# Sorties intermediaires de la generation du maillage (regenerables)
+tools/pilote-maillage/generation/sortie/
