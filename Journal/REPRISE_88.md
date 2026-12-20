@@ -1069,3 +1069,18 @@ Audit courant actualisé une fois, aucun audit historique relancé :241 diagnost
   - Dans le lac Nicaragua, la route (par la grille OCEAN, peu dense) fait un détour par la rive sud.
   - Dans le delta de l'Orénoque, le tracé coupe peut-être des îles qui ne sont ni dans le masque ni des îlots isolés de ZONES_DATA.
   - Une route impossible met encore environ 15 s à échouer.
+
+
+## Garde-fou des bassins (20/12, idée de Ronan généralisée)
+
+- **Bassins** : ce sont les composantes connexes du graphe complet, grille OCEAN plus réseau fluvial (rails, surfaces, raccords mer). On les calcule sur la seule géométrie : `segmentNavigable` avec une marge de 0, sans vent. Fonctions : `getBassins()` et `bassinDuNoeud()`. Le cache est invalidé quand la grille change (navire, niveau Nav, hauts-fonds).
+  - Construction : environ 0,4 s, une fois par grille.
+  - Résultat : 17 bassins. Atlantique et Caraïbes : 9 835 nœuds macro. Pacifique : 2 452. Le reste est fait de petits bassins isolés de 1 à 4 nœuds.
+- **`calculerRoute`** : si aucun point d'accroche du départ ne partage un bassin avec un point d'accroche de l'arrivée, la fonction échoue tout de suite. Message : « Aucune route possible : … bassins sans communication. »
+  - IM-02 (Nassau → Acapulco) : 171 ms à chaud, contre environ 15 s avant.
+  - IM-03 (Cartagena → Panama) : 72 ms, contre environ 15 s.
+  - Toutes les autres routes du corpus sont identiques à `rails-v7`.
+- **`premierPointHorsBassin(points)`** : tous les points de l'itinéraire (départ, étapes, arrivée) doivent partager un bassin commun. La fonction renvoie l'indice du premier point incompatible, ou -1 si tout va bien. `tracerMultiEtapes` l'appelle avant tout calcul de segment, avec un message qui nomme le point en cause.
+- **API** : `NavigationJaillot.bassinsDuPoint(point)` et `premierPointHorsBassin(points)` sont exposées.
+- **Chantier futur (Ronan)** : dans le calculateur, dès qu'un point est choisi, ne proposer pour les autres points que des destinations du même bassin. On pourra s'appuyer sur `bassinsDuPoint`.
+- **Rappel** : `dev` n'est pas prêt pour `main`. Il reste à régler les paramètres et leurs poids respectifs (vent, courant, etc.), et à terminer certaines fonctions.

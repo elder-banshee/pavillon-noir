@@ -2880,6 +2880,81 @@
     }).filter(Boolean);
   }
 
+  // ── Bassins de navigation ──────────────────────────────────────────────────
+  // Composantes connexes du graphe complet (grille OCEAN + réseau fluvial), calculées
+  // sur la seule géométrie (sans vent ni marge de côte) : deux points de bassins
+  // différents ne peuvent jamais être reliés. Le Pacifique en est un, isolé du reste.
+  // Recalculé quand la grille change (navire, niveau Nav, hauts-fonds).
+  let bassinsCache = null;
+  function getBassins() {
+    const grille = getGrille();
+    if (bassinsCache?.grille === grille) return bassinsCache;
+    const parent = new Map();
+    const racine = k => {
+      if (!parent.has(k)) parent.set(k, k);
+      while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); }
+      return k;
+    };
+    const unir = (a, b) => { const ra = racine(a); const rb = racine(b); if (ra !== rb) parent.set(ra, rb); };
+    grille.nodes.forEach(n => {
+      racine(n.key);
+      clesVoisinesOcean(n).forEach(k => {
+        const v = grille.nodes.get(k);
+        if (!v || v.key < n.key || racine(n.key) === racine(v.key)) return; // paire déjà vue ou déjà reliée
+        if (segmentNavigable(n, v, { margePx: 0 })) unir(n.key, v.key);
+      });
+    });
+    const r = getReseauFluvial();
+    if (r.actif) {
+      r.noeuds.forEach(n => racine(n.key));
+      r.aretes.forEach(ar => unir(`F:${ar.de}`, `F:${ar.a}`));
+      r.portails.forEach(liste => liste.forEach(n => unir(liste[0].key, n.key)));
+      indexMer();
+      r.ouvertsMer.forEach(o => (o.raccords || []).forEach(rc => unir(o.key, rc.macro.key)));
+    }
+    bassinsCache = { grille, racine };
+    return bassinsCache;
+  }
+
+  function bassinDuNoeud(node) {
+    const b = getBassins();
+    if (!node.temporaire) return b.racine(cleNoeud(node));
+    const r = getReseauFluvial();
+    if (node.arete) return b.racine(`F:${node.arete.de}`);
+    const portails = r.portails.get(node.surfaceIds[0]) || [];
+    return portails.length ? b.racine(portails[0].key) : `isole:${node.key}`;
+  }
+
+  // Bassins auxquels un point de route peut se rattacher (mêmes accroches que
+  // calculerRoute : approches maritimes vérifiées, rail ou surface fluviale).
+  // Ensemble vide : aucun accrochage, calculerRoute donnera l'erreur détaillée.
+  function bassinsDuPoint(point) {
+    const out = new Set();
+    candidatsNoeudPassage(point, point).forEach(c => out.add(bassinDuNoeud(c.node)));
+    const f = noeudFluvialTemporaire(point, 'sonde');
+    if (f) out.add(bassinDuNoeud(f));
+    if (!out.size) {
+      const repli = plusProcheNoeudNavigable(point, { rayonMaxPx: CONFIG.rayonAccrochePortPx });
+      if (repli) out.add(bassinDuNoeud(repli));
+    }
+    return out;
+  }
+
+  // Garde-fou d'itinéraire : tous les points (départ, étapes, arrivée) doivent partager
+  // un même bassin. Renvoie l'indice du premier point incompatible avec les précédents,
+  // ou -1. Vérifié avant tout calcul de segment.
+  function premierPointHorsBassin(points) {
+    let commun = null;
+    for (let i = 0; i < points.length; i++) {
+      const b = bassinsDuPoint(points[i]);
+      if (!b.size) continue;
+      const inter = commun ? new Set([...commun].filter(x => b.has(x))) : b;
+      if (!inter.size) return i;
+      commun = inter;
+    }
+    return -1;
+  }
+
   // Nœud temporaire d'un point de route fluvial : rail le plus proche et surfaces.
   function noeudFluvialTemporaire(point, role) {
     const r = getReseauFluvial();
@@ -3331,6 +3406,12 @@
     if (fluvialDepart) starts.push({ node: fluvialDepart, approche: null, cout: 0 });
     if (fluvialArrivee) goals.push({ node: fluvialArrivee, approche: null, cout: 0 });
     if (!starts.length || !goals.length) throw new Error('Aucun chenal navigable proche du depart ou de l arrivee.');
+    // Garde-fou : départ et arrivée dans des bassins sans communication (Pacifique /
+    // Atlantique, lac isolé) → réponse immédiate, sans recherche exhaustive.
+    const bassinsDepart = new Set(starts.map(s => bassinDuNoeud(s.node)));
+    if (!goals.some(g => bassinsDepart.has(bassinDuNoeud(g.node)))) {
+      throw new Error('Aucune route possible : le depart et l arrivee sont dans des bassins sans communication.');
+    }
 
     fluvialTemporaires = { depart: fluvialDepart, arrivee: fluvialArrivee };
     try {
@@ -4607,6 +4688,13 @@
         let distanceTotaleNm = 0;
         let dureeTotaleH = 0;
 
+        // Garde-fou : un point dans un bassin isolé des autres (Pacifique) → aucun calcul.
+        const horsBassin = premierPointHorsBassin(ports.map(pointRoutePort));
+        if (horsBassin >= 0) {
+          const p = ports[horsBassin];
+          throw new Error(`Itinéraire impossible : ${p.nom || p.label || p.id || 'une étape'} se trouve dans un bassin sans communication avec ${horsBassin === 0 ? 'les autres points' : 'les points précédents'}.`);
+        }
+
         for (let i = 0; i < ports.length - 1; i++) {
           const segment = calculerRoute(
             pointRoutePort(ports[i]),
@@ -4808,6 +4896,9 @@
     calculerRoute,
     mesurerRoute,
     mesurerRouteEntrePorts,
+    // Bassins de navigation d'un point (futur filtre des destinations du calculateur).
+    bassinsDuPoint,
+    premierPointHorsBassin,
     inspecterPointNavigation,
     modeNavigationMaritime,
     segmentNavigable,
