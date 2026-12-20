@@ -14,6 +14,8 @@ const SCRIPTS = [
   'js/recherche-commune.js',
   'js/ocean-hex-grid.js',
   'js/fleuves-rails.js',
+  'js/pilote-maillage-data.js',
+  'js/pilote-maillage.js',
   'js/navigation-jaillot.js',
 ];
 

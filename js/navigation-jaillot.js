@@ -2929,6 +2929,7 @@
   // calculerRoute : approches maritimes vérifiées, rail ou surface fluviale).
   // Ensemble vide : aucun accrochage, calculerRoute donnera l'erreur détaillée.
   function bassinsDuPoint(point) {
+    if (getMoteurPilote() === 'maillage') return bassinsDuPointMaillage(point);
     const out = new Set();
     candidatsNoeudPassage(point, point).forEach(c => out.add(bassinDuNoeud(c.node)));
     const f = noeudFluvialTemporaire(point, 'sonde');
@@ -3374,6 +3375,111 @@
     return out;
   }
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Moteur à maillage (chantier du pilote, 20/12/2026)
+  // ═══════════════════════════════════════════════════════════════════════════
+  // La géométrie vient d'un maillage triangulaire du domaine navigable préparé hors
+  // navigateur (js/pilote-maillage-data.js) ; OCEAN ne fournit plus que les conditions.
+  // Le moteur (js/pilote-maillage.js) est sélectionnable à côté de la grille OCEAN
+  // historique jusqu'à la bascule : ?pilote=maillage dans l'URL, le panneau Test MJ,
+  // ou NavigationJaillot.setMoteurPilote('maillage'). Le choix est mémorisé.
+  const MOTEURS_PILOTE = ['grille', 'maillage'];
+  const CLE_MOTEUR_PILOTE = 'pn-moteur-pilote';
+  const MORCEAUX_FLUVIAUX = new Set(['surface', 'rail', 'terminal_rail', 'prolongement', 'joint']);
+  const MESSAGES_MAILLAGE = {
+    ancrage_hors_reseau: 'Aucun chenal navigable proche du depart ou de l arrivee.',
+    bassins_distincts: 'Aucune route possible : le depart et l arrivee sont dans des bassins sans communication.',
+    aucun_chemin_avec_physique: 'Aucune route praticable avec ce navire et ces conditions.',
+    limite_recherche: 'Recherche interrompue : itineraire trop complexe.',
+  };
+  let moteurPilote = lireMoteurPilote();
+  let reseauMaillageCache = null;
+
+  function lireMoteurPilote() {
+    try {
+      const demande = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('pilote') : null;
+      if (MOTEURS_PILOTE.includes(demande)) return demande;
+      const memo = typeof localStorage !== 'undefined' ? localStorage.getItem(CLE_MOTEUR_PILOTE) : null;
+      if (MOTEURS_PILOTE.includes(memo)) return memo;
+    } catch (e) { /* stockage ou URL indisponibles : moteur par défaut */ }
+    return 'grille';
+  }
+
+  function setMoteurPilote(nom) {
+    if (!MOTEURS_PILOTE.includes(nom)) throw new Error(`Moteur inconnu : ${nom}`);
+    if (nom === 'maillage' && !moteurMaillageDisponible()) throw new Error('Moteur à maillage non chargé.');
+    moteurPilote = nom;
+    try { localStorage.setItem(CLE_MOTEUR_PILOTE, nom); } catch (e) { /* mémorisation facultative */ }
+    return moteurPilote;
+  }
+
+  function getMoteurPilote() {
+    return moteurPilote === 'maillage' && moteurMaillageDisponible() ? 'maillage' : 'grille';
+  }
+
+  function moteurMaillageDisponible() {
+    return typeof PILOTE_MAILLAGE !== 'undefined' && typeof FLEUVES_RAILS !== 'undefined'
+      && typeof window !== 'undefined' && !!window.PiloteMaillage;
+  }
+
+  // Index du maillage et du réseau fluvial : indépendants du navire, du vent et du
+  // niveau Nav, construits une seule fois (environ 0,35 s).
+  function getReseauMaillage() {
+    if (!reseauMaillageCache) {
+      reseauMaillageCache = new window.PiloteMaillage.Regimes(PILOTE_MAILLAGE, FLEUVES_RAILS);
+      reseauMaillageCache.interfacesApproche = PILOTE_MAILLAGE.interfacesApproche;
+    }
+    return reseauMaillageCache;
+  }
+
+  // Physique du moteur à maillage : lit les conditions courantes (navire, niveau Nav,
+  // modificateurs, vent, hauts-fonds) ; reconstruite à chaque calcul, coût négligeable.
+  function physiqueMaillage() {
+    const nav = { distanceNm, ventEnPoint, navireActif };
+    const internes = {
+      modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, allureDepuisAngleVent,
+      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond,
+    };
+    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid());
+  }
+
+  // Route au format du pilote : points { x, y } ; un point fluvial porte le cours du
+  // segment qui y arrive (coursFluvial), et chaque point son régime (mer, lac, rail...).
+  // Distance et durée du moteur sont jointes au tableau.
+  function calculerRouteMaillage(depart, arrivee) {
+    const r = window.PiloteMaillage.routeIntegree(getReseauMaillage(), physiqueMaillage(),
+      { x: depart.x, y: depart.y }, { x: arrivee.x, y: arrivee.y }, true, 1.65);
+    if (mesureRouteActive) {
+      mesureRouteActive.iterationsMacro = r.visites || 0;
+      mesureRouteActive.statutMoteur = r.statut;
+    }
+    if (r.statut !== 'route') throw new Error(MESSAGES_MAILLAGE[r.statut] || `Route impossible (${r.statut}).`);
+    const points = [];
+    for (const m of r.morceaux) {
+      const fluvial = MORCEAUX_FLUVIAUX.has(m.type);
+      for (const [x, y] of m.pts) {
+        const dernier = points[points.length - 1];
+        if (dernier && Math.hypot(dernier.x - x, dernier.y - y) < 1e-7) continue;
+        const point = { x, y, regime: m.type };
+        if (fluvial && points.length) { point.coursFluvial = m.cours || null; point.approche = true; }
+        points.push(point);
+      }
+    }
+    points.moteur = 'maillage';
+    points.distanceNmMoteur = r.distanceNm;
+    points.dureeHeuresMoteur = r.heures;
+    points.detailMoteur = {
+      distanceFluvialeNm: r.distanceFluvialeNm, distanceAssisteeNm: r.distanceAssisteeNm,
+      distanceSansCelluleNm: r.distanceSansCelluleNm, visites: r.visites,
+      interfaceApproche: r.interfaceApproche || null,
+    };
+    return points;
+  }
+
+  function bassinsDuPointMaillage(point) {
+    return window.PiloteMaillage.bassinsDuPoint(getReseauMaillage(), point);
+  }
+
   function calculerRoute(depart, arrivee) {
     if (typeof pointInMapBounds === 'function') {
       if (!pointInMapBounds(depart.x, depart.y))
@@ -3381,6 +3487,7 @@
       if (!pointInMapBounds(arrivee.x, arrivee.y))
         throw new Error('Le port d\'arrivée est hors des limites de la carte.');
     }
+    if (moteurPilote === 'maillage' && moteurMaillageDisponible()) return calculerRouteMaillage(depart, arrivee);
     if (Number.isFinite(coutSegmentGrille(depart, arrivee))) return [depart, arrivee];
 
     const routeRegionale = routeFineRegionale(depart, arrivee);
@@ -3679,13 +3786,17 @@
       && Number.isFinite(coords[1]);
   }
 
+  // Une route du moteur à maillage porte sa distance et sa durée, calculées par sa
+  // propre physique : elles font foi (pas de recalcul avec la physique de la grille).
   function distanceRouteNm(points) {
+    if (Number.isFinite(points?.distanceNmMoteur)) return points.distanceNmMoteur;
     let total = 0;
     for (let i = 1; i < points.length; i++) total += distanceNm(points[i - 1], points[i]);
     return total;
   }
 
   function dureeRouteHeures(points) {
+    if (Number.isFinite(points?.dureeHeuresMoteur)) return points.dureeHeuresMoteur;
     let total = 0;
     for (let i = 1; i < points.length; i++) {
       // Un segment fluvial porte le cours de son point d'arrivée (rail ou surface).
@@ -3930,6 +4041,16 @@
       'nav-jaillot-nav-moins', 'nav-jaillot-nav-plus', 'nav-jaillot-nav-val',
       'nav-jaillot-cat-moins', 'nav-jaillot-cat-plus', 'nav-jaillot-cat-val'
     );
+    // Sélecteur du moteur du pilote (comparaison grille / maillage avant bascule).
+    const choixMoteur = bloc.querySelector('#nav-jaillot-moteur');
+    if (choixMoteur) {
+      const optionMaillage = choixMoteur.querySelector('option[value="maillage"]');
+      if (optionMaillage && !moteurMaillageDisponible()) optionMaillage.disabled = true;
+      choixMoteur.value = getMoteurPilote();
+      choixMoteur.addEventListener('change', () => {
+        try { setMoteurPilote(choixMoteur.value); } catch (err) { choixMoteur.value = getMoteurPilote(); }
+      });
+    }
   }
 
   function invaliderCacheHautsFonds() {
@@ -4104,6 +4225,15 @@
             <button type="button" id="nav-jaillot-cat-moins" aria-label="Diminuer">&#x2212;</button>
             <input type="number" id="nav-jaillot-cat-val" min="1" max="5" value="1">
             <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
+          </div>
+        </div>
+        <div class="nav-jaillot-test-mj-ligne">
+          <span class="nav-jaillot-test-mj-label">Moteur</span>
+          <div class="nav-jaillot-test-mj-ctrl">
+            <select id="nav-jaillot-moteur" title="Moteur du pilote automatique">
+              <option value="grille">Grille OCEAN</option>
+              <option value="maillage">Maillage</option>
+            </select>
           </div>
         </div>
       </div>
@@ -4763,7 +4893,10 @@
     ventPointCache.clear();
     tempsSegmentCache.clear();
     viderCachesFluviaux();
-    if (reconstruireGrille) grilleOceanCache = null;
+    if (reconstruireGrille) {
+      grilleOceanCache = null;
+      reseauMaillageCache = null; // mesure à froid : inclut l'indexation du maillage
+    }
   }
 
   // Options : viderCaches (defaut true) mesure un demarrage a froid ;
@@ -4786,6 +4919,7 @@
       iterationsMacro: 0,
       noeudsVisitesMacro: 0,
       pointsRoute: 0,
+      moteur: getMoteurPilote(),
       distanceNm: null,
       dureeNavigationHeures: null,
       erreur: null,
@@ -4899,6 +5033,9 @@
     // Bassins de navigation d'un point (futur filtre des destinations du calculateur).
     bassinsDuPoint,
     premierPointHorsBassin,
+    // Moteur du pilote : 'grille' (OCEAN historique) ou 'maillage' (chantier du 20/12).
+    setMoteurPilote,
+    getMoteurPilote,
     inspecterPointNavigation,
     modeNavigationMaritime,
     segmentNavigable,

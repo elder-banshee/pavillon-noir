@@ -1,0 +1,872 @@
+// pilote-maillage.js - Moteur du pilote automatique sur maillage triangulaire.
+// Porté le 20/12/2026 depuis le prototype validé (Prompts/Pilote-Etape-3 et 4 :
+// physique.cjs, routeur.cjs, routeur-integre.cjs), code repris à l'identique.
+// - Physique : coûts orientés (vent, allures, courant OCEAN intégré cellule par
+//   cellule, physique fluviale sans vent avec plancher de 1 noeud).
+// - Reseau : maillage d'un régime (mer, lac maritime, surface fluviale), portails
+//   sur les côtés communs des triangles, contrôle exact des bords.
+// - Regimes / routeIntegree : recherche commune mer, lacs, surfaces et rails.
+// Données : PILOTE_MAILLAGE (js/pilote-maillage-data.js) et FLEUVES_RAILS.
+// Fonctionne dans le navigateur (window.PiloteMaillage) et sous Node (module.exports).
+(function (racine) {
+  'use strict';
+
+  const modulePhysique = (function () {
+    // Coûts orientés, indépendants du graphe utilisé pour chercher un chemin.
+    const EPS = 1e-10;
+    const MIN = 0.25;
+    const RAD = 180 / Math.PI;
+
+    class Physique {
+      constructor(nav, I, ocean) {
+        this.nav = nav;
+        this.I = I;
+        this.ocean = ocean;
+        this.largeur = ocean.widthPx / 2;
+        this.hauteur = ocean.centerSpacingPx.y / 3;
+        this.origineY = ocean.radiusPx - 2 * this.hauteur;
+        this.nmPx = nav.distanceNm({ x: 0, y: 0 }, { x: 1, y: 0 });
+        this.courantActif = I.modificateurActif(1);
+        const souffle = I.modificateurActif(2) ? nav.ventEnPoint({ x: 4600, y: 1800 })?.vecteur : null;
+        const vent = souffle ? Math.hypot(souffle.x, souffle.y) : 0;
+        this.amont = vent ? [-souffle.x / vent, -souffle.y / vent] : null;
+        this.moyenne = I.vitesseNavireMoyenneNoeuds();
+        this.allures = Object.fromEntries(['boutAuVent', 'pres', 'largue', 'grand_largue', 'vent_arriere']
+          .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
+        let courantMax = 0;
+        if (this.courantActif) {
+          for (const c of Object.values(ocean.cells)) {
+            courantMax = Math.max(courantMax, Math.hypot(c.xKnot || 0, c.yKnot || 0));
+          }
+        }
+        this.vitesseMax = Math.max(this.moyenne, ...Object.values(this.allures)) + courantMax;
+        this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
+      }
+
+      // Réseau hexagonal nominal, dans le repère utilisé par l’audit d’OCEAN.
+      cellule(x, y) {
+        const u = x / this.largeur, v = (y - this.origineY) / this.hauteur;
+        const r0 = Math.round((v - 2) / 3);
+        for (let r = r0 - 1; r <= r0 + 1; r++) {
+          const parite = r & 1;
+          const q = Math.round((u - 1 - parite) / 2);
+          const du = Math.abs(u - (1 + parite + 2 * q));
+          const dv = Math.abs(v - (2 + 3 * r));
+          if (du <= 1 + EPS && dv + du <= 2 + EPS) return this.ocean.cells[r + '_' + q] || null;
+        }
+        return null;
+      }
+
+      // Lignes support des trois familles de côtés des hexagones. Les coupures
+      // supplémentaires sont fusionnées si les deux intervalles ont la même cellule.
+      intervalles(a, b) {
+        if (!this.courantActif) return [{ debut: 0, fin: 1, cellule: null }];
+        const u = a.x / this.largeur, v = (a.y - this.origineY) / this.hauteur;
+        const du = (b.x - a.x) / this.largeur, dv = (b.y - a.y) / this.hauteur;
+        const ts = [0, 1];
+        for (const [origine, delta, pas, decalage] of [[u, du, 1, 0], [u + v, du + dv, 2, 1], [u - v, du - dv, 2, 1]]) {
+          if (Math.abs(delta) < EPS) continue;
+          const fin = origine + delta;
+          for (let i = Math.ceil((Math.min(origine, fin) - decalage) / pas);
+            i * pas + decalage < Math.max(origine, fin); i++) {
+            const t = (i * pas + decalage - origine) / delta;
+            if (t > EPS && t < 1 - EPS) ts.push(t);
+          }
+        }
+        ts.sort((x, y) => x - y);
+        const out = [];
+        for (let i = 1; i < ts.length; i++) {
+          if (ts[i] - ts[i - 1] < EPS) continue;
+          const t = (ts[i - 1] + ts[i]) / 2;
+          const cellule = this.cellule(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
+          if (out.at(-1)?.cellule === cellule) out.at(-1).fin = ts[i];
+          else out.push({ debut: ts[i - 1], fin: ts[i], cellule });
+        }
+        return out;
+      }
+
+      autorise(a, b) {
+        return !this.I.segmentTraverseHautFond(a, b)
+          && !(this.restrictions && this.I.segmentRestrictionInterdite(a, b));
+      }
+
+      cout(a, b, detail = null) {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const longueur = Math.hypot(dx, dy);
+        if (longueur < EPS) return 0;
+        if (!this.autorise(a, b)) return Infinity;
+        const x = dx / longueur, y = dy / longueur;
+        const angle = this.amont
+          ? Math.acos(Math.max(-1, Math.min(1, x * this.amont[0] + y * this.amont[1]))) * RAD : 0;
+        const vitesse = this.amont ? this.allures[this.I.allureDepuisAngleVent(angle)] : this.moyenne;
+        if (vitesse <= MIN) return Infinity;
+        let h = 0;
+        let sansOCEAN = 0;
+        for (const { debut, fin, cellule } of this.intervalles(a, b)) {
+          const nm = longueur * this.nmPx * (fin - debut);
+          // En l’absence de cellule, pas de courant extrapolé ; la distance
+          // reste signalée dans le résultat pour pouvoir discuter cette politique.
+          const t = (debut + fin) / 2;
+          const shoal = this.courantActif && cellule &&
+            this.I.pointDansHautFond({ x: a.x + dx * t, y: a.y + dy * t });
+          const cx = shoal ? 0 : (cellule?.xKnot || 0);
+          const cy = shoal ? 0 : (cellule?.yKnot || 0);
+          const lateral = -y * cx + x * cy;
+          if (Math.abs(lateral) >= vitesse - EPS) return Infinity;
+          const sol = Math.sqrt(Math.max(0, vitesse ** 2 - lateral ** 2)) + x * cx + y * cy;
+          if (sol <= MIN) return Infinity;
+          h += nm / sol;
+          if (detail && this.courantActif && !cellule) sansOCEAN += nm;
+        }
+        if (detail) detail.distanceSansCelluleNm += sansOCEAN;
+        return h;
+      }
+    }
+    return { Physique };
+  })();
+
+  const moduleRouteur = (function () {
+    // Routeur de recherche expérimental sur portails, sans accès à la grille des centres.
+    const EPS = 1e-8;
+    const PAS_INDEX = 128;
+    const LIMITE = 180000;
+    const APPROCHE_PX = 96;
+    const CROISE = (x, y, u, v) => x * v - y * u;
+    const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    function entre(a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; }
+
+    class Index {
+      constructor() { this.cases = new Map(); }
+      *cles(x0, y0, x1, y1) {
+        for (let y = Math.floor(y0 / PAS_INDEX); y <= Math.floor(y1 / PAS_INDEX); y++) {
+          for (let x = Math.floor(x0 / PAS_INDEX); x <= Math.floor(x1 / PAS_INDEX); x++) yield x + ',' + y;
+        }
+      }
+      ajouter(id, pts) {
+        const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+        for (const k of this.cles(Math.min(...xs) - EPS, Math.min(...ys) - EPS,
+          Math.max(...xs) + EPS, Math.max(...ys) + EPS)) {
+          if (!this.cases.has(k)) this.cases.set(k, []);
+          this.cases.get(k).push(id);
+        }
+      }
+      pourPoint(p) { return this.cases.get(Math.floor(p.x / PAS_INDEX) + ',' + Math.floor(p.y / PAS_INDEX)) || []; }
+      pourSegment(a, b) {
+        const candidats = new Set();
+        for (const k of this.cles(Math.min(a.x, b.x) - EPS, Math.min(a.y, b.y) - EPS,
+          Math.max(a.x, b.x) + EPS, Math.max(a.y, b.y) + EPS)) {
+          for (const i of this.cases.get(k) || []) candidats.add(i);
+        }
+        return candidats;
+      }
+    }
+
+    class Tas {
+      constructor() { this.a = []; }
+      ajouter(e) {
+        let i = this.a.length;
+        this.a.push(e);
+        while (i > 0) {
+          const p = (i - 1) >> 1;
+          if (this.a[p].priorite <= e.priorite) break;
+          this.a[i] = this.a[p]; i = p;
+        }
+        this.a[i] = e;
+      }
+      retirer() {
+        const r = this.a[0], e = this.a.pop();
+        if (this.a.length) {
+          let i = 0;
+          while (i * 2 + 1 < this.a.length) {
+            let f = i * 2 + 1;
+            if (f + 1 < this.a.length && this.a[f + 1].priorite < this.a[f].priorite) f++;
+            if (this.a[f].priorite >= e.priorite) break;
+            this.a[i] = this.a[f]; i = f;
+          }
+          this.a[i] = e;
+        }
+        return r;
+      }
+    }
+
+    function cote(a, b, p) {
+      return CROISE(b.x - a.x, b.y - a.y, p.x - a.x, p.y - a.y);
+    }
+
+    function intersectionParametres(a, b, c, d, resultat) {
+      const x = b.x - a.x, y = b.y - a.y, u = d.x - c.x, v = d.y - c.y;
+      const det = CROISE(x, y, u, v);
+      const cx = c.x - a.x, cy = c.y - a.y;
+      if (Math.abs(det) > EPS) {
+        const t = CROISE(cx, cy, u, v) / det;
+        const s = CROISE(cx, cy, x, y) / det;
+        if (t > EPS && t < 1 - EPS && s >= -EPS && s <= 1 + EPS) resultat.push(t);
+      } else if (Math.abs(CROISE(cx, cy, x, y)) <= EPS) {
+        const n = x * x + y * y;
+        for (const p of [c, d]) {
+          const t = ((p.x - a.x) * x + (p.y - a.y) * y) / n;
+          if (t > EPS && t < 1 - EPS) resultat.push(t);
+        }
+      }
+    }
+
+    class Reseau {
+      constructor(json) {
+        this.sommets = json.sommets.map(([x, y]) => ({ x, y }));
+        this.faces = json.triangles.map(t => t.map(i => this.sommets[i]));
+        this.groupes = json.composante;
+        this.indexFaces = new Index();
+        this.indexBords = new Index();
+        this.indexNoeuds = new Index();
+        this.points = [];
+        this.parFace = this.faces.map(() => []);
+        this.bords = [];
+
+        this.faces.forEach((face, i) => {
+          this.indexFaces.ajouter(i, face);
+          for (let k = 0; k < 3; k++) {
+            const j = json.voisins[i][k], a = face[k], b = face[(k + 1) % 3];
+            if (j === -1) {
+              this.indexBords.ajouter(this.bords.length, [a, b]);
+              this.bords.push([a, b]);
+            } else if (i < j) {
+              const ts = dist(a, b) >= 55 ? [0.2, 0.5, 0.8] : [0.5];
+              for (const t of ts) this.ajouter(entre(a, b, t), [i, j]);
+            }
+          }
+          const [a, b, c] = face;
+          if (Math.max(dist(a, b), dist(b, c), dist(c, a)) >= 15) {
+            this.ajouter({ x: (a.x + b.x + c.x) / 3, y: (a.y + b.y + c.y) / 3 }, [i]);
+          }
+        });
+      }
+
+      ajouter(p, faces) {
+        const id = this.points.length;
+        this.points.push({ ...p, faces });
+        this.indexNoeuds.ajouter(id, [p]);
+        for (const i of faces) this.parFace[i].push(id);
+      }
+
+      dedans(p, i) {
+        const [a, b, c] = this.faces[i];
+        return cote(a, b, p) >= -EPS && cote(b, c, p) >= -EPS && cote(c, a, p) >= -EPS;
+      }
+
+      chercherFaces(p) { return this.indexFaces.pourPoint(p).filter(i => this.dedans(p, i)); }
+
+      approches(p) {
+        const r = APPROCHE_PX;
+        const proches = this.indexNoeuds.pourSegment({ x: p.x - r, y: p.y - r }, { x: p.x + r, y: p.y + r });
+        const secteurs = new Map();
+        for (const id of proches) {
+          const q = this.points[id], d = dist(p, q);
+          if (d > r || d < EPS) continue;
+          const secteur = Math.floor((Math.atan2(q.y - p.y, q.x - p.x) + Math.PI) * 12 / (2 * Math.PI));
+          const anneau = Math.min(2, Math.floor(d / (r / 3)));
+          const k = secteur * 3 + anneau;
+          if (!secteurs.has(k)) secteurs.set(k, []);
+          secteurs.get(k).push([id, d]);
+        }
+        const result = [];
+        for (const ar of secteurs.values()) {
+          ar.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+          const accroche = ar.find(([i]) => this.navigable(p, this.points[i]));
+          if (accroche) result.push(accroche[0]);
+        }
+        return result;
+      }
+
+      navigable(a, b) {
+        if (dist(a, b) < EPS) return this.chercherFaces(a).length > 0;
+        const ta = this.chercherFaces(a), tb = this.chercherFaces(b);
+        if (!ta.some(i => tb.some(j => this.groupes[i] === this.groupes[j]))) return false;
+        if (ta.some(i => tb.includes(i))) return true;
+        const ts = [0, 1];
+        for (const i of this.indexBords.pourSegment(a, b)) {
+          const [c, d] = this.bords[i];
+          intersectionParametres(a, b, c, d, ts);
+        }
+        ts.sort((x, y) => x - y);
+        return ts.every((t, i) => i === 0 || t - ts[i - 1] < EPS ||
+          this.chercherFaces(entre(a, b, (t + ts[i - 1]) / 2)).length > 0);
+      }
+    }
+
+    function tireBord(a, b, physique, admis) {
+      if (!physique.amont) return null;
+      const [x, y] = physique.amont;
+      const bx = b.x - a.x, by = b.y - a.y;
+      if (bx * x + by * y <= 0) return null;
+      let meilleur = null;
+      for (const deg of [48, 57, 68]) {
+        const cos = Math.cos(deg * Math.PI / 180), sin = Math.sin(deg * Math.PI / 180);
+        for (const sens of [1, -1]) {
+          const u = x * cos - sens * y * sin, v = y * cos + sens * x * sin;
+          const w = x * cos + sens * y * sin, z = y * cos - sens * x * sin;
+          const det = CROISE(u, v, w, z);
+          const t = CROISE(bx, by, w, z) / det, s = CROISE(u, v, bx, by) / det;
+          if (t <= EPS || s <= EPS) continue;
+          const p = { x: a.x + t * u, y: a.y + t * v };
+          if (!admis(p)) continue;
+          const cout = physique.cout(a, p) + physique.cout(p, b);
+          if (Number.isFinite(cout) && (!meilleur || cout < meilleur.cout)) meilleur = { cout, p };
+        }
+      }
+      return meilleur;
+    }
+
+    function route(reseau, physique, a, b, terminaux = false, fenetre = null, poids = 1.65) {
+      const visites = { visites: 0, liaisonsEvaluees: 0 };
+      const dansFenetre = p => !fenetre || (p.x >= fenetre[0] && p.y >= fenetre[1]
+        && p.x <= fenetre[2] && p.y <= fenetre[3]);
+      if (!dansFenetre(a) || !dansFenetre(b)) throw new Error('Ancrage hors fenêtre de contrôle.');
+      const fa = reseau.chercherFaces(a), fb = reseau.chercherFaces(b);
+      if (!fa.length || !fb.length) return { statut: 'ancrage_hors_masque', departDansEau: !!fa.length, arriveeDansEau: !!fb.length, ...visites };
+      if (!fa.some(i => fb.some(j => reseau.groupes[i] === reseau.groupes[j]))) return { statut: 'bassins_distincts', ...visites };
+
+      const sup = reseau.points.length;
+      const objectifs = new Set(fb);
+      const arriver = sup + 1;
+      const terminauxActifs = terminaux && physique.amont;
+      const departLiens = physique.amont ? reseau.approches(a) : [];
+      const arriveeLiens = new Set(physique.amont ? reseau.approches(b) : []);
+      const aide = (p, q) => terminauxActifs && dist(p, q) <= APPROCHE_PX && physique.autorise(p, q)
+        && ((p.x === a.x && p.y === a.y) || (q.x === b.x && q.y === b.y));
+      const coutAvecApproche = (p, q, detail) => {
+        const duree = physique.cout(p, q, detail);
+        if (Number.isFinite(duree) || !aide(p, q)) return duree;
+        const nm = dist(p, q) * physique.nmPx;
+        if (detail) detail.distanceAssisteeNm += nm;
+        return nm / physique.moyenne;
+      };
+      const points = id => id === sup ? { ...a, faces: fa } : id === arriver ? { ...b, faces: fb } : reseau.points[id];
+      const tas = new Tas();
+      const g = new Float64Array(sup + 2).fill(Infinity);
+      const precedent = new Int32Array(sup + 2).fill(-1);
+      const detours = new Map();
+      const heur = p => poids * dist(p, b) * physique.nmPx / physique.vitesseMax;
+      let incumbent = Infinity, resultat = null;
+      if (reseau.navigable(a, b)) {
+        const direct = coutAvecApproche(a, b);
+        if (Number.isFinite(direct)) { incumbent = direct; resultat = [a, b]; }
+      }
+      if (physique.amont) {
+        const bord = tireBord(a, b, physique, p => dansFenetre(p) && reseau.navigable(a, p) && reseau.navigable(p, b));
+        if (bord && bord.cout < incumbent) { incumbent = bord.cout; resultat = [a, bord.p, b]; }
+      }
+      g[sup] = 0;
+      tas.ajouter({ id: sup, g: 0, priorite: heur(a) });
+      while (tas.a.length && visites.visites < LIMITE) {
+        const courant = tas.retirer();
+        const id = courant.id;
+        if (courant.g !== g[id]) continue;
+        if (courant.priorite >= incumbent) break;
+        visites.visites++;
+        if (id === arriver) {
+          incumbent = g[id];
+          resultat = [];
+          for (let j = id; j >= 0; j = precedent[j]) {
+            resultat.push(points(j));
+            if (detours.has(j)) resultat.push(detours.get(j));
+          }
+          resultat.reverse();
+          break;
+        }
+        const p = points(id);
+        const relaxer = (j, f) => {
+            if (j === id) return;
+            const q = points(j);
+            if (!dansFenetre(q)) return;
+            if (courant.g + dist(p, q) * physique.nmPx / physique.vitesseMax >= g[j]) return;
+            visites.liaisonsEvaluees++;
+            let prix = physique.cout(p, q);
+            let bord = null;
+            if (!Number.isFinite(prix) && physique.amont && f !== null) {
+              bord = tireBord(p, q, physique, t => dansFenetre(t) && reseau.dedans(t, f));
+              if (bord) prix = bord.cout;
+            }
+            if (!Number.isFinite(prix) && aide(p, q)) prix = dist(p, q) * physique.nmPx / physique.moyenne;
+            const total = courant.g + prix;
+            if (total >= g[j] || total >= incumbent) return;
+            g[j] = total;
+            precedent[j] = id;
+            if (bord) detours.set(j, bord.p); else detours.delete(j);
+            tas.ajouter({ id: j, g: total, priorite: total + heur(q) });
+        };
+        for (const f of p.faces) {
+          for (const j of reseau.parFace[f]) relaxer(j, f);
+          if (objectifs.has(f)) relaxer(arriver, f);
+        }
+        if (id === sup) for (const j of departLiens) relaxer(j, null);
+        if (arriveeLiens.has(id)) relaxer(arriver, null);
+      }
+      if (!resultat) return { statut: visites.visites >= LIMITE ? 'limite_recherche' : 'aucun_chemin_avec_physique', ...visites };
+
+      // Raccourcis orientés. Un segment doit être entièrement dans l’eau et
+      // apporter un gain de temps. La fenêtre borne le coût de cette passe.
+      const simplifie = [resultat[0]];
+      let i = 0;
+      while (i < resultat.length - 1) {
+        const p = resultat[i];
+        let gagne = i + 1, cumul = 0;
+        for (let j = i + 1; j < Math.min(resultat.length, i + 20); j++) {
+          cumul += coutAvecApproche(resultat[j - 1], resultat[j]);
+          if (j > i + 1 && coutAvecApproche(p, resultat[j]) <= cumul + EPS && reseau.navigable(p, resultat[j])) gagne = j;
+        }
+        simplifie.push(resultat[gagne]);
+        i = gagne;
+      }
+      const detail = { distanceSansCelluleNm: 0, distanceAssisteeNm: 0 };
+      let heures = 0, distanceNm = 0;
+      for (let k = 1; k < simplifie.length; k++) {
+        heures += coutAvecApproche(simplifie[k - 1], simplifie[k], detail);
+        distanceNm += dist(simplifie[k - 1], simplifie[k]) * physique.nmPx;
+      }
+      if (!Number.isFinite(heures)) throw new Error('Une liaison finale n’a pas de coût navigable.');
+      return { statut: 'route', parcours: simplifie.map(p => [p.x, p.y]), heures, distanceNm, ...detail, ...visites, limiteAtteinte: visites.visites >= LIMITE, heuresAvantSimplification: resultat.slice(1).reduce((s,q,i)=>s+coutAvecApproche(resultat[i],q),0) };
+    }
+    return { Reseau, route, Tas, tireBord };
+  })();
+
+  const moduleIntegre = (function () {
+    const { Reseau, Tas, route, tireBord } = moduleRouteur;
+    // Changement de régime et recherche commune sur les rails et les maillages.
+
+    const EPS = 1e-7;
+    const MAX_VISITES = 200000;
+    const d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    const p = ([x, y]) => ({ x, y });
+    const chemin = points => points.map(p);
+    const nomSurface = r => r.regime.type === 'surface';
+    const bassinMer = r => r.regime.type !== 'surface';
+    const cle = n => n.id;
+    const plat = (points) => points.map(q => [q.x, q.y]);
+
+    function tempsCourantFluvial(physique, a, b, cours, detail) {
+      const dist = d(a, b);
+      if (dist < EPS) return 0;
+      let duree = 0;
+      const dx = (b.x - a.x) / dist, dy = (b.y - a.y) / dist;
+      for (const { debut, fin, cellule } of physique.intervalles(a, b)) {
+        const nm = (fin - debut) * dist * physique.nmPx;
+        const c = cellule?.fluvialCurrents?.find(x => x.courseId === cours) || cellule;
+        const long = physique.courantActif ? dx * (c?.xKnot || 0) + dy * (c?.yKnot || 0) : 0;
+        duree += nm / Math.max(1, physique.moyenne + long);
+        if (detail && physique.courantActif && !cellule) detail.distanceSansCelluleNm += nm;
+      }
+      return duree;
+    }
+
+    function projeter(q, pts) {
+      let res = null;
+      let cumul = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], ab = d(a, b);
+        if (ab < EPS) continue;
+        const t = Math.max(0, Math.min(1, ((q.x-a.x)*(b.x-a.x)+(q.y-a.y)*(b.y-a.y)) / ab**2));
+        const pos = { x: a.x + t*(b.x-a.x), y: a.y + t*(b.y-a.y) };
+        const ecart = d(q, pos);
+        if (!res || ecart < res.ecart) res = { pos, i, abs: cumul + t*ab, ecart };
+        cumul += ab;
+      }
+      return res;
+    }
+
+    function troncon(ar, a, b) {
+      if (a.abs > b.abs) return troncon(ar, b, a).reverse();
+      return [a.pos, ...ar.pts.slice(a.i, b.i), b.pos];
+    }
+
+    function morceau(type, pts, extra = {}) {
+      return { type, pts, ...extra };
+    }
+    function inverse(morceaux) {
+      return morceaux.slice().reverse().map(m => ({ ...m, pts: m.pts.slice().reverse() }));
+    }
+
+    class Regimes {
+      constructor(donnees, fluvial) {
+        this.regions = new Map(donnees.maillages.map(spec => [spec.id,
+          { id: spec.id, regime: spec.regime, r: new Reseau(spec), nodes: [] }]));
+        this.noeuds = new Map(fluvial.noeuds.map(n => [n.id, { ...n, region: null }]));
+        this.liens = new Map();
+        this.accrochesRefusees = [];
+        this.rails = new Map();
+        for (const a of fluvial.aretes) {
+          const origine = this.noeuds.get(a.de), fin = this.noeuds.get(a.a), pts = chemin(a.points);
+          const ar = { ...a, pts, borneA: { pos: pts[0], abs: 0, i: 1 },
+            borneB: { pos: pts.at(-1), abs: Infinity, i: pts.length - 1 } };
+          this.rails.set(ar.id, ar);
+          this.ajouterLien(origine, fin, [morceau('rail', [origine, ...pts, fin], { rail: ar.id, cours: ar.courseId })]);
+        }
+        for (const a of donnees.raccords) {
+          const n = this.noeuds.get(a.noeud), reg = this.regions.get(a.region), trace = chemin(a.points);
+          const dest = this.ancrerFixe(reg, trace.at(-1));
+          if (!dest) {
+            this.accrochesRefusees.push({ noeud: a.noeud, region: a.region, points: a.points });
+            continue;
+          }
+          const id = a.noeud + '>' + a.region;
+          const arcs = a.genre === 'joint'
+            ? [morceau('joint', trace, { id, region: reg.id, cours: reg.regime.cours, portLac: a.portLac })]
+            : a.genre === 'raccord_lac'
+              ? [morceau('joint', [n, p(a.dansLac[0])], { id, region: reg.id, cours: reg.regime.cours }),
+                 morceau('raccord_lac', chemin(a.dansLac), { id, region: reg.id })]
+              : a.avantMer
+              ? [morceau('prolongement', chemin(a.avantMer), { id, cours: a.cours, noeud: n.id,
+                    limiteSecPx: a.prolongementPx }),
+                 morceau('raccord_mer', chemin(a.dansMer), { id, region: 'mer' })]
+              : [morceau('raccord_mer', trace, { id, region: 'mer' })];
+          this.ajouterLien(n, dest, arcs);
+        }
+        for (const reg of this.regions.values()) {
+          // Même objet local avant et après ajout des attaches du réseau.
+          reg.nodes = reg.r.points.map((q, i) => ({ id: reg.id + '#' + i, region: reg, local: i, ...q }));
+        }
+        this.groupes = new Map();
+        for (const n of this.noeuds.values()) this.groupes.set(n.id, n.id);
+        for (const liens of this.liens.values()) for (const e of liens) {
+          this.unir(this.groupe(e.a), this.groupe(e.b));
+        }
+      }
+
+      racine(id) {
+        if (!this.groupes.has(id)) this.groupes.set(id, id);
+        while (this.groupes.get(id) !== id) {
+          this.groupes.set(id, this.groupes.get(this.groupes.get(id)));
+          id = this.groupes.get(id);
+        }
+        return id;
+      }
+      unir(a, b) {
+        const ra = this.racine(a), rb = this.racine(b);
+        if (ra !== rb) this.groupes.set(ra, rb);
+      }
+      groupe(n) {
+        return n.region ? n.region.id + ':' + n.region.r.groupes[n.faces[0]] : n.id;
+      }
+
+      ancrerFixe(reg, q) {
+        const faces = reg.r.chercherFaces(q);
+        if (!faces.length || new Set(faces.map(i => reg.r.groupes[i])).size > 1) return null;
+        const local = reg.r.points.length;
+        reg.r.ajouter(q, faces);
+        return { ...q, id: reg.id + '#' + local, region: reg, local, faces };
+      }
+
+      ajouterLien(a, b, morceaux) {
+        for (const [x, y, arcs] of [[a, b, morceaux], [b, a, inverse(morceaux)]]) {
+          if (!this.liens.has(cle(x))) this.liens.set(cle(x), []);
+          this.liens.get(cle(x)).push({ a: x, b: y, arcs });
+        }
+      }
+
+      ancrages(q, role) {
+        const zones = [...this.regions.values()].flatMap(r => {
+          const faces = r.r.chercherFaces(q);
+          return faces.length ? [{ ...q, region: r, faces, id: role + ':' + r.id }] : [];
+        });
+        const lacs = zones.filter(n => n.region.regime.type === 'lac');
+        // La surface du lac a autorité, y compris au contact d’un rail d’affluent.
+        if (lacs.length) return { points: lacs, trajetRail: null, maritime: true };
+        const surfaces = zones.filter(n => nomSurface(n.region));
+        const rail = this.procheRail(q, surfaces);
+        if (!surfaces.length && !rail) return { points: zones, trajetRail: null, maritime: true };
+        return { points: surfaces, trajetRail: rail, maritime: false };
+      }
+
+      procheRail(q, surfaces) {
+        const cours = new Set(surfaces.map(n => n.region.regime.cours));
+        let meilleur = null;
+        for (const ar of this.rails.values()) {
+          if (ar.pts.length < 2 || (cours.size && !cours.has(ar.courseId))) continue;
+          const pr = projeter(q, ar.pts);
+          if (pr && pr.ecart <= 12 && (!meilleur || pr.ecart < meilleur.pr.ecart)) meilleur = { ar, pr };
+        }
+        return meilleur;
+      }
+    }
+
+    function arcsRailDepuis(noeud, reseau, trajet) {
+      const { ar, pr } = trajet;
+      return [[ar.de, ar.borneA], [ar.a, ar.borneB]].map(([id, borne]) => {
+        const dest = reseau.noeuds.get(id);
+        return { a: noeud, b: dest, arcs: [
+          morceau('terminal_rail', [noeud, pr.pos], { rail: ar.id, cours: ar.courseId }),
+          morceau('rail', [...troncon(ar, pr, borne), dest], { rail: ar.id, cours: ar.courseId }),
+        ] };
+      });
+    }
+
+    // Un parcours peut partir d’un fleuve, parcourir une zone maritime et revenir
+    // vers un fleuve. Un même compartiment maritime n’est jamais rejoint via un
+    // détour fluvial. Le passage par un autre compartiment n’est admis qu’en route
+    // vers un lac/mer de destination, ou depuis le fleuve de départ.
+    function politique(etat, dest, arrivee) {
+      if (!dest.region || !bassinMer(dest.region)) return etat;
+      const mer = dest.region.id;
+      if (etat.enMer === mer) return etat;
+      if (etat.dernier === mer) return null;
+      if (etat.nb >= 2 || etat.nb && !arrivee.maritime) return null;
+      if (etat.nb && arrivee.maritime && !arrivee.points.some(g => g.region.id === mer)) return null;
+      return { enMer: mer, dernier: mer, nb: etat.nb + 1 };
+    }
+
+    function coutMorceau(physique, m, detail) {
+      let h = 0;
+      for (let i = 1; i < m.pts.length; i++) {
+        const a = m.pts[i - 1], b = m.pts[i], nm = d(a,b)*physique.nmPx;
+        if (nm < EPS) continue;
+        const flu = ['surface','rail','terminal_rail','prolongement','joint'].includes(m.type);
+        let t = flu ? tempsCourantFluvial(physique, a, b, m.cours, detail) : physique.cout(a, b, detail);
+        if (!Number.isFinite(t) && ['raccord_mer','raccord_lac'].includes(m.type) && physique.autorise(a,b)) {
+          t = nm / physique.moyenne;
+          if (detail) detail.distanceAssisteeNm += nm;
+        }
+        if (!Number.isFinite(t)) return Infinity;
+        h += t;
+      }
+      return h;
+    }
+
+    function concatener(morceaux) {
+      const pts = [];
+      for (const m of morceaux) {
+        for (const q of m.pts) if (!pts.length || d(pts.at(-1),q) > EPS) pts.push(q);
+      }
+      return pts;
+    }
+
+    function optimiser(morceaux, reseau, physique) {
+      const res=[];
+      for (let i=0;i<morceaux.length;) {
+        const m=morceaux[i];
+        if (!['mer','lac','surface'].includes(m.type)) { res.push(m); i++; continue; }
+        let j=i+1;
+        while (j<morceaux.length && morceaux[j].type===m.type && morceaux[j].region===m.region) j++;
+        const pts=concatener(morceaux.slice(i,j));
+        const reg=reseau.regions.get(m.region);
+        const s=[0];
+        for(let k=1;k<pts.length;k++) s.push(s[k-1]+coutMorceau(physique,{...m,pts:[pts[k-1],pts[k]]}));
+        const out=[pts[0]];
+        for(let a=0;a<pts.length-1;) {
+          let b=Math.min(pts.length-1,a+20);
+          for(;b>a+1;b--) {
+            const court=coutMorceau(physique,{...m,pts:[pts[a],pts[b]]});
+            if(court<=s[b]-s[a]+EPS && reg.r.navigable(pts[a],pts[b])) break;
+          }
+          out.push(pts[b]); a=b;
+        }
+        res.push({...m,pts:out}); i=j;
+      }
+      return res;
+    }
+
+    function synthetiser(morceaux, physique, visites) {
+      const detail = { distanceAssisteeNm: 0, distanceSansCelluleNm: 0 };
+      let heures = 0, distanceNm = 0, distanceFluvialeNm = 0;
+      for (const m of morceaux) {
+        const h = coutMorceau(physique,m,detail);
+        if (!Number.isFinite(h)) throw new Error('Coût final infini sur '+m.type);
+        heures += h;
+        const nm = m.pts.slice(1).reduce((s,q,i)=>s+d(m.pts[i],q)*physique.nmPx,0);
+        distanceNm += nm;
+        if (['surface','rail','terminal_rail','prolongement','joint'].includes(m.type)) distanceFluvialeNm += nm;
+      }
+      return { statut:'route', heures, distanceNm, distanceFluvialeNm, ...detail, visites,
+        parcours: plat(concatener(morceaux)), morceaux: morceaux.map(m => ({ ...m, pts: plat(m.pts) })) };
+    }
+
+    function routeGraphe(reseau, physique, a, b, vraisPorts = true, poids = 1.65, force = {}) {
+      const depart = reseau.ancrages(a, 'A'), arrivee = reseau.ancrages(b, 'B');
+      for (const [region, q, role, choix] of [[force.depart,a,'A',depart],[force.arrivee,b,'B',arrivee]]) {
+        if (!region) continue;
+        const r=reseau.regions.get(region), faces=r.r.chercherFaces(q);
+        choix.points=faces.length?[{...q,id:role+':'+region,region:r,faces}]:[];
+        choix.trajetRail=null;
+        choix.maritime=false;
+      }
+      if ((!depart.points.length && !depart.trajetRail) || (!arrivee.points.length && !arrivee.trajetRail)) {
+        return { statut:'ancrage_hors_reseau', depart: depart.points.length > 0 || !!depart.trajetRail,
+          arrivee: arrivee.points.length > 0 || !!arrivee.trajetRail };
+      }
+      if (depart.maritime && arrivee.maritime) {
+        const choix = [];
+        for (const x of depart.points) for (const y of arrivee.points) {
+          if (x.region !== y.region) continue;
+          const r = route(x.region.r, physique, a, b, vraisPorts, null, poids);
+          if (r.statut === 'route') choix.push({ ...r, distanceFluvialeNm: 0,
+            morceaux:[{type:x.region.regime.type,region:x.region.id,pts:r.parcours}] });
+          else choix.push(r);
+        }
+        if (choix.length) return choix.sort((x,y)=>(x.heures??Infinity)-(y.heures??Infinity))[0];
+      }
+
+      const temporaireA = { ...a, id: 'rail-A', region:null };
+      const temporaireB = { ...b, id: 'rail-B', region:null };
+      const sortiesA = depart.trajetRail ? arcsRailDepuis(temporaireA,reseau,depart.trajetRail) : [];
+      const sortiesB = arrivee.trajetRail ? arcsRailDepuis(temporaireB,reseau,arrivee.trajetRail) : [];
+      const sortieVersB = sortiesB.map(e => ({ a:e.b, b:e.a, arcs:inverse(e.arcs) }));
+      if (depart.trajetRail && depart.trajetRail.ar === arrivee.trajetRail?.ar) {
+        const A = depart.trajetRail, B = arrivee.trajetRail, tag = { rail:A.ar.id,cours:A.ar.courseId };
+        sortiesA.push({ a:temporaireA,b:temporaireB, arcs:[
+          morceau('terminal_rail',[a,A.pr.pos],tag),
+          morceau('rail',troncon(A.ar,A.pr,B.pr),tag),
+          morceau('terminal_rail',[B.pr.pos,b],tag)] });
+      }
+
+      const roots = (c, l) => new Set([...c.points,...l.map(e=>e.b)].filter(n=>n.region || reseau.noeuds.has(n.id))
+        .flatMap(n => n.region ? n.faces.map(i=>reseau.racine(n.region.id+':'+n.region.r.groupes[i]))
+                              : [reseau.racine(n.id)]));
+      const ca = roots(depart, sortiesA), cb = roots(arrivee, sortiesB);
+      if (![...ca].some(k=>cb.has(k))) return { statut:'bassins_distincts' };
+
+      const finaux = new Set(arrivee.points.map(cle));
+      if (sortiesB.length) finaux.add(temporaireB.id);
+      const origineMer = new Map(), versPort = new Map();
+      if (physique.amont) {
+        for (const n of depart.points) if (bassinMer(n.region)) {
+          origineMer.set(n.id, n.region.r.approches(n).map(i => n.region.nodes[i]));
+        }
+        for (const n of arrivee.points) if (bassinMer(n.region)) {
+          for (const i of n.region.r.approches(n)) {
+            const k = n.region.nodes[i].id;
+            if (!versPort.has(k)) versPort.set(k, []);
+            versPort.get(k).push(n);
+          }
+        }
+      }
+      const ouverts = new Tas(), scores = new Map(), parents = new Map(), coutsFixes = new Map();
+      const vitesseMax = Math.max(physique.vitesseMax,physique.moyenne + 9);
+      const estimation = n => poids*d(n,b)*physique.nmPx/vitesseMax;
+      const key = (n,e)=>[n.id,e.dernier||'-',e.nb,e.enMer||'-'].join('|');
+      const mise = (n,e,g,parent,arcs) => {
+        const k=key(n,e);
+        if (g >= (scores.get(k)??Infinity)-EPS) return;
+        scores.set(k,g);
+        parents.set(k,{ parent, arcs });
+        ouverts.ajouter({ n,e,g,k,priorite:g+estimation(n) });
+      };
+      for (const n of [...depart.points,...(sortiesA.length?[temporaireA]:[])]) {
+        const maritime = n.region && bassinMer(n.region);
+        mise(n,{ enMer: maritime?n.region.id:null, dernier:maritime?n.region.id:null, nb:maritime?1:0 },0,null,[]);
+      }
+      let visites=0;
+      while (ouverts.a.length && visites++<MAX_VISITES) {
+        const cur=ouverts.retirer();
+        if (scores.get(cur.k)!==cur.g) continue;
+        const { n } = cur;
+        if (finaux.has(cle(n))) {
+          const pile=[];
+          for(let k=cur.k;k;k=parents.get(k).parent) pile.push(parents.get(k).arcs);
+          const initial = pile.reverse().flat();
+          return { ...synthetiser(optimiser(initial,reseau,physique),physique,visites),
+            heuresAvantSimplification: initial.reduce((s,m)=>s+coutMorceau(physique,m),0) };
+        }
+        const examiner = (dest,arcs,prix=null) => {
+          if (force.interdireMer && dest.region?.id==='mer') return;
+          let etat=politique(cur.e,dest,arrivee);
+          if (!etat) return;
+          if (!dest.region || !bassinMer(dest.region)) etat={ ...etat,enMer:null };
+          const cout=prix??arcs.reduce((s,m)=>s+coutMorceau(physique,m),0);
+          if (Number.isFinite(cout)) mise(dest,etat,cur.g+cout,cur.k,arcs);
+        };
+        for (const e of reseau.liens.get(cle(n))||[]) {
+          if (!coutsFixes.has(e)) coutsFixes.set(e,e.arcs.reduce((s,m)=>s+coutMorceau(physique,m),0));
+          examiner(e.b,e.arcs,coutsFixes.get(e));
+        }
+        if (n===temporaireA) for(const e of sortiesA) examiner(e.b,e.arcs);
+        for(const e of sortieVersB) if(e.a===n) examiner(e.b,e.arcs);
+        if (!n.region) continue;
+        const reg=n.region, flu=nomSurface(reg);
+        const genre=flu?'surface':reg.regime.type;
+        const tag={ region:reg.id, ...(flu?{cours:reg.regime.cours}:{}) };
+        const fixer = (dest,f) => {
+          if (dest===n || d(n,dest)<EPS && dest.id===n.id) return;
+          const m=morceau(genre,[n,dest],tag);
+          let cout=coutMorceau(physique,m);
+          if (!flu && !Number.isFinite(cout) && physique.amont && f!=null) {
+            const bord=tireBord(n,dest,physique,p=>reg.r.dedans(p,f));
+            if (bord) {
+              m.pts=[n,bord.p,dest];
+              cout=bord.cout;
+            }
+          }
+          if (!flu && !Number.isFinite(cout) && vraisPorts && (n.id.startsWith('A:') || finaux.has(dest.id))
+            && d(n,dest)<=96 && physique.autorise(n,dest)) {
+            m.type='raccord_mer'; cout=coutMorceau(physique,m);
+          }
+          examiner(dest,[m],cout);
+        };
+        for(const f of n.faces) {
+          for(const i of reg.r.parFace[f]) fixer(reg.nodes[i],f);
+          for(const fin of arrivee.points) if(fin.region===reg && fin.faces.includes(f)) fixer(fin,f);
+        }
+        for(const prochain of origineMer.get(n.id)||[]) fixer(prochain,null);
+        for(const fin of versPort.get(n.id)||[]) fixer(fin,null);
+      }
+      return { statut:visites>=MAX_VISITES?'limite_recherche':'aucun_chemin_avec_physique',visites };
+    }
+
+    function routeIntegree(reseau, physique, a, b, vraisPorts=true, poids=1.65) {
+      let best=routeGraphe(reseau,physique,a,b,vraisPorts,poids);
+      if (!vraisPorts || !reseau.interfacesApproche?.length || ['bassins_distincts','ancrage_hors_reseau'].includes(best.statut)) return best;
+      const mer=reseau.regions.get('mer').r;
+      const aMer=reseau.ancrages(a,'A').points.some(n=>n.region.id==='mer');
+      const bMer=reseau.ancrages(b,'B').points.some(n=>n.region.id==='mer');
+      if(aMer===bMer) return best;
+      const candidats=reseau.interfacesApproche.map(i=>({...i,q:p(i.xy)}))
+        .map(i=>({...i,detour:d(a,i.q)+d(i.q,b)})).filter(i=>i.detour<=1.65*d(a,b)+30)
+        .sort((i,j)=>i.detour-j.detour);
+      const choisis=new Set([...candidats.slice(0,3),...candidats.filter(i=>i.repereControle)]);
+      let visites=best.visites||0, limite=best.statut==='limite_recherche'||!!best.limiteAtteinte;
+      for(const i of choisis) {
+        // L’approche est calculée par le même routeur que pour une destination
+        // maritime. La sous-route commence du côté fluvial du point commun.
+        const approches=[route(mer,physique,aMer?a:i.q,aMer?i.q:b,false,null,poids)];
+        if(physique.amont) approches.push(route(mer,physique,aMer?a:i.q,aMer?i.q:b,true,null,poids));
+        for (const r of approches) {
+          visites+=r.visites||0; limite ||= r.statut==='limite_recherche'||!!r.limiteAtteinte;
+        }
+        const m=approches.sort((x,y)=>(x.heures??Infinity)-(y.heures??Infinity))[0];
+        if(m.statut!=='route') continue;
+        const f=aMer?routeGraphe(reseau,physique,i.q,b,true,poids,{depart:i.region,interdireMer:true})
+          :routeGraphe(reseau,physique,a,i.q,true,poids,{arrivee:i.region,interdireMer:true});
+        visites+=f.visites||0; limite ||= f.statut==='limite_recherche'||!!f.limiteAtteinte;
+        if(f.statut!=='route'||f.heures+m.heures>=(best.heures??Infinity)) continue;
+        const xm=[{type:'mer',region:'mer',pts:m.parcours}], [x,y]=aMer?[m,f]:[f,m];
+        best={ statut:'route',heures:f.heures+m.heures,distanceNm:f.distanceNm+m.distanceNm,
+          heuresAvantSimplification:f.heuresAvantSimplification+m.heuresAvantSimplification,
+          distanceFluvialeNm:f.distanceFluvialeNm,distanceAssisteeNm:f.distanceAssisteeNm+m.distanceAssisteeNm,
+          distanceSansCelluleNm:f.distanceSansCelluleNm+m.distanceSansCelluleNm,
+          parcours:[...x.parcours,...y.parcours.slice(1)],morceaux:aMer?[...xm,...f.morceaux]:[...f.morceaux,...xm],
+          interfaceApproche:{noeud:i.noeud,region:i.region,xy:i.xy} };
+      }
+      return {...best,visites,limiteAtteinte:limite};
+    }
+    return { Regimes, routeIntegree, routeGraphe };
+  })();
+
+  // Bassins auxquels un point peut se rattacher (mêmes ancrages que la recherche).
+  function bassinsDuPoint(reseau, point) {
+    const a = reseau.ancrages(point, 'sonde');
+    const g = new Set(a.points.flatMap(n => n.faces.map(f => reseau.racine(n.region.id + ':' + n.region.r.groupes[f]))));
+    if (a.trajetRail) {
+      for (const n of [a.trajetRail.ar.de, a.trajetRail.ar.a]) g.add(reseau.racine(n));
+    }
+    return g;
+  }
+
+  const api = {
+    Physique: modulePhysique.Physique,
+    Reseau: moduleRouteur.Reseau,
+    route: moduleRouteur.route,
+    Regimes: moduleIntegre.Regimes,
+    routeIntegree: moduleIntegre.routeIntegree,
+    routeGraphe: moduleIntegre.routeGraphe,
+    bassinsDuPoint,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  racine.PiloteMaillage = api;
+})(typeof window !== 'undefined' ? window : globalThis);

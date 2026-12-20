@@ -1930,6 +1930,17 @@ path.leaflet-interactive:focus-visible {
   transition: background 0.15s;
 }
 .nav-jaillot-test-mj-ctrl button:hover { background: rgba(200,151,58,0.3); }
+/* Sélecteur du moteur du pilote (grille / maillage), le temps de la comparaison */
+.nav-jaillot-test-mj-ctrl select {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(200,151,58,0.35);
+  color: var(--parchment);
+  border-radius: 3px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  padding: 1px 3px;
+}
+.nav-jaillot-test-mj-ctrl select option { background: #1a140c; }
 .nav-jaillot-test-mj-ctrl input[type=number] {
   width: 36px;
   text-align: center;
