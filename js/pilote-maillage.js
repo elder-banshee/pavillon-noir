@@ -17,8 +17,19 @@
     const MIN = 0.25;
     const RAD = 180 / Math.PI;
 
+    // Options (20/12/2026) :
+    // - presLouvoyageInclus : la vitesse « au près » des fiches est lue comme une
+    //   progression vers une destination au vent, louvoyage compris ; un cap dans le
+    //   cône bout au vent (45° de part et d'autre du vent) avance alors à cette vitesse
+    //   au lieu d'être interdit. Par défaut, lecture des règles : le près est une allure
+    //   à 45-90° du vent, et il faut louvoyer pour remonter au vent.
+    // - plancherNoeuds : vitesse de secours (touage, remorquage, attente du vent) quand
+    //   le vent ou le courant rendent un segment infranchissable. Utilisée seulement si
+    //   aucune route n'existe sans elle (voir calculerRouteMaillage).
     class Physique {
-      constructor(nav, I, ocean) {
+      constructor(nav, I, ocean, options = {}) {
+        this.presLouvoyageInclus = !!options.presLouvoyageInclus;
+        this.plancher = Number(options.plancherNoeuds) > 0 ? Number(options.plancherNoeuds) : 0;
         this.nav = nav;
         this.I = I;
         this.ocean = ocean;
@@ -98,8 +109,14 @@
         const x = dx / longueur, y = dy / longueur;
         const angle = this.amont
           ? Math.acos(Math.max(-1, Math.min(1, x * this.amont[0] + y * this.amont[1]))) * RAD : 0;
-        const vitesse = this.amont ? this.allures[this.I.allureDepuisAngleVent(angle)] : this.moyenne;
-        if (vitesse <= MIN) return Infinity;
+        const allure = this.amont ? this.I.allureDepuisAngleVent(angle) : null;
+        const vitesse = !this.amont ? this.moyenne
+          : allure === 'boutAuVent' && this.presLouvoyageInclus ? this.allures.pres : this.allures[allure];
+        if (vitesse <= MIN) {
+          if (!this.plancher) return Infinity;
+          if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + longueur * this.nmPx;
+          return longueur * this.nmPx / this.plancher;
+        }
         let h = 0;
         let sansOCEAN = 0;
         for (const { debut, fin, cellule } of this.intervalles(a, b)) {
@@ -112,9 +129,14 @@
           const cx = shoal ? 0 : (cellule?.xKnot || 0);
           const cy = shoal ? 0 : (cellule?.yKnot || 0);
           const lateral = -y * cx + x * cy;
-          if (Math.abs(lateral) >= vitesse - EPS) return Infinity;
-          const sol = Math.sqrt(Math.max(0, vitesse ** 2 - lateral ** 2)) + x * cx + y * cy;
-          if (sol <= MIN) return Infinity;
+          const sol = Math.abs(lateral) >= vitesse - EPS ? 0
+            : Math.sqrt(Math.max(0, vitesse ** 2 - lateral ** 2)) + x * cx + y * cy;
+          if (sol <= MIN) {
+            if (!this.plancher) return Infinity;
+            if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + nm;
+            h += nm / this.plancher;
+            continue;
+          }
           h += nm / sol;
           if (detail && this.courantActif && !cellule) sansOCEAN += nm;
         }

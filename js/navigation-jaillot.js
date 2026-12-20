@@ -2356,21 +2356,60 @@
 
   // Physique du moteur à maillage : lit les conditions courantes (navire, niveau Nav,
   // modificateurs, vent, hauts-fonds) ; reconstruite à chaque calcul, coût négligeable.
-  function physiqueMaillage() {
+  function physiqueMaillage(supplement = {}) {
     const nav = { distanceNm, ventEnPoint, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, allureDepuisAngleVent,
       segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond,
     };
-    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid());
+    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { ...optionsPilote, ...supplement });
+  }
+
+  // Options de calcul du pilote (à l'essai, 20/12/2026) :
+  // - presLouvoyageInclus : la vitesse au près vaut progression vers une destination au
+  //   vent, louvoyage compris (lecture alternative des règles). Par défaut : non, le près
+  //   est une allure à 45-90° du vent et il faut louvoyer (règles, chapitre « le vent »).
+  //   Activable par ?pres=louvoyage dans l'URL, le panneau Test MJ ou setOptionsPilote().
+  const PLANCHER_SECOURS_NOEUDS = 1; // touage, remorquage, attente du vent
+  const CLE_OPTIONS_PILOTE = 'pn-options-pilote';
+  let optionsPilote = lireOptionsPilote();
+
+  function lireOptionsPilote() {
+    const options = { presLouvoyageInclus: false };
+    try {
+      const memo = typeof localStorage !== 'undefined' ? JSON.parse(localStorage.getItem(CLE_OPTIONS_PILOTE) || '{}') : {};
+      if (typeof memo.presLouvoyageInclus === 'boolean') options.presLouvoyageInclus = memo.presLouvoyageInclus;
+      const pres = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('pres') : null;
+      if (pres === 'louvoyage') options.presLouvoyageInclus = true;
+      if (pres === 'regles') options.presLouvoyageInclus = false;
+    } catch (e) { /* stockage ou URL indisponibles : options par défaut */ }
+    return options;
+  }
+
+  function setOptionsPilote(changements = {}) {
+    optionsPilote = { ...optionsPilote, ...changements, presLouvoyageInclus: !!(changements.presLouvoyageInclus ?? optionsPilote.presLouvoyageInclus) };
+    try { localStorage.setItem(CLE_OPTIONS_PILOTE, JSON.stringify(optionsPilote)); } catch (e) { /* facultatif */ }
+    return { ...optionsPilote };
+  }
+
+  function getOptionsPilote() {
+    return { ...optionsPilote };
   }
 
   // Route au format du pilote : points { x, y } ; un point fluvial porte le cours du
   // segment qui y arrive (coursFluvial), et chaque point son régime (mer, lac, rail...).
   // Distance et durée du moteur sont jointes au tableau.
   function calculerRouteMaillage(depart, arrivee) {
-    const r = window.PiloteMaillage.routeIntegree(getReseauMaillage(), physiqueMaillage(),
-      { x: depart.x, y: depart.y }, { x: arrivee.x, y: arrivee.y }, true, 1.65);
+    const a = { x: depart.x, y: depart.y }, b = { x: arrivee.x, y: arrivee.y };
+    let r = window.PiloteMaillage.routeIntegree(getReseauMaillage(), physiqueMaillage(), a, b, true, 1.65);
+    // Sécurité : si le vent ou le courant ferment tout passage (passe étroite vent
+    // debout), nouvelle recherche où ces segments avancent au plancher de secours.
+    let plancherUtilise = false;
+    if (r.statut === 'aucun_chemin_avec_physique') {
+      const secours = window.PiloteMaillage.routeIntegree(getReseauMaillage(),
+        physiqueMaillage({ plancherNoeuds: PLANCHER_SECOURS_NOEUDS }), a, b, true, 1.65);
+      if (secours.statut === 'route') { r = secours; plancherUtilise = true; }
+    }
     if (mesureRouteActive) {
       mesureRouteActive.iterationsMacro = r.visites || 0;
       mesureRouteActive.statutMoteur = r.statut;
@@ -2394,6 +2433,8 @@
       distanceFluvialeNm: r.distanceFluvialeNm, distanceAssisteeNm: r.distanceAssisteeNm,
       distanceSansCelluleNm: r.distanceSansCelluleNm, visites: r.visites,
       interfaceApproche: r.interfaceApproche || null,
+      plancherUtilise, distancePlancherNm: r.distancePlancherNm || 0,
+      presLouvoyageInclus: optionsPilote.presLouvoyageInclus,
     };
     return points;
   }
@@ -2448,6 +2489,7 @@
       testNiveauNavActif: typeof testNiveauNavActif !== 'undefined' && !!testNiveauNavActif,
       categorieTailleTest: typeof categorieTailleTest !== 'undefined' ? categorieTailleTest : 0,
       navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
+      options: getOptionsPilote(),
     };
   }
 
@@ -2917,6 +2959,12 @@
       'nav-jaillot-nav-moins', 'nav-jaillot-nav-plus', 'nav-jaillot-nav-val',
       'nav-jaillot-cat-moins', 'nav-jaillot-cat-plus', 'nav-jaillot-cat-val'
     );
+    // Essai de lecture des règles : vitesse au près, louvoyage inclus.
+    const casePres = bloc.querySelector('#nav-jaillot-pres-louvoyage');
+    if (casePres) {
+      casePres.checked = getOptionsPilote().presLouvoyageInclus;
+      casePres.addEventListener('change', () => setOptionsPilote({ presLouvoyageInclus: casePres.checked }));
+    }
   }
 
   // Appelée quand le niveau Nav ou la catégorie de test changent (carte.js) : les
@@ -3091,6 +3139,13 @@
             <button type="button" id="nav-jaillot-cat-moins" aria-label="Diminuer">&#x2212;</button>
             <input type="number" id="nav-jaillot-cat-val" min="1" max="5" value="1">
             <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
+          </div>
+        </div>
+        <div class="nav-jaillot-test-mj-ligne">
+          <label class="nav-jaillot-test-mj-label" for="nav-jaillot-pres-louvoyage"
+            title="Essai : la vitesse au près compte comme une progression vers une destination au vent, louvoyage compris">Près = louvoyage inclus</label>
+          <div class="nav-jaillot-test-mj-ctrl">
+            <input type="checkbox" id="nav-jaillot-pres-louvoyage">
           </div>
         </div>
       </div>
@@ -3889,6 +3944,9 @@
     // Bassins de navigation d'un point (futur filtre des destinations du calculateur).
     bassinsDuPoint,
     premierPointHorsBassin,
+    // Options de calcul (à l'essai) : { presLouvoyageInclus }.
+    setOptionsPilote,
+    getOptionsPilote,
     inspecterPointNavigation,
     modeNavigationMaritime,
     segmentNavigable,

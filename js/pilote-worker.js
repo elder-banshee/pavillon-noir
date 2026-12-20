@@ -34,6 +34,7 @@ function appliquerConditions(c = {}) {
   self.testNiveauNavActif = !!c.testNiveauNavActif;
   self.categorieTailleTest = Number(c.categorieTailleTest) || 0;
   if (c.navireId && typeof CARTE_NAVIRE !== 'undefined') CARTE_NAVIRE.navireId = c.navireId;
+  if (c.options) NAV.setOptionsPilote(c.options);
   if (typeof self.invaliderCacheHautsFonds === 'function') self.invaliderCacheHautsFonds();
   conditionsCourantes = cle;
 }

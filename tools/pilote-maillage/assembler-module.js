@@ -1,7 +1,8 @@
 // Assemble js/pilote-maillage.js à partir des modules validés du prototype
 // (Prompts/Pilote-Etape-3/physique.cjs, routeur.cjs, Pilote-Etape-4/routeur-integre.cjs).
 // Usage unique lors du portage du 20/12/2026 : le fichier produit devient ensuite la
-// source de référence du moteur dans le dépôt. Le code est repris à l'identique,
+// source de référence du moteur dans le dépôt. NE PLUS EXÉCUTER : js/pilote-maillage.js
+// a évolué depuis (options près louvoyage inclus et plancher de secours) et serait écrasé. Le code est repris à l'identique,
 // chaque module dans sa propre portée, pour conserver les résultats du corpus.
 //   node tools/pilote-maillage/assembler-module.js [dossierPrompts]
 'use strict';
