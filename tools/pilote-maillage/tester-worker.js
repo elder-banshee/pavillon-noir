@@ -32,7 +32,6 @@ worker.on('error', e => { console.error('Erreur du worker :', e); process.exit(1
 const demander = msg => new Promise(r => { const id = ++compteur; attente.set(id, r); worker.postMessage({ ...msg, id }); });
 
 const nav = creerPilote({ niveau: 5 });
-nav.setMoteurPilote('maillage');
 const V = globale('VILLES');
 const port = id => { const v = V.find(x => x.id === id); const c = v.rade || v.coords; return { x: c[0], y: c[1] }; };
 const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNiveauNavActif: niveau < 5, categorieTailleTest: 0, navireId: globale('CARTE_NAVIRE').navireId });

@@ -23,7 +23,6 @@ importScripts(
 );
 
 const NAV = self.NavigationJaillot;
-NAV.setMoteurPilote('maillage');
 let conditionsCourantes = null;
 
 // Variables lues par navigation-jaillot.js (définies par carte.js sur la page).

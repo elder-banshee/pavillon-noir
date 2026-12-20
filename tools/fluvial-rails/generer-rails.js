@@ -20,7 +20,10 @@ const path = require('path');
 const crypto = require('crypto');
 const G = require('./geometrie');
 const CFG = require('./config');
-const { creerPilote, globale } = require('../pilote-corpus/harness');
+// Les raccords mer des embouchures et portails (raccordsMer, guides des raccords du
+// maillage) sont tracés avec les approches fines du pilote historique sur grille
+// OCEAN, conservé en archive depuis la migration vers le moteur à maillage (20/12/2026).
+const { creerPilote, globale } = require('../../Archives/pilote-grille-ocean-2026-12-20/tools/pilote-corpus/harness');
 
 const ecrire = !process.argv.includes('--sans-ecriture');
 const TOL_RACCORD_PX = 1.0; // tolerance locale maximale documentee (convention axe/surface)

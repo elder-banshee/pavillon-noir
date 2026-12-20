@@ -1,26 +1,16 @@
-// Navigation Jaillot — prototype joueur.
-// Calcule une route en coordonnées pixel, en évitant les polygones de terres.
+// Navigation Jaillot — pilote automatique, navire et calculateur d'itinéraire.
+// Les routes sont calculées par le moteur à maillage (js/pilote-maillage.js, données
+// js/pilote-maillage-data.js), sur le fil principal ou dans js/pilote-worker.js.
+// Ce fichier fournit les conditions (navire, niveau Nav, vent, courants, hauts-fonds,
+// restrictions), l'interface et l'inspection des zones pour Zone Editor.
 
 (function () {
   const CONFIG = {
-    pasEchantillonnageTempsPx: 50, // pas d'integration vent/courant le long d'un segment
     grilleApprochePx: 8,
-    grilleRegionalePx: 12,
     margeCotePx: 4,
-    margeApprochePx: 1,
-    margeApprocheIntermediairePx: 2,
-    margeTerminalePx: 0,
-    rayonMargeFinePx: 20,
-    rayonMargeIntermediairePx: 95,
-    rayonAccrochePortPx: 260,
-    rayonApprochePx: 260,
-    rayonCotePx: 90,
-    rayonRouteRegionalePx: 700,
     tailleCelluleIndexPx: 256,
     superficieMinPolygoneCotePx2: 297, // Redondo, leeward-islands contour 5/9.
     categorieMaxHautsFonds: 3,
-    diagonales: true,
-    limiteIterations: 45000,
     pxReferenceDistance: 840,
     millesImperiauxReference: 300,
     metresParMilleImperial: 1609,
@@ -30,9 +20,6 @@
     demiAngleDeventementDeg: 32,
     facteurMinDeventement: 0.35,
     vitesseMinSegmentNoeuds: 0.25,
-    vitesseHeuristiqueNoeuds: 9.5,
-    poidsHeuristiqueTemps: 3.0,
-    louvoyageDeltas: true,
   };
   const DIRECTIONS_COURANT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
     'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
@@ -45,13 +32,11 @@
   let terresCache = null;
   let terresIndexCache = null;
   let hautsFondsIndexCache = null;
-  let grilleOceanCache = null;
   let mesureRouteActive = null;
   const navigabiliteCache = new Map();
   const distanceCoteCache = new Map();
   const courantPointCache = new Map();
   const ventPointCache = new Map();
-  const tempsSegmentCache = new Map();
   let zonesNavigationIndexCache = null;
   let oceanBoundsIndexCache = null;
   let deventementsIndexCache = null;
@@ -124,13 +109,7 @@
     return oceanHexCellKey(point, grid);
   }
 
-  function memePoint(a, b) {
-    return !!a && !!b && distance(a, b) < 0.001;
-  }
 
-  function segmentCle(a, b) {
-    return `${coordCle(a.x)},${coordCle(a.y)}>${coordCle(b.x)},${coordCle(b.y)}`;
-  }
 
   function coordCle(v) {
     return Math.round(v * 100) / 100;
@@ -138,16 +117,6 @@
 
   function distance(a, b) {
     return Math.hypot(a.x - b.x, a.y - b.y);
-  }
-
-  function deltasNavigation() {
-    const base = CONFIG.diagonales
-      ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
-      : [[1, 0], [-1, 0], [0, 1], [0, -1]];
-    if (!CONFIG.louvoyageDeltas) return base;
-    return base.concat([
-      [6, 2], [6, -2], [-6, 2], [-6, -2],
-    ]);
   }
 
   function millesNautiquesParPx() {
@@ -168,17 +137,6 @@
     const vitesse = Number(navire.navigation?.vitesse_naive);
     if (Number.isFinite(vitesse) && vitesse > 0) return vitesseModifieeNoeuds(vitesse);
     throw new Error('Navire \u00ab\u00a0' + (navire.nom || navire.id || '?') + '\u00a0\u00bb : vitesse_naive manquante ou invalide.');
-  }
-
-  function coutTransitionTerminaleHeures(a, b) {
-    const d = distance(a, b);
-    if (d > CONFIG.rayonApprochePx) return Infinity;
-    return distanceNm(a, b) / Math.max(CONFIG.vitesseMinSegmentNoeuds, vitesseNavireMoyenneNoeuds());
-  }
-
-  function segmentToucheTerminal(a, b) {
-    return !Number.isFinite(a?.gx) || !Number.isFinite(a?.gy)
-      || !Number.isFinite(b?.gx) || !Number.isFinite(b?.gy);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -272,11 +230,6 @@
   }
 
   function vecteurCourantNoeuds(point) {
-    // Sur un rail ou dans une surface fluviale : courant du cours concerné (fluvialCurrents).
-    if (coursFluvialActif && modificateurActif(1)) {
-      const fluvial = courantFluvialVecteur(point, coursFluvialActif);
-      if (fluvial) return fluvial;
-    }
     const courant = courantEnPoint(point);
     if (!courant?.vecteur) return { x: 0, y: 0 };
     return {
@@ -342,63 +295,6 @@
     };
   }
 
-  // Navigation fluviale (rails et surfaces, décision de Ronan du 20/12) : le vent est
-  // ignoré. Vitesse moyenne du navire, plus le courant du cours le long du segment
-  // (cellules OCEAN), jamais sous le plancher de touage/halage.
-  const VITESSE_PLANCHER_FLUVIAL_NOEUDS = 1;
-  function vitesseFluvialeSegmentNoeuds(a, b, point) {
-    const composantes = composantesCourantSegmentNoeuds(a, b, point);
-    const v = vitesseNavireMoyenneNoeuds() + (composantes ? composantes.parallele : 0);
-    return Math.max(VITESSE_PLANCHER_FLUVIAL_NOEUDS, v);
-  }
-
-  function vitesseEffectiveSegmentNoeuds(a, b, point) {
-    if (coursFluvialActif) return vitesseFluvialeSegmentNoeuds(a, b, point);
-    const vitesseNavire = vitesseVoileSegmentNoeuds(a, b, point);
-    if (vitesseNavire <= CONFIG.vitesseMinSegmentNoeuds) return -Infinity;
-    const compensation = compensationCourantSegment(a, b, point, vitesseNavire);
-    return compensation.possible ? compensation.vitesseSolNoeuds : -Infinity;
-  }
-
-  function tempsSegmentHeures(a, b) {
-    const cacheKey = coursFluvialActif ? `${coursFluvialActif}|${segmentCle(a, b)}` : segmentCle(a, b);
-    if (tempsSegmentCache.has(cacheKey)) return tempsSegmentCache.get(cacheKey);
-    const px = distance(a, b);
-    if (px <= 0) return 0;
-    const parts = Math.max(1, Math.ceil(px / CONFIG.pasEchantillonnageTempsPx));
-    const nmParPart = distanceNm(a, b) / parts;
-    let total = 0;
-    for (let i = 0; i < parts; i++) {
-      const t = (i + 0.5) / parts;
-      const point = {
-        x: a.x + (b.x - a.x) * t,
-        y: a.y + (b.y - a.y) * t,
-      };
-      const vitesse = vitesseEffectiveSegmentNoeuds(a, b, point);
-      if (vitesse <= CONFIG.vitesseMinSegmentNoeuds) {
-        if (segmentToucheTerminal(a, b)) {
-          const transition = coutTransitionTerminaleHeures(a, b);
-          if (Number.isFinite(transition)) {
-            tempsSegmentCache.set(cacheKey, transition);
-            return transition;
-          }
-        }
-        tempsSegmentCache.set(cacheKey, Infinity);
-        return Infinity;
-      }
-      total += nmParPart / vitesse;
-    }
-    tempsSegmentCache.set(cacheKey, total);
-    return total;
-  }
-
-  function heuristiqueTemps(a, b) {
-    return distanceNm(a, b) / CONFIG.vitesseHeuristiqueNoeuds;
-  }
-
-  function scoreHeuristiqueTemps(a, b) {
-    return heuristiqueTemps(a, b) * CONFIG.poidsHeuristiqueTemps;
-  }
 
   function distPointSegment(point, a, b) {
     const dx = b.x - a.x;
@@ -2326,27 +2222,6 @@
     return out;
   }
 
-  function distanceCoteSegment(a, b) {
-    const cacheKey = [coordCle(a.x), coordCle(a.y), coordCle(b.x), coordCle(b.y)].join('|');
-    if (distanceCoteCache.has(cacheKey)) return distanceCoteCache.get(cacheKey);
-    let meilleure = Infinity;
-    const terres = getTerresSegment(a, b, CONFIG.rayonCotePx);
-    for (const poly of terres) {
-      if (!polygoneCompteCommeCote(poly)) continue;
-      if (!bboxCroise(a, b, poly.bbox, CONFIG.rayonCotePx)) continue;
-      for (let i = 0; i < poly.points.length; i++) {
-        const c = poly.points[i];
-        const d = poly.points[(i + 1) % poly.points.length];
-        meilleure = Math.min(meilleure, distSegmentSegment(a, b, c, d));
-        if (meilleure <= CONFIG.rayonMargeFinePx) {
-          distanceCoteCache.set(cacheKey, meilleure);
-          return meilleure;
-        }
-      }
-    }
-    distanceCoteCache.set(cacheKey, meilleure);
-    return meilleure;
-  }
 
   function distanceCotePoint(point) {
     const cacheKey = ['P', coordCle(point.x), coordCle(point.y)].join('|');
@@ -2445,946 +2320,16 @@
   // Pathfinding et calcul de route
   // ═══════════════════════════════════════════════════════════════════════════
 
-  // Grille macro unique : les centres des cellules OCEAN navigables.
-  function getGrille() {
-    if (grilleOceanCache) return grilleOceanCache;
-    const debut = maintenantMs();
-    const source = sourceOceanGrid();
-    const nodes = new Map();
-    Object.entries(source.cells).forEach(([key, cell]) => {
-      const p = {
-        key,
-        q: Number(cell.q),
-        r: Number(cell.r),
-        gx: Number(cell.q),
-        gy: Number(cell.r),
-        x: Number(cell.x),
-        y: Number(cell.y),
-        cell,
-      };
-      if (Number.isFinite(p.x) && Number.isFinite(p.y) && pointNavigable(p)) nodes.set(key, p);
-    });
-    grilleOceanCache = {
-      step: Number(source.widthPx),
-      nodes,
-    };
-    if (mesureRouteActive) {
-      mesureRouteActive.constructionGrilleMs += maintenantMs() - debut;
-      mesureRouteActive.noeudsGrille = nodes.size;
-    }
-    return grilleOceanCache;
-  }
-
-  function clesVoisinesOcean(node) {
-    const q = node.q;
-    const r = node.r;
-    const diagonales = r & 1 ? [q, q + 1] : [q - 1, q];
-    return [
-      `${r}_${q - 1}`, `${r}_${q + 1}`,
-      `${r - 1}_${diagonales[0]}`, `${r - 1}_${diagonales[1]}`,
-      `${r + 1}_${diagonales[0]}`, `${r + 1}_${diagonales[1]}`,
-    ];
-  }
-
-  function voisins(node, foyers = []) {
-    if (node.fluvial) return voisinsFluviaux(node);
-    const grille = getGrille();
-    const out = [];
-    clesVoisinesOcean(node).forEach(key => {
-      const voisin = grille.nodes.get(key);
-      if (!voisin) return;
-      const cout = coutSegmentGrille(node, voisin, foyers);
-      if (Number.isFinite(cout)) out.push({ node: voisin, cout });
-    });
-    return out.concat(voisinsMerVersFluvial(node));
-  }
-
   // ═══════════════════════════════════════════════════════════════════════════
-  // Réseau fluvial : rails de guidage et surfaces (FLEUVES_RAILS, REPRISE_88 §8)
+  // Pilote automatique : moteur à maillage (depuis le 20/12/2026)
   // ═══════════════════════════════════════════════════════════════════════════
-  // Rails : arêtes du générateur tools/fluvial-rails, parcourues sans contrôle de
-  // masque (le rail prime sur le masque) au courant du cours concerné. Surfaces :
-  // recherche fine libre dans le polygone intersecté avec le masque. Les raccords
-  // entre cours viennent de la topologie OCEAN, résolue par le générateur.
-  const PAS_SURFACE_PX = 4;
-  const RAYON_RAIL_PX = 12;    // rattachement d'un point de route à un rail
-  let reseauFluvialCache = null;
-  let coursFluvialActif = null;
-  let fluvialTemporaires = null; // { depart, arrivee, chemins } pendant un calcul de route
-  const grillesSurfaceCache = new Map();
-  const cheminsSurfaceCache = new Map();
-  const raccordsMerCache = new Map();
-  const tempsAreteCache = new Map();
-
-  function viderCachesFluviaux() {
-    grillesSurfaceCache.clear();
-    cheminsSurfaceCache.clear();
-    raccordsMerCache.clear();
-    tempsAreteCache.clear();
-    if (reseauFluvialCache) reseauFluvialCache.merGrille = null;
-  }
-
-  function avecCours(courseId, fn) {
-    const precedent = coursFluvialActif;
-    coursFluvialActif = courseId || null;
-    try { return fn(); } finally { coursFluvialActif = precedent; }
-  }
-
-  function courantFluvialVecteur(point, courseId) {
-    const grid = sourceOceanGrid();
-    const cle = oceanCellKey(point);
-    const f = cle ? grid.cells[cle]?.fluvialCurrents?.find(c => c.courseId === courseId) : null;
-    if (!f) return null;
-    const x = Number(f.xKnot);
-    const y = Number(f.yKnot);
-    return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
-  }
-
-  function cleNoeud(node) {
-    return node.key || pointCle(node);
-  }
-
-  // Point de tracé fluvial. gx/gy factices : segmentToucheTerminal() ne doit pas le
-  // traiter comme une extrémité de port, sinon un courant trop fort serait ignoré.
-  function pointFluvial(x, y) {
-    return { x, y, gx: -1, gy: -1 };
-  }
-
-  function cumulPolyligne(pts) {
-    const s = [0];
-    for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + distance(pts[i - 1], pts[i]));
-    return s;
-  }
-
-  function pointSurPolyligne(pts, s, abs) {
-    if (abs <= 0) return pointFluvial(pts[0].x, pts[0].y);
-    if (abs >= s[s.length - 1]) return pointFluvial(pts[pts.length - 1].x, pts[pts.length - 1].y);
-    let i = 1;
-    while (s[i] < abs) i++;
-    const t = (abs - s[i - 1]) / ((s[i] - s[i - 1]) || 1);
-    return pointFluvial(pts[i - 1].x + (pts[i].x - pts[i - 1].x) * t, pts[i - 1].y + (pts[i].y - pts[i - 1].y) * t);
-  }
-
-  // Sous-polyligne orientée de l'abscisse a vers l'abscisse b (a > b : sens inverse).
-  function sousPolyligne(pts, s, a, b) {
-    const lo = Math.min(a, b); const hi = Math.max(a, b);
-    const out = [pointSurPolyligne(pts, s, lo)];
-    for (let i = 0; i < pts.length; i++) if (s[i] > lo && s[i] < hi) out.push(pointFluvial(pts[i].x, pts[i].y));
-    out.push(pointSurPolyligne(pts, s, hi));
-    return a <= b ? out : out.reverse();
-  }
-
-  function projeterPolyligne(pts, s, p) {
-    let best = { d: Infinity, abs: 0, point: pts[0] };
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1]; const b = pts[i];
-      const dx = b.x - a.x; const dy = b.y - a.y;
-      const l2 = dx * dx + dy * dy || 1;
-      const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2));
-      const q = { x: a.x + dx * t, y: a.y + dy * t };
-      const d = distance(p, q);
-      if (d < best.d) best = { d, abs: s[i - 1] + (s[i] - s[i - 1]) * t, point: q };
-    }
-    return best;
-  }
-
-  function bboxPoints(pts, marge = 0) {
-    const xs = pts.map(p => p.x); const ys = pts.map(p => p.y);
-    return { minX: Math.min(...xs) - marge, maxX: Math.max(...xs) + marge, minY: Math.min(...ys) - marge, maxY: Math.max(...ys) + marge };
-  }
-  const dansBbox = (p, b) => p.x >= b.minX && p.x <= b.maxX && p.y >= b.minY && p.y <= b.maxY;
-
-  function getReseauFluvial() {
-    if (reseauFluvialCache) return reseauFluvialCache;
-    const src = typeof FLEUVES_RAILS !== 'undefined' ? FLEUVES_RAILS : (typeof window !== 'undefined' ? window.FLEUVES_RAILS : null);
-    if (!src) {
-      reseauFluvialCache = { actif: false };
-      return reseauFluvialCache;
-    }
-    const noeuds = new Map();
-    src.noeuds.forEach(n => noeuds.set(n.id, { ...n, key: `F:${n.id}`, fluvial: true, gx: -1, gy: -1 }));
-    const aretes = new Map();
-    const incidents = new Map();
-    src.aretes.forEach(a => {
-      const pts = a.points.map(([x, y]) => pointFluvial(x, y));
-      const ar = { id: a.id, courseId: a.courseId, de: a.de, a: a.a, pts, s: cumulPolyligne(pts), bbox: bboxPoints(pts, RAYON_RAIL_PX) };
-      aretes.set(a.id, ar);
-      [a.de, a.a].forEach(id => { if (!incidents.has(id)) incidents.set(id, []); incidents.get(id).push(ar); });
-    });
-    // Surfaces maritimes (lacs Nicaragua, Maracaibo) : naviguées comme la mer, par la
-    // grille OCEAN ; leurs nœuds de bord y sont reliés par des raccords précalculés.
-    const surfaces = new Map();
-    const maritimes = new Set(src.surfaces.filter(s => s.maritime).map(s => s.id));
-    noeuds.forEach(n => {
-      if (!n.surfaceIds) return;
-      n.lacMaritime = n.surfaceIds.some(sid => maritimes.has(sid));
-      n.surfaceIds = n.surfaceIds.filter(sid => !maritimes.has(sid));
-    });
-    src.surfaces.forEach(s => {
-      if (s.maritime) return;
-      const points = s.points.map(([x, y]) => ({ x, y }));
-      surfaces.set(s.id, { id: s.id, courseId: s.courseId, poly: { points }, bbox: bboxPoints(points) });
-    });
-    const portails = new Map();
-    noeuds.forEach(n => (n.surfaceIds || []).forEach(sid => {
-      if (!portails.has(sid)) portails.set(sid, []);
-      portails.get(sid).push(n);
-    }));
-    const ouvertsMer = [...noeuds.values()].filter(n => n.raccordsMer?.length);
-    reseauFluvialCache = { actif: true, noeuds, aretes, incidents, surfaces, portails, ouvertsMer, merGrille: null, merParMacro: null };
-    return reseauFluvialCache;
-  }
-
-  // Nœuds macro OCEAN proches de chaque embouchure ou portail mer (lien mer ↔ réseau).
-  function indexMer() {
-    const r = getReseauFluvial();
-    const grille = getGrille();
-    if (r.merGrille === grille) return r;
-    // Raccords précalculés par le générateur (tracé ouverture → nœud macro) ; un nœud
-    // macro absent de la grille courante (hauts-fonds selon navire/Nav) est ignoré.
-    r.merParMacro = new Map();
-    r.ouvertsMer.forEach(o => {
-      o.raccords = (o.raccordsMer || []).map(rc => ({
-        macro: grille.nodes.get(rc.cellule),
-        chemin: rc.chemin.map(([x, y]) => ({ x, y })),
-        prolongement: (rc.prolongementPx || 0) > 0,
-      })).filter(rc => rc.macro);
-      o.raccords.forEach(rc => {
-        const k = cleNoeud(rc.macro);
-        if (!r.merParMacro.has(k)) r.merParMacro.set(k, []);
-        r.merParMacro.get(k).push({ o, chemin: rc.chemin, prolongement: rc.prolongement });
-      });
-    });
-    r.merGrille = grille;
-    return r;
-  }
-
-  function tempsChemin(pts, courseId) {
-    return avecCours(courseId, () => {
-      let total = 0;
-      for (let i = 1; i < pts.length; i++) {
-        const h = tempsSegmentHeures(pts[i - 1], pts[i]);
-        if (!Number.isFinite(h)) return Infinity;
-        total += h;
-      }
-      return total;
-    });
-  }
-
-  // Temps de parcours d'un raccord précalculé ouverture ↔ nœud macro (mis en cache).
-  // Le tracé, fixe, vient du générateur ; seule la physique est calculée ici.
-  // Prolongement : une embouchure dessinée sur le trait de côte peut être à terre ; le
-  // court segment qui la relie à l'eau prolonge le rail et en porte le cours.
-  function raccordMer(a, b, chemin, prolongement = false) {
-    const cle = `${cleNoeud(a)}>${cleNoeud(b)}`;
-    if (raccordsMerCache.has(cle)) return raccordsMerCache.get(cle);
-    const pts = chemin.map(p => ({ x: p.x, y: p.y }));
-    pts[0] = { x: a.x, y: a.y }; pts[pts.length - 1] = { x: b.x, y: b.y };
-    if (prolongement && pts.length > 1) {
-      const ouverture = a.fluvial ? a : b;
-      const cours = ouverture.courseIds?.[0] || null;
-      if (a.fluvial) pts[1].coursFluvial = cours;
-      else pts[pts.length - 1].coursFluvial = cours;
-    }
-    const cout = dureeRouteHeures(pts);
-    raccordsMerCache.set(cle, Number.isFinite(cout) ? { chemin: pts, cout } : null);
-    return raccordsMerCache.get(cle);
-  }
-
-  function coutArete(ar, depuisId) {
-    const cle = `${ar.id}|${depuisId === ar.de ? '+' : '-'}`;
-    if (!tempsAreteCache.has(cle)) {
-      const pts = depuisId === ar.de ? ar.pts : ar.pts.slice().reverse();
-      tempsAreteCache.set(cle, tempsChemin(pts, ar.courseId));
-    }
-    return tempsAreteCache.get(cle);
-  }
-
-  // Grille fine d'une surface : points du polygone navigables dans le masque.
-  function grilleSurface(S) {
-    if (grillesSurfaceCache.has(S.id)) return grillesSurfaceCache.get(S.id);
-    const pas = PAS_SURFACE_PX;
-    const x0 = Math.floor(S.bbox.minX / pas) * pas;
-    const y0 = Math.floor(S.bbox.minY / pas) * pas;
-    const noeuds = new Map();
-    // Le polygone de la surface dit où est l'eau : les terres de ZONES_DATA qui le
-    // débordent (le continent, qui ne connaît pas les fleuves) sont ignorées ; seules
-    // comptent celles qu'il contient entièrement (îlots), avec masque, hauts-fonds
-    // et restrictions comme ailleurs.
-    const b = S.bbox;
-    const ilots = getTerres().filter(t => t.bbox && t.bbox.minX >= b.minX && t.bbox.maxX <= b.maxX
-      && t.bbox.minY >= b.minY && t.bbox.maxY <= b.maxY);
-    for (let y = y0; y <= S.bbox.maxY; y += pas) {
-      for (let x = x0; x <= S.bbox.maxX; x += pas) {
-        const p = pointFluvial(x, y);
-        if (!pointDansPolygone(p, S.poly)) continue;
-        if (!segmentDansZonesNavigation(p, p, {}) || segmentTraverseHautFond(p, p) || segmentRestrictionInterdite(p, p)) continue;
-        if (ilots.some(t => pointDansPolygone(p, t))) continue;
-        noeuds.set(`${x},${y}`, p);
-      }
-    }
-    const g = { pas, noeuds };
-    grillesSurfaceCache.set(S.id, g);
-    return g;
-  }
-
-  function noeudGrilleSurface(g, p) {
-    const k = `${Math.round(p.x / g.pas) * g.pas},${Math.round(p.y / g.pas) * g.pas}`;
-    return g.noeuds.get(k) || null;
-  }
-
-  // Point de grille le plus proche (rayon 3 pas) pour accrocher un portail ou un port.
-  function accrocheSurface(g, p) {
-    let best = null; let bd = Infinity;
-    const r = g.pas * 3;
-    for (let dy = -r; dy <= r; dy += g.pas) {
-      for (let dx = -r; dx <= r; dx += g.pas) {
-        const q = noeudGrilleSurface(g, { x: p.x + dx, y: p.y + dy });
-        if (q) { const d = distance(p, q); if (d < bd) { bd = d; best = q; } }
-      }
-    }
-    return best;
-  }
-
-  // Segment intérieur à la surface navigable (échantillons sur la grille fine).
-  function segmentDansSurface(g, a, b) {
-    const n = Math.max(1, Math.ceil(distance(a, b) / (g.pas / 2)));
-    for (let i = 1; i < n; i++) {
-      if (!noeudGrilleSurface(g, { x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n })) return false;
-    }
-    return true;
-  }
-
-  function tirerFil(g, pts) {
-    if (pts.length <= 2) return pts;
-    const out = [pts[0]];
-    let i = 0;
-    while (i < pts.length - 1) {
-      let j = pts.length - 1;
-      while (j > i + 1 && !segmentDansSurface(g, pts[i], pts[j])) j--;
-      out.push(pts[j]);
-      i = j;
-    }
-    return out;
-  }
-
-  // Chemins libres dans une surface depuis un point vers des cibles (Dijkstra sur grille fine).
-  function cheminsDansSurface(S, source, cibles) {
-    const g = grilleSurface(S);
-    const depart = accrocheSurface(g, source);
-    const res = new Map();
-    if (!depart) return res;
-    const dist = new Map([[cleNoeud(depart), 0]]);
-    const parent = new Map();
-    const tas = new MinHeap();
-    tas.push({ key: cleNoeud(depart), score: 0, p: depart });
-    // Chemin géométrique le plus court dans la surface (libre franchissement) ; la
-    // physique (vent, courant du cours) est appliquée ensuite au seul tracé retenu.
-    const pas = g.pas;
-    const deltas = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
-    while (tas.items.length) {
-      const cur = tas.pop();
-      if (cur.score > (dist.get(cur.key) ?? Infinity)) continue;
-      for (const [dx, dy, l] of deltas) {
-        const q = g.noeuds.get(`${cur.p.x + dx * pas},${cur.p.y + dy * pas}`);
-        if (!q) continue;
-        if (dx && dy && (!g.noeuds.get(`${cur.p.x + dx * pas},${cur.p.y}`) || !g.noeuds.get(`${cur.p.x},${cur.p.y + dy * pas}`))) continue;
-        const k = cleNoeud(q);
-        const t = cur.score + l * pas;
-        if (t < (dist.get(k) ?? Infinity)) { dist.set(k, t); parent.set(k, cur.key); tas.push({ key: k, score: t, p: q }); }
-      }
-    }
-    for (const c of cibles) {
-      const arrivee = accrocheSurface(g, c);
-      if (!arrivee || !dist.has(cleNoeud(arrivee))) continue;
-      const pile = [];
-      for (let k = cleNoeud(arrivee); k; k = parent.get(k)) pile.push(g.noeuds.get(k));
-      const chemin = tirerFil(g, [source, ...pile.reverse(), pointFluvial(c.x, c.y)]);
-      const cout = tempsChemin(chemin, S.courseId);
-      if (Number.isFinite(cout)) res.set(c.key || c.id, { chemin, cout });
-    }
-    return res;
-  }
-
-  // Liaisons depuis un nœud fluvial ou temporaire : arêtes, surfaces, mer.
-  function voisinsFluviaux(n) {
-    const r = getReseauFluvial();
-    const out = [];
-    const arr = fluvialTemporaires?.arrivee || null;
-    const ajouterArrete = (ar, depuisAbs, versNoeud, versAbs, suffixe) => {
-      const chemin = sousPolyligne(ar.pts, ar.s, depuisAbs, versAbs);
-      if (suffixe) chemin.push(suffixe);
-      const cout = tempsChemin(chemin, ar.courseId);
-      if (Number.isFinite(cout)) out.push({ node: versNoeud, cout, chemin, cours: ar.courseId });
-    };
-    if (n.temporaire) {
-      // Départ temporaire : sur un rail et/ou dans des surfaces.
-      if (n.arete) {
-        const ar = n.arete; const L = ar.s[ar.s.length - 1];
-        const prefixe = [{ x: n.x, y: n.y }];
-        [[ar.de, 0], [ar.a, L]].forEach(([id, abs]) => {
-          const chemin = prefixe.concat(sousPolyligne(ar.pts, ar.s, n.abs, abs));
-          const cout = tempsChemin(chemin, ar.courseId);
-          if (Number.isFinite(cout)) out.push({ node: r.noeuds.get(id), cout, chemin, cours: ar.courseId });
-        });
-        if (arr?.arete === ar) {
-          const chemin = prefixe.concat(sousPolyligne(ar.pts, ar.s, n.abs, arr.abs), [{ x: arr.x, y: arr.y }]);
-          const cout = tempsChemin(chemin, ar.courseId);
-          if (Number.isFinite(cout)) out.push({ node: arr, cout, chemin, cours: ar.courseId });
-        }
-      }
-    } else {
-      for (const ar of r.incidents.get(n.id) || []) {
-        const versId = ar.de === n.id ? ar.a : ar.de;
-        const cout = coutArete(ar, n.id);
-        if (Number.isFinite(cout)) {
-          out.push({ node: r.noeuds.get(versId), cout, chemin: ar.de === n.id ? ar.pts : ar.pts.slice().reverse(), cours: ar.courseId });
-        }
-        if (arr?.arete === ar) ajouterArrete(ar, ar.de === n.id ? 0 : ar.s[ar.s.length - 1], arr, arr.abs, { x: arr.x, y: arr.y });
-      }
-    }
-    for (const sid of n.surfaceIds || []) {
-      const S = r.surfaces.get(sid);
-      const cibles = (r.portails.get(sid) || []).filter(p => p !== n);
-      const avecArrivee = arr && arr !== n && arr.surfaceIds.includes(sid);
-      const cleCache = n.temporaire ? null : `${sid}|${n.id}`;
-      let res = cleCache ? cheminsSurfaceCache.get(cleCache) : null;
-      if (!res) {
-        res = cheminsDansSurface(S, n, cibles);
-        if (cleCache) cheminsSurfaceCache.set(cleCache, res);
-      }
-      cibles.forEach(c => { const v = res.get(c.key); if (v) out.push({ node: c, cout: v.cout, chemin: v.chemin, cours: S.courseId }); });
-      if (avecArrivee) {
-        const v = cheminsDansSurface(S, n, [arr]).get(arr.key);
-        if (v) out.push({ node: arr, cout: v.cout, chemin: v.chemin, cours: S.courseId });
-      }
-    }
-    if (n.raccordsMer?.length) {
-      indexMer();
-      (n.raccords || []).forEach(rc => {
-        const rac = raccordMer(n, rc.macro, rc.chemin, rc.prolongement);
-        if (rac) out.push({ node: rc.macro, cout: rac.cout, chemin: rac.chemin, cours: null });
-      });
-    }
-    return out;
-  }
-
-  // Liaisons mer → réseau depuis un nœud macro OCEAN.
-  function voisinsMerVersFluvial(macro) {
-    const r = getReseauFluvial();
-    if (!r.actif) return [];
-    indexMer();
-    return (r.merParMacro.get(cleNoeud(macro)) || []).map(({ o, chemin, prolongement }) => {
-      const rac = raccordMer(macro, o, chemin.slice().reverse(), prolongement);
-      return rac ? { node: o, cout: rac.cout, chemin: rac.chemin, cours: null } : null;
-    }).filter(Boolean);
-  }
-
-  // ── Bassins de navigation ──────────────────────────────────────────────────
-  // Composantes connexes du graphe complet (grille OCEAN + réseau fluvial), calculées
-  // sur la seule géométrie (sans vent ni marge de côte) : deux points de bassins
-  // différents ne peuvent jamais être reliés. Le Pacifique en est un, isolé du reste.
-  // Recalculé quand la grille change (navire, niveau Nav, hauts-fonds).
-  let bassinsCache = null;
-  function getBassins() {
-    const grille = getGrille();
-    if (bassinsCache?.grille === grille) return bassinsCache;
-    const parent = new Map();
-    const racine = k => {
-      if (!parent.has(k)) parent.set(k, k);
-      while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); }
-      return k;
-    };
-    const unir = (a, b) => { const ra = racine(a); const rb = racine(b); if (ra !== rb) parent.set(ra, rb); };
-    grille.nodes.forEach(n => {
-      racine(n.key);
-      clesVoisinesOcean(n).forEach(k => {
-        const v = grille.nodes.get(k);
-        if (!v || v.key < n.key || racine(n.key) === racine(v.key)) return; // paire déjà vue ou déjà reliée
-        if (segmentNavigable(n, v, { margePx: 0 })) unir(n.key, v.key);
-      });
-    });
-    const r = getReseauFluvial();
-    if (r.actif) {
-      r.noeuds.forEach(n => racine(n.key));
-      r.aretes.forEach(ar => unir(`F:${ar.de}`, `F:${ar.a}`));
-      r.portails.forEach(liste => liste.forEach(n => unir(liste[0].key, n.key)));
-      indexMer();
-      r.ouvertsMer.forEach(o => (o.raccords || []).forEach(rc => unir(o.key, rc.macro.key)));
-    }
-    bassinsCache = { grille, racine };
-    return bassinsCache;
-  }
-
-  function bassinDuNoeud(node) {
-    const b = getBassins();
-    if (!node.temporaire) return b.racine(cleNoeud(node));
-    const r = getReseauFluvial();
-    if (node.arete) return b.racine(`F:${node.arete.de}`);
-    const portails = r.portails.get(node.surfaceIds[0]) || [];
-    return portails.length ? b.racine(portails[0].key) : `isole:${node.key}`;
-  }
-
-  // Bassins auxquels un point de route peut se rattacher (mêmes accroches que
-  // calculerRoute : approches maritimes vérifiées, rail ou surface fluviale).
-  // Ensemble vide : aucun accrochage, calculerRoute donnera l'erreur détaillée.
-  function bassinsDuPoint(point) {
-    if (getMoteurPilote() === 'maillage') return bassinsDuPointMaillage(point);
-    const out = new Set();
-    candidatsNoeudPassage(point, point).forEach(c => out.add(bassinDuNoeud(c.node)));
-    const f = noeudFluvialTemporaire(point, 'sonde');
-    if (f) out.add(bassinDuNoeud(f));
-    if (!out.size) {
-      const repli = plusProcheNoeudNavigable(point, { rayonMaxPx: CONFIG.rayonAccrochePortPx });
-      if (repli) out.add(bassinDuNoeud(repli));
-    }
-    return out;
-  }
-
-  // Garde-fou d'itinéraire : tous les points (départ, étapes, arrivée) doivent partager
-  // un même bassin. Renvoie l'indice du premier point incompatible avec les précédents,
-  // ou -1. Vérifié avant tout calcul de segment.
-  function premierPointHorsBassin(points) {
-    let commun = null;
-    for (let i = 0; i < points.length; i++) {
-      const b = bassinsDuPoint(points[i]);
-      if (!b.size) continue;
-      const inter = commun ? new Set([...commun].filter(x => b.has(x))) : b;
-      if (!inter.size) return i;
-      commun = inter;
-    }
-    return -1;
-  }
-
-  // Nœud temporaire d'un point de route fluvial : rail le plus proche et surfaces.
-  function noeudFluvialTemporaire(point, role) {
-    const r = getReseauFluvial();
-    if (!r.actif) return null;
-    const n = { key: `F:${role}`, id: `__${role}`, type: role, x: point.x, y: point.y, fluvial: true, temporaire: true, surfaceIds: [] };
-    r.surfaces.forEach(S => { if (dansBbox(point, S.bbox) && pointDansPolygone(point, S.poly)) n.surfaceIds.push(S.id); });
-    let best = null;
-    r.aretes.forEach(ar => {
-      if (!dansBbox(point, ar.bbox)) return;
-      const pr = projeterPolyligne(ar.pts, ar.s, point);
-      if (pr.d <= RAYON_RAIL_PX && (!best || pr.d < best.d)) best = { ...pr, arete: ar };
-    });
-    if (best) { n.arete = best.arete; n.abs = best.abs; }
-    return n.arete || n.surfaceIds.length ? n : null;
-  }
-
-  function margeRoutePourSegment(a, b, foyers = []) {
-    const milieu = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    const dFoyer = foyers.reduce((min, foyer) => foyer ? Math.min(min, distance(milieu, foyer)) : min, Infinity);
-    const dCote = distanceCoteSegment(a, b);
-    const d = Math.min(dFoyer, dCote);
-    if (d <= CONFIG.rayonMargeFinePx) return CONFIG.margeApprochePx;
-    if (d <= CONFIG.rayonApprochePx || dCote <= CONFIG.rayonCotePx) return CONFIG.margeApprocheIntermediairePx;
-    return CONFIG.margeCotePx;
-  }
-
-  function coutSegmentGrille(a, b, foyers = []) {
-    const temps = tempsSegmentHeures(a, b);
-    if (!Number.isFinite(temps)) return Infinity;
-    if (segmentNavigable(a, b, { margePx: CONFIG.margeCotePx })) return temps;
-    const marge = margeRoutePourSegment(a, b, foyers);
-    if (marge >= CONFIG.margeApprocheIntermediairePx
-      && segmentNavigable(a, b, { margePx: CONFIG.margeApprocheIntermediairePx })) {
-      return temps;
-    }
-    if (marge >= CONFIG.margeApprochePx
-      && segmentNavigable(a, b, { margePx: CONFIG.margeApprochePx })) {
-      return temps;
-    }
-    return Infinity;
-  }
-
-  function plusProcheNoeudNavigable(point, options = {}) {
-    // Seul un noeud relie au point par un segment navigable est retenu ;
-    // sans lui, la route echoue plutot que de traverser la terre.
-    const grille = getGrille();
-    let meilleur = null;
-    let meilleurDist = Infinity;
-    const rayonMax = options.rayonMaxPx ?? Infinity;
-    grille.nodes.forEach(node => {
-      const d = distance(point, node);
-      if (d > rayonMax) return;
-      if (d < meilleurDist && segmentNavigable(point, node, {
-        ignorerDepartDansTerre: true,
-        margePx: Math.max(1, CONFIG.margeCotePx - 2),
-      })) {
-        meilleur = node;
-        meilleurDist = d;
-      }
-    });
-    return meilleur;
-  }
-
-  class MinHeap {
-    constructor() { this.items = []; }
-    push(item) {
-      this.items.push(item);
-      this.remonter(this.items.length - 1);
-    }
-    pop() {
-      if (!this.items.length) return null;
-      const top = this.items[0];
-      const last = this.items.pop();
-      if (this.items.length) {
-        this.items[0] = last;
-        this.descendre(0);
-      }
-      return top;
-    }
-    remonter(i) {
-      while (i > 0) {
-        const p = Math.floor((i - 1) / 2);
-        if (this.items[p].score <= this.items[i].score) break;
-        [this.items[p], this.items[i]] = [this.items[i], this.items[p]];
-        i = p;
-      }
-    }
-    descendre(i) {
-      for (; ;) {
-        const l = i * 2 + 1;
-        const r = l + 1;
-        let m = i;
-        if (l < this.items.length && this.items[l].score < this.items[m].score) m = l;
-        if (r < this.items.length && this.items[r].score < this.items[m].score) m = r;
-        if (m === i) break;
-        [this.items[m], this.items[i]] = [this.items[i], this.items[m]];
-        i = m;
-      }
-    }
-  }
-
-  function reconstruire(cameFrom, currentKey, nodesByKey) {
-    const path = [];
-    while (currentKey) {
-      path.push(nodesByKey.get(currentKey));
-      currentKey = cameFrom.get(currentKey);
-    }
-    return path.reverse();
-  }
-
-  function segmentRaccourciNavigable(a, b, foyers = []) {
-    if (segmentNavigable(a, b, { margePx: CONFIG.margeCotePx })) return true;
-    return foyers.some(foyer =>
-      foyer
-      && distance({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, foyer) <= CONFIG.rayonApprochePx
-      && segmentNavigable(a, b, { margePx: CONFIG.margeApprochePx })
-    ) || (distanceCoteSegment(a, b) <= CONFIG.rayonCotePx
-      && segmentNavigable(a, b, { margePx: CONFIG.margeApprochePx }));
-  }
-
-  function segmentRaccourciUtilisable(a, b, foyers = []) {
-    return segmentRaccourciNavigable(a, b, foyers) && Number.isFinite(tempsSegmentHeures(a, b));
-  }
-
-  function segmentTerminalNavigable(a, b) {
-    return segmentNavigable(a, b, { margePx: CONFIG.margeTerminalePx });
-  }
-
-  function simplifierRoute(points, foyers = []) {
-    if (points.length <= 2) return points;
-    const out = [points[0]];
-    let ancre = points[0];
-    for (let i = 2; i < points.length; i++) {
-      if (points[i - 1].approche) {
-        out.push(points[i - 1]);
-        ancre = points[i - 1];
-        continue;
-      }
-      if (!segmentRaccourciUtilisable(ancre, points[i], foyers)) {
-        out.push(points[i - 1]);
-        ancre = points[i - 1];
-      }
-    }
-    out.push(points[points.length - 1]);
-    return out;
-  }
-
-  function margeApprochePourSegment(a, b, foyer) {
-    const milieu = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    const d = distance(milieu, foyer);
-    if (d <= CONFIG.rayonMargeFinePx) return CONFIG.margeApprochePx;
-    if (d <= CONFIG.rayonMargeIntermediairePx) return CONFIG.margeApprocheIntermediairePx;
-    return CONFIG.margeCotePx;
-  }
-
-  function optionsSegmentApproche(a, b, foyer) {
-    return {
-      ignorerDepartDansTerre: memePoint(a, foyer),
-      ignorerArriveeDansTerre: memePoint(b, foyer),
-    };
-  }
-
-  function pointApprocheAcceptable(point, foyer) {
-    return memePoint(point, foyer) || pointNavigable(point, { margePx: CONFIG.margeTerminalePx });
-  }
-
-  function coutSegmentApproche(a, b, foyer, options = {}) {
-    const margeMax = margeApprochePourSegment(a, b, foyer);
-    const temps = tempsSegmentHeures(a, b);
-    if (!Number.isFinite(temps)) return Infinity;
-    const navOptions = {
-      ...optionsSegmentApproche(a, b, foyer),
-      ...options,
-    };
-    if (margeMax >= CONFIG.margeCotePx && segmentNavigable(a, b, { ...navOptions, margePx: CONFIG.margeCotePx })) {
-      return temps;
-    }
-    if (margeMax >= CONFIG.margeApprocheIntermediairePx
-      && segmentNavigable(a, b, { ...navOptions, margePx: CONFIG.margeApprocheIntermediairePx })) {
-      return temps;
-    }
-    if (margeMax >= CONFIG.margeApprochePx
-      && segmentNavigable(a, b, { ...navOptions, margePx: CONFIG.margeApprochePx })) {
-      return temps;
-    }
-    return Infinity;
-  }
-
-  function routeLocaleFine(depart, arrivee, foyer) {
-    if (Number.isFinite(coutSegmentApproche(depart, arrivee, foyer))) return [depart, arrivee];
-    if (distance(depart, arrivee) > CONFIG.rayonApprochePx) return null;
-    if (!pointApprocheAcceptable(depart, foyer)
-      || !pointApprocheAcceptable(arrivee, foyer)) return null;
-
-    const step = CONFIG.grilleApprochePx;
-    const marge = Math.min(CONFIG.rayonApprochePx, Math.max(56, distance(depart, arrivee) + 48));
-    const minX = Math.max(0, Math.floor((Math.min(depart.x, arrivee.x) - marge) / step) * step);
-    const maxX = Math.min(CARTE_IMAGE.width, Math.ceil((Math.max(depart.x, arrivee.x) + marge) / step) * step);
-    const minY = Math.max(0, Math.floor((Math.min(depart.y, arrivee.y) - marge) / step) * step);
-    const maxY = Math.min(CARTE_IMAGE.height, Math.ceil((Math.max(depart.y, arrivee.y) + marge) / step) * step);
-    const nodes = new Map();
-
-    for (let y = minY; y <= maxY; y += step) {
-      for (let x = minX; x <= maxX; x += step) {
-        const p = { x, y, gx: Math.round((x - minX) / step), gy: Math.round((y - minY) / step), approche: true };
-        if (Number.isFinite(coutSegmentApproche(p, p, foyer))) nodes.set(pointCle(p), p);
-      }
-    }
-
-    const start = plusProcheLocal(depart, nodes);
-    const goal = plusProcheLocal(arrivee, nodes);
-    if (!start || !goal) return null;
-
-    const open = new MinHeap();
-    const cameFrom = new Map();
-    const gScore = new Map();
-    const nodesByKey = new Map();
-    const closed = new Set();
-    const startKey = pointCle(start);
-    const goalKey = pointCle(goal);
-
-    nodesByKey.set(startKey, start);
-    nodesByKey.set(goalKey, goal);
-    gScore.set(startKey, 0);
-    open.push({ key: startKey, score: scoreHeuristiqueTemps(start, goal) });
-
-    let iterations = 0;
-    while (open.items.length && iterations++ < CONFIG.limiteIterations) {
-      const current = open.pop();
-      if (!current) break;
-      if (closed.has(current.key)) continue;
-      closed.add(current.key);
-      if (current.key === goalKey) {
-        const route = reconstruire(cameFrom, current.key, nodesByKey);
-        if (Number.isFinite(coutSegmentApproche(depart, route[0], foyer))
-          || segmentTerminalNavigable(depart, route[0])) route.unshift(depart);
-        if (Number.isFinite(coutSegmentApproche(route[route.length - 1], arrivee, foyer))
-          || segmentTerminalNavigable(route[route.length - 1], arrivee)) route.push(arrivee);
-        return simplifierRouteApproche(route, foyer);
-      }
-
-      const node = nodesByKey.get(current.key);
-      voisinsLocaux(node, nodes, minX, minY, step, foyer).forEach(({ node: next, cout }) => {
-        const nextKey = pointCle(next);
-        nodesByKey.set(nextKey, next);
-        const tentative = (gScore.get(current.key) ?? Infinity) + cout;
-        if (tentative >= (gScore.get(nextKey) ?? Infinity)) return;
-        cameFrom.set(nextKey, current.key);
-        gScore.set(nextKey, tentative);
-        open.push({ key: nextKey, score: tentative + scoreHeuristiqueTemps(next, goal) });
-      });
-    }
-
-    return null;
-  }
-
-  function routeFineRegionale(depart, arrivee) {
-    const dist = distance(depart, arrivee);
-    if (dist > CONFIG.rayonRouteRegionalePx) return null;
-    const step = CONFIG.grilleRegionalePx;
-    const marge = Math.min(180, Math.max(72, dist * 0.45));
-    const minX = Math.max(0, Math.floor((Math.min(depart.x, arrivee.x) - marge) / step) * step);
-    const maxX = Math.min(CARTE_IMAGE.width, Math.ceil((Math.max(depart.x, arrivee.x) + marge) / step) * step);
-    const minY = Math.max(0, Math.floor((Math.min(depart.y, arrivee.y) - marge) / step) * step);
-    const maxY = Math.min(CARTE_IMAGE.height, Math.ceil((Math.max(depart.y, arrivee.y) + marge) / step) * step);
-    const nodes = new Map();
-
-    for (let y = minY; y <= maxY; y += step) {
-      for (let x = minX; x <= maxX; x += step) {
-        const p = { x, y, gx: Math.round((x - minX) / step), gy: Math.round((y - minY) / step), approche: true };
-        if (pointNavigable(p, { margePx: CONFIG.margeApprocheIntermediairePx })) nodes.set(pointCle(p), p);
-      }
-    }
-
-    const start = plusProcheLocalRegional(depart, nodes);
-    const goal = plusProcheLocalRegional(arrivee, nodes);
-    if (!start || !goal) return null;
-
-    const open = new MinHeap();
-    const cameFrom = new Map();
-    const gScore = new Map();
-    const nodesByKey = new Map();
-    const closed = new Set();
-    const startKey = pointCle(start);
-    const goalKey = pointCle(goal);
-
-    nodesByKey.set(startKey, start);
-    nodesByKey.set(goalKey, goal);
-    gScore.set(startKey, 0);
-    open.push({ key: startKey, score: scoreHeuristiqueTemps(start, goal) });
-
-    let iterations = 0;
-    while (open.items.length && iterations++ < CONFIG.limiteIterations) {
-      const current = open.pop();
-      if (!current) break;
-      if (closed.has(current.key)) continue;
-      closed.add(current.key);
-      if (current.key === goalKey) {
-        const route = reconstruire(cameFrom, current.key, nodesByKey);
-        if (segmentTerminalNavigable(depart, route[0])) route.unshift(depart);
-        if (segmentTerminalNavigable(route[route.length - 1], arrivee)) route.push(arrivee);
-        return simplifierRouteApproche(route, depart);
-      }
-
-      const node = nodesByKey.get(current.key);
-      voisinsRegionaux(node, nodes, minX, minY, step).forEach(({ node: next, cout }) => {
-        const nextKey = pointCle(next);
-        nodesByKey.set(nextKey, next);
-        const tentative = (gScore.get(current.key) ?? Infinity) + cout;
-        if (tentative >= (gScore.get(nextKey) ?? Infinity)) return;
-        cameFrom.set(nextKey, current.key);
-        gScore.set(nextKey, tentative);
-        open.push({ key: nextKey, score: tentative + scoreHeuristiqueTemps(next, goal) });
-      });
-    }
-
-    return null;
-  }
-
-  function plusProcheLocalRegional(point, nodes) {
-    let meilleur = null;
-    let meilleurDist = Infinity;
-    nodes.forEach(node => {
-      const d = distance(point, node);
-      if (d < meilleurDist && segmentTerminalNavigable(point, node)) {
-        meilleur = node;
-        meilleurDist = d;
-      }
-    });
-    return meilleur;
-  }
-
-  function voisinsRegionaux(node, nodes, minX, minY, step) {
-    const deltas = deltasNavigation();
-    const out = [];
-    deltas.forEach(([dx, dy]) => {
-      const p = {
-        x: minX + (node.gx + dx) * step,
-        y: minY + (node.gy + dy) * step,
-        gx: node.gx + dx,
-        gy: node.gy + dy,
-        approche: true,
-      };
-      const voisin = nodes.get(pointCle(p));
-      if (!voisin) return;
-      const cout = coutSegmentRegional(node, voisin);
-      if (Number.isFinite(cout)) out.push({ node: voisin, cout });
-    });
-    return out;
-  }
-
-  function coutSegmentRegional(a, b) {
-    const temps = tempsSegmentHeures(a, b);
-    if (!Number.isFinite(temps)) return Infinity;
-    if (segmentNavigable(a, b, { margePx: CONFIG.margeApprocheIntermediairePx })) {
-      return temps;
-    }
-    if (segmentNavigable(a, b, { margePx: CONFIG.margeApprochePx })) {
-      return temps;
-    }
-    return Infinity;
-  }
-
-  function simplifierRouteApproche(points, foyer) {
-    if (points.length <= 2) return points;
-    const out = [points[0]];
-    let i = 0;
-    while (i < points.length - 1) {
-      let meilleur = i + 1;
-      for (let j = points.length - 1; j > i + 1; j--) {
-        if (Number.isFinite(coutSegmentApproche(points[i], points[j], foyer))) {
-          meilleur = j;
-          break;
-        }
-      }
-      out.push(points[meilleur]);
-      i = meilleur;
-    }
-    return out;
-  }
-
-  function plusProcheLocal(point, nodes) {
-    let meilleur = null;
-    let meilleurDist = Infinity;
-    let fallback = null;
-    let fallbackDist = Infinity;
-    nodes.forEach(node => {
-      const d = distance(point, node);
-      if (d < fallbackDist && segmentTerminalNavigable(point, node)) {
-        fallback = node;
-        fallbackDist = d;
-      }
-      if (d < meilleurDist && Number.isFinite(coutSegmentApproche(point, node, point))) {
-        meilleur = node;
-        meilleurDist = d;
-      }
-    });
-    return meilleur || fallback;
-  }
-
-  function voisinsLocaux(node, nodes, minX, minY, step, foyer) {
-    const deltas = deltasNavigation();
-    const out = [];
-    deltas.forEach(([dx, dy]) => {
-      const p = {
-        x: minX + (node.gx + dx) * step,
-        y: minY + (node.gy + dy) * step,
-        gx: node.gx + dx,
-        gy: node.gy + dy,
-      };
-      const voisin = nodes.get(pointCle(p));
-      if (voisin) {
-        const cout = coutSegmentApproche(node, voisin, foyer);
-        if (Number.isFinite(cout)) out.push({ node: voisin, cout });
-      }
-    });
-    return out;
-  }
-
-  // ═══════════════════════════════════════════════════════════════════════════
-  // Moteur à maillage (chantier du pilote, 20/12/2026)
-  // ═══════════════════════════════════════════════════════════════════════════
-  // La géométrie vient d'un maillage triangulaire du domaine navigable préparé hors
-  // navigateur (js/pilote-maillage-data.js) ; OCEAN ne fournit plus que les conditions.
-  // Le moteur (js/pilote-maillage.js) est sélectionnable à côté de la grille OCEAN
-  // historique jusqu'à la bascule : ?pilote=maillage dans l'URL, le panneau Test MJ,
-  // ou NavigationJaillot.setMoteurPilote('maillage'). Le choix est mémorisé.
-  const MOTEURS_PILOTE = ['grille', 'maillage'];
-  const CLE_MOTEUR_PILOTE = 'pn-moteur-pilote';
+  // La géométrie vient d'un maillage triangulaire du domaine navigable (mer, lacs
+  // maritimes, surfaces fluviales) préparé hors navigateur par
+  // tools/pilote-maillage/generer-tout.js (js/pilote-maillage-data.js), et des rails
+  // fluviaux (FLEUVES_RAILS). Le moteur (js/pilote-maillage.js) cherche le chemin le
+  // plus rapide ; OCEAN ne fournit que les conditions (courants), avec le vent, le
+  // navire et le niveau Nav lus ici. L'ancien pilote sur grille OCEAN est archivé
+  // dans Archives/pilote-grille-ocean-2026-12-20.
   const MORCEAUX_FLUVIAUX = new Set(['surface', 'rail', 'terminal_rail', 'prolongement', 'joint']);
   const MESSAGES_MAILLAGE = {
     ancrage_hors_reseau: 'Aucun chenal navigable proche du depart ou de l arrivee.',
@@ -3392,30 +2337,7 @@
     aucun_chemin_avec_physique: 'Aucune route praticable avec ce navire et ces conditions.',
     limite_recherche: 'Recherche interrompue : itineraire trop complexe.',
   };
-  let moteurPilote = lireMoteurPilote();
   let reseauMaillageCache = null;
-
-  function lireMoteurPilote() {
-    try {
-      const demande = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('pilote') : null;
-      if (MOTEURS_PILOTE.includes(demande)) return demande;
-      const memo = typeof localStorage !== 'undefined' ? localStorage.getItem(CLE_MOTEUR_PILOTE) : null;
-      if (MOTEURS_PILOTE.includes(memo)) return memo;
-    } catch (e) { /* stockage ou URL indisponibles : moteur par défaut */ }
-    return 'grille';
-  }
-
-  function setMoteurPilote(nom) {
-    if (!MOTEURS_PILOTE.includes(nom)) throw new Error(`Moteur inconnu : ${nom}`);
-    if (nom === 'maillage' && !moteurMaillageDisponible()) throw new Error('Moteur à maillage non chargé.');
-    moteurPilote = nom;
-    try { localStorage.setItem(CLE_MOTEUR_PILOTE, nom); } catch (e) { /* mémorisation facultative */ }
-    return moteurPilote;
-  }
-
-  function getMoteurPilote() {
-    return moteurPilote === 'maillage' && moteurMaillageDisponible() ? 'maillage' : 'grille';
-  }
 
   function moteurMaillageDisponible() {
     return typeof PILOTE_MAILLAGE !== 'undefined' && typeof FLEUVES_RAILS !== 'undefined'
@@ -3476,13 +2398,35 @@
     return points;
   }
 
-  function bassinsDuPointMaillage(point) {
-    return window.PiloteMaillage.bassinsDuPoint(getReseauMaillage(), point);
+  // ── Bassins de navigation ──────────────────────────────────────────────────
+  // Composantes connexes du maillage et du réseau fluvial, calculées par le
+  // générateur : deux points de bassins différents ne peuvent jamais être reliés
+  // (le Pacifique est isolé du reste).
+
+  // Bassins auxquels un point de route peut se rattacher (mêmes ancrages que la
+  // recherche). Ensemble vide : aucun ancrage, calculerRoute donnera l'erreur détaillée.
+  function bassinsDuPoint(point) {
+    return window.PiloteMaillage.bassinsDuPoint(getReseauMaillage(), { x: point.x, y: point.y });
+  }
+
+  // Garde-fou d'itinéraire : tous les points (départ, étapes, arrivée) doivent partager
+  // un même bassin. Renvoie l'indice du premier point incompatible avec les précédents,
+  // ou -1. Vérifié avant tout calcul de segment.
+  function premierPointHorsBassin(points) {
+    let commun = null;
+    for (let i = 0; i < points.length; i++) {
+      const b = bassinsDuPoint(points[i]);
+      if (!b.size) continue;
+      const inter = commun ? new Set([...commun].filter(x => b.has(x))) : b;
+      if (!inter.size) return i;
+      commun = inter;
+    }
+    return -1;
   }
 
   // ── Calcul hors du fil principal (Web Worker, js/pilote-worker.js) ──────────
-  // Avec le moteur à maillage, les calculs lancés depuis l'interface passent par un
-  // worker qui exécute le même code. Une seule demande à la fois : une nouvelle
+  // Les calculs lancés depuis l'interface passent par un worker qui exécute le même
+  // code. Une seule demande à la fois : une nouvelle
   // demande annule la précédente (le worker est arrêté puis relancé). Sans Worker
   // (fichier ouvert en local, harnais Node) ou si le worker échoue, le calcul se fait
   // sur le fil principal comme auparavant.
@@ -3588,7 +2532,7 @@
   }
 
   function calculerRouteAsync(depart, arrivee) {
-    if (getMoteurPilote() !== 'maillage' || !workerUtilisable()) return plusTard(() => calculerRoute(depart, arrivee));
+    if (!workerUtilisable()) return plusTard(() => calculerRoute(depart, arrivee));
     if (typeof pointInMapBounds === 'function') {
       if (!pointInMapBounds(depart.x, depart.y))
         return Promise.reject(new Error('Le port de départ est hors des limites de la carte.'));
@@ -3610,20 +2554,22 @@
   }
 
   function premierPointHorsBassinAsync(points) {
-    if (getMoteurPilote() !== 'maillage' || !workerUtilisable()) return plusTard(() => premierPointHorsBassin(points));
+    if (!workerUtilisable()) return plusTard(() => premierPointHorsBassin(points));
     return avecRepli(
       () => demanderAuWorker({ type: 'bassins', points: points.map(p => ({ x: p.x, y: p.y })) }),
       () => plusTard(() => premierPointHorsBassin(points))
     );
   }
 
-  // Prépare le worker (chargement des scripts et index du maillage) dès que le
-  // moteur à maillage est choisi, pour que la première route ne paie pas ce coût.
+  // Prépare le worker (chargement des scripts et index du maillage) dès le chargement
+  // de la carte, pour que la première route ne paie pas ce coût.
   function prechaufferWorker() {
-    if (getMoteurPilote() !== 'maillage' || !workerUtilisable() || demandeWorker) return;
+    if (!moteurMaillageDisponible() || !workerUtilisable() || demandeWorker) return;
     demanderAuWorker({ type: 'prechauffer' }).catch(() => { /* repli géré au premier calcul */ });
   }
 
+  // Route entre deux points (pixels Jaillot), avec le moteur à maillage. Le tableau de
+  // points porte la distance et la durée du moteur (voir calculerRouteMaillage).
   function calculerRoute(depart, arrivee) {
     if (typeof pointInMapBounds === 'function') {
       if (!pointInMapBounds(depart.x, depart.y))
@@ -3631,217 +2577,10 @@
       if (!pointInMapBounds(arrivee.x, arrivee.y))
         throw new Error('Le port d\'arrivée est hors des limites de la carte.');
     }
-    if (moteurPilote === 'maillage' && moteurMaillageDisponible()) return calculerRouteMaillage(depart, arrivee);
-    if (Number.isFinite(coutSegmentGrille(depart, arrivee))) return [depart, arrivee];
-
-    const routeRegionale = routeFineRegionale(depart, arrivee);
-    if (routeRegionale) return routeRegionale;
-
-    const starts = candidatsNoeudPassage(depart, arrivee);
-    const goals = candidatsNoeudArrivee(arrivee, depart);
-    const startFallback = plusProcheNoeudNavigable(depart, { rayonMaxPx: CONFIG.rayonAccrochePortPx });
-    const goalFallback = plusProcheNoeudNavigable(arrivee, { rayonMaxPx: CONFIG.rayonAccrochePortPx });
-    if (!starts.length && startFallback) {
-      let cout = tempsSegmentHeures(depart, startFallback);
-      if (!Number.isFinite(cout)) cout = coutTransitionTerminaleHeures(depart, startFallback);
-      if (Number.isFinite(cout)) starts.push({ node: startFallback, approche: [depart, startFallback], cout });
+    if (!moteurMaillageDisponible()) {
+      throw new Error('Pilote indisponible : js/pilote-maillage.js ou js/pilote-maillage-data.js non chargé.');
     }
-    if (!goals.length && goalFallback) {
-      let cout = tempsSegmentHeures(goalFallback, arrivee);
-      if (!Number.isFinite(cout)) cout = coutTransitionTerminaleHeures(goalFallback, arrivee);
-      if (Number.isFinite(cout)) goals.push({ node: goalFallback, approche: [goalFallback, arrivee], cout });
-    }
-    // Points de route sur un rail ou dans une surface fluviale : rattachement au réseau.
-    const fluvialDepart = noeudFluvialTemporaire(depart, 'depart');
-    const fluvialArrivee = noeudFluvialTemporaire(arrivee, 'arrivee');
-    if (fluvialDepart) starts.push({ node: fluvialDepart, approche: null, cout: 0 });
-    if (fluvialArrivee) goals.push({ node: fluvialArrivee, approche: null, cout: 0 });
-    if (!starts.length || !goals.length) throw new Error('Aucun chenal navigable proche du depart ou de l arrivee.');
-    // Garde-fou : départ et arrivée dans des bassins sans communication (Pacifique /
-    // Atlantique, lac isolé) → réponse immédiate, sans recherche exhaustive.
-    const bassinsDepart = new Set(starts.map(s => bassinDuNoeud(s.node)));
-    if (!goals.some(g => bassinsDepart.has(bassinDuNoeud(g.node)))) {
-      throw new Error('Aucune route possible : le depart et l arrivee sont dans des bassins sans communication.');
-    }
-
-    fluvialTemporaires = { depart: fluvialDepart, arrivee: fluvialArrivee };
-    try {
-      return rechercheRoute(depart, arrivee, starts, goals);
-    } finally {
-      fluvialTemporaires = null;
-    }
-  }
-
-  function rechercheRoute(depart, arrivee, starts, goals) {
-    const open = new MinHeap();
-    const cameFrom = new Map();
-    const cheminVers = new Map(); // tracé réel d'une liaison fluviale ou mer↔réseau
-    const gScore = new Map();
-    const nodesByKey = new Map();
-    const closed = new Set();
-    const approchesDepart = new Map();
-    const approchesArrivee = new Map();
-    const goalKeys = new Set();
-
-    goals.forEach(({ node, approche }) => {
-      const key = cleNoeud(node);
-      nodesByKey.set(key, node);
-      goalKeys.add(key);
-      if (approche) approchesArrivee.set(key, approche);
-    });
-
-    starts.forEach(({ node, approche, cout }) => {
-      const key = cleNoeud(node);
-      nodesByKey.set(key, node);
-      if (approche) approchesDepart.set(key, approche);
-      gScore.set(key, cout);
-      const meilleureDistanceBut = goals.reduce((min, goal) => Math.min(min, scoreHeuristiqueTemps(node, goal.node)), Infinity);
-      open.push({ key, score: cout + meilleureDistanceBut });
-    });
-
-    let iterations = 0;
-    while (open.items.length && iterations++ < CONFIG.limiteIterations) {
-      if (mesureRouteActive) mesureRouteActive.iterationsMacro = iterations;
-      const current = open.pop();
-      if (!current) break;
-      if (closed.has(current.key)) continue;
-      closed.add(current.key);
-      if (goalKeys.has(current.key)) {
-        if (mesureRouteActive) mesureRouteActive.noeudsVisitesMacro = closed.size;
-        let route = reconstruireRoute(cameFrom, cheminVers, current.key, nodesByKey);
-        const approcheDepart = approchesDepart.get(route.cleDepart);
-        const approcheArrivee = approchesArrivee.get(current.key);
-        route = route.points;
-        if (approcheDepart) route = approcheDepart.slice(0, -1).concat(route);
-        if (approcheArrivee) route = route.concat(approcheArrivee.slice(1));
-        return simplifierRoute(route, [depart, arrivee]);
-      }
-
-      const node = nodesByKey.get(current.key);
-      const foyersRoute = [depart, arrivee];
-      // Une embouchure ou un portail atteint depuis la mer ne sert pas de relais vers un
-      // autre nœud maritime : le réseau fluvial n'est pas un raccourci entre deux mers.
-      // Exception : le bord d'un lac maritime (goulet de Maracaibo), qui relie la mer
-      // extérieure à la grille du lac.
-      const parentCourant = nodesByKey.get(cameFrom.get(current.key));
-      const arriveDeLaMer = node.fluvial && !(node.lacMaritime && node.type === 'portail-mer') && parentCourant && !parentCourant.fluvial;
-      voisins(node, foyersRoute).forEach(({ node: next, cout, chemin, cours }) => {
-        if (arriveDeLaMer && !next.fluvial) return;
-        const nextKey = cleNoeud(next);
-        nodesByKey.set(nextKey, next);
-        let fromKey = current.key;
-        let fromNode = node;
-        // Raccourci parent → suivant : réservé au maritime pur (jamais à travers un rail,
-        // une surface ou un raccord mer↔réseau).
-        const parentKey = cameFrom.get(current.key);
-        const parentNode = parentKey ? nodesByKey.get(parentKey) : null;
-        const maritimePur = !chemin && !node.fluvial && !next.fluvial && !cheminVers.has(current.key);
-        if (maritimePur && parentNode && !parentNode.fluvial && segmentRaccourciUtilisable(parentNode, next, foyersRoute)) {
-          fromKey = parentKey;
-          fromNode = parentNode;
-        }
-        let coutDepuisFrom = cout;
-        if (fromNode !== node) {
-          const coutRaccourci = tempsSegmentHeures(fromNode, next);
-          if (Number.isFinite(coutRaccourci)) {
-            coutDepuisFrom = coutRaccourci;
-          } else {
-            fromKey = current.key;
-            fromNode = node;
-          }
-        }
-        const tentative = (gScore.get(fromKey) ?? Infinity) + coutDepuisFrom;
-        if (tentative >= (gScore.get(nextKey) ?? Infinity)) return;
-        cameFrom.set(nextKey, fromKey);
-        if (chemin) cheminVers.set(nextKey, { chemin, cours });
-        else cheminVers.delete(nextKey);
-        gScore.set(nextKey, tentative);
-        const meilleureDistanceBut = goals.reduce((min, goal) => Math.min(min, scoreHeuristiqueTemps(next, goal.node)), Infinity);
-        open.push({ key: nextKey, score: tentative + meilleureDistanceBut });
-      });
-    }
-
-    if (mesureRouteActive) mesureRouteActive.noeudsVisitesMacro = closed.size;
-    throw new Error('Aucune route maritime trouvee avec la grille actuelle.');
-  }
-
-  // Reconstitue la route en déroulant les tracés réels des liaisons fluviales. Les points
-  // de ces tracés sont marqués `approche` (jamais supprimés par simplifierRoute) et portent
-  // le cours dont le courant s'applique au segment qui y arrive.
-  function reconstruireRoute(cameFrom, cheminVers, cleFin, nodesByKey) {
-    const cles = [];
-    for (let k = cleFin; k; k = cameFrom.get(k)) cles.push(k);
-    cles.reverse();
-    const premier = nodesByKey.get(cles[0]);
-    const points = [{ x: premier.x, y: premier.y, gx: premier.gx, gy: premier.gy }];
-    for (let i = 1; i < cles.length; i++) {
-      const liaison = cheminVers.get(cles[i]);
-      if (liaison) {
-        liaison.chemin.slice(1).forEach(p => points.push({ ...pointFluvial(p.x, p.y), approche: true, coursFluvial: p.coursFluvial ?? liaison.cours ?? null }));
-      } else {
-        const n = nodesByKey.get(cles[i]);
-        points.push({ x: n.x, y: n.y, gx: n.gx, gy: n.gy });
-      }
-    }
-    return { points, cleDepart: cles[0] };
-  }
-
-  function candidatsNoeudPassage(point, autrePoint) {
-    const grille = getGrille();
-    const preselection = [];
-    grille.nodes.forEach(node => {
-      const d = distance(point, node);
-      if (d > CONFIG.rayonApprochePx) return;
-      preselection.push({
-        node,
-        score: d + distance(node, autrePoint) * 0.08,
-      });
-    });
-    const candidats = [];
-    preselection.sort((a, b) => a.score - b.score).slice(0, 10).forEach(({ node }) => {
-      // Un candidat n'est retenu que si une approche navigable le relie au point :
-      // jamais de ligne droite non verifiee entre un port et la grille.
-      const approche = routeLocaleFine(point, node, point);
-      if (!approche) return;
-      const cout = dureeRouteHeures(approche);
-      if (!Number.isFinite(cout)) return;
-      candidats.push({
-        node,
-        approche,
-        cout,
-        score: cout + heuristiqueTemps(node, autrePoint),
-      });
-    });
-    candidats.sort((a, b) => a.score - b.score);
-    return candidats.slice(0, 5);
-  }
-
-  function candidatsNoeudArrivee(point, autrePoint) {
-    const grille = getGrille();
-    const preselection = [];
-    grille.nodes.forEach(node => {
-      const d = distance(point, node);
-      if (d > CONFIG.rayonApprochePx) return;
-      preselection.push({
-        node,
-        score: d + distance(node, autrePoint) * 0.08,
-      });
-    });
-    const candidats = [];
-    preselection.sort((a, b) => a.score - b.score).slice(0, 10).forEach(({ node }) => {
-      const approche = routeLocaleFine(node, point, point);
-      if (!approche) return;
-      const cout = dureeRouteHeures(approche);
-      if (!Number.isFinite(cout)) return;
-      candidats.push({
-        node,
-        approche,
-        cout,
-        score: cout + heuristiqueTemps(autrePoint, node),
-      });
-    });
-    candidats.sort((a, b) => a.score - b.score);
-    return candidats.slice(0, 5);
+    return calculerRouteMaillage(depart, arrivee);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -3930,8 +2669,9 @@
       && Number.isFinite(coords[1]);
   }
 
-  // Une route du moteur à maillage porte sa distance et sa durée, calculées par sa
-  // propre physique : elles font foi (pas de recalcul avec la physique de la grille).
+  // Une route du pilote porte sa distance et sa durée, calculées par la physique du
+  // moteur : elles font foi. Un tracé sans ces valeurs (assemblage de plusieurs
+  // routes) n'a qu'une distance géométrique et pas de durée.
   function distanceRouteNm(points) {
     if (Number.isFinite(points?.distanceNmMoteur)) return points.distanceNmMoteur;
     let total = 0;
@@ -3940,15 +2680,7 @@
   }
 
   function dureeRouteHeures(points) {
-    if (Number.isFinite(points?.dureeHeuresMoteur)) return points.dureeHeuresMoteur;
-    let total = 0;
-    for (let i = 1; i < points.length; i++) {
-      // Un segment fluvial porte le cours de son point d'arrivée (rail ou surface).
-      const heures = avecCours(points[i].coursFluvial, () => tempsSegmentHeures(points[i - 1], points[i]));
-      if (!Number.isFinite(heures)) return Infinity;
-      total += heures;
-    }
-    return total;
+    return Number.isFinite(points?.dureeHeuresMoteur) ? points.dureeHeuresMoteur : NaN;
   }
 
   function formatDureeHeures(heures) {
@@ -4185,28 +2917,18 @@
       'nav-jaillot-nav-moins', 'nav-jaillot-nav-plus', 'nav-jaillot-nav-val',
       'nav-jaillot-cat-moins', 'nav-jaillot-cat-plus', 'nav-jaillot-cat-val'
     );
-    // Sélecteur du moteur du pilote (comparaison grille / maillage avant bascule).
-    const choixMoteur = bloc.querySelector('#nav-jaillot-moteur');
-    if (choixMoteur) {
-      const optionMaillage = choixMoteur.querySelector('option[value="maillage"]');
-      if (optionMaillage && !moteurMaillageDisponible()) optionMaillage.disabled = true;
-      choixMoteur.value = getMoteurPilote();
-      choixMoteur.addEventListener('change', () => {
-        try { setMoteurPilote(choixMoteur.value); prechaufferWorker(); } catch (err) { choixMoteur.value = getMoteurPilote(); }
-      });
-    }
   }
 
+  // Appelée quand le niveau Nav ou la catégorie de test changent (carte.js) : les
+  // hauts-fonds franchissables, le vent et les courants actifs en dépendent. Le
+  // maillage, lui, ne dépend pas de ces conditions (la physique les lit à chaque calcul).
   function invaliderCacheHautsFonds() {
     hautsFondsIndexCache = null;
     zonesNavigationIndexCache = null;
     oceanBoundsIndexCache = null;
-    grilleOceanCache = null; // la grille filtre les nœuds selon les hauts-fonds
     navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et de la categorie
     ventPointCache.clear();    // le vent est conditionne par modificateurActif(2)
     courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(1)
-    tempsSegmentCache.clear(); // les temps de segment integrent vent et courant
-    viderCachesFluviaux();     // grilles de surface et temps de rails dependent des memes regles
   }
   window.invaliderCacheHautsFonds = invaliderCacheHautsFonds;
 
@@ -4369,15 +3091,6 @@
             <button type="button" id="nav-jaillot-cat-moins" aria-label="Diminuer">&#x2212;</button>
             <input type="number" id="nav-jaillot-cat-val" min="1" max="5" value="1">
             <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
-          </div>
-        </div>
-        <div class="nav-jaillot-test-mj-ligne">
-          <span class="nav-jaillot-test-mj-label">Moteur</span>
-          <div class="nav-jaillot-test-mj-ctrl">
-            <select id="nav-jaillot-moteur" title="Moteur du pilote automatique">
-              <option value="grille">Grille OCEAN</option>
-              <option value="maillage">Maillage</option>
-            </select>
           </div>
         </div>
       </div>
@@ -5036,21 +3749,16 @@
 
   // ── Mesure d'une route (corpus de routes témoins) ────────────────────────
 
-  function viderCachesMesure(reconstruireGrille) {
+  function viderCachesMesure(reconstruireIndex) {
     navigabiliteCache.clear();
     distanceCoteCache.clear();
     courantPointCache.clear();
     ventPointCache.clear();
-    tempsSegmentCache.clear();
-    viderCachesFluviaux();
-    if (reconstruireGrille) {
-      grilleOceanCache = null;
-      reseauMaillageCache = null; // mesure à froid : inclut l'indexation du maillage
-    }
+    if (reconstruireIndex) reseauMaillageCache = null; // mesure à froid : inclut l'indexation du maillage
   }
 
   // Options : viderCaches (defaut true) mesure un demarrage a froid ;
-  // reconstruireGrille (defaut true) inclut la construction de la grille.
+  // reconstruireGrille (defaut true) inclut l'indexation du maillage (nom historique).
   function mesurerRoute(depart, arrivee, options = {}) {
     const pointDepart = { x: Number(depart?.x), y: Number(depart?.y) };
     const pointArrivee = { x: Number(arrivee?.x), y: Number(arrivee?.y) };
@@ -5063,13 +3771,10 @@
       arrivee: pointArrivee,
       succes: false,
       dureeTotaleMs: 0,
-      constructionGrilleMs: 0,
-      grilleCache: Boolean(grilleOceanCache), // grille deja construite avant la mesure
-      noeudsGrille: grilleOceanCache?.nodes.size || 0,
-      iterationsMacro: 0,
-      noeudsVisitesMacro: 0,
+      indexMaillageCache: Boolean(reseauMaillageCache), // index deja construit avant la mesure
+      iterationsMacro: 0, // noeuds visites par la recherche du moteur
       pointsRoute: 0,
-      moteur: getMoteurPilote(),
+      moteur: 'maillage',
       distanceNm: null,
       dureeNavigationHeures: null,
       erreur: null,
@@ -5117,7 +3822,7 @@
     initOutilsPilote();
     initModale();
     initModaleNavire();
-    prechaufferWorker(); // moteur à maillage déjà choisi : préparer le worker en arrière-plan
+    prechaufferWorker(); // préparer le worker du pilote en arrière-plan
     window.addEventListener('navigation-level-change', () => {
       initUI();
       initOutilsPilote();
@@ -5184,9 +3889,6 @@
     // Bassins de navigation d'un point (futur filtre des destinations du calculateur).
     bassinsDuPoint,
     premierPointHorsBassin,
-    // Moteur du pilote : 'grille' (OCEAN historique) ou 'maillage' (chantier du 20/12).
-    setMoteurPilote,
-    getMoteurPilote,
     inspecterPointNavigation,
     modeNavigationMaritime,
     segmentNavigable,
@@ -5203,7 +3905,6 @@
     formatDistanceMilles,
     projectionCourantNoeuds,
     compensationCourantSegment,
-    tempsSegmentHeures,
     millesNautiquesParPx,
     distanceCotePointNm,
     distanceCotePointPreciseNm,

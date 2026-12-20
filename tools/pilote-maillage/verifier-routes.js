@@ -13,7 +13,6 @@ const REFERENCE = path.join(__dirname, 'reference-routes.json');
 const corpus = JSON.parse(fs.readFileSync(path.join(RACINE, 'tools', 'pilote-corpus', 'corpus.json'), 'utf8'));
 const constructifs = JSON.parse(fs.readFileSync(path.join(__dirname, 'generation', 'constructifs.json'), 'utf8'));
 const nav = creerPilote({ niveau: 5 });
-if (nav.getMoteurPilote?.() === 'grille') nav.setMoteurPilote('maillage');
 const villes = globale('VILLES');
 const port = id => {
   const v = villes.find(x => x.id === id);
