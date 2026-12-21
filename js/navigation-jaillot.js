@@ -20,6 +20,7 @@
     demiAngleDeventementDeg: 32,
     facteurMinDeventement: 0.35,
     vitesseMinSegmentNoeuds: 0.25,
+    modificateurPiloteParNoeud: 0.10, // pilote : 1 nœud de bonus/malus des règles = 10 % de vitesse
   };
   const DIRECTIONS_COURANT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
     'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
@@ -216,12 +217,14 @@
   function vitesseModifieeNoeuds(vitesse) {
     const base = Number(vitesse);
     if (!Number.isFinite(base) || base <= 0) return base;
-    const mod = modificateurVitesseNavireNoeuds();
-    return Math.max(CONFIG.vitesseMinSegmentNoeuds, base + mod);
+    return Math.max(CONFIG.vitesseMinSegmentNoeuds, base * facteurVitessePilote());
   }
 
-  function modificateurVitesseNavireNoeuds() {
-    return modificateurVitesseActuelNoeuds();
+  // Encombrement, carénage et toilage : les règles donnent un bonus/malus en nœuds, gardé
+  // tel quel pour les vitesses tactiques de la fiche. Sur une vitesse moyenne de voyage, un
+  // nœud entier serait disproportionné : le pilote le convertit en pourcentage.
+  function facteurVitessePilote(modificateurNoeuds = modificateurVitesseActuelNoeuds()) {
+    return 1 + CONFIG.modificateurPiloteParNoeud * modificateurNoeuds;
   }
 
   function projectionCourantAuPointNoeuds(a, b, point) {
@@ -931,6 +934,13 @@
       etatNavire = etatNavireParDefaut(navire);
     }
     return etatNavire;
+  }
+
+  // État réglé dans la fiche (encombrement, carénage, toilage...), transmis au worker du pilote.
+  function setEtatNavire(etat) {
+    const navire = navireActif();
+    if (etat?.id !== navire.id) throw new Error(`État de navire incohérent : ${etat?.id} reçu, ${navire.id} actif.`);
+    etatNavire = { ...etat };
   }
 
   function etatNavireParDefaut(navire) {
@@ -1749,7 +1759,9 @@
     if (!Number.isFinite(vitesseBase) || vitesseBase <= 0) {
       return { texte: '—', classe: '' };
     }
-    const vitesse = Math.max(CONFIG.vitesseMinSegmentNoeuds, vitesseBase + modificateur);
+    // La moyenne en milles/jour est la vitesse de voyage du pilote : même règle que lui.
+    const vitesse = Math.max(CONFIG.vitesseMinSegmentNoeuds,
+      journalier ? vitesseBase * facteurVitessePilote(modificateur) : vitesseBase + modificateur);
     const classe = vitesse > vitesseBase ? 'navire-bonus' : (vitesse < vitesseBase ? 'navire-alerte' : '');
     if (journalier) return { texte: String(Math.round(vitesse * 24)), classe };
     return { texte: `${Math.round(vitesse * 10) / 10} nd`, classe };
@@ -2489,6 +2501,7 @@
       testNiveauNavActif: typeof testNiveauNavActif !== 'undefined' && !!testNiveauNavActif,
       categorieTailleTest: typeof categorieTailleTest !== 'undefined' ? categorieTailleTest : 0,
       navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
+      etatNavire: { ...etatNavireActif() },
       options: getOptionsPilote(),
     };
   }
@@ -3947,6 +3960,7 @@
     // Options de calcul (à l'essai) : { presLouvoyageInclus }.
     setOptionsPilote,
     getOptionsPilote,
+    setEtatNavire,
     inspecterPointNavigation,
     modeNavigationMaritime,
     segmentNavigable,

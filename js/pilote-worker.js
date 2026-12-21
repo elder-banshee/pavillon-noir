@@ -2,7 +2,7 @@
 // Le worker charge les mêmes scripts que la carte (données, moteur à maillage et
 // navigation-jaillot.js, avec un document minimal) : la recherche s'exécute avec
 // exactement le code du site, sans bloquer l'interface. Les conditions de calcul
-// (mode MJ, niveau Nav, catégorie de test, navire) sont transmises à chaque demande.
+// (mode MJ, niveau Nav, catégorie de test, navire et son état) sont transmises à chaque demande.
 // Messages reçus  : { id, type: 'route', depart, arrivee, conditions }
 //                   { id, type: 'bassins', points, conditions }
 //                   { id, type: 'prechauffer', conditions }
@@ -34,6 +34,7 @@ function appliquerConditions(c = {}) {
   self.testNiveauNavActif = !!c.testNiveauNavActif;
   self.categorieTailleTest = Number(c.categorieTailleTest) || 0;
   if (c.navireId && typeof CARTE_NAVIRE !== 'undefined') CARTE_NAVIRE.navireId = c.navireId;
+  if (c.etatNavire) NAV.setEtatNavire(c.etatNavire);
   if (c.options) NAV.setOptionsPilote(c.options);
   if (typeof self.invaliderCacheHautsFonds === 'function') self.invaliderCacheHautsFonds();
   conditionsCourantes = cle;

@@ -56,6 +56,20 @@ const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNi
     pareil ? ok++ : ko++;
     console.log(`${a} -> ${b} (Nav ${niveau}) : ${m.ok ? m.resultat.heures.toFixed(2) + ' h' : m.message} [${ms} ms] ${pareil ? 'identique' : 'ECART ' + JSON.stringify(attendu)}`);
   }
+  // État du navire réglé dans la fiche : le worker doit le suivre, et la durée en dépendre.
+  definirConditions({ niveau: 5 });
+  const etat = { id: globale('CARTE_NAVIRE').navireId, equipage: 30, tonnageOccupe: 25, toilage: null, deriveLevee: false, conditionsZone: 'hauturiere' };
+  const durees = [];
+  for (const carenage of ['recent', 'normal', 'ancien']) {
+    const etatNavire = { ...etat, carenage };
+    const m = await demander({ type: 'route', depart: port('nassau'), arrivee: port('la-havane'), conditions: { ...conditionsDe(5), etatNavire } });
+    nav.setEtatNavire(etatNavire);
+    const heures = nav.dureeRouteHeures(nav.calculerRoute(port('nassau'), port('la-havane')));
+    const pareil = m.ok && Math.abs(m.resultat.heures - heures) < 1e-9 && (!durees.length || heures > durees.at(-1));
+    durees.push(heures);
+    pareil ? ok++ : ko++;
+    console.log(`carenage ${carenage} : ${m.ok ? m.resultat.heures.toFixed(2) + ' h' : m.message} ${pareil ? 'identique' : 'ECART ' + heures}`);
+  }
   const b = await demander({ type: 'bassins', points: ['cartagena', 'nassau', 'acapulco'].map(port), conditions: conditionsDe(5) });
   const bOk = b.ok && b.resultat === 2; bOk ? ok++ : ko++;
   console.log('bassins Cartagena/Nassau/Acapulco ->', b.resultat, bOk ? 'identique' : 'ECART');
