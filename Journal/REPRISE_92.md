@@ -2,10 +2,10 @@
 
 Ce document s'adresse à la prochaine instance de travail. Il fait suite à REPRISE_90 (moteur à maillage, calibrage du vent en cours) et à REPRISE_91 (outil des zones de vent). Il existe aussi dans les documents du projet, sous `claude/REPRISE_92.md`.
 
-Branche `dev`, dernier commit de code : `d2c2849`. Les 8 commits de code de la session ne sont pas encore poussés : c'est Ronan qui pousse, avec GitHub Desktop.
+Branche `dev`, dernier commit de code : `6083045`. C'est Ronan qui pousse, avec GitHub Desktop ; il l'a fait le 21/12 au soir, jusqu'aux fichiers des zones de vent (`e38549b`).
 
 **Ce qui change par rapport à REPRISE_90 :**
-- Les **zones de vent régionales sont suspendues**, ainsi que le déventement et les ombres portées. Le vent est unique : ENE, 15 nœuds. Tout le § 3 de REPRISE_90 est donc en attente.
+- Les **zones de vent régionales sont suspendues**. Le **déventement est abandonné** et supprimé du code (décision de Ronan : inadéquat à cette échelle). Le vent est unique : ENE, 15 nœuds. Tout le § 3 de REPRISE_90 est donc en attente.
 - Le plancher de 1 nœud, l'option « près = louvoyage inclus » et la vitesse moyenne pour tous sur les fleuves **n'existent plus**.
 
 ---
@@ -23,6 +23,8 @@ Branche `dev`, dernier commit de code : `d2c2849`. Les 8 commits de code de la s
 | Navires fluviaux | Barge/chaland, petit et grand flibot, hourque, poon de Hollande (`perimetreNaturel: 'fluviale'`). |
 | Réglage de l'accès | Dans Zone Editor, par cellule, hérité vers l'amont. Un affluent repart à Cat 2. |
 | Lacs | Maracaibo et Nicaragua en « Côtière + fluviale ». Aucune exception pour Golfete et Izabal. |
+| Niveau 4 | Donne accès à tout ce qu'il faut pour un calcul juste (déjà le cas). La répartition des navires par niveau ne change pas. |
+| Niveau 5 | Durée du trajet réduite de 10 %, même route qu'au niveau 4 : le maître pilote corrige les erreurs des cartes, que le moteur ne modélise pas. Mode MJ sans bonus par défaut. |
 | Points d'accès des ports | Audit général **plus tard**, une fois le moteur stabilisé. |
 
 ## 2. Commits
@@ -37,6 +39,7 @@ Branche `dev`, dernier commit de code : `d2c2849`. Les 8 commits de code de la s
 | `1cd15dc` | Accès aux cours d'eau par catégorie (table provisoire, remplacée ensuite). |
 | `9995080` | Accès réglé dans Zone Editor, hérité de l'aval. |
 | `d2c2849` | Couleurs de l'affichage d'accès, lac Nicaragua en côtière + fluviale. |
+| `6083045` | Durée réduite de 10 % au niveau 5, déventement supprimé, encadré Test MJ calé sur le niveau et la catégorie réels (il affichait 0 et 1 au chargement). |
 
 ## 3. Fonctionnement actuel
 
@@ -47,6 +50,7 @@ Branche `dev`, dernier commit de code : `d2c2849`. Les 8 commits de code de la s
 - Avirons = 1/3 de la fiche, en plancher, même bout au vent.
 - Progression minimale en mer : 0,5 nœud (`PLANCHER_NOEUDS`).
 - Vent actif à partir de Nav 2, courants à partir de Nav 1.
+- **Bonus de niveau 5** (`reductionMaitrePilote`, `bonusMaitreActif`) : appliqué dans `dureeRouteHeures`, donc à l'affichage. Le moteur et le worker rendent la durée sans bonus (`dureeHeuresMoteur`). En mode MJ, case « Maître pilote » de l'encadré Test MJ, disponible au niveau 5.
 
 Les vitesses par allure des fiches sont des vitesses tactiques : tenues sur plusieurs jours, elles donnaient des traversées deux à trois fois trop rapides. Les durées obtenues et leur comparaison aux sources sont dans `claude/CORPUS-ROUTES-HISTORIQUES.md` (documents du projet), § 6 ter.
 
@@ -107,13 +111,13 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 ## 6. Contrôles
 
 - `node tools/pilote-maillage/verifier-routes.js` : 34 routes témoins (FL-11 et FL-12 ajoutées : San Antonio ↔ Charles Town). Conformes à la référence, réenregistrée pendant la session.
-- `node tools/pilote-maillage/tester-worker.js` : 9 identiques, 0 écart.
+- `node tools/pilote-maillage/tester-worker.js` : 12 identiques, 0 écart (bonus de niveau 5 compris).
 - 2 490 trajets essayés en Nav 0 au départ ou à l'arrivée des ports de rivière et de lac, après `30356f8` et avant les limites d'accès : aucun échec.
 - Zone Editor testé dans un navigateur, sur une copie : réglage, retour à « Hérité », Annuler, couleurs.
 - Carte du site testée par Ronan dans le navigateur après les commits sur les fleuves : concluant (21/12 au soir).
 - `audit-text-integrity.js --strict-eol` signale une erreur hors de cette session : saut de ligne final manquant dans `tools/fluvial-research/staging/_master_table.txt`.
 
-**Piège des scripts Node** : `ventEnPoint` garde le vent en mémoire. Après tout changement de vent ou de navire, appeler `definirConditions()`. Changer de navire : `CARTE_NAVIRE.navireId`.
+**Scripts Node** : après un changement de navire ou de niveau, appeler `definirConditions()`. Changer de navire : `CARTE_NAVIRE.navireId`.
 
 ## 7. Points ouverts
 
@@ -121,7 +125,6 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 - Les catégories du tableau du § 3.
 
 **À faire**
-- Pousser `dev` (Ronan).
 - **Audit des points d'accès des ports**, une fois le moteur stabilisé. En attendant, Santa Marta, Riohacha, Nieuw Middelburg, Villahermosa, Porta de Sal et Fort San Lorenzo sont fermés aux Cat 3 et plus, sauf barge et grand flibot.
 - Guide utilisateur (`Journal/Guide_Utilisateur_Navigation.md`) : mis à jour le 21/12 (vitesses de voyage, fleuves, voilure, restrictions). À tenir à jour avec le moteur.
 - Lenteurs : flûte Jamaïque → Veracruz environ 26 s, galion depuis Carthagène 6 à 7 s. Ce sont les navires interdits de zone ou de hauts-fonds.
@@ -134,6 +137,6 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 - Étiquette `domain` des cellules OCEAN, obsolète (sujet reporté).
 - Avant publication : `FORCER_MODE_MJ = false` dans `carte.js` et régénération de `fleuves-data.js`.
 
-## 8. Fichiers non commités, laissés tels quels
+## 8. Outil des zones de vent
 
-`Journal/REPRISE_91.md`, `tools/zones-vent.html`, `.css`, `.js`, `tools/zones-vent-data.js` et la carte ajoutée dans `tools/tools-index.html`. Ils appartiennent au chantier des zones de vent, suspendu mais pas abandonné : **Ronan demande de les laisser tels quels**. Il n'exclut pas de définir plus tard des zones grossières pour faire varier la direction du vent.
+`Journal/REPRISE_91.md`, `tools/zones-vent.html`, `.css`, `.js`, `tools/zones-vent-data.js` et la carte ajoutée dans `tools/tools-index.html`. Commités par Ronan (`e38549b`). Ils appartiennent au chantier des zones de vent, suspendu mais pas abandonné : **Ronan demande de les laisser tels quels**. Il n'exclut pas de définir plus tard des zones grossières pour faire varier la direction du vent.

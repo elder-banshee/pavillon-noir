@@ -46,13 +46,14 @@ Tous ces paramètres ne sont pas actifs en permanence : leur prise en compte dé
 tout simplement pas certains de ces paramètres, et son calcul s'en trouve à la fois plus simple et
 moins fiable.
 
-**Le Pilote Automatique ne mérite vraiment son nom qu'à partir du niveau de Navigation 3.**
-En dessous, c'est davantage un **simulateur de projection de route** selon la compétence du
+**Le Pilote Automatique ne mérite vraiment son nom qu'à partir du niveau de Navigation 4**, où toutes
+les données sont prises en compte. En dessous, c'est davantage un **simulateur de projection de route** selon la compétence du
 pilote — il donne une estimation de bonne foi, mais qui ignore délibérément le vent, les
 courants, ou le relief côtier selon ce que le pilote est censé savoir. C'est précisément ce qui
 permet à plusieurs joueurs de comparer leurs résultats sur un même trajet : celui dont le calcul
 est le plus complet (et donc le plus lent à obtenir, le plus prudent) met en valeur sa compétence
-face à un pilote qui annonce un trajet "trop simple pour être vrai".
+face à un pilote qui annonce un trajet "trop simple pour être vrai". Au niveau 5, l'expérience du
+pilote va plus loin encore : elle raccourcit réellement la traversée (§2.2).
 
 ### 1.2 Le vent
 
@@ -75,9 +76,6 @@ route **en ligne droite** : la distance affichée est celle de la route, pas cel
 au moins **0,5 nœud**, soit 12 milles par jour : on attend une saute de vent, on profite de la
 brise de terre, on se fait touer. Une route existe donc presque toujours, mais elle peut être
 très longue.
-
-🛠️ **Déventement** : près des côtes, le relief devrait atténuer le vent dans son ombre portée.
-Cet effet n'agit pas sur les routes calculées pour l'instant.
 
 ### 1.3 Les courants
 
@@ -209,18 +207,25 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 - Fiche navire : tonnage utile, encombrement, équipage minimal, voilure, vitesses détaillées par
   allure.
 
-**Niveau 3 — Lecture fine des côtes**
-- 🛠️ Le **déventement côtier** est prévu à ce niveau, mais n'agit pas encore sur les routes (§1.2).
+**Niveau 3 — Connaissance du navire et des bancs**
 - Le modificateur de **carénage** devient actif (§3.4).
-- **Le Pilote Automatique mérite pleinement son nom à partir de ce niveau** (voir §1.1).
+- Un navire de catégorie 3 peut franchir le **Banc des Bahamas** (§1.4).
 - Fiche navire : tirant d'eau, carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
+- **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
+  mérite pleinement son nom à partir de ce niveau (voir §1.1).
+- Un navire de catégorie 3 peut franchir le **Banc de Jamaïque** (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).
 - Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
   partir de ce niveau).
 
 **Niveau 5 — Maîtrise complète**
+- **La durée du trajet est réduite de 10 %**, sur la même route qu'au niveau 4. Le calcul du niveau 4
+  est celui d'un professionnel compétent, qui suit scrupuleusement les règles de l'art. Mais les
+  cartes de l'époque sont trompeuses : le maître pilote connaît les trajets et corrige leurs erreurs.
+  Le résultat porte alors la mention « expérience −10 % ».
+- Les derniers navires du catalogue, dont plusieurs exotiques, deviennent identifiables.
 - Accès à toutes les informations, y compris les notes contextuelles/historiques sur les navires.
 
 ### 2.3 Comment le niveau est défini (détail technique, secondaire)
@@ -230,11 +235,13 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
   progresse. Ce n'est pas un mot de passe partagé pour tout le groupe.
 - **Mode public / Mode MJ** : le site distingue simplement deux modes. En **mode public**, chaque
   pilote calcule avec son propre niveau. En **mode MJ**, l'accès est total et immédiat : tout est
-  toujours visible et pris en compte dans les calculs, sans restriction — c'est l'équivalent d'un
-  niveau 5 permanent, indépendant du niveau réel de chaque PJ.
+  toujours visible et pris en compte dans les calculs, sans restriction, indépendamment du niveau
+  réel de chaque PJ. Les durées y sont celles du calcul de référence, **sans** la réduction de 10 %
+  du niveau 5.
 - **Test MJ** : en mode MJ, un encadré dédié permet de *simuler* temporairement un niveau de
   Navigation et une **catégorie de taille** de navire différents, pour voir exactement ce qu'un
-  pilote donné verrait — sans rien changer aux valeurs réelles.
+  pilote donné verrait — sans rien changer aux valeurs réelles. Au niveau 5, la case « Maître pilote »
+  applique la réduction de 10 %.
 
 ---
 
@@ -411,9 +418,6 @@ ligne), qui détermine notamment l'accès aux hauts-fonds et aux cours d'eau.
 **Compensation de dérive** — Part de la vitesse du navire "consommée" pour contrer la composante
 latérale d'un courant et rester sur sa route.
 
-**Déventement (côtier)** — Atténuation du vent dans l'ombre portée d'un relief côtier. N'agit pas
-encore sur les routes calculées (§1.2).
-
 **Encombrement** — Proportion de la capacité utile du navire occupée (cargaison, sureffectif,
 provisions...) ; modifie la vitesse à partir du niveau de Navigation 2.
 
@@ -429,6 +433,9 @@ catégorie de taille du navire et, parfois, du niveau de Navigation.
 **Manœuvrabilité / Manœuvre** — Score affecté par l'effectif d'équipage (§3.6), la voilure (§3.5)
 et la zone de navigation (§3.7). Affiché sur la fiche navire, sans effet sur les calculs du Pilote
 Automatique.
+
+**Maître pilote** — Pilote de niveau 5. Son expérience des trajets et des défauts des cartes réduit la
+durée de 10 % (§2.2).
 
 **Mode public / Mode MJ** — Les deux modes d'accès à la carte. En mode public, chaque pilote
 utilise son propre niveau de Navigation. En mode MJ, l'accès est total, sans restriction.
@@ -448,7 +455,7 @@ entrer (§1.5).
 au Pilote Automatique et les informations/mécaniques qu'il prend en compte dans ses calculs.
 
 **Pilote Automatique** — Outil de calcul d'itinéraire de la carte. Ne mérite pleinement ce nom
-qu'à partir du niveau de Navigation 3 ; en dessous, c'est un simulateur de projection de route.
+qu'à partir du niveau de Navigation 4 ; en dessous, c'est un simulateur de projection de route.
 
 **Test MJ** — Encadré réservé au mode MJ permettant de simuler temporairement un niveau de
 Navigation et/ou une catégorie de navire différents, sans modifier les valeurs réelles.
