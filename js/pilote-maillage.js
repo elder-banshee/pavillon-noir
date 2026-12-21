@@ -14,21 +14,12 @@
   const modulePhysique = (function () {
     // Coûts orientés, indépendants du graphe utilisé pour chercher un chemin.
     const EPS = 1e-10;
-    const MIN = 0.25;
     const RAD = 180 / Math.PI;
 
-    // Options (20/12/2026) :
-    // - presLouvoyageInclus : la vitesse « au près » des fiches est lue comme une
-    //   progression vers une destination au vent, louvoyage compris ; un cap dans le
-    //   cône bout au vent (45° de part et d'autre du vent) avance alors à cette vitesse
-    //   au lieu d'être interdit. Par défaut, lecture des règles : le près est une allure
-    //   à 45-90° du vent, et il faut louvoyer pour remonter au vent.
-    // - plancherNoeuds : vitesse de secours (touage, remorquage, attente du vent) quand
-    //   le vent ou le courant rendent un segment infranchissable. Utilisée seulement si
-    //   aucune route n'existe sans elle (voir calculerRouteMaillage).
+    // options.plancherNoeuds : progression minimale en mer, quand le vent ou le courant ferment
+    // presque le passage (attente d'une saute de vent, brise de terre, touage).
     class Physique {
       constructor(nav, I, ocean, options = {}) {
-        this.presLouvoyageInclus = !!options.presLouvoyageInclus;
         this.plancher = Number(options.plancherNoeuds) > 0 ? Number(options.plancherNoeuds) : 0;
         this.nav = nav;
         this.I = I;
@@ -51,6 +42,7 @@
           }
         }
         this.vitesseMax = Math.max(this.moyenne, ...Object.values(this.allures)) + courantMax;
+        this.cotesPolaire = this.amont ? this.enveloppePolaire() : null;
         this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
       }
 
@@ -96,6 +88,58 @@
         return out;
       }
 
+      // Vitesses praticables dans l'eau, en moyenne sur la durée : l'enveloppe convexe de la
+      // polaire. Alterner deux caps donne toute vitesse intermédiaire ; louvoyer face au vent
+      // en est le cas courant. Chaque côté du polygone est un demi-plan nx*x + ny*y <= k.
+      enveloppePolaire() {
+        const [ax, ay] = this.amont;
+        const vitesse = angle => this.allures[this.I.allureDepuisAngleVent(angle)];
+        const sommets = [];
+        for (let angle = 0; angle <= 180; angle += 7.5) {
+          // Aux limites d'allure (45, 90, 135 degrés), la plus rapide des deux est praticable.
+          const v = Math.max(vitesse(angle), vitesse(Math.max(0, angle - 1e-6)));
+          const c = v * Math.cos(angle / RAD), s = v * Math.sin(angle / RAD);
+          sommets.push([c * ax - s * ay, c * ay + s * ax], [c * ax + s * ay, c * ay - s * ax]);
+        }
+        sommets.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+        const tourne = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+        const chaine = liste => {
+          const h = [];
+          for (const p of liste) {
+            while (h.length > 1 && tourne(h.at(-2), h.at(-1), p) <= EPS) h.pop();
+            h.push(p);
+          }
+          h.pop();
+          return h;
+        };
+        const contour = [...chaine(sommets), ...chaine([...sommets].reverse())];
+        return contour.map((p, i) => {
+          const q = contour[(i + 1) % contour.length];
+          const nx = q[1] - p[1], ny = p[0] - q[0], l = Math.hypot(nx, ny);
+          return [nx / l, ny / l, (nx * p[0] + ny * p[1]) / l];
+        });
+      }
+
+      // Vitesse sur le fond la plus rapide dans la direction (x, y), dans un courant (cx, cy).
+      // Sans vent actif : vitesse moyenne, dérive latérale compensée. Avec vent : la vitesse
+      // dans l'eau (route moins courant) doit rester dans l'enveloppe de la polaire ; le
+      // navire peut donc louvoyer dans une eau qui le porte. 0 si la route est intenable.
+      vitesseFond(x, y, cx, cy) {
+        if (!this.cotesPolaire) {
+          const lateral = -y * cx + x * cy;
+          return Math.abs(lateral) >= this.moyenne - EPS ? 0
+            : Math.sqrt(Math.max(0, this.moyenne ** 2 - lateral ** 2)) + x * cx + y * cy;
+        }
+        let max = Infinity, min = 0;
+        for (const [nx, ny, k] of this.cotesPolaire) {
+          const pente = nx * x + ny * y, reste = k + nx * cx + ny * cy;
+          if (pente > EPS) max = Math.min(max, reste / pente);
+          else if (pente < -EPS) min = Math.max(min, reste / pente);
+          else if (reste < 0) return 0;
+        }
+        return max >= min ? max : 0;
+      }
+
       autorise(a, b) {
         return !this.I.segmentTraverseHautFond(a, b)
           && !(this.restrictions && this.I.segmentRestrictionInterdite(a, b));
@@ -107,16 +151,6 @@
         if (longueur < EPS) return 0;
         if (!this.autorise(a, b)) return Infinity;
         const x = dx / longueur, y = dy / longueur;
-        const angle = this.amont
-          ? Math.acos(Math.max(-1, Math.min(1, x * this.amont[0] + y * this.amont[1]))) * RAD : 0;
-        const allure = this.amont ? this.I.allureDepuisAngleVent(angle) : null;
-        const vitesse = !this.amont ? this.moyenne
-          : allure === 'boutAuVent' && this.presLouvoyageInclus ? this.allures.pres : this.allures[allure];
-        if (vitesse <= MIN) {
-          if (!this.plancher) return Infinity;
-          if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + longueur * this.nmPx;
-          return longueur * this.nmPx / this.plancher;
-        }
         let h = 0;
         let sansOCEAN = 0;
         for (const { debut, fin, cellule } of this.intervalles(a, b)) {
@@ -128,10 +162,8 @@
             this.I.pointDansHautFond({ x: a.x + dx * t, y: a.y + dy * t });
           const cx = shoal ? 0 : (cellule?.xKnot || 0);
           const cy = shoal ? 0 : (cellule?.yKnot || 0);
-          const lateral = -y * cx + x * cy;
-          const sol = Math.abs(lateral) >= vitesse - EPS ? 0
-            : Math.sqrt(Math.max(0, vitesse ** 2 - lateral ** 2)) + x * cx + y * cy;
-          if (sol <= MIN) {
+          const sol = this.vitesseFond(x, y, cx, cy);
+          if (sol < this.plancher || sol <= EPS) {
             if (!this.plancher) return Infinity;
             if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + nm;
             h += nm / this.plancher;
@@ -315,29 +347,6 @@
       }
     }
 
-    function tireBord(a, b, physique, admis) {
-      if (!physique.amont) return null;
-      const [x, y] = physique.amont;
-      const bx = b.x - a.x, by = b.y - a.y;
-      if (bx * x + by * y <= 0) return null;
-      let meilleur = null;
-      for (const deg of [48, 57, 68]) {
-        const cos = Math.cos(deg * Math.PI / 180), sin = Math.sin(deg * Math.PI / 180);
-        for (const sens of [1, -1]) {
-          const u = x * cos - sens * y * sin, v = y * cos + sens * x * sin;
-          const w = x * cos + sens * y * sin, z = y * cos - sens * x * sin;
-          const det = CROISE(u, v, w, z);
-          const t = CROISE(bx, by, w, z) / det, s = CROISE(u, v, bx, by) / det;
-          if (t <= EPS || s <= EPS) continue;
-          const p = { x: a.x + t * u, y: a.y + t * v };
-          if (!admis(p)) continue;
-          const cout = physique.cout(a, p) + physique.cout(p, b);
-          if (Number.isFinite(cout) && (!meilleur || cout < meilleur.cout)) meilleur = { cout, p };
-        }
-      }
-      return meilleur;
-    }
-
     function route(reseau, physique, a, b, terminaux = false, fenetre = null, poids = 1.65) {
       const visites = { visites: 0, liaisonsEvaluees: 0 };
       const dansFenetre = p => !fenetre || (p.x >= fenetre[0] && p.y >= fenetre[1]
@@ -366,16 +375,11 @@
       const tas = new Tas();
       const g = new Float64Array(sup + 2).fill(Infinity);
       const precedent = new Int32Array(sup + 2).fill(-1);
-      const detours = new Map();
       const heur = p => poids * dist(p, b) * physique.nmPx / physique.vitesseMax;
       let incumbent = Infinity, resultat = null;
       if (reseau.navigable(a, b)) {
         const direct = coutAvecApproche(a, b);
         if (Number.isFinite(direct)) { incumbent = direct; resultat = [a, b]; }
-      }
-      if (physique.amont) {
-        const bord = tireBord(a, b, physique, p => dansFenetre(p) && reseau.navigable(a, p) && reseau.navigable(p, b));
-        if (bord && bord.cout < incumbent) { incumbent = bord.cout; resultat = [a, bord.p, b]; }
       }
       g[sup] = 0;
       tas.ajouter({ id: sup, g: 0, priorite: heur(a) });
@@ -390,7 +394,6 @@
           resultat = [];
           for (let j = id; j >= 0; j = precedent[j]) {
             resultat.push(points(j));
-            if (detours.has(j)) resultat.push(detours.get(j));
           }
           resultat.reverse();
           break;
@@ -403,17 +406,11 @@
             if (courant.g + dist(p, q) * physique.nmPx / physique.vitesseMax >= g[j]) return;
             visites.liaisonsEvaluees++;
             let prix = physique.cout(p, q);
-            let bord = null;
-            if (!Number.isFinite(prix) && physique.amont && f !== null) {
-              bord = tireBord(p, q, physique, t => dansFenetre(t) && reseau.dedans(t, f));
-              if (bord) prix = bord.cout;
-            }
             if (!Number.isFinite(prix) && aide(p, q)) prix = dist(p, q) * physique.nmPx / physique.moyenne;
             const total = courant.g + prix;
             if (total >= g[j] || total >= incumbent) return;
             g[j] = total;
             precedent[j] = id;
-            if (bord) detours.set(j, bord.p); else detours.delete(j);
             tas.ajouter({ id: j, g: total, priorite: total + heur(q) });
         };
         for (const f of p.faces) {
@@ -448,11 +445,11 @@
       if (!Number.isFinite(heures)) throw new Error('Une liaison finale n’a pas de coût navigable.');
       return { statut: 'route', parcours: simplifie.map(p => [p.x, p.y]), heures, distanceNm, ...detail, ...visites, limiteAtteinte: visites.visites >= LIMITE, heuresAvantSimplification: resultat.slice(1).reduce((s,q,i)=>s+coutAvecApproche(resultat[i],q),0) };
     }
-    return { Reseau, route, Tas, tireBord };
+    return { Reseau, route, Tas };
   })();
 
   const moduleIntegre = (function () {
-    const { Reseau, Tas, route, tireBord } = moduleRouteur;
+    const { Reseau, Tas, route } = moduleRouteur;
     // Changement de régime et recherche commune sur les rails et les maillages.
 
     const EPS = 1e-7;
@@ -808,13 +805,6 @@
           if (dest===n || d(n,dest)<EPS && dest.id===n.id) return;
           const m=morceau(genre,[n,dest],tag);
           let cout=coutMorceau(physique,m);
-          if (!flu && !Number.isFinite(cout) && physique.amont && f!=null) {
-            const bord=tireBord(n,dest,physique,p=>reg.r.dedans(p,f));
-            if (bord) {
-              m.pts=[n,bord.p,dest];
-              cout=bord.cout;
-            }
-          }
           if (!flu && !Number.isFinite(cout) && vraisPorts && (n.id.startsWith('A:') || finaux.has(dest.id))
             && d(n,dest)<=96 && physique.autorise(n,dest)) {
             m.type='raccord_mer'; cout=coutMorceau(physique,m);

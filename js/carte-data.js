@@ -36,7 +36,7 @@ const CARTE_NAVIRE = {
 const CARTE_VENT_DOMINANT = {
     id: 'alizes-atlantiques',
     label: 'Alizes atlantiques',
-    direction: 'NNE',
+    direction: 'ENE',
     speedKnots: 15,
     deventement: {
         porteeNm: 24,

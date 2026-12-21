@@ -1,98 +1,98 @@
 {
  "complet/HM-01": {
   "succes": true,
-  "heures": 150.611107,
-  "nm": 500.299922
+  "heures": 165.138466,
+  "nm": 507.43426
  },
  "complet/HM-02": {
   "succes": true,
-  "heures": 139.244957,
-  "nm": 1073.128231
+  "heures": 380.317215,
+  "nm": 1101.494122
  },
  "complet/HM-03": {
   "succes": true,
-  "heures": 124.923621,
-  "nm": 835.746351
+  "heures": 482.061895,
+  "nm": 827.996127
  },
  "complet/HM-04": {
   "succes": true,
-  "heures": 78.115574,
-  "nm": 539.865911
+  "heures": 203.088205,
+  "nm": 495.260216
  },
  "complet/HM-05": {
   "succes": true,
-  "heures": 104.27351,
-  "nm": 835.561272
+  "heures": 288.119756,
+  "nm": 839.665161
  },
  "complet/HM-06": {
   "succes": true,
-  "heures": 63.464824,
-  "nm": 501.621323
+  "heures": 511.894759,
+  "nm": 567.914338
  },
  "complet/HM-07": {
   "succes": true,
-  "heures": 50.377,
-  "nm": 392.192066
+  "heures": 444.713622,
+  "nm": 460.365312
  },
  "complet/DE-01": {
   "succes": true,
-  "heures": 112.177808,
-  "nm": 459.504957
+  "heures": 115.608351,
+  "nm": 341.166434
  },
  "complet/DE-02": {
   "succes": true,
-  "heures": 158.53289,
-  "nm": 595.516942
+  "heures": 267.139878,
+  "nm": 504.587071
  },
  "complet/DE-03": {
   "succes": true,
-  "heures": 73.803164,
-  "nm": 257.897215
+  "heures": 246.338978,
+  "nm": 245.423728
  },
  "complet/DE-04": {
   "succes": true,
-  "heures": 96.527339,
-  "nm": 462.1734
+  "heures": 172.304415,
+  "nm": 415.761484
  },
  "complet/DE-05": {
   "succes": true,
-  "heures": 25.769163,
-  "nm": 88.060943
+  "heures": 71.661753,
+  "nm": 79.831406
  },
  "complet/DE-06": {
   "succes": true,
-  "heures": 21.437429,
-  "nm": 148.199005
+  "heures": 86.881799,
+  "nm": 143.192512
  },
  "complet/DE-07": {
   "succes": true,
-  "heures": 30.680601,
-  "nm": 217.089903
+  "heures": 60.250992,
+  "nm": 215.232941
  },
  "complet/CO-01": {
   "succes": true,
-  "heures": 17.24357,
-  "nm": 142.184597
+  "heures": 76.206586,
+  "nm": 140.098524
  },
  "complet/CO-02": {
   "succes": true,
-  "heures": 141.82112,
-  "nm": 656.835737
+  "heures": 467.578263,
+  "nm": 626.540743
  },
  "complet/CO-03": {
   "succes": true,
-  "heures": 30.3483,
-  "nm": 196.41597
+  "heures": 68.849896,
+  "nm": 196.19235
  },
  "complet/CO-04": {
   "succes": true,
-  "heures": 210.293382,
-  "nm": 1223.315682
+  "heures": 421.485141,
+  "nm": 1183.497212
  },
  "complet/CO-05": {
   "succes": true,
-  "heures": 133.409081,
-  "nm": 578.404463
+  "heures": 222.03218,
+  "nm": 560.056442
  },
  "complet/FL-01": {
   "succes": true,
@@ -101,32 +101,32 @@
  },
  "complet/FL-02": {
   "succes": true,
-  "heures": 94.701718,
-  "nm": 240.080225
+  "heures": 159.887671,
+  "nm": 256.058936
  },
  "complet/FL-03": {
   "succes": true,
-  "heures": 89.357932,
-  "nm": 397.908514
+  "heures": 172.234428,
+  "nm": 428.988435
  },
  "complet/FL-04": {
   "succes": true,
-  "heures": 33.528395,
+  "heures": 36.493089,
   "nm": 87.722743
  },
  "complet/FL-05": {
   "succes": true,
-  "heures": 11.095135,
-  "nm": 86.081918
+  "heures": 44.465521,
+  "nm": 86.125576
  },
  "complet/FL-06": {
   "succes": true,
-  "heures": 113.171035,
+  "heures": 225.164173,
   "nm": 342.311952
  },
  "complet/FL-07": {
   "succes": true,
-  "heures": 19.298518,
+  "heures": 32.859025,
   "nm": 66.519674
  },
  "complet/FL-08": {
@@ -136,8 +136,8 @@
  },
  "complet/FL-09": {
   "succes": true,
-  "heures": 27.139649,
-  "nm": 221.551237
+  "heures": 65.303629,
+  "nm": 219.680401
  },
  "complet/IM-01": {
   "succes": false,
@@ -153,7 +153,7 @@
  },
  "complet/FL-10": {
   "succes": true,
-  "heures": 113.402221,
+  "heures": 122.787415,
   "nm": 299.888381
  },
  "geometrie/HM-01": {

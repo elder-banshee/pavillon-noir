@@ -12,7 +12,7 @@ const { creerPilote, definirConditions, globale, RACINE } = require('../pilote-c
 const REFERENCE = path.join(__dirname, 'reference-routes.json');
 const corpus = JSON.parse(fs.readFileSync(path.join(RACINE, 'tools', 'pilote-corpus', 'corpus.json'), 'utf8'));
 const constructifs = JSON.parse(fs.readFileSync(path.join(__dirname, 'generation', 'constructifs.json'), 'utf8'));
-const nav = creerPilote({ niveau: 5 });
+const nav = creerPilote({ niveau: 5, internes: ['physiqueMaillage'] });
 const villes = globale('VILLES');
 const port = id => {
   const v = villes.find(x => x.id === id);
@@ -42,10 +42,17 @@ for (const [profil, niveau] of [['complet', 5], ['geometrie', 0]]) {
   }
 }
 for (const [id, c] of Object.entries(constructifs)) {
+  // Borne recalculee avec la physique courante : trace maritime impose jusqu'a l'interface,
+  // puis meilleure route au-dela. La route libre ne doit jamais etre plus lente.
   const r = resultats[`${c.profil}/${id}`];
-  const ok = r?.succes && r.heures <= c.borneHeures + c.toleranceHeures;
+  definirConditions({ niveau: c.niveau });
+  const physique = globalThis.NavigationJaillotInternes.physiqueMaillage();
+  const pt = ([x, y]) => ({ x, y });
+  let borne = nav.dureeRouteHeures(nav.calculerRoute(pt(c.interface), pt(c.arrivee)));
+  for (let i = 1; i < c.traceMaritime.length; i++) borne += physique.cout(pt(c.traceMaritime[i - 1]), pt(c.traceMaritime[i]));
+  const ok = r?.succes && Number.isFinite(borne) && r.heures <= borne + c.toleranceHeures;
   if (!ok) erreurs++;
-  console.log(`Temoin ${id} : ${r?.heures} h (borne ${c.borneHeures} h) ${ok ? 'respectee' : '<<< DEPASSEE'}`);
+  console.log(`Temoin ${id} : ${r?.heures} h (borne ${borne.toFixed(2)} h) ${ok ? 'respectee' : '<<< DEPASSEE'}`);
 }
 if (process.argv.includes('--referencer')) {
   const sortie = Object.fromEntries(Object.entries(resultats).map(([k, { ms, ...v }]) => [k, v]));

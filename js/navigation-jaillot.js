@@ -20,6 +20,11 @@
     demiAngleDeventementDeg: 32,
     facteurMinDeventement: 0.35,
     vitesseMinSegmentNoeuds: 0.25,
+    pilotePresMoyenne: 0.20, // près = 20 % de la vitesse moyenne + 25 % du près de la fiche
+    pilotePresFiche: 0.25,
+    piloteLargue: 0.60,      // part de la vitesse moyenne
+    pilotePortant: 0.90,     // grand largue et vent arrière, part de la vitesse moyenne
+    piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     modificateurPiloteParNoeud: 0.10, // pilote : 1 nœud de bonus/malus des règles = 10 % de vitesse
   };
   const DIRECTIONS_COURANT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
@@ -180,18 +185,37 @@
     return 'vent_arriere';
   }
 
+  // Vitesses de voyage du pilote. Les vitesses par allure des fiches sont des vitesses
+  // tactiques (combat, manœuvre) : tenues sur plusieurs jours, elles donnent des traversées
+  // deux à trois fois trop rapides. Le pilote part donc de la vitesse moyenne du navire, avec
+  // des coefficients par allure calés sur des durées historiques (corpus de décembre 2026).
+  // Seul le près reprend en partie la fiche, pour garder l'écart entre bons et mauvais
+  // remonteurs. Les avirons, s'il y en a, servent de plancher à toutes les allures.
   function vitesseNavireAllureNoeuds(allure) {
-    if (allure === 'boutAuVent') return 0;
     const navire = navireActif();
-    const nav = navire.navigation || {};
-    const vitesse = Number(nav[allure]);
-    if (Number.isFinite(vitesse) && vitesse > 0) return vitesseModifieeNoeuds(vitesse);
-    // vent_arriere peut utiliser grand_largue comme repli documente
-    if (allure === 'vent_arriere') {
-      const grandLargue = Number(nav.grand_largue);
-      if (Number.isFinite(grandLargue) && grandLargue > 0) return vitesseModifieeNoeuds(grandLargue);
+    const vitesse = Math.max(vitesseVoilesPiloteNoeuds(navire, allure), vitesseAvironsPiloteNoeuds(navire));
+    if (allure !== 'boutAuVent' && !(vitesse > 0)) {
+      throw new Error('Navire \u00ab\u00a0' + (navire.nom || navire.id || '?') + '\u00a0\u00bb : ni voiles ni avirons pour l\u2019allure \u00ab\u00a0' + allure + '\u00a0\u00bb.');
     }
-    throw new Error('Navire \u00ab\u00a0' + (navire.nom || navire.id || '?') + '\u00a0\u00bb : vitesse d\u2019allure \u00ab\u00a0' + allure + '\u00a0\u00bb manquante.');
+    return vitesse;
+  }
+
+  function vitesseVoilesPiloteNoeuds(navire, allure) {
+    const pres = Number(navire.navigation?.pres);
+    if (allure === 'boutAuVent' || !(pres > 0)) return 0; // face au vent, ou navire sans voiles (pirogue)
+    const moyenne = vitesseNavireMoyenneNoeuds();
+    const largue = CONFIG.piloteLargue * moyenne;
+    if (allure === 'pres') {
+      return Math.min(largue, CONFIG.pilotePresMoyenne * moyenne + CONFIG.pilotePresFiche * vitesseModifieeNoeuds(pres));
+    }
+    return allure === 'largue' ? largue : CONFIG.pilotePortant * moyenne;
+  }
+
+  function vitesseAvironsPiloteNoeuds(navire) {
+    const avirons = Number(navire.navigation?.avirons);
+    if (!(avirons > 0)) return 0;
+    const modificateur = modificateurVitesseActuelNoeuds(navire, etatNavireActif(navire), { inclureToilage: false });
+    return avirons * CONFIG.piloteAvirons * facteurVitessePilote(modificateur);
   }
 
   function allureSegment(a, b, point) {
@@ -2368,60 +2392,24 @@
 
   // Physique du moteur à maillage : lit les conditions courantes (navire, niveau Nav,
   // modificateurs, vent, hauts-fonds) ; reconstruite à chaque calcul, coût négligeable.
-  function physiqueMaillage(supplement = {}) {
+  function physiqueMaillage() {
     const nav = { distanceNm, ventEnPoint, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, allureDepuisAngleVent,
       segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond,
     };
-    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { ...optionsPilote, ...supplement });
+    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }
 
-  // Options de calcul du pilote (à l'essai, 20/12/2026) :
-  // - presLouvoyageInclus : la vitesse au près vaut progression vers une destination au
-  //   vent, louvoyage compris (lecture alternative des règles). Par défaut : non, le près
-  //   est une allure à 45-90° du vent et il faut louvoyer (règles, chapitre « le vent »).
-  //   Activable par ?pres=louvoyage dans l'URL, le panneau Test MJ ou setOptionsPilote().
-  const PLANCHER_SECOURS_NOEUDS = 1; // touage, remorquage, attente du vent
-  const CLE_OPTIONS_PILOTE = 'pn-options-pilote';
-  let optionsPilote = lireOptionsPilote();
-
-  function lireOptionsPilote() {
-    const options = { presLouvoyageInclus: false };
-    try {
-      const memo = typeof localStorage !== 'undefined' ? JSON.parse(localStorage.getItem(CLE_OPTIONS_PILOTE) || '{}') : {};
-      if (typeof memo.presLouvoyageInclus === 'boolean') options.presLouvoyageInclus = memo.presLouvoyageInclus;
-      const pres = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('pres') : null;
-      if (pres === 'louvoyage') options.presLouvoyageInclus = true;
-      if (pres === 'regles') options.presLouvoyageInclus = false;
-    } catch (e) { /* stockage ou URL indisponibles : options par défaut */ }
-    return options;
-  }
-
-  function setOptionsPilote(changements = {}) {
-    optionsPilote = { ...optionsPilote, ...changements, presLouvoyageInclus: !!(changements.presLouvoyageInclus ?? optionsPilote.presLouvoyageInclus) };
-    try { localStorage.setItem(CLE_OPTIONS_PILOTE, JSON.stringify(optionsPilote)); } catch (e) { /* facultatif */ }
-    return { ...optionsPilote };
-  }
-
-  function getOptionsPilote() {
-    return { ...optionsPilote };
-  }
+  const PLANCHER_NOEUDS = 0.5; // 12 milles par jour : les pires remontées au vent des sources du XVIIe siècle
+  const POIDS_HEURISTIQUE = 1; // recherche exacte : aussi rapide que l'approchée avec les vitesses de voyage
 
   // Route au format du pilote : points { x, y } ; un point fluvial porte le cours du
   // segment qui y arrive (coursFluvial), et chaque point son régime (mer, lac, rail...).
   // Distance et durée du moteur sont jointes au tableau.
   function calculerRouteMaillage(depart, arrivee) {
     const a = { x: depart.x, y: depart.y }, b = { x: arrivee.x, y: arrivee.y };
-    let r = window.PiloteMaillage.routeIntegree(getReseauMaillage(), physiqueMaillage(), a, b, true, 1.65);
-    // Sécurité : si le vent ou le courant ferment tout passage (passe étroite vent
-    // debout), nouvelle recherche où ces segments avancent au plancher de secours.
-    let plancherUtilise = false;
-    if (r.statut === 'aucun_chemin_avec_physique') {
-      const secours = window.PiloteMaillage.routeIntegree(getReseauMaillage(),
-        physiqueMaillage({ plancherNoeuds: PLANCHER_SECOURS_NOEUDS }), a, b, true, 1.65);
-      if (secours.statut === 'route') { r = secours; plancherUtilise = true; }
-    }
+    const r = window.PiloteMaillage.routeIntegree(getReseauMaillage(), physiqueMaillage(), a, b, true, POIDS_HEURISTIQUE);
     if (mesureRouteActive) {
       mesureRouteActive.iterationsMacro = r.visites || 0;
       mesureRouteActive.statutMoteur = r.statut;
@@ -2445,8 +2433,7 @@
       distanceFluvialeNm: r.distanceFluvialeNm, distanceAssisteeNm: r.distanceAssisteeNm,
       distanceSansCelluleNm: r.distanceSansCelluleNm, visites: r.visites,
       interfaceApproche: r.interfaceApproche || null,
-      plancherUtilise, distancePlancherNm: r.distancePlancherNm || 0,
-      presLouvoyageInclus: optionsPilote.presLouvoyageInclus,
+      distancePlancherNm: r.distancePlancherNm || 0,
     };
     return points;
   }
@@ -2502,7 +2489,6 @@
       categorieTailleTest: typeof categorieTailleTest !== 'undefined' ? categorieTailleTest : 0,
       navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
       etatNavire: { ...etatNavireActif() },
-      options: getOptionsPilote(),
     };
   }
 
@@ -2972,12 +2958,6 @@
       'nav-jaillot-nav-moins', 'nav-jaillot-nav-plus', 'nav-jaillot-nav-val',
       'nav-jaillot-cat-moins', 'nav-jaillot-cat-plus', 'nav-jaillot-cat-val'
     );
-    // Essai de lecture des règles : vitesse au près, louvoyage inclus.
-    const casePres = bloc.querySelector('#nav-jaillot-pres-louvoyage');
-    if (casePres) {
-      casePres.checked = getOptionsPilote().presLouvoyageInclus;
-      casePres.addEventListener('change', () => setOptionsPilote({ presLouvoyageInclus: casePres.checked }));
-    }
   }
 
   // Appelée quand le niveau Nav ou la catégorie de test changent (carte.js) : les
@@ -3152,13 +3132,6 @@
             <button type="button" id="nav-jaillot-cat-moins" aria-label="Diminuer">&#x2212;</button>
             <input type="number" id="nav-jaillot-cat-val" min="1" max="5" value="1">
             <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
-          </div>
-        </div>
-        <div class="nav-jaillot-test-mj-ligne">
-          <label class="nav-jaillot-test-mj-label" for="nav-jaillot-pres-louvoyage"
-            title="Essai : la vitesse au près compte comme une progression vers une destination au vent, louvoyage compris">Près = louvoyage inclus</label>
-          <div class="nav-jaillot-test-mj-ctrl">
-            <input type="checkbox" id="nav-jaillot-pres-louvoyage">
           </div>
         </div>
       </div>
@@ -3957,9 +3930,6 @@
     // Bassins de navigation d'un point (futur filtre des destinations du calculateur).
     bassinsDuPoint,
     premierPointHorsBassin,
-    // Options de calcul (à l'essai) : { presLouvoyageInclus }.
-    setOptionsPilote,
-    getOptionsPilote,
     setEtatNavire,
     inspecterPointNavigation,
     modeNavigationMaritime,
