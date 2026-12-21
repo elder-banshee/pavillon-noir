@@ -618,18 +618,15 @@
       });
     }
 
-    // Un parcours peut partir d’un fleuve, parcourir une zone maritime et revenir
-    // vers un fleuve. Un même compartiment maritime n’est jamais rejoint via un
-    // détour fluvial. Le passage par un autre compartiment n’est admis qu’en route
-    // vers un lac/mer de destination, ou depuis le fleuve de départ.
-    function politique(etat, dest, arrivee) {
+    // Un parcours enchaîne librement fleuves, lacs et mers, dans les deux sens. Seule
+    // interdiction : revenir dans un compartiment maritime (mer ou lac) déjà quitté, pour
+    // qu'un fleuve ne serve jamais de raccourci entre deux points d'une même mer.
+    function politique(etat, dest) {
       if (!dest.region || !bassinMer(dest.region)) return etat;
       const mer = dest.region.id;
       if (etat.enMer === mer) return etat;
-      if (etat.dernier === mer) return null;
-      if (etat.nb >= 2 || etat.nb && !arrivee.maritime) return null;
-      if (etat.nb && arrivee.maritime && !arrivee.points.some(g => g.region.id === mer)) return null;
-      return { enMer: mer, dernier: mer, nb: etat.nb + 1 };
+      if (etat.visites.includes(mer)) return null;
+      return { enMer: mer, visites: [...etat.visites, mer].sort() };
     }
 
     function coutMorceau(physique, m, detail) {
@@ -759,7 +756,7 @@
       const ouverts = new Tas(), scores = new Map(), parents = new Map(), coutsFixes = new Map();
       const vitesseMax = Math.max(physique.vitesseMax,physique.moyenne + 9);
       const estimation = n => poids*d(n,b)*physique.nmPx/vitesseMax;
-      const key = (n,e)=>[n.id,e.dernier||'-',e.nb,e.enMer||'-'].join('|');
+      const key = (n,e)=>[n.id,e.visites.join('+')||'-',e.enMer||'-'].join('|');
       const mise = (n,e,g,parent,arcs) => {
         const k=key(n,e);
         if (g >= (scores.get(k)??Infinity)-EPS) return;
@@ -769,7 +766,7 @@
       };
       for (const n of [...depart.points,...(sortiesA.length?[temporaireA]:[])]) {
         const maritime = n.region && bassinMer(n.region);
-        mise(n,{ enMer: maritime?n.region.id:null, dernier:maritime?n.region.id:null, nb:maritime?1:0 },0,null,[]);
+        mise(n,{ enMer: maritime?n.region.id:null, visites: maritime?[n.region.id]:[] },0,null,[]);
       }
       let visites=0;
       while (ouverts.a.length && visites++<MAX_VISITES) {
@@ -785,7 +782,7 @@
         }
         const examiner = (dest,arcs,prix=null) => {
           if (force.interdireMer && dest.region?.id==='mer') return;
-          let etat=politique(cur.e,dest,arrivee);
+          let etat=politique(cur.e,dest);
           if (!etat) return;
           if (!dest.region || !bassinMer(dest.region)) etat={ ...etat,enMer:null };
           const cout=prix??arcs.reduce((s,m)=>s+coutMorceau(physique,m),0);

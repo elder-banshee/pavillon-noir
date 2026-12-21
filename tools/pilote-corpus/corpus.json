@@ -37,6 +37,8 @@
     { "id": "IM-01", "categorie": "impossible", "depart": "nassau", "arrivee": "mexico", "attendu": "impossible", "note": "Lac de Mexico non navigable." },
     { "id": "IM-02", "categorie": "impossible", "depart": "nassau", "arrivee": "acapulco", "attendu": "impossible", "note": "Pacifique inaccessible depuis l'Atlantique sur cette carte." },
     { "id": "IM-03", "categorie": "impossible", "depart": "cartagena", "arrivee": "panama-city", "attendu": "impossible", "note": "Isthme de Panama." },
-    { "id": "FL-10", "categorie": "fluvial", "depart": "acapulco", "arrivee": "los-angeles", "attendu": "possible", "note": "Puebla de los Angeles par le Rio de los Yopes (confirme par Ronan le 19/12/2026). Le Yopes se jette dans le Pacifique pres d'Acapulco : depart change de Veracruz a Acapulco le 20/12 (Golfe -> Pacifique impossible). Repere fluvial pose le 20/12." }
+    { "id": "FL-10", "categorie": "fluvial", "depart": "acapulco", "arrivee": "los-angeles", "attendu": "possible", "note": "Puebla de los Angeles par le Rio de los Yopes (confirme par Ronan le 19/12/2026). Le Yopes se jette dans le Pacifique pres d'Acapulco : depart change de Veracruz a Acapulco le 20/12 (Golfe -> Pacifique impossible). Repere fluvial pose le 20/12." },
+    { "id": "FL-11", "categorie": "fluvial", "depart": "truxillo-maracaibo", "arrivee": "charles-town", "attendu": "possible", "note": "Lac de Maracaibo, mer, puis rade de Charleston : lac et fleuve aux deux bouts d'un trajet maritime (cas signale par Ronan le 21/12/2026)." },
+    { "id": "FL-12", "categorie": "fluvial", "depart": "charles-town", "arrivee": "truxillo-maracaibo", "attendu": "possible", "note": "Retour de FL-11." }
   ]
 }

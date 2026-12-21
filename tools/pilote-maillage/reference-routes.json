@@ -156,6 +156,16 @@
   "heures": 122.787415,
   "nm": 299.888381
  },
+ "complet/FL-11": {
+  "succes": true,
+  "heures": 612.955989,
+  "nm": 1493.361421
+ },
+ "complet/FL-12": {
+  "succes": true,
+  "heures": 877.140759,
+  "nm": 1558.100909
+ },
  "geometrie/HM-01": {
   "succes": true,
   "heures": 110.516861,
@@ -312,5 +322,15 @@
   "succes": true,
   "heures": 84.714232,
   "nm": 299.888381
+ },
+ "geometrie/FL-11": {
+  "succes": true,
+  "heures": 371.524496,
+  "nm": 1315.196715
+ },
+ "geometrie/FL-12": {
+  "succes": true,
+  "heures": 371.037276,
+  "nm": 1313.471956
  }
 }
