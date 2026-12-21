@@ -2,7 +2,7 @@
 
 Ce document s'adresse à la prochaine instance de travail. Il fait suite à REPRISE_90 (moteur à maillage, calibrage du vent en cours) et à REPRISE_91 (outil des zones de vent). Il existe aussi dans les documents du projet, sous `claude/REPRISE_92.md`.
 
-Branche `dev`, dernier commit de code : `6083045`. C'est Ronan qui pousse, avec GitHub Desktop ; il l'a fait le 21/12 au soir, jusqu'aux fichiers des zones de vent (`e38549b`).
+Branche `dev`, dernier commit de code : `0745843`. C'est Ronan qui pousse, avec GitHub Desktop ; il l'a fait le 21/12 au soir, jusqu'aux fichiers des zones de vent (`e38549b`).
 
 **Ce qui change par rapport à REPRISE_90 :**
 - Les **zones de vent régionales sont suspendues**. Le **déventement est abandonné** et supprimé du code (décision de Ronan : inadéquat à cette échelle). Le vent est unique : ENE, 15 nœuds. Tout le § 3 de REPRISE_90 est donc en attente.
@@ -40,6 +40,7 @@ Branche `dev`, dernier commit de code : `6083045`. C'est Ronan qui pousse, avec 
 | `9995080` | Accès réglé dans Zone Editor, hérité de l'aval. |
 | `d2c2849` | Couleurs de l'affichage d'accès, lac Nicaragua en côtière + fluviale. |
 | `6083045` | Durée réduite de 10 % au niveau 5, déventement supprimé, encadré Test MJ calé sur le niveau et la catégorie réels (il affichait 0 et 1 au chargement). |
+| `0745843` | Recherche accélérée, routes identiques. |
 
 ## 3. Fonctionnement actuel
 
@@ -57,7 +58,7 @@ Les vitesses par allure des fiches sont des vitesses tactiques : tenues sur plus
 ### Moteur (`js/pilote-maillage.js`)
 
 - **Louvoyage** : la vitesse sur le fond vient de l'enveloppe convexe de la polaire (`enveloppePolaire`, `vitesseFond`). `tireBord` a disparu. Une remontée au vent s'affiche donc en ligne droite.
-- **Recherche exacte** : `POIDS_HEURISTIQUE = 1`.
+- **Recherche exacte** : `POIDS_HEURISTIQUE = 1`. `dureeMinimale` minore la durée entre deux points, direction par direction (`majorantsVitesse`) : elle guide la recherche sans exclure l'optimum.
 - **Enchaînement des eaux** (`politique`) : le navire passe librement de lac en mer et en fleuve, mais ne revient jamais dans une mer ou un lac déjà quitté.
 - **Fleuves** (`tempsCourantFluvial`) : vitesse propre `physique.fluviale` ± courant, avec 0,5 nœud au minimum. En dessous de Nav 2, vitesse moyenne. Les lacs de type `lac` sont navigués comme la mer, vent compris.
 - **Accès** : `accesCours` répond `ouvert`, `ferme` ou `mixte`. En `mixte`, chaque segment est vérifié cellule par cellule. `accesPossible` écarte d'emblée les ports inaccessibles, sans explorer toute la mer. Statut `acces_interdit`, message « Navire trop grand pour les cours d'eau à emprunter ».
@@ -116,6 +117,7 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 - Zone Editor testé dans un navigateur, sur une copie : réglage, retour à « Hérité », Annuler, couleurs.
 - Carte du site testée par Ronan dans le navigateur après les commits sur les fleuves : concluant (21/12 au soir).
 - `audit-text-integrity.js --strict-eol` signale une erreur hors de cette session : saut de ligne final manquant dans `tools/fluvial-research/staging/_master_table.txt`.
+- Lenteur traitée : galion Carthagène → Charles Town 13,7 s → 2,6 s ; Cúchulainn Kingston → Veracruz 3,3 s → 2,0 s. 150 trajets tirés au hasard (6 navires, Nav 0 à 5) comparés à la version précédente : aucun écart. Ne pas interrompre une approche sur sa durée avant lissage : le lissage peut gagner 8 %.
 
 **Scripts Node** : après un changement de navire ou de niveau, appeler `definirConditions()`. Changer de navire : `CARTE_NAVIRE.navireId`.
 
@@ -127,7 +129,7 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 **À faire**
 - **Audit des points d'accès des ports**, une fois le moteur stabilisé. En attendant, Santa Marta, Riohacha, Nieuw Middelburg, Villahermosa, Porta de Sal et Fort San Lorenzo sont fermés aux Cat 3 et plus, sauf barge et grand flibot.
 - Guide utilisateur (`Journal/Guide_Utilisateur_Navigation.md`) : mis à jour le 21/12 (vitesses de voyage, fleuves, voilure, restrictions). À tenir à jour avec le moteur.
-- Lenteurs : flûte Jamaïque → Veracruz environ 26 s, galion depuis Carthagène 6 à 7 s. Ce sont les navires interdits de zone ou de hauts-fonds.
+- **Ports de mer fermés aux Cat 4 et 5**, parce qu'ils se trouvent dans un haut-fond interdit : Kingston (Banc de Pedro), San Juan et Charlotte Amalie (Banc de Porto Rico), Harbour Island (Banc des Bahamas). À traiter dans l'audit des accès.
 - Calme plat non modélisé.
 
 **Repris de REPRISE_90, toujours ouverts**

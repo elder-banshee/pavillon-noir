@@ -215,7 +215,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
-- Un navire de catégorie 3 peut franchir le **Banc de Jamaïque** (§1.4).
+- Un navire de catégorie 3 peut franchir le **Banc de Pedro**, au sud de la Jamaïque (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).
 - Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
   partir de ce niveau).
