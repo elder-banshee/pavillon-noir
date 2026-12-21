@@ -30,7 +30,8 @@
  *                                Pilote l'affichage de la fiche (bandeau-titre, sélecteur de
  *                                conditions, puce de sélection).
  *                                'fluviale' : le pilote garde aussi au navire sa vitesse moyenne
- *                                sur les fleuves, où le vent ne porte pas.
+ *                                sur les fleuves, où le vent ne porte pas, et compte une catégorie
+ *                                de taille de moins pour l'accès aux cours d'eau.
  *   origineExotique   {boolean?} true si le navire est d'un type inhabituel pour les Caraïbes
  *                                (Méditerranée, Indes orientales...) — n'affecte aucun calcul,
  *                                remplace le badge de zone par "Exotique" dans la modale et la
@@ -389,6 +390,7 @@ const SHIPS_DATA = [
     equipage: { max: 30, min: 14, standard: 23, fourchette: false },
     niveauNav: 2,
     regionRestriction: [],
+    perimetreNaturel: 'fluviale',
     notes: 'Prévue pour canaux et navigation fluviale. Malus de manœuvrabilité en navigation hauturière.',
   },
 
@@ -409,6 +411,7 @@ const SHIPS_DATA = [
     niveauNav: 5,
     regionRestriction: [],
     restrictionNav: { hauturiere: -1 },
+    perimetreNaturel: 'fluviale',
     notes: 'Europe. Double dérive latérale relevable : tirant d\'eau 3 m en configuration '
       + 'normale (dérives baissées), ramené à 1,5 m dérives relevées pour l\'accès aux zones '
       + 'très peu profondes, au prix d\'un malus spécial de Manœuvrabilité (indicatif — non '

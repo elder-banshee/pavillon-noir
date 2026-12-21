@@ -2236,6 +2236,16 @@
     return true;                                                            // interdit
   }
 
+  // Accès à un cours d'eau : catégorie de taille du navire, une de moins s'il est fluvial.
+  // Un tronçon sans cours identifié reste libre.
+  function coursAccessible(cours) {
+    if (!cours || typeof CARTE_ACCES_FLEUVES === 'undefined') return true;
+    const { defaut, cours: limites } = CARTE_ACCES_FLEUVES;
+    const navire = navireActif();
+    const categorie = categorieTailleNavire(navire) - (perimetreNaturelNavire(navire) === 'fluviale' ? 1 : 0);
+    return categorie <= (limites[cours] ?? defaut);
+  }
+
   function segmentTraverseHautFond(a, b) {
     return getHautsFondsSegment(a, b).some(hautFond => {
       if (!navireInterditHautFond(hautFond)) return false;
@@ -2382,6 +2392,7 @@
   const MESSAGES_MAILLAGE = {
     ancrage_hors_reseau: 'Aucun chenal navigable proche du depart ou de l arrivee.',
     bassins_distincts: 'Aucune route possible : le depart et l arrivee sont dans des bassins sans communication.',
+    acces_interdit: 'Navire trop grand pour les cours d eau a emprunter.',
     aucun_chemin_avec_physique: 'Aucune route praticable avec ce navire et ces conditions.',
     limite_recherche: 'Recherche interrompue : itineraire trop complexe.',
   };
@@ -2408,7 +2419,7 @@
     const nav = { distanceNm, ventEnPoint, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
-      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond,
+      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, coursAccessible,
     };
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }

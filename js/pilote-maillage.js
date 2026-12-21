@@ -33,6 +33,7 @@
         const vent = souffle ? Math.hypot(souffle.x, souffle.y) : 0;
         this.amont = vent ? [-souffle.x / vent, -souffle.y / vent] : null;
         this.moyenne = I.vitesseNavireMoyenneNoeuds();
+        this.acces = new Map();
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
         this.allures = Object.fromEntries(['boutAuVent', 'pres', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
@@ -139,6 +140,12 @@
           else if (reste < 0) return 0;
         }
         return max >= min ? max : 0;
+      }
+
+      // Un cours d'eau est ouvert ou fermé au navire en entier : réponse gardée en mémoire.
+      coursAccessible(cours) {
+        if (!this.acces.has(cours)) this.acces.set(cours, this.I.coursAccessible(cours));
+        return this.acces.get(cours);
       }
 
       autorise(a, b) {
@@ -630,12 +637,39 @@
       return { enMer: mer, visites: [...etat.visites, mer].sort() };
     }
 
+    const FLUVIAUX = new Set(['surface','rail','terminal_rail','prolongement','joint']);
+    const accessible = (physique, m) => !FLUVIAUX.has(m.type) || physique.coursAccessible(m.cours);
+
+    // Départ et arrivée restent-ils reliés par des cours d'eau ouverts à ce navire ? Même
+    // principe que les bassins, sur les seules liaisons accessibles : évite d'explorer toute
+    // la mer pour un port que la taille du navire rend inaccessible.
+    function accesPossible(reseau, physique, depart, sortiesA, arrivee, sortiesB) {
+      const parents = new Map();
+      const racine = id => {
+        while (parents.has(id)) id = parents.get(id);
+        return id;
+      };
+      for (const liens of reseau.liens.values()) for (const e of liens) {
+        if (!e.arcs.every(m => accessible(physique, m))) continue;
+        const x = racine(reseau.groupe(e.a)), y = racine(reseau.groupe(e.b));
+        if (x !== y) parents.set(x, y);
+      }
+      const attaches = (choix, sorties) => new Set([
+        ...choix.points.filter(n => bassinMer(n.region) || physique.coursAccessible(n.region.regime.cours))
+          .flatMap(n => n.faces.map(i => racine(n.region.id + ':' + n.region.r.groupes[i]))),
+        ...sorties.filter(e => e.arcs.every(m => accessible(physique, m))).map(e => racine(reseau.groupe(e.b))),
+      ]);
+      const deA = attaches(depart, sortiesA), deB = attaches(arrivee, sortiesB);
+      return deA.has('rail-B') || [...deA].some(k => deB.has(k));
+    }
+
     function coutMorceau(physique, m, detail) {
       let h = 0;
+      const flu = FLUVIAUX.has(m.type);
+      if (!accessible(physique, m)) return Infinity;
       for (let i = 1; i < m.pts.length; i++) {
         const a = m.pts[i - 1], b = m.pts[i], nm = d(a,b)*physique.nmPx;
         if (nm < EPS) continue;
-        const flu = ['surface','rail','terminal_rail','prolongement','joint'].includes(m.type);
         let t = flu ? tempsCourantFluvial(physique, a, b, m.cours, detail) : physique.cout(a, b, detail);
         if (!Number.isFinite(t) && ['raccord_mer','raccord_lac'].includes(m.type) && physique.autorise(a,b)) {
           t = nm / physique.moyenne;
@@ -738,6 +772,7 @@
                               : [reseau.racine(n.id)]));
       const ca = roots(depart, sortiesA), cb = roots(arrivee, sortiesB);
       if (![...ca].some(k=>cb.has(k))) return { statut:'bassins_distincts' };
+      if (!accesPossible(reseau, physique, depart, sortiesA, arrivee, sortiesB)) return { statut:'acces_interdit' };
 
       const finaux = new Set(arrivee.points.map(cle));
       if (sortiesB.length) finaux.add(temporaireB.id);
@@ -821,7 +856,7 @@
 
     function routeIntegree(reseau, physique, a, b, vraisPorts=true, poids=1.65) {
       let best=routeGraphe(reseau,physique,a,b,vraisPorts,poids);
-      if (!vraisPorts || !reseau.interfacesApproche?.length || ['bassins_distincts','ancrage_hors_reseau'].includes(best.statut)) return best;
+      if (!vraisPorts || !reseau.interfacesApproche?.length || ['bassins_distincts','ancrage_hors_reseau','acces_interdit'].includes(best.statut)) return best;
       const mer=reseau.regions.get('mer').r;
       const aMer=reseau.ancrages(a,'A').points.some(n=>n.region.id==='mer');
       const bMer=reseau.ancrages(b,'B').points.some(n=>n.region.id==='mer');
