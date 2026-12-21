@@ -30,46 +30,6 @@ const CARTE_NAVIRE = {
     },
 };
 
-// Accès des navires aux cours d'eau, sur le principe des hauts-fonds : catégorie de taille
-// maximale admise. Les navires fluviaux (perimetreNaturel 'fluviale') comptent une catégorie
-// de moins. La limite vaut pour tout le cours d'eau ; un cours absent suit la valeur par défaut.
-const CARTE_ACCES_FLEUVES = {
-  defaut: 2,
-  cours: {
-    // Rades, lacs et accès portuaires : libres
-    'charleston-harbor': 5,
-    'lac-maracaibo': 5,
-    'lac-nicaragua': 5,
-    'laguna-termina': 5,
-    'zacatula-harbor': 5,
-    'de-vera-cruz': 5,
-    'panuco': 5,                  // embouchure commune à l'accès de Tampico
-    'panuco-b': 5,
-    // Grands fleuves
-    'mississippi': 4,
-    'mississippi-b': 4,
-    'orenoque': 3,
-    'lac-de-caslipa': 3,          // sur le cours de l'Orénoque
-    'grande-de-la-madalena': 3,
-    'essequebe': 3,
-    'suriname': 3,
-    'corretine': 3,
-    'marrawini': 3,
-    'commewijne': 3,
-    'dulce': 3,
-    // San Juan (Desaguadero) : fragatas et bergantines d'environ 1 m de tirant d'eau, puis
-    // chatas et piraguas après les séismes du milieu du XVIIe siècle
-    'colorado': 2,
-    // Petits cours d'eau de la côte de Caroline
-    'stono': 1,
-    'green-creek': 1,
-    'folly': 1,
-    'wando': 1,
-    'five-fathom-creek': 1,
-    'rat-island-creek': 1,
-  },
-};
-
 // ─── Résolution de l'image ───────────────────────────────────
 // Vent dominant utilise par le calculateur de navigation.
 // Direction = provenance du vent: NNE signifie qu'il vient du NNE et souffle vers le SSW.

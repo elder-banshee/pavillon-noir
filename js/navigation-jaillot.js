@@ -39,6 +39,7 @@
   let terresCache = null;
   let terresIndexCache = null;
   let hautsFondsIndexCache = null;
+  let limitesFleuvesCache = null;
   let mesureRouteActive = null;
   const navigabiliteCache = new Map();
   const distanceCoteCache = new Map();
@@ -2237,13 +2238,18 @@
   }
 
   // Accès à un cours d'eau : catégorie de taille du navire, une de moins s'il est fluvial.
-  // Un tronçon sans cours identifié reste libre.
-  function coursAccessible(cours) {
-    if (!cours || typeof CARTE_ACCES_FLEUVES === 'undefined') return true;
-    const { defaut, cours: limites } = CARTE_ACCES_FLEUVES;
+  // Un tronçon sans cours identifié reste libre ; « mixte » : à vérifier cellule par cellule.
+  // Limites réglées dans Zone Editor (catMax des courants fluviaux d'OCEAN).
+  function accesCours(cours) {
+    limitesFleuvesCache ??= window.FleuvesAcces.calculer(sourceOceanGrid());
+    const limites = limitesFleuvesCache.get(cours);
     const navire = navireActif();
     const categorie = categorieTailleNavire(navire) - (perimetreNaturelNavire(navire) === 'fluviale' ? 1 : 0);
-    return categorie <= (limites[cours] ?? defaut);
+    const max = limites?.max ?? window.FleuvesAcces.DEFAUT, min = limites?.min ?? max;
+    return {
+      etat: !cours || categorie <= min ? 'ouvert' : categorie > max ? 'ferme' : 'mixte',
+      cellule: cle => categorie <= (limites?.cellules.get(cle)?.max ?? max),
+    };
   }
 
   function segmentTraverseHautFond(a, b) {
@@ -2419,7 +2425,7 @@
     const nav = { distanceNm, ventEnPoint, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
-      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, coursAccessible,
+      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, accesCours,
     };
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }

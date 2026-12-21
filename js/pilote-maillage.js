@@ -64,8 +64,8 @@
 
       // Lignes support des trois familles de côtés des hexagones. Les coupures
       // supplémentaires sont fusionnées si les deux intervalles ont la même cellule.
-      intervalles(a, b) {
-        if (!this.courantActif) return [{ debut: 0, fin: 1, cellule: null }];
+      intervalles(a, b, avecCellules = this.courantActif) {
+        if (!avecCellules) return [{ debut: 0, fin: 1, cellule: null }];
         const u = a.x / this.largeur, v = (a.y - this.origineY) / this.hauteur;
         const du = (b.x - a.x) / this.largeur, dv = (b.y - a.y) / this.hauteur;
         const ts = [0, 1];
@@ -142,10 +142,17 @@
         return max >= min ? max : 0;
       }
 
-      // Un cours d'eau est ouvert ou fermé au navire en entier : réponse gardée en mémoire.
-      coursAccessible(cours) {
-        if (!this.acces.has(cours)) this.acces.set(cours, this.I.coursAccessible(cours));
+      // Accès du navire à un cours d'eau : 'ouvert', 'ferme' ou 'mixte' (limite variable d'une
+      // cellule OCEAN à l'autre).
+      accesCours(cours) {
+        if (!this.acces.has(cours)) this.acces.set(cours, this.I.accesCours(cours));
         return this.acces.get(cours);
+      }
+
+      fleuveAccessible(cours, a, b) {
+        const { etat, cellule } = this.accesCours(cours);
+        if (etat !== 'mixte') return etat === 'ouvert';
+        return this.intervalles(a, b, true).every(({ cellule: c }) => !c || cellule(c.r + '_' + c.q));
       }
 
       autorise(a, b) {
@@ -638,7 +645,8 @@
     }
 
     const FLUVIAUX = new Set(['surface','rail','terminal_rail','prolongement','joint']);
-    const accessible = (physique, m) => !FLUVIAUX.has(m.type) || physique.coursAccessible(m.cours);
+    const accessible = (physique, m) => !FLUVIAUX.has(m.type)
+      || m.pts.every((q, i) => !i || physique.fleuveAccessible(m.cours, m.pts[i - 1], q));
 
     // Départ et arrivée restent-ils reliés par des cours d'eau ouverts à ce navire ? Même
     // principe que les bassins, sur les seules liaisons accessibles : évite d'explorer toute
@@ -649,15 +657,30 @@
         while (parents.has(id)) id = parents.get(id);
         return id;
       };
-      for (const liens of reseau.liens.values()) for (const e of liens) {
-        if (!e.arcs.every(m => accessible(physique, m))) continue;
-        const x = racine(reseau.groupe(e.a)), y = racine(reseau.groupe(e.b));
+      const unir = (a, b) => {
+        const x = racine(a), y = racine(b);
         if (x !== y) parents.set(x, y);
+      };
+      // Une surface d'accès mixte peut être coupée en deux : elle est suivie nœud par nœud.
+      const mixte = reg => reg && !bassinMer(reg) && physique.accesCours(reg.regime.cours).etat === 'mixte';
+      const id = n => mixte(n.region) ? n.id : reseau.groupe(n);
+      const passe = (reg, a, b) => physique.fleuveAccessible(reg.regime.cours, a, b);
+      for (const reg of reseau.regions.values()) if (mixte(reg)) {
+        for (const ids of reg.r.parFace) for (let i = 1; i < ids.length; i++) for (let j = 0; j < i; j++) {
+          const a = reg.nodes[ids[i]], b = reg.nodes[ids[j]];
+          if (passe(reg, a, b)) unir(a.id, b.id);
+        }
+      }
+      for (const liens of reseau.liens.values()) for (const e of liens) {
+        if (e.arcs.every(m => accessible(physique, m))) unir(id(e.a), id(e.b));
       }
       const attaches = (choix, sorties) => new Set([
-        ...choix.points.filter(n => bassinMer(n.region) || physique.coursAccessible(n.region.regime.cours))
-          .flatMap(n => n.faces.map(i => racine(n.region.id + ':' + n.region.r.groupes[i]))),
-        ...sorties.filter(e => e.arcs.every(m => accessible(physique, m))).map(e => racine(reseau.groupe(e.b))),
+        ...choix.points.flatMap(n => mixte(n.region)
+          ? n.faces.flatMap(f => n.region.r.parFace[f]).map(i => n.region.nodes[i])
+            .filter(q => passe(n.region, n, q)).map(q => racine(q.id))
+          : bassinMer(n.region) || physique.accesCours(n.region.regime.cours).etat === 'ouvert'
+            ? n.faces.map(i => racine(n.region.id + ':' + n.region.r.groupes[i])) : []),
+        ...sorties.filter(e => e.arcs.every(m => accessible(physique, m))).map(e => racine(id(e.b))),
       ]);
       const deA = attaches(depart, sortiesA), deB = attaches(arrivee, sortiesB);
       return deA.has('rail-B') || [...deA].some(k => deB.has(k));

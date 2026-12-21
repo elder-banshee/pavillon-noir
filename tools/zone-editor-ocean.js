@@ -131,6 +131,19 @@
       return oceanFluvialCourseIdentity(cell, courseId, grid).label;
     }
 
+    // Accès par catégorie de taille : calcul partagé avec le pilote (js/fleuves-acces.js).
+    const OCEAN_FLUVIAL_ACCESS_COLORS = { 1: '#ef4444', 2: '#f59e0b', 3: '#facc15', 4: '#38bdf8', 5: '#34d399' };
+
+    function oceanFluvialAccess(cellKey, courseId, grid = getOceanGrid()) {
+      return FleuvesAcces.calculer(grid).get(courseId)?.cellules.get(cellKey) || null;
+    }
+
+    function oceanFluvialAccessLegendHtml() {
+      return Object.entries(OCEAN_FLUVIAL_ACCESS_COLORS)
+        .map(([max, color]) => `<span><i style="background:${color}"></i>${FleuvesAcces.libelle(Number(max))}</span>`)
+        .join('') + '<span><i class="regle"></i>Réglé dans la cellule</span>';
+    }
+
     function nextOceanFluvialCourseId(riverId, grid = getOceanGrid()) {
       const slug = String(riverId || '')
         .normalize('NFD')
@@ -1272,6 +1285,7 @@
       }
       const entries = filteredOceanEntries();
       const fluvialDiagnostics = buildOceanFluvialDiagnostics();
+      const fluvialAccess = oceanFluvialAccessVisible ? FleuvesAcces.calculer(getOceanGrid()) : null;
       if (entries.length) {
         oceanGridLayer = L.layerGroup([], { pane: 'oceanGridPane' }).addTo(map);
         entries.forEach(([key, cell]) => {
@@ -1306,6 +1320,23 @@
             });
             fluvialShape._oceanFluvialCurrent = true;
             fluvialShape.addTo(oceanGridLayer);
+          }
+          if (fluvialAccess && hasOceanFluvialCurrent(cell)) {
+            // Plusieurs cours dans la cellule : la couleur suit le plus ouvert, le panneau détaille.
+            const limits = oceanFluvialCurrents(cell)
+              .map(current => fluvialAccess.get(oceanFluvialCourseId(current))?.cellules.get(key))
+              .filter(Boolean);
+            const regle = limits.some(limit => limit.regle);
+            if (limits.length) L.polygon(oceanCellLatLngsFromKey(key, cell, 0.8), {
+              pane: 'oceanGridPane',
+              className: 'ocean-grid-cell ocean-grid-cell--fluvial-access',
+              color: '#ffffff',
+              weight: 2,
+              stroke: regle,
+              fillColor: OCEAN_FLUVIAL_ACCESS_COLORS[Math.max(...limits.map(limit => limit.max))],
+              fillOpacity: 0.75,
+              interactive: false,
+            }).addTo(oceanGridLayer);
           }
         });
         renderOceanArrowLayer(entries);
@@ -1407,7 +1438,8 @@
           const technicalId = courseId
             ? ` <small class="ocean-fluvial-course-id">tracé <code>${escapeHtmlText(courseId)}</code></small>`
             : '';
-          return `<div class="sea-prop"><span>Courant fluvial — ${escapeHtmlText(courseLabel)} :</span> ${currentSpeed.toFixed(2)} nd (${(currentSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatMaybeNumber(current.dirToDeg, 1, '°')}${technicalId}</div>`;
+          return `<div class="sea-prop"><span>Courant fluvial — ${escapeHtmlText(courseLabel)} :</span> ${currentSpeed.toFixed(2)} nd (${(currentSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatMaybeNumber(current.dirToDeg, 1, '°')}${technicalId}</div>`
+            + formatOceanFluvialAccess(oceanKey, courseId, grid);
         }).join('')
         : '<div class="sea-prop"><span>Courant fluvial :</span> aucun</div>';
       const fluvialTopologyDetails = [
@@ -1545,6 +1577,29 @@
       ].join('');
     }
 
+    function formatOceanFluvialAccess(cellKey, courseId, grid = getOceanGrid()) {
+      const access = oceanFluvialAccess(cellKey, courseId, grid);
+      if (!access) return '';
+      return `<div class="sea-prop"><span>Accès :</span> ${FleuvesAcces.libelle(access.max)} (${access.regle ? 'réglé dans cette cellule' : 'hérité de l’aval'})</div>`;
+    }
+
+    // Réglage vide = hérité de l'aval. Le changement vaut aussi pour l'amont du même cours.
+    function formatFluvialAccessSelect(current, courseId, disabled) {
+      const keys = oceanTargetKeys();
+      const access = keys.length === 1 ? oceanFluvialAccess(keys[0], courseId) : null;
+      const value = current?.catMax ? String(current.catMax) : '';
+      const inherited = `Hérité de l’aval${access ? ` (${FleuvesAcces.libelle(access.herite)})` : ''}`;
+      const options = [['', inherited], ['1', 'Cat 1 maximum'], ['2', 'Cat 2 maximum'],
+        ['3', 'Cat 3 maximum'], ['4', 'Cat 4 maximum'], ['5', 'Libre (toutes catégories)']];
+      return [
+        '<label class="ocean-fluvial-advanced-wide">Accès, cette cellule et l’amont',
+        `<select data-fluvial-field="catMax" data-initial="${value}"${disabled}>`,
+        ...options.map(([v, label]) => `<option value="${v}"${v === value ? ' selected' : ''}>${escapeHtmlText(label)}</option>`),
+        '</select>',
+        '</label>',
+      ].join('');
+    }
+
     function formatFluvialAdvancedFields(current, enabled) {
       const courseId = oceanFluvialCourseId(current);
       const course = oceanFluvialCourses()[courseId] || {};
@@ -1565,6 +1620,7 @@
         '<details class="ocean-fluvial-advanced">',
         '<summary>Options avancées</summary>',
         '<div class="ocean-fluvial-advanced-grid">',
+        formatFluvialAccessSelect(current, courseId, disabled),
         '<label class="ocean-fluvial-advanced-wide">Choisir un tracé existant (raccourci facultatif)',
         `<select data-fluvial-field="attachmentCourseId" data-initial="${escapeAttr(courseId)}"${disabled}>`,
         fluvialCourseSelectOptions(courseId),
@@ -2402,6 +2458,8 @@
         const mouthModeField = row.querySelector('[data-fluvial-field="mouthMode"]');
         const terminalReasonField = row.querySelector('[data-fluvial-field="terminalReason"]');
         const mouthField = row.querySelector('[data-fluvial-field="mouth"]');
+        const catMaxField = row.querySelector('[data-fluvial-field="catMax"]');
+        const catMax = Number(catMaxField?.value) || null;
         const multipleMouthField = row.querySelector('[data-fluvial-field="multipleMouth"]');
         if (initiallyEnabled && !enabled) {
           fluvialOperations.push({ type: 'remove', originalCourseId });
@@ -2538,6 +2596,7 @@
             courseId: effectiveCourseId,
             speedKnot,
             dirToDeg,
+            catMax,
             source,
             registry,
           });
@@ -2547,7 +2606,8 @@
         const speedTouched = Number(speedField.value) !== Number(speedField.dataset.initial);
         const directionTouched = Number(directionField.value) !== Number(directionField.dataset.initial);
         const sourceTouched = source !== sourceField?.dataset.initial;
-        if (courseReassigned || riverIdTouched || speedTouched || directionTouched || sourceTouched) {
+        const catMaxTouched = !!catMaxField && catMaxField.value !== catMaxField.dataset.initial;
+        if (catMaxTouched || courseReassigned || riverIdTouched || speedTouched || directionTouched || sourceTouched) {
           fluvialOperations.push({
             type: courseReassigned ? 'reassign' : 'update',
             originalCourseId,
@@ -2555,6 +2615,7 @@
             riverId: effectiveRiverId,
             speedKnot: speedTouched ? speedKnot : null,
             dirToDeg: directionTouched ? dirToDeg : null,
+            catMax: catMaxTouched ? catMax : undefined,
             source,
             registry,
           });
@@ -2590,6 +2651,7 @@
               courseId: operation.courseId,
               ...oceanVectorFromSpeedDir(operation.speedKnot, operation.dirToDeg),
               source: operation.source,
+              ...(operation.catMax ? { catMax: operation.catMax } : {}),
             });
             return;
           }
@@ -2607,6 +2669,8 @@
           };
           delete updated.mouthCellKey;
           delete updated.riverId;
+          if (operation.catMax) updated.catMax = operation.catMax;
+          else if (operation.catMax === null) delete updated.catMax;
           if (operation.speedKnot !== null || operation.dirToDeg !== null) {
             Object.assign(updated, oceanVectorFromSpeedDir(
               operation.speedKnot !== null ? operation.speedKnot : currentSpeed,

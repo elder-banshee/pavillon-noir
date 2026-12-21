@@ -1570,3 +1570,22 @@
       font-style: italic;
       line-height: 1.5;
     }
+
+/* Accès des navires aux cours d'eau (catégorie de taille maximale) */
+.ocean-fluvial-access-legend:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 0.72rem;
+}
+
+.ocean-fluvial-access-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+}
+
+.ocean-fluvial-access-legend i.regle {
+  border: 2px solid #fff;
+}

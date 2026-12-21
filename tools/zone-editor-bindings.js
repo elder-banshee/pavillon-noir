@@ -155,6 +155,17 @@
         refresh(R.OCEAN_SELECTION | R.SEA_PANEL);
       });
     }
+    const oceanFluvialAccessInput = document.getElementById('ocean-fluvial-access-visible');
+    const oceanFluvialAccessLegend = document.getElementById('ocean-fluvial-access-legend');
+    if (oceanFluvialAccessInput) {
+      oceanFluvialAccessInput.checked = oceanFluvialAccessVisible;
+      if (oceanFluvialAccessLegend) oceanFluvialAccessLegend.innerHTML = oceanFluvialAccessLegendHtml();
+      oceanFluvialAccessInput.addEventListener('change', (e) => {
+        oceanFluvialAccessVisible = !!e.target.checked;
+        if (oceanFluvialAccessLegend) oceanFluvialAccessLegend.hidden = !oceanFluvialAccessVisible;
+        refresh(R.OCEAN_HEX_GRID | R.SEA_PANEL);
+      });
+    }
     const oceanGridDomainSelect = document.getElementById('ocean-grid-domain');
     if (oceanGridDomainSelect) {
       oceanGridDomainSelect.addEventListener('change', (e) => {

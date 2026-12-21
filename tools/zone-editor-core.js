@@ -271,6 +271,7 @@
     let oceanGridVisible = true;
     let oceanGridArrowsVisible = true;
     let oceanSessionEditsVisible = true;
+    let oceanFluvialAccessVisible = false;
     let oceanGridDomainFilter = '';
     const oceanGridFilters = {
       nature: new Set(['hauturiere', 'fluviale', 'cotiere', 'multiple', 'non-renseigne']),

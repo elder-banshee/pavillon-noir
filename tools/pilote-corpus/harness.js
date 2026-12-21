@@ -13,6 +13,7 @@ const SCRIPTS = [
   'js/ships-data.js',
   'js/recherche-commune.js',
   'js/ocean-hex-grid.js',
+  'js/fleuves-acces.js',
   'js/fleuves-rails.js',
   'js/pilote-maillage-data.js',
   'js/pilote-maillage.js',
