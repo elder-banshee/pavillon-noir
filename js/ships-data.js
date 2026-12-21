@@ -547,7 +547,7 @@ const SHIPS_DATA = [
     manoeuvrabilite: 0,
     navigation: {
       vitesse_naive: 3.125,
-      pres: 4.5, largue: 7.5, grand_largue: 6.5, vent_arriere: 3.5,
+      pres: 2, largue: 7.5, grand_largue: 6.5, vent_arriere: 3.5,
       avirons: 1,
     },
     tonnage:  { total: 150, utile: 120, fourchette: false },
@@ -608,7 +608,7 @@ const SHIPS_DATA = [
     lestInverse: true,
     navigation: {
       vitesse_naive: 5,
-      pres: 6.5, largue: 12, grand_largue: 10, vent_arriere: 6.5,
+      pres: 3.5, largue: 12, grand_largue: 10, vent_arriere: 6.5,
       avirons: 4,
     },
     tonnage:  { total: 300, utile: 250, fourchette: false },
