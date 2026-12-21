@@ -110,7 +110,7 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 - `node tools/pilote-maillage/tester-worker.js` : 9 identiques, 0 écart.
 - 2 490 trajets essayés en Nav 0 au départ ou à l'arrivée des ports de rivière et de lac, après `30356f8` et avant les limites d'accès : aucun échec.
 - Zone Editor testé dans un navigateur, sur une copie : réglage, retour à « Hérité », Annuler, couleurs.
-- **Pas encore testé dans un navigateur** : la carte du site après les commits sur les fleuves (`fbb4fe6` et suivants).
+- Carte du site testée par Ronan dans le navigateur après les commits sur les fleuves : concluant (21/12 au soir).
 - `audit-text-integrity.js --strict-eol` signale une erreur hors de cette session : saut de ligne final manquant dans `tools/fluvial-research/staging/_master_table.txt`.
 
 **Piège des scripts Node** : `ventEnPoint` garde le vent en mémoire. Après tout changement de vent ou de navire, appeler `definirConditions()`. Changer de navire : `CARTE_NAVIRE.navireId`.
@@ -120,10 +120,9 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 **À décider ou à confirmer par Ronan**
 - Le tiers des avirons en mer : valeur proposée par Claude, jamais confirmée explicitement.
 - Les catégories du tableau du § 3.
-- Le sort de l'outil des zones de vent (voir § 8).
 
 **À faire**
-- Tester la carte dans le navigateur, puis pousser.
+- Pousser `dev` (Ronan).
 - **Audit des points d'accès des ports**, une fois le moteur stabilisé. En attendant, Santa Marta, Riohacha, Nieuw Middelburg, Villahermosa, Porta de Sal et Fort San Lorenzo sont fermés aux Cat 3 et plus, sauf barge et grand flibot.
 - **Guide utilisateur** (`Journal/Guide_Utilisateur_Navigation.md`) : § 1.2 et 3.2 à 3.5 à mettre à jour (vitesses de voyage, 10 % par nœud, avirons), plus une section sur les fleuves.
 - Lenteurs : flûte Jamaïque → Veracruz environ 26 s, galion depuis Carthagène 6 à 7 s. Ce sont les navires interdits de zone ou de hauts-fonds.
@@ -138,4 +137,4 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 
 ## 8. Fichiers non commités, laissés tels quels
 
-`Journal/REPRISE_91.md`, `tools/zones-vent.html`, `.css`, `.js`, `tools/zones-vent-data.js` et la carte ajoutée dans `tools/tools-index.html`. Ils appartiennent au chantier des zones de vent, suspendu : c'est à Ronan de dire s'il faut les commiter, les archiver ou les supprimer.
+`Journal/REPRISE_91.md`, `tools/zones-vent.html`, `.css`, `.js`, `tools/zones-vent-data.js` et la carte ajoutée dans `tools/tools-index.html`. Ils appartiennent au chantier des zones de vent, suspendu mais pas abandonné : **Ronan demande de les laisser tels quels**. Il n'exclut pas de définir plus tard des zones grossières pour faire varier la direction du vent.
