@@ -29,6 +29,8 @@
  *                                affichage, voir perimetreNaturelNavire() dans navigation-jaillot.js.
  *                                Pilote l'affichage de la fiche (bandeau-titre, sélecteur de
  *                                conditions, puce de sélection).
+ *                                'fluviale' : le pilote garde aussi au navire sa vitesse moyenne
+ *                                sur les fleuves, où le vent ne porte pas.
  *   origineExotique   {boolean?} true si le navire est d'un type inhabituel pour les Caraïbes
  *                                (Méditerranée, Indes orientales...) — n'affecte aucun calcul,
  *                                remplace le badge de zone par "Exotique" dans la modale et la
@@ -535,6 +537,7 @@ const SHIPS_DATA = [
     equipage: { max: 30, min: 5, standard: 11, fourchette: false },
     niveauNav: 3,
     regionRestriction: ['fluviale', 'cotiere'],
+    perimetreNaturel: 'fluviale',
     notes: '',
   },
 
@@ -695,6 +698,7 @@ const SHIPS_DATA = [
     equipage: { max: 120, min: 15, standard: 24, fourchette: false },
     niveauNav: 1,
     regionRestriction: [],
+    perimetreNaturel: 'fluviale',
     notes: 'Cabotage et rivière profonde. Malus en navigation hauturière.',
   },
 

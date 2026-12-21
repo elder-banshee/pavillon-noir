@@ -1,12 +1,12 @@
 {
  "complet/HM-01": {
   "succes": true,
-  "heures": 165.138466,
-  "nm": 507.43426
+  "heures": 167.979685,
+  "nm": 483.417753
  },
  "complet/HM-02": {
   "succes": true,
-  "heures": 380.317215,
+  "heures": 408.458657,
   "nm": 1101.494122
  },
  "complet/HM-03": {
@@ -21,7 +21,7 @@
  },
  "complet/HM-05": {
   "succes": true,
-  "heures": 288.119756,
+  "heures": 291.238917,
   "nm": 839.665161
  },
  "complet/HM-06": {
@@ -71,7 +71,7 @@
  },
  "complet/CO-01": {
   "succes": true,
-  "heures": 76.206586,
+  "heures": 76.858,
   "nm": 140.098524
  },
  "complet/CO-02": {
@@ -96,22 +96,22 @@
  },
  "complet/FL-01": {
   "succes": true,
-  "heures": 54.219002,
+  "heures": 258.077815,
   "nm": 129.054025
  },
  "complet/FL-02": {
   "succes": true,
-  "heures": 159.887671,
-  "nm": 256.058936
+  "heures": 385.611581,
+  "nm": 256.750198
  },
  "complet/FL-03": {
   "succes": true,
-  "heures": 172.234428,
-  "nm": 428.988435
+  "heures": 337.434453,
+  "nm": 434.261631
  },
  "complet/FL-04": {
   "succes": true,
-  "heures": 36.493089,
+  "heures": 148.524035,
   "nm": 87.722743
  },
  "complet/FL-05": {
@@ -121,22 +121,22 @@
  },
  "complet/FL-06": {
   "succes": true,
-  "heures": 225.164173,
+  "heures": 600.038361,
   "nm": 342.311952
  },
  "complet/FL-07": {
   "succes": true,
-  "heures": 32.859025,
+  "heures": 87.352286,
   "nm": 66.519674
  },
  "complet/FL-08": {
   "succes": true,
-  "heures": 21.194253,
+  "heures": 104.692593,
   "nm": 52.392804
  },
  "complet/FL-09": {
   "succes": true,
-  "heures": 65.303629,
+  "heures": 67.053992,
   "nm": 219.680401
  },
  "complet/IM-01": {
@@ -153,17 +153,17 @@
  },
  "complet/FL-10": {
   "succes": true,
-  "heures": 122.787415,
+  "heures": 529.395086,
   "nm": 299.888381
  },
  "complet/FL-11": {
   "succes": true,
-  "heures": 612.955989,
-  "nm": 1493.361421
+  "heures": 616.202841,
+  "nm": 1471.571862
  },
  "complet/FL-12": {
   "succes": true,
-  "heures": 877.140759,
+  "heures": 878.926921,
   "nm": 1558.100909
  },
  "geometrie/HM-01": {

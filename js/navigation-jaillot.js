@@ -25,6 +25,7 @@
     piloteLargue: 0.60,      // part de la vitesse moyenne
     pilotePortant: 0.90,     // grand largue et vent arrière, part de la vitesse moyenne
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
+    piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
     modificateurPiloteParNoeud: 0.10, // pilote : 1 nœud de bonus/malus des règles = 10 % de vitesse
   };
   const DIRECTIONS_COURANT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
@@ -211,11 +212,22 @@
     return allure === 'largue' ? largue : CONFIG.pilotePortant * moyenne;
   }
 
-  function vitesseAvironsPiloteNoeuds(navire) {
+  function vitesseAvironsPiloteNoeuds(navire, coefficient = CONFIG.piloteAvirons) {
     const avirons = Number(navire.navigation?.avirons);
     if (!(avirons > 0)) return 0;
     const modificateur = modificateurVitesseActuelNoeuds(navire, etatNavireActif(navire), { inclureToilage: false });
-    return avirons * CONFIG.piloteAvirons * facteurVitessePilote(modificateur);
+    return avirons * coefficient * facteurVitessePilote(modificateur);
+  }
+
+  // Vitesse propre sur les fleuves, avant courant. Le vent n'y porte pas : seuls avancent les
+  // navires fluviaux (perimetreNaturel 'fluviale'), à leur vitesse moyenne, et les navires à
+  // avirons. Les autres rendent 0 : le moteur leur laisse la progression minimale (halage,
+  // touage, perche). Tant que le vent n'est pas pris en compte (Nav < 2), vitesse moyenne.
+  function vitesseFluvialePiloteNoeuds() {
+    const navire = navireActif();
+    const avirons = vitesseAvironsPiloteNoeuds(navire, CONFIG.piloteAvironsFleuve);
+    if (modificateurActif(2) && perimetreNaturelNavire(navire) !== 'fluviale') return avirons;
+    return Math.max(vitesseNavireMoyenneNoeuds(), avirons);
   }
 
   function allureSegment(a, b, point) {
@@ -2395,7 +2407,7 @@
   function physiqueMaillage() {
     const nav = { distanceNm, ventEnPoint, navireActif };
     const internes = {
-      modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, allureDepuisAngleVent,
+      modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
       segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond,
     };
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });

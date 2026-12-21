@@ -16,7 +16,7 @@
     const EPS = 1e-10;
     const RAD = 180 / Math.PI;
 
-    // options.plancherNoeuds : progression minimale en mer, quand le vent ou le courant ferment
+    // options.plancherNoeuds : progression minimale en mer et sur les fleuves, quand le vent ou le courant ferment
     // presque le passage (attente d'une saute de vent, brise de terre, touage).
     class Physique {
       constructor(nav, I, ocean, options = {}) {
@@ -33,6 +33,7 @@
         const vent = souffle ? Math.hypot(souffle.x, souffle.y) : 0;
         this.amont = vent ? [-souffle.x / vent, -souffle.y / vent] : null;
         this.moyenne = I.vitesseNavireMoyenneNoeuds();
+        this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
         this.allures = Object.fromEntries(['boutAuVent', 'pres', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
         let courantMax = 0;
@@ -471,7 +472,7 @@
         const nm = (fin - debut) * dist * physique.nmPx;
         const c = cellule?.fluvialCurrents?.find(x => x.courseId === cours) || cellule;
         const long = physique.courantActif ? dx * (c?.xKnot || 0) + dy * (c?.yKnot || 0) : 0;
-        duree += nm / Math.max(1, physique.moyenne + long);
+        duree += nm / Math.max(physique.plancher, physique.fluviale + long);
         if (detail && physique.courantActif && !cellule) detail.distanceSansCelluleNm += nm;
       }
       return duree;
