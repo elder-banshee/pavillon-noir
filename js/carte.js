@@ -285,8 +285,8 @@ function ouvrirPopupConfirmationMJ() {
 function confirmerModeMJ() {
   modeMJ = true;
   window.modeMJ = true; // exposé pour navigation-jaillot.js et autres modules
-  setNiveauNavigation(5);
   setCategorieTailleTest(categorieTailleNavirePJDefaut());
+  setNiveauNavigation(5); // en dernier : l'encadré Test MJ se cale sur ce changement
   fermerPopup();
 
   const wrap = document.getElementById('carte-wrap');

@@ -2,7 +2,7 @@
   "version": 1,
   "description": "Corpus de routes temoins du pilote automatique. Identifiants de VILLES. attendu : possible | impossible | a-confirmer.",
   "profils": {
-    "complet": { "niveau": 5, "description": "Mode MJ, tous modificateurs (courants, vent, deventement), navire PJ par defaut, vent dominant de carte-data.js." },
+    "complet": { "niveau": 5, "description": "Mode MJ, tous modificateurs (courants, vent), navire PJ par defaut, vent dominant de carte-data.js." },
     "geometrie": { "niveau": 0, "description": "Nav 0 : ni courant ni vent, vitesse naive ; isole la geometrie du routage." }
   },
   "routes": [

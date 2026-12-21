@@ -228,7 +228,6 @@
         wind.label || 'vent',
         wind.direction || 'direction n/a',
         formatMaybeNumber(wind.speedKnots, 2, ' nd'),
-        `deventement ${formatMaybeNumber(wind.facteurDeventement, 2)}`,
       ].map(escapeHtmlText).join(' - ');
     }
 
@@ -260,7 +259,6 @@
       const modLabels = [
         `courants ${mods.courants ? 'ON' : 'OFF'}`,
         `vent ${mods.vent ? 'ON' : 'OFF'}`,
-        `deventement ${mods.deventement ? 'ON' : 'OFF'}`,
       ].join(', ');
       return [
         `<span>Calculateur :</span> ${inspect.navigablePoint ? 'case navigable' : 'case bloquee'}`,

@@ -38,11 +38,6 @@ const CARTE_VENT_DOMINANT = {
     label: 'Alizes atlantiques',
     direction: 'ENE',
     speedKnots: 15,
-    deventement: {
-        porteeNm: 24,
-        demiAngleDeg: 32,
-        facteurMin: 0.35,
-    },
 };
 
 const CARTE_IMAGE = {
@@ -139,10 +134,8 @@ const PUISSANCES = {
 //   en ignorant les clés > CARTE_ANNEE_REFERENCE.
 //
 // Champs stables (non temporels) :
-//   id, nom, puissance_stable*, zone, deventement
+//   id, nom, puissance_stable*, zone
 //   * puissance_stable si elle ne change jamais sur 1712–1725
-//   deventement: true si le relief de la juridiction cree une ombre au vent.
-//   Peut aussi etre un objet { porteeNm, demiAngleDeg, facteurMin }.
 //
 // Champs temporels (objet { annee: valeur }) :
 //   puissance, gouverneur, contexte

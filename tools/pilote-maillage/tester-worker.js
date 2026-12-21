@@ -70,6 +70,19 @@ const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNi
     pareil ? ok++ : ko++;
     console.log(`carenage ${carenage} : ${m.ok ? m.resultat.heures.toFixed(2) + ' h' : m.message} ${pareil ? 'identique' : 'ECART ' + heures}`);
   }
+  // Bonus de niveau 5 : le worker rend la durée du moteur, la page la réduit une seule fois,
+  // pour un joueur de niveau 5 mais ni au niveau 4 ni en mode MJ.
+  for (const [modeMJ, niveau, facteur] of [[false, 4, 1], [false, 5, 0.9], [true, 5, 1]]) {
+    const m = await demander({ type: 'route', depart: port('nassau'), arrivee: port('la-havane'),
+      conditions: { ...conditionsDe(niveau), modeMJ, testNiveauNavActif: false } });
+    globalThis.modeMJ = modeMJ;
+    globalThis.niveauNavigation = niveau;
+    const annonce = nav.dureeRouteHeures({ dureeHeuresMoteur: m.resultat?.heures });
+    const pareil = m.ok && Math.abs(m.resultat.heures - durees.at(-1)) < 1e-9 && Math.abs(annonce - facteur * durees.at(-1)) < 1e-9;
+    pareil ? ok++ : ko++;
+    console.log(`bonus ${modeMJ ? 'MJ' : 'joueur'} Nav ${niveau} : ${annonce.toFixed(2)} h ${pareil ? 'conforme' : 'ECART'}`);
+  }
+  definirConditions({ niveau: 5 });
   const b = await demander({ type: 'bassins', points: ['cartagena', 'nassau', 'acapulco'].map(port), conditions: conditionsDe(5) });
   const bOk = b.ok && b.resultat === 2; bOk ? ok++ : ko++;
   console.log('bassins Cartagena/Nassau/Acapulco ->', b.resultat, bOk ? 'identique' : 'ECART');

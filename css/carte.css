@@ -1947,6 +1947,15 @@ path.leaflet-interactive:focus-visible {
 
 /* Panneau gauche : marge au-dessus */
 #nav-jaillot-test-mj { margin-top: 0.4rem; }
+
+#nav-jaillot-test-mj [data-bonus-maitre],
+#nav-modale-test-mj [data-bonus-maitre] {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--gold);
+}
 /* Modale : pas de marge (dans le footer) */
 
 .nav-jaillot-test-mj-ctrl input.navire-override,

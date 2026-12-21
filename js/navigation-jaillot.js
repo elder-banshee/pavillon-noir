@@ -16,9 +16,6 @@
     metresParMilleImperial: 1609,
     metresParMilleNautique: 1852,
     rayonRechercheCoteNm: 30,
-    porteeDeventementNm: 24,
-    demiAngleDeventementDeg: 32,
-    facteurMinDeventement: 0.35,
     vitesseMinSegmentNoeuds: 0.25,
     pilotePresMoyenne: 0.20, // près = 20 % de la vitesse moyenne + 25 % du près de la fiche
     pilotePresFiche: 0.25,
@@ -26,6 +23,7 @@
     pilotePortant: 0.90,     // grand largue et vent arrière, part de la vitesse moyenne
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
+    reductionMaitrePilote: 0.10, // Nav 5 : part retirée à la durée du trajet
     modificateurPiloteParNoeud: 0.10, // pilote : 1 nœud de bonus/malus des règles = 10 % de vitesse
   };
   const DIRECTIONS_COURANT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
@@ -44,10 +42,8 @@
   const navigabiliteCache = new Map();
   const distanceCoteCache = new Map();
   const courantPointCache = new Map();
-  const ventPointCache = new Map();
   let zonesNavigationIndexCache = null;
   let oceanBoundsIndexCache = null;
-  let deventementsIndexCache = null;
   let etatNavire = {
     id: null,
     equipage: null,
@@ -741,7 +737,7 @@
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // Sources environnementales : courant OCEAN, vent dominant et déventement
+  // Sources environnementales : courant OCEAN et vent dominant
   // ═══════════════════════════════════════════════════════════════════════════
 
   function directionVersVecteur(direction, force = 1) {
@@ -761,115 +757,12 @@
     return DIRECTIONS_COURANT[Math.round(angle / 22.5) % 16];
   }
 
-  function porteeDeventementPx(config = {}) {
-    const porteeNm = Number(config.porteeNm ?? CONFIG.porteeDeventementNm);
-    return (Number.isFinite(porteeNm) ? porteeNm : CONFIG.porteeDeventementNm) / millesNautiquesParPx();
-  }
-
-  function configDeventement(valeur) {
-    const base = ventDominant().deventement || {};
-    if (valeur && typeof valeur === 'object') {
-      return { ...base, ...valeur };
-    }
-    return base;
-  }
-
-  function getDeventementsIndex() {
-    if (deventementsIndexCache) return deventementsIndexCache;
-    const juridictions = typeof JURIDICTIONS !== 'undefined' ? JURIDICTIONS : [];
-    const zones = typeof ZONES_DATA !== 'undefined' ? ZONES_DATA : {};
-    deventementsIndexCache = juridictions.flatMap(juridiction => {
-      if (!juridiction.deventement) return [];
-      const source = zones[juridiction.id] || (Array.isArray(juridiction.zone) ? [juridiction.zone] : []);
-      const config = configDeventement(juridiction.deventement);
-      const porteePx = porteeDeventementPx(config);
-      return source.map(normaliserContour).filter(points => points && points.length >= 3).map(points => {
-        const pts = points.map(([x, y]) => ({ x, y }));
-        const xs = pts.map(p => p.x);
-        const ys = pts.map(p => p.y);
-        return {
-          id: juridiction.id,
-          nom: juridiction.nom,
-          points: pts,
-          config,
-          porteePx,
-          bbox: {
-            minX: Math.min(...xs) - porteePx,
-            maxX: Math.max(...xs) + porteePx,
-            minY: Math.min(...ys) - porteePx,
-            maxY: Math.max(...ys) + porteePx,
-          },
-        };
-      });
-    });
-    return deventementsIndexCache;
-  }
-
-  function facteurDeventementPoint(point, souffle) {
-    if (!modificateurActif(3)) return 1; // Nav < 3 : deventement ignore
-    const deventements = getDeventementsIndex();
-    if (!deventements.length || !souffle || Math.hypot(souffle.x, souffle.y) < 0.000001) return 1;
-    let facteur = 1;
-    deventements.forEach(zone => {
-      if (!bboxCroise(point, point, zone.bbox, 0)) return;
-      if (pointDansPolygone(point, zone)) return;
-
-      let meilleureDist = Infinity;
-      let origine = null;
-      for (let i = 0; i < zone.points.length; i++) {
-        const a = zone.points[i];
-        const b = zone.points[(i + 1) % zone.points.length];
-        const candidat = pointLePlusProcheSegment(point, a, b);
-        const d = distance(point, candidat);
-        if (d < meilleureDist) {
-          meilleureDist = d;
-          origine = candidat;
-        }
-      }
-      if (!origine || meilleureDist > zone.porteePx) return;
-
-      const depuisTerre = { x: point.x - origine.x, y: point.y - origine.y };
-      const angle = angleDegEntreVecteurs(depuisTerre, souffle);
-      const demiAngle = Number(zone.config.demiAngleDeg ?? CONFIG.demiAngleDeventementDeg);
-      if (angle > demiAngle) return;
-
-      const min = Number(zone.config.facteurMin ?? CONFIG.facteurMinDeventement);
-      const facteurMin = Number.isFinite(min) ? Math.max(0, Math.min(1, min)) : CONFIG.facteurMinDeventement;
-      const distanceFactor = Math.max(0, Math.min(1, meilleureDist / zone.porteePx));
-      const angleFactor = Math.max(0, Math.min(1, angle / Math.max(1, demiAngle)));
-      const attenuation = facteurMin + (1 - facteurMin) * Math.max(distanceFactor, angleFactor * 0.65);
-      facteur = Math.min(facteur, attenuation);
-    });
-    return facteur;
-  }
-
-  function ventEnPoint(point) {
-    if (!modificateurActif(2)) return null; // Nav < 2 : vent ignore, vitesse nue
-    const cacheKey = pointCle(point);
-    if (ventPointCache.has(cacheKey)) return ventPointCache.get(cacheKey);
+  // Vent uniforme sur toute la carte ; null tant que le niveau Nav n'en tient pas compte.
+  function ventEnPoint() {
+    if (!modificateurActif(2)) return null;
     const vent = ventDominant();
-    const speedKnotsBase = Number(vent.speedKnots ?? vent.force ?? 0) || 0;
-    const direction = vent.direction || 'NNE';
-    const souffleBase = directionVersVecteur(direction, speedKnotsBase);
-    if (!souffleBase) {
-      ventPointCache.set(cacheKey, null);
-      return null;
-    }
-    const facteur = facteurDeventementPoint(point, souffleBase);
-    const vecteur = {
-      x: souffleBase.x * facteur,
-      y: souffleBase.y * facteur,
-    };
-    const resultat = {
-      ...vent,
-      direction,
-      speedKnots: Math.hypot(vecteur.x, vecteur.y),
-      speedKnotsBase,
-      facteurDeventement: facteur,
-      vecteur,
-    };
-    ventPointCache.set(cacheKey, resultat);
-    return resultat;
+    const vecteur = directionVersVecteur(vent.direction, Number(vent.speedKnots) || 0);
+    return vecteur ? { ...vent, vecteur } : null;
   }
 
   function courantEnPoint(point) {
@@ -2082,7 +1975,7 @@
     if (terresCache) return terresCache;
     // Les anciennes zones maritimes explicites ont été retirées en dev :
     // ZONES_DATA continue donc d'autoriser la mer via le masque historique,
-    // en plus de servir aux collisions terre, au déventement et aux distances de côte.
+    // en plus de servir aux collisions terre et aux distances de côte.
     // Les hauts-fonds (ZONES_SHOAL) partagent ZONES_DATA mais ne sont pas des terres :
     // leur franchissement depend du navire et du niveau Nav (segmentTraverseHautFond).
     const source = typeof ZONES_DATA !== 'undefined' ? ZONES_DATA : {};
@@ -2749,8 +2642,25 @@
     return total;
   }
 
+  // Expérience du pilote de niveau 5 : il connaît les trajets et corrige les erreurs des
+  // cartes, que le moteur ne modélise pas. Même route qu'au niveau 4, durée réduite. En mode
+  // MJ, le calcul de référence reste sans bonus, sauf demande dans l'encadré Test MJ.
+  let bonusMaitreTestMJ = false;
+
+  function bonusMaitreActif() {
+    if (typeof niveauNavigation === 'undefined' || niveauNavigation < 5) return false;
+    return typeof modeMJ !== 'undefined' && modeMJ ? bonusMaitreTestMJ : true;
+  }
+
+  // Durée annoncée au pilote. dureeHeuresMoteur reste la durée calculée par le moteur.
   function dureeRouteHeures(points) {
-    return Number.isFinite(points?.dureeHeuresMoteur) ? points.dureeHeuresMoteur : NaN;
+    if (!Number.isFinite(points?.dureeHeuresMoteur)) return NaN;
+    return points.dureeHeuresMoteur * (bonusMaitreActif() ? 1 - CONFIG.reductionMaitrePilote : 1);
+  }
+
+  function resumeRoute(heures, nm) {
+    const bonus = bonusMaitreActif() ? ` · expérience −${Math.round(CONFIG.reductionMaitrePilote * 100)} %` : '';
+    return `${formatDureeHeures(heures)} · ${formatDistanceMilles(nm)}${bonus}`;
   }
 
   function formatDureeHeures(heures) {
@@ -2929,7 +2839,22 @@
       .forEach(el => { if (el && navVal !== null) el.value = navVal; });
     [document.getElementById('nav-jaillot-cat-val'), document.getElementById('nav-modale-cat-val')]
       .forEach(el => { if (el && catVal !== null) el.value = catVal; });
+    if (navVal !== null) syncBonusMaitreMJ(navVal);
   }
+
+  // Case « Maître pilote » : disponible au niveau 5 seulement, décochée par défaut.
+  function syncBonusMaitreMJ(niveau) {
+    if (niveau < 5) bonusMaitreTestMJ = false;
+    document.querySelectorAll('[data-bonus-maitre]').forEach(el => {
+      el.disabled = niveau < 5;
+      el.checked = bonusMaitreTestMJ;
+    });
+  }
+
+  // L'encadré suit le niveau réel, d'où que vienne le changement (mode MJ, mot de passe, test).
+  window.addEventListener('navigation-level-change', () => {
+    syncEncadreMJ(niveauNavigation, categorieTailleTest > 0 ? categorieTailleTest : null);
+  });
 
   function bindEncadreMJ(bloc, idNavMoins, idNavPlus, idNavVal, idCatMoins, idCatPlus, idCatVal) {
     if (!bloc || bloc.dataset.mjBound) return;
@@ -2937,7 +2862,6 @@
 
     function appliquerNav(val) {
       const n = Math.max(0, Math.min(5, Math.round(val)));
-      syncEncadreMJ(n, null);
       if (typeof window.setNiveauNavigation === 'function') window.setNiveauNavigation(n);
       majBoutonsNavire();
       if (document.getElementById('navire-modale-overlay')?.classList.contains('navire-modale-overlay--visible')) {
@@ -2961,6 +2885,11 @@
     const catMoins = document.getElementById(idCatMoins);
     const catPlus = document.getElementById(idCatPlus);
     const catInput = document.getElementById(idCatVal);
+
+    bloc.querySelector('[data-bonus-maitre]')?.addEventListener('change', (e) => {
+      bonusMaitreTestMJ = e.target.checked;
+      syncBonusMaitreMJ(Number(navInput.value));
+    });
 
     navMoins?.addEventListener('click', () => appliquerNav(Number(navInput.value) - 1));
     navPlus?.addEventListener('click', () => appliquerNav(Number(navInput.value) + 1));
@@ -2997,7 +2926,6 @@
     zonesNavigationIndexCache = null;
     oceanBoundsIndexCache = null;
     navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et de la categorie
-    ventPointCache.clear();    // le vent est conditionne par modificateurActif(2)
     courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(1)
   }
   window.invaliderCacheHautsFonds = invaliderCacheHautsFonds;
@@ -3163,6 +3091,10 @@
             <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
           </div>
         </div>
+        <label class="nav-jaillot-test-mj-ligne" title="Niveau 5 : durée du trajet réduite de 10 %">
+          <span class="nav-jaillot-test-mj-label">Maître pilote</span>
+          <input type="checkbox" data-bonus-maitre>
+        </label>
       </div>
     `;
     L.DomEvent.disableClickPropagation(panneau);
@@ -3216,7 +3148,7 @@
           tracer(route);
           const duree = dureeRouteHeures(route);
           const distance = distanceRouteNm(route);
-          resultat.textContent = `${formatDureeHeures(duree)} · ${formatDistanceMilles(distance)}`;
+          resultat.textContent = resumeRoute(duree, distance);
         })
         .catch(err => {
           if (err.annule || jeton !== jetonCalculRoute) return;
@@ -3774,7 +3706,7 @@
 
         tracer(routeComplete);
 
-        const resume = `${formatDureeHeures(dureeTotaleH)} · ${formatDistanceMilles(distanceTotaleNm)}`;
+        const resume = resumeRoute(dureeTotaleH, distanceTotaleNm);
         if (resultat) resultat.textContent = resume;
         if (resultatPrincipal) resultatPrincipal.textContent = resume;
         // Volet résultat du bandeau outils MJ
@@ -3823,7 +3755,6 @@
     navigabiliteCache.clear();
     distanceCoteCache.clear();
     courantPointCache.clear();
-    ventPointCache.clear();
     if (reconstruireIndex) reseauMaillageCache = null; // mesure à froid : inclut l'indexation du maillage
   }
 
@@ -3855,7 +3786,6 @@
     getIndexHautsFonds();
     getOceanBoundsIndex();
     getZonesNavigationIndex();
-    getDeventementsIndex();
     mesureRouteActive = mesure;
     const debut = maintenantMs();
     try {
@@ -3930,7 +3860,6 @@
       modificateurs: {
         courants: modificateurActif(1),
         vent: modificateurActif(2),
-        deventement: modificateurActif(3),
       },
       navire: {
         id: navire.id,

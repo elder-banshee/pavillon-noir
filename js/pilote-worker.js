@@ -49,7 +49,7 @@ self.addEventListener('message', (evenement) => {
       resultat = {
         points: route.map(p => ({ ...p })),
         distanceNm: NAV.distanceRouteNm(route),
-        heures: NAV.dureeRouteHeures(route),
+        heures: route.dureeHeuresMoteur, // sans le bonus de niveau 5, appliqué à l'affichage
         detail: route.detailMoteur || null,
       };
     } else if (type === 'bassins') {
