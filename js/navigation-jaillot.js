@@ -86,6 +86,20 @@
     const radius = Number(grid.radiusPx);
     const spacingY = Number(grid.centerSpacingPx?.y);
     if (!Number.isFinite(width) || !Number.isFinite(radius) || !Number.isFinite(spacingY)) return null;
+    // Le centre le plus proche est sur l'une des deux lignes qui encadrent le point : si sa
+    // cellule existe, c'est la réponse. La recherche élargie ne sert qu'au bord de la grille.
+    const ligne = Math.floor((point.y - radius) / spacingY);
+    let procheR = 0, procheQ = 0, procheD2 = Infinity;
+    for (let r = ligne; r <= ligne + 1; r += 1) {
+      const x0 = width / 2 + ((r & 1) ? width / 2 : 0);
+      const q = Math.round((point.x - x0) / width);
+      const dx = point.x - x0 - q * width, dy = point.y - radius - r * spacingY;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < procheD2) { procheD2 = d2; procheR = r; procheQ = q; }
+    }
+    const directe = `${procheR}_${procheQ}`;
+    if (grid.cells[directe]) return directe;
+
     const approxR = Math.round((point.y - radius) / spacingY);
     let best = null;
     for (let dr = -2; dr <= 2; dr += 1) {

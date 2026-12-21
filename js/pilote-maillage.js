@@ -37,15 +37,40 @@
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
         this.allures = Object.fromEntries(['boutAuVent', 'pres', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
-        let courantMax = 0;
+        this.cotesPolaire = this.amont ? this.enveloppePolaire() : null;
+        this.majorants = this.majorantsVitesse();
+        this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
+      }
+
+      // Vitesse sur le fond maximale dans 24 directions : navire (toutes allures), plus le
+      // courant le plus favorable de la carte dans cette direction. Couvre aussi les fleuves,
+      // les approches assistées et la progression minimale.
+      majorantsVitesse() {
+        const courants = [], fluviaux = [0];
         if (this.courantActif) {
-          for (const c of Object.values(ocean.cells)) {
-            courantMax = Math.max(courantMax, Math.hypot(c.xKnot || 0, c.yKnot || 0));
+          for (const c of Object.values(this.ocean.cells)) {
+            if (c.xKnot || c.yKnot) courants.push([c.xKnot || 0, c.yKnot || 0]);
+            for (const f of c.fluvialCurrents || []) fluviaux.push(Math.hypot(f.xKnot || 0, f.yKnot || 0));
           }
         }
-        this.vitesseMax = Math.max(this.moyenne, ...Object.values(this.allures)) + courantMax;
-        this.cotesPolaire = this.amont ? this.enveloppePolaire() : null;
-        this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
+        const fluvial = fluviaux.reduce((m, v) => Math.max(m, v));
+        return Array.from({ length: 24 }, (_, i) => {
+          const nx = Math.cos(i * Math.PI / 12), ny = Math.sin(i * Math.PI / 12);
+          const porte = vecteurs => vecteurs.reduce((m, [x, y]) => Math.max(m, nx * x + ny * y), 0);
+          const courant = porte(courants);
+          const navire = this.sommetsPolaire ? porte(this.sommetsPolaire) : this.moyenne;
+          const k = Math.max(navire + courant, this.moyenne, this.plancher, this.fluviale + Math.max(courant, fluvial));
+          return [nx / k, ny / k];
+        });
+      }
+
+      // Durée qu'aucune route de a à b ne peut battre, quels que soient ses détours : chaque
+      // direction borne la progression dans son sens. Guide la recherche sans exclure l'optimum.
+      dureeMinimale(a, b) {
+        const x = (b.x - a.x) * this.nmPx, y = (b.y - a.y) * this.nmPx;
+        let h = 0;
+        for (const [mx, my] of this.majorants) h = Math.max(h, mx * x + my * y);
+        return h;
       }
 
       // Réseau hexagonal nominal, dans le repère utilisé par l’audit d’OCEAN.
@@ -103,6 +128,7 @@
           const c = v * Math.cos(angle / RAD), s = v * Math.sin(angle / RAD);
           sommets.push([c * ax - s * ay, c * ay + s * ax], [c * ax + s * ay, c * ay - s * ax]);
         }
+        this.sommetsPolaire = sommets;
         sommets.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
         const tourne = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
         const chaine = liste => {
@@ -390,7 +416,7 @@
       const tas = new Tas();
       const g = new Float64Array(sup + 2).fill(Infinity);
       const precedent = new Int32Array(sup + 2).fill(-1);
-      const heur = p => poids * dist(p, b) * physique.nmPx / physique.vitesseMax;
+      const heur = p => poids * physique.dureeMinimale(p, b);
       let incumbent = Infinity, resultat = null;
       if (reseau.navigable(a, b)) {
         const direct = coutAvecApproche(a, b);
@@ -418,7 +444,7 @@
             if (j === id) return;
             const q = points(j);
             if (!dansFenetre(q)) return;
-            if (courant.g + dist(p, q) * physique.nmPx / physique.vitesseMax >= g[j]) return;
+            if (courant.g + physique.dureeMinimale(p, q) >= g[j]) return;
             visites.liaisonsEvaluees++;
             let prix = physique.cout(p, q);
             if (!Number.isFinite(prix) && aide(p, q)) prix = dist(p, q) * physique.nmPx / physique.moyenne;
@@ -813,8 +839,7 @@
         }
       }
       const ouverts = new Tas(), scores = new Map(), parents = new Map(), coutsFixes = new Map();
-      const vitesseMax = Math.max(physique.vitesseMax,physique.moyenne + 9);
-      const estimation = n => poids*d(n,b)*physique.nmPx/vitesseMax;
+      const estimation = n => poids*physique.dureeMinimale(n,b);
       const key = (n,e)=>[n.id,e.visites.join('+')||'-',e.enMer||'-'].join('|');
       const mise = (n,e,g,parent,arcs) => {
         const k=key(n,e);
@@ -890,14 +915,11 @@
       const choisis=new Set([...candidats.slice(0,3),...candidats.filter(i=>i.repereControle)]);
       let visites=best.visites||0, limite=best.statut==='limite_recherche'||!!best.limiteAtteinte;
       for(const i of choisis) {
+        if(physique.dureeMinimale(a,i.q)+physique.dureeMinimale(i.q,b)>=(best.heures??Infinity)) continue;
         // L’approche est calculée par le même routeur que pour une destination
         // maritime. La sous-route commence du côté fluvial du point commun.
-        const approches=[route(mer,physique,aMer?a:i.q,aMer?i.q:b,false,null,poids)];
-        if(physique.amont) approches.push(route(mer,physique,aMer?a:i.q,aMer?i.q:b,true,null,poids));
-        for (const r of approches) {
-          visites+=r.visites||0; limite ||= r.statut==='limite_recherche'||!!r.limiteAtteinte;
-        }
-        const m=approches.sort((x,y)=>(x.heures??Infinity)-(y.heures??Infinity))[0];
+        const m=route(mer,physique,aMer?a:i.q,aMer?i.q:b,!!physique.amont,null,poids);
+        visites+=m.visites||0; limite ||= m.statut==='limite_recherche'||!!m.limiteAtteinte;
         if(m.statut!=='route') continue;
         const f=aMer?routeGraphe(reseau,physique,i.q,b,true,poids,{depart:i.region,interdireMer:true})
           :routeGraphe(reseau,physique,a,i.q,true,poids,{arrivee:i.region,interdireMer:true});
