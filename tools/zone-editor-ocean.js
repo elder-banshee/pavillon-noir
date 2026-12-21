@@ -132,7 +132,7 @@
     }
 
     // Accès par catégorie de taille : calcul partagé avec le pilote (js/fleuves-acces.js).
-    const OCEAN_FLUVIAL_ACCESS_COLORS = { 1: '#ef4444', 2: '#f59e0b', 3: '#facc15', 4: '#38bdf8', 5: '#34d399' };
+    const OCEAN_FLUVIAL_ACCESS_COLORS = { 1: '#c81e1e', 2: '#ffe14d', 3: '#d633ff', 4: '#2f7bff', 5: '#1fd35f' };
 
     function oceanFluvialAccess(cellKey, courseId, grid = getOceanGrid()) {
       return FleuvesAcces.calculer(grid).get(courseId)?.cellules.get(cellKey) || null;
@@ -1307,7 +1307,7 @@
             doubleShape._oceanDoubleCurrent = true;
             doubleShape.addTo(oceanGridLayer);
           }
-          if (oceanGridFilters.current.size && hasOceanFluvialCurrent(cell)) {
+          if (!fluvialAccess && oceanGridFilters.current.size && hasOceanFluvialCurrent(cell)) {
             const zoom = Number(map?.getZoom()) || 0;
             const fluvialWeight = Math.max(0.45, Math.min(2.1, 0.5 + (zoom + 2) * 0.24));
             const fluvialShape = L.polygon(oceanCellLatLngsFromKey(key, cell, 0.55), {
@@ -1327,19 +1327,28 @@
               .map(current => fluvialAccess.get(oceanFluvialCourseId(current))?.cellules.get(key))
               .filter(Boolean);
             const regle = limits.some(limit => limit.regle);
-            if (limits.length) L.polygon(oceanCellLatLngsFromKey(key, cell, 0.8), {
+            if (limits.length) L.polygon(latLngs, {
+              pane: 'oceanGridPane',
+              className: 'ocean-grid-cell ocean-grid-cell--fluvial-access',
+              stroke: false,
+              fillColor: OCEAN_FLUVIAL_ACCESS_COLORS[Math.max(...limits.map(limit => limit.max))],
+              fillOpacity: 0.95,
+              interactive: false,
+            }).addTo(oceanGridLayer);
+            if (regle) L.polygon(oceanCellLatLngsFromKey(key, cell, 0.7), {
               pane: 'oceanGridPane',
               className: 'ocean-grid-cell ocean-grid-cell--fluvial-access',
               color: '#ffffff',
               weight: 2,
-              stroke: regle,
-              fillColor: OCEAN_FLUVIAL_ACCESS_COLORS[Math.max(...limits.map(limit => limit.max))],
-              fillOpacity: 0.75,
+              fill: false,
               interactive: false,
             }).addTo(oceanGridLayer);
           }
         });
-        renderOceanArrowLayer(entries);
+        // Affichage des accès : pas de flèches sur les fleuves, elles masqueraient la couleur.
+        renderOceanArrowLayer(fluvialAccess
+          ? entries.filter(([, cell]) => !hasOceanFluvialCurrent(cell))
+          : entries);
       }
       renderOceanFluvialInspectorLayer();
     }
