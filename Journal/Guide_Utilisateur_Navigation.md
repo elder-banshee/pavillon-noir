@@ -37,8 +37,9 @@ Pour calculer un itinéraire, le Pilote Automatique prend en compte, quand ils s
 - le **vent** et l'**allure** du navire par rapport à lui (§1.2) ;
 - les **courants** marins (§1.3) ;
 - les **hauts-fonds** et les terres à éviter (§1.4) ;
-- les caractéristiques du navire utilisé : sa vitesse, son **encombrement**, son **carénage**
-  (détaillées en §3).
+- les **fleuves** et les lacs, avec leurs propres règles (§1.5) ;
+- les caractéristiques du navire utilisé : sa vitesse, son **encombrement**, son **carénage**, sa
+  **voilure** (détaillées en §3).
 
 Tous ces paramètres ne sont pas actifs en permanence : leur prise en compte dépend du
 **niveau de Navigation** du pilote qui effectue le calcul (§2). Un pilote peu expérimenté ne voit
@@ -55,24 +56,37 @@ face à un pilote qui annonce un trajet "trop simple pour être vrai".
 
 ### 1.2 Le vent
 
-Un seul **vent dominant** s'applique à toute la carte (pas de variation géographique ni
-saisonnière pour l'instant). Sa direction est exprimée en **provenance** : un vent "NNE" vient du
-NNE et souffle vers le SSW — ce n'est pas la direction vers laquelle il pousse.
+Un seul **vent dominant** s'applique à toute la carte : l'alizé d'**ENE, 15 nœuds** (pas de
+variation géographique ni saisonnière pour l'instant). Sa direction est exprimée en
+**provenance** : un vent d'ENE vient de l'ENE et souffle vers l'OSO — ce n'est pas la direction
+vers laquelle il pousse.
+
+En pratique, faire route vers l'ouest est rapide, revenir vers l'est est long. Un aller et un
+retour très inégaux sont donc normaux.
 
 Le vent n'entre dans le calcul qu'à partir du **niveau de Navigation 2**. En dessous, le navire
 utilise sa **vitesse moyenne** (§3.2), constante quel que soit le cap.
 
-Près des côtes, le **déventement** atténue la force du vent dans l'ombre portée du relief (côtes
-ou reliefs élevés), à partir du niveau de Navigation 3.
+**Remonter au vent.** Aucun voilier ne peut faire route droit face au vent : il **louvoie**, en
+tirant des bords de part et d'autre. Le Pilote tient compte du temps perdu, mais il trace la
+route **en ligne droite** : la distance affichée est celle de la route, pas celle des bords.
 
-### 1.3 Les courants — chantier en cours
+**Progression minimale.** Si le vent ou le courant arrêtent presque le navire, le Pilote compte
+au moins **0,5 nœud**, soit 12 milles par jour : on attend une saute de vent, on profite de la
+brise de terre, on se fait touer. Une route existe donc presque toujours, mais elle peut être
+très longue.
+
+🛠️ **Déventement** : près des côtes, le relief devrait atténuer le vent dans son ombre portée.
+Cet effet n'agit pas sur les routes calculées pour l'instant.
+
+### 1.3 Les courants
 
 Le Pilote Automatique calcule l'effet des **courants marins** sur la route, en décomposant le
 courant en deux composantes par rapport au cap suivi :
 - une composante qui pousse ou freine le navire dans l'axe de sa route ;
 - une composante de **dérive latérale**, que le navire doit "compenser" en sacrifiant une partie
-  de sa vitesse propre. Si la dérive dépasse ce que le navire peut compenser, le segment de route
-  devient impossible à suivre tel quel.
+  de sa vitesse propre. Si la dérive dépasse ce que le navire peut compenser, il n'avance plus
+  qu'à la progression minimale (§1.2).
 
 Les courants n'entrent dans le calcul qu'à partir du **niveau de Navigation 1**. En dessous, le
 Pilote calcule "à l'estime" : il ignore purement et simplement tout courant marin, comme s'il
@@ -106,6 +120,53 @@ signifie *pas* que ton navire peut le traverser au niveau 1 :
 Chaque haut-fond a ainsi son propre couple (catégorie maximale libre / catégorie maximale avec
 expérience / niveau de Navigation requis pour cette exception). Sans indication spécifique, la
 limite par défaut de franchissement est la catégorie 3.
+
+### 1.5 Les fleuves et les lacs
+
+Le Pilote passe librement de la mer à un fleuve ou à un lac, et inversement.
+
+**L'accès dépend de la taille du navire**, comme pour les hauts-fonds, et à tous les niveaux de
+Navigation. Par défaut, un cours d'eau est ouvert jusqu'à la **catégorie 2**. Les exceptions
+actuelles :
+
+| Accès | Cours d'eau |
+|---|---|
+| Libre | rade de Charles Town, lacs de Maracaibo et de Nicaragua, Laguna de Términos, port de Zacatula, Veracruz, Panuco jusqu'à Tampico |
+| Catégorie 4 au maximum | Mississippi |
+| Catégorie 3 au maximum | Orénoque, Madalena, Essequibo, Suriname, Corretine, Marrawini, Commewijne, Dulce |
+| Catégorie 1 seulement | petits bras de la côte de Caroline : Stono, Green Creek, Folly, Wando, Five Fathom Creek, Rat Island Creek |
+
+- Le lac de Nicaragua est libre, mais on ne l'atteint depuis la mer que par le San Juan, ouvert
+  jusqu'à la catégorie 2.
+- La limite peut changer en cours de route : le Panuco est libre jusqu'à Tampico, puis limité à
+  la catégorie 2.
+- Un navire trop grand reçoit le message « Navire trop grand pour les cours d'eau à emprunter ».
+
+**La vitesse n'y dépend pas du vent**, qui porte mal entre les rives. À partir du niveau de
+Navigation 2 :
+
+| Navire | Vitesse propre sur un fleuve |
+|---|---|
+| **Navire fluvial** | sa vitesse moyenne |
+| Navire à avirons | les deux tiers de sa vitesse à l'aviron |
+| Autre navire | 0,5 nœud (halage, perche, touage) |
+
+Le courant s'ajoute à la descente et se retranche à la montée, sans jamais faire descendre la
+progression sous 0,5 nœud. Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
+
+| Navire | Montée | Descente |
+|---|---|---|
+| Cúchulainn | 10,8 j | 4,1 j |
+| Pirogue | 2,1 j | 1,3 j |
+| Barge | 2,3 j | 1,4 j |
+
+En dessous du niveau de Navigation 2, le Pilote compte la vitesse moyenne pour tout le monde.
+
+**Les navires fluviaux** — barge ou chaland, petit et grand flibot, hourque, poon de Hollande —
+comptent aussi pour une **catégorie de moins** quand il s'agit d'entrer dans un cours d'eau : une
+barge (catégorie 3) passe partout où passe un sloop.
+
+**Les lacs de Maracaibo et de Nicaragua** se naviguent comme la mer, vent compris.
 
 ---
 
@@ -143,20 +204,21 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 
 **Niveau 2 — Lecture du vent**
 - Le **vent** et les **allures** entrent dans le calcul (§1.2).
-- Le modificateur d'**encombrement** devient actif (§3.4).
+- Les **avirons** et les règles de vitesse sur les **fleuves** entrent en jeu (§1.5, §3.2).
+- Le modificateur d'**encombrement** devient actif (§3.3).
 - Fiche navire : tonnage utile, encombrement, équipage minimal, voilure, vitesses détaillées par
   allure.
 
 **Niveau 3 — Lecture fine des côtes**
-- Le **déventement côtier** entre en jeu (§1.2).
-- Le modificateur de **carénage** devient actif (§3.5).
+- 🛠️ Le **déventement côtier** est prévu à ce niveau, mais n'agit pas encore sur les routes (§1.2).
+- Le modificateur de **carénage** devient actif (§3.4).
 - **Le Pilote Automatique mérite pleinement son nom à partir de ce niveau** (voir §1.1).
-- Fiche navire : tirant d'eau, carénage.
+- Fiche navire : tirant d'eau, carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
-- Pas de nouvelle règle mécanique identifiée à ce niveau actuellement ; il élargit surtout le
-  catalogue de navires reconnaissables (certains navires ne sont identifiables qu'à partir de ce
-  niveau).
+- Le réglage de la **voilure** devient accessible (§3.5).
+- Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
+  partir de ce niveau).
 
 **Niveau 5 — Maîtrise complète**
 - Accès à toutes les informations, y compris les notes contextuelles/historiques sur les navires.
@@ -191,25 +253,57 @@ Chaque navire a une **catégorie de taille**, de 1 à 5 :
 | 5 | Vaisseau de ligne |
 
 C'est cette catégorie qui détermine, avant tout, si le navire peut franchir un **haut-fond**
-donné (§1.4). En mode MJ, le **Test MJ** permet de simuler une catégorie différente pour vérifier
+(§1.4) ou entrer dans un **cours d'eau** (§1.5). En mode MJ, le **Test MJ** permet de simuler une catégorie différente pour vérifier
 l'accès d'un type de navire à une zone, sans changer le navire réellement actif des PJ.
 
 ### 3.2 Vitesse
 
-Deux régimes de vitesse, selon le niveau de Navigation actif :
+**Deux sortes de vitesse, à ne pas confondre :**
+
+- Les **vitesses tactiques** sont celles de la fiche navire, allure par allure. Elles servent en
+  combat et en manœuvre, sur un temps court.
+- Les **vitesses de voyage** sont celles du Pilote Automatique. Aucun navire ne tient sa vitesse
+  de pointe jour et nuit pendant des semaines : le Pilote part donc de la **vitesse moyenne**, et
+  l'ajuste selon l'allure. Ces réglages ont été calés sur des durées de traversées de l'époque.
+
+Deux régimes, selon le niveau de Navigation actif :
 
 - **En dessous du niveau de Navigation 2** : le navire utilise sa **vitesse moyenne**, une valeur
   constante en nœuds, quel que soit le cap suivi.
 - **À partir du niveau de Navigation 2** : la vitesse dépend de l'**allure** — l'angle entre la
   route suivie et la provenance du vent.
 
-| Allure | Angle par rapport au vent |
-|---|---|
-| Bout au vent | 0–44° (vitesse nulle en ligne droite — il faut louvoyer) |
-| Près | 45–89° |
-| Largue | 90–134° |
-| Grand largue | 135–179° |
-| Vent arrière | 180° |
+| Allure | Angle par rapport au vent | Vitesse de voyage |
+|---|---|---|
+| Bout au vent | 0–44° | nulle en ligne droite : il faut louvoyer |
+| Près | 45–89° | 20 % de la vitesse moyenne + 25 % du près de la fiche |
+| Largue | 90–134° | 60 % de la vitesse moyenne |
+| Grand largue | 135–179° | 90 % de la vitesse moyenne |
+| Vent arrière | 180° | 90 % de la vitesse moyenne |
+
+Au près, la vitesse ne dépasse jamais celle du largue. Le près de la fiche y compte pour garder
+l'écart entre bons et mauvais remonteurs.
+
+*Exemple : le Cúchulainn, sans bonus ni malus.*
+
+| Allure | Fiche (tactique) | Pilote (voyage) |
+|---|---|---|
+| Vitesse moyenne | 3,54 nd | — |
+| Près | 3,5 nd | 1,6 nd |
+| Largue | 9,5 nd | 2,1 nd |
+| Grand largue | 7 nd | 3,2 nd |
+| Vent arrière | 4 nd | 3,2 nd |
+
+**Les avirons.** Un navire qui en possède n'avance jamais, par ses propres moyens, à moins d'**un
+tiers** de sa vitesse à l'aviron, même face au vent : on compte environ huit heures de nage par
+jour. En mer, c'est un secours pour la plupart des navires ; seuls la galère, la galiote, la
+galéasse et la pirogue remontent le vent plus vite à la rame qu'à la voile. Sur les fleuves, les
+avirons comptent davantage (§1.5).
+
+**Bonus et malus.** Les règles les expriment en nœuds, et ils s'appliquent tels quels aux vitesses
+tactiques. Pour le Pilote, **1 nœud de bonus ou de malus = 10 % de vitesse en plus ou en moins** :
+un nœud entier serait disproportionné sur une vitesse de voyage de 3 ou 4 nœuds. Ils s'additionnent
+(+1 et −1 s'annulent). La « Moyenne milles/jour » de la fiche suit aussi cette règle.
 
 ### 3.3 Encombrement
 
@@ -217,28 +311,49 @@ L'**encombrement** mesure la proportion de la capacité utile du navire occupée
 le sureffectif, les vivres, etc. Réglable dans la fiche navire, il influence la vitesse à partir
 du niveau de Navigation 2 :
 
-- **Moins de 25 %** d'encombrement : **+1 nœud**.
-- **Plus de 75 %** : **−1 nœud**.
-- Entre les deux : aucun effet.
+| Encombrement | Vitesses tactiques | Pilote |
+|---|---|---|
+| Moins de 25 % | **+1 nœud** | **+10 %** |
+| De 25 à 75 % | aucun effet | aucun effet |
+| Plus de 75 % | **−1 nœud** | **−10 %** |
+
+Exception : pour quelques navires au lest particulier (Tartane, Chébec, Polacre), c'est l'inverse : ils vont
+plus vite pleins que vides.
 
 ### 3.4 Carénage
 
 Le **carénage** représente l'état d'entretien de la coque (dernier nettoyage/calfatage).
-Modifiable dans la fiche navire, il influence la vitesse à partir du niveau de Navigation 3 :
+Modifiable dans la fiche navire, il influence la vitesse à partir du niveau de Navigation 3, pour
+les navires de catégorie 2 et plus :
 
-- **Moins de deux mois** : **+1 nœud**.
-- **Plus de douze mois** : **−1 nœud**.
-- Entre les deux ("normal") : aucun effet.
+| Dernier carénage | Vitesses tactiques | Pilote |
+|---|---|---|
+| Moins de deux mois | **+1 nœud** | **+10 %** |
+| Entre les deux ("normal") | aucun effet | aucun effet |
+| Plus de douze mois | **−1 nœud** | **−10 %** |
 
-Le navire des PJ est actuellement en carénage "ancien" (donc −1 nœud) — c'est l'état réel de la
-campagne en cours, pas une valeur oubliée par défaut.
+Le navire des PJ est actuellement en carénage "ancien" — c'est l'état réel de la campagne en
+cours, pas une valeur oubliée par défaut.
 
-### 3.5 Équipage et Manœuvrabilité
+### 3.5 Voilure
+
+À partir du niveau de Navigation 4, la fiche navire permet de porter plus ou moins de toile que la
+normale. On gagne en vitesse ce qu'on perd en Manœuvrabilité, et inversement :
+
+| Voilure | Vitesses tactiques | Pilote | Manœuvrabilité |
+|---|---|---|---|
+| Très sous-toilé | −2 nœuds | −20 % | +2 |
+| Sous-toilé | −1 nœud | −10 % | +1 |
+| Sur-toilé | +1 nœud | +10 % | −2 |
+| Très sur-toilé | +2 nœuds | +20 % | −4 |
+
+La voilure n'a aucun effet sur la vitesse à l'aviron.
+
+### 3.6 Équipage et Manœuvrabilité
 
 L'effectif d'équipage se compare à un minimum et un maximum propres à chaque navire.
 
-🛠️ **Règle prévue (non encore appliquée par le Pilote Automatique), mais essentielle à table** :
-un équipage sous-dimensionné inflige une pénalité au score de **Manœuvre** :
+Un équipage sous-dimensionné inflige une pénalité au score de **Manœuvre** :
 
 | Effectif par rapport au minimum requis | Pénalité de Manœuvre |
 |---|---|
@@ -248,10 +363,9 @@ un équipage sous-dimensionné inflige une pénalité au score de **Manœuvre** 
 | ≥ 50 % du minimum | **−3** |
 | < 50 % du minimum | **Navire impossible à manœuvrer** |
 
-Cette règle n'est pour l'instant qu'*affichée* de façon indicative (alerte visuelle si l'effectif
-sort des bornes) — le Pilote Automatique ne l'applique pas encore à ses calculs. À terme, le
-modificateur final de Manœuvrabilité devrait s'afficher dans un encadré dédié pour que les
-joueurs en soient avertis en continu.
+La fiche navire affiche le score final de **Manœuvrabilité** : valeur du modèle, pénalité
+d'équipage, voilure (§3.5) et malus de zone (§3.7), selon ce que le niveau de Navigation permet de
+connaître. Ce score sert à table : le Pilote Automatique n'en tient pas compte dans ses calculs.
 
 🛠️ **Sureffectif — conséquences non techniques pour l'instant.** Un équipage en surnombre pose
 un problème de place à bord (les vivres et l'eau nécessaires augmentent d'autant), et fait courir
@@ -260,31 +374,30 @@ envisagée pour plus tard : calculer la consommation de vivres par tête (donc l
 qu'elle occupe), et faire en sorte que tout effectif au-delà de l'équipage maximum consomme
 également du tonnage utile en plus (poids des matelots supplémentaires).
 
-### 3.6 Restrictions du modèle de navire
+### 3.7 Restrictions du modèle de navire
 
-Certains navires sont, par conception, limités dans leur usage. Ces restrictions sont une
-propriété du **modèle** de navire — elles sont donc **toujours connues** dès que le navire est
-accessible dans le catalogue, indépendamment du niveau de Navigation (contrairement aux autres
-caractéristiques détaillées plus haut, débloquées progressivement).
+Certains navires sont, par conception, limités dans leur usage : navigation **fluviale**,
+**côtière** ou **hauturière** (haute mer). Ces restrictions sont une propriété du **modèle** de
+navire, et le Pilote applique les interdictions à tous les niveaux de Navigation.
 
 Deux types de restriction, à ne pas confondre :
 
-- **Interdiction pure et simple** : un navire conçu pour la navigation côtière *uniquement* se
-  voit refuser purement et simplement l'accès à la haute mer (et, le cas échéant, aux voies
-  fluviales). Ce n'est pas un malus, c'est un blocage.
+- **Interdiction pure et simple** : une chaloupe, une pirogue ou une barge, par exemple, ne peuvent
+  pas prendre la haute mer. Le Pilote cherche une route le long des côtes, plus longue ; s'il n'y
+  en a pas, il répond qu'aucune route n'est praticable avec ce navire.
 - **Malus** : un navire qui *peut* sortir de la navigation côtière mais y est moins à l'aise
   subit un modificateur négatif variable (**−1 à −3**) au score de Manœuvrabilité, plutôt qu'un
   blocage.
 
-🛠️ Ces restrictions sont actuellement affichées sur la fiche navire mais **pas encore appliquées
-par le Pilote Automatique** (ni le blocage, ni le malus). Une clarification des données est aussi
-à prévoir : un champ actuellement nommé "malus de navigation hauturière" désigne en réalité, pour
-certains navires strictement côtiers, une interdiction et non un malus — la distinction ci-dessus
-n'est pas encore reflétée dans la structure de données.
+Le malus est visible sur la fiche à partir du niveau de Navigation 3, où il entre dans le score de
+Manœuvrabilité. Il ne ralentit pas le navire dans les calculs du Pilote.
 
 ---
 
 ## Lexique
+
+**Accès (à un cours d'eau)** — Catégorie de taille maximale admise sur un fleuve ou une partie de
+fleuve ; 2 par défaut (§1.5).
 
 **Allure** — Position du navire par rapport à la direction d'où vient le vent (bout au vent, près,
 largue, grand largue, vent arrière), qui détermine sa vitesse possible.
@@ -293,13 +406,13 @@ largue, grand largue, vent arrière), qui détermine sa vitesse possible.
 vitesse du navire à partir du niveau de Navigation 3.
 
 **Catégorie de taille** — Classe de gabarit du navire (1 à 5, de la chaloupe au vaisseau de
-ligne), qui détermine notamment l'accès aux hauts-fonds.
+ligne), qui détermine notamment l'accès aux hauts-fonds et aux cours d'eau.
 
 **Compensation de dérive** — Part de la vitesse du navire "consommée" pour contrer la composante
 latérale d'un courant et rester sur sa route.
 
-**Déventement (côtier)** — Atténuation du vent dans l'ombre portée d'un relief côtier, à partir
-du niveau de Navigation 3.
+**Déventement (côtier)** — Atténuation du vent dans l'ombre portée d'un relief côtier. N'agit pas
+encore sur les routes calculées (§1.2).
 
 **Encombrement** — Proportion de la capacité utile du navire occupée (cargaison, sureffectif,
 provisions...) ; modifie la vitesse à partir du niveau de Navigation 2.
@@ -311,9 +424,11 @@ confondre avec la *visibilité* du haut-fond sur la carte (§1.4).
 **Haut-fond** — Zone de mer peu profonde ou dangereuse, dont le franchissement dépend de la
 catégorie de taille du navire et, parfois, du niveau de Navigation.
 
-**Manœuvrabilité / Manœuvre** — Score affecté par le rapport entre l'effectif d'équipage et le
-minimum requis (§3.5), et par les restrictions de certains modèles de navire en navigation
-côtière (§3.6). Non encore appliqué par le Pilote Automatique.
+**Louvoyer** — Remonter au vent en zigzag, en alternant des bords de part et d'autre de la route.
+
+**Manœuvrabilité / Manœuvre** — Score affecté par l'effectif d'équipage (§3.6), la voilure (§3.5)
+et la zone de navigation (§3.7). Affiché sur la fiche navire, sans effet sur les calculs du Pilote
+Automatique.
 
 **Mode public / Mode MJ** — Les deux modes d'accès à la carte. En mode public, chaque pilote
 utilise son propre niveau de Navigation. En mode MJ, l'accès est total, sans restriction.
@@ -324,6 +439,10 @@ l'itinéraire optimal réel : il trace une route d'une grande simplicité et ann
 temps et distances de trajet particulièrement courts. Découvrir en mer que la traversée est plus
 longue et compliquée que prévu peut avoir des conséquences funestes selon l'approvisionnement à
 bord — en admettant que la destination soit effectivement atteinte.
+
+**Navire fluvial** — Navire conçu pour les rivières (barge ou chaland, flibots, hourque, poon de
+Hollande). Il garde sa vitesse moyenne sur les fleuves et compte une catégorie de moins pour y
+entrer (§1.5).
 
 **Niveau de Navigation** — Compétence individuelle d'un pilote (0 à 5), qui conditionne son accès
 au Pilote Automatique et les informations/mécaniques qu'il prend en compte dans ses calculs.
@@ -337,8 +456,15 @@ Navigation et/ou une catégorie de navire différents, sans modifier les valeurs
 **Vent dominant** — Vent unique appliqué à toute la carte, défini par une direction de provenance
 et une force.
 
-**Vitesse moyenne** — Vitesse constante du navire, utilisée quand le vent n'est pas encore pris
-en compte (niveau de Navigation inférieur à 2).
+**Vitesse moyenne** — Vitesse de croisière du navire. Utilisée telle quelle quand le vent n'est pas
+encore pris en compte (niveau de Navigation inférieur à 2), elle sert ensuite de base aux vitesses
+de voyage.
+
+**Vitesse tactique / vitesse de voyage** — La première, inscrite sur la fiche, vaut pour un combat ou
+une manœuvre ; la seconde, calculée par le Pilote, vaut pour des jours de mer (§3.2).
+
+**Voilure** — Quantité de toile portée par rapport à la normale ; réglable à partir du niveau de
+Navigation 4 (§3.5).
 
 ---
 

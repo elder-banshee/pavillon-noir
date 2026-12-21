@@ -17,7 +17,7 @@ Branche `dev`, dernier commit de code : `d2c2849`. Les 8 commits de code de la s
 | Méthode | Caler les durées sur un corpus de trajets historiques, avant toute modélisation plus fine du vent. |
 | Encombrement, carénage, toilage | Dans le pilote, 1 nœud de bonus ou malus = 10 % de vitesse. La règle en nœuds reste telle quelle pour le combat tactique. |
 | Vitesse de navire erronée | Elle se corrige dans la fiche, jamais dans le pilote. Barque : près 2. Polacre : près 3,5 (voilure carrée). |
-| Avirons | Plancher à toutes les allures, pondéré par un coefficient. |
+| Avirons | Plancher à toutes les allures : 1/3 de la fiche en mer (environ 8 h de nage par jour ; seuls galère, galiote, galéasse et pirogue y gagnent face au vent), 2/3 sur les fleuves. |
 | Fleuves : vitesse | Pas de vent. Minimum 0,5 nœud, sauf avirons (2/3 de la fiche) et navires fluviaux (vitesse moyenne). |
 | Fleuves : accès | Limite par catégorie de taille, comme les hauts-fonds. Cat 2 par défaut. Un navire fluvial compte une catégorie de moins. |
 | Navires fluviaux | Barge/chaland, petit et grand flibot, hourque, poon de Hollande (`perimetreNaturel: 'fluviale'`). |
@@ -118,13 +118,12 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 ## 7. Points ouverts
 
 **À décider ou à confirmer par Ronan**
-- Le tiers des avirons en mer : valeur proposée par Claude, jamais confirmée explicitement.
 - Les catégories du tableau du § 3.
 
 **À faire**
 - Pousser `dev` (Ronan).
 - **Audit des points d'accès des ports**, une fois le moteur stabilisé. En attendant, Santa Marta, Riohacha, Nieuw Middelburg, Villahermosa, Porta de Sal et Fort San Lorenzo sont fermés aux Cat 3 et plus, sauf barge et grand flibot.
-- **Guide utilisateur** (`Journal/Guide_Utilisateur_Navigation.md`) : § 1.2 et 3.2 à 3.5 à mettre à jour (vitesses de voyage, 10 % par nœud, avirons), plus une section sur les fleuves.
+- Guide utilisateur (`Journal/Guide_Utilisateur_Navigation.md`) : mis à jour le 21/12 (vitesses de voyage, fleuves, voilure, restrictions). À tenir à jour avec le moteur.
 - Lenteurs : flûte Jamaïque → Veracruz environ 26 s, galion depuis Carthagène 6 à 7 s. Ce sont les navires interdits de zone ou de hauts-fonds.
 - Calme plat non modélisé.
 
