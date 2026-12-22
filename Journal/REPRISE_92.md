@@ -2,7 +2,7 @@
 
 Ce document s'adresse à la prochaine instance de travail. Il fait suite à REPRISE_90 (moteur à maillage, calibrage du vent en cours) et à REPRISE_91 (outil des zones de vent). Il existe aussi dans les documents du projet, sous `claude/REPRISE_92.md`.
 
-Branche `dev`, dernier commit de code : `0745843`. C'est Ronan qui pousse, avec GitHub Desktop ; il l'a fait le 21/12 au soir, jusqu'aux fichiers des zones de vent (`e38549b`).
+Branche `dev`, dernier commit de code : `3646e62`. C'est Ronan qui pousse, avec GitHub Desktop ; il l'a fait le 21/12 au soir, jusqu'aux fichiers des zones de vent (`e38549b`).
 
 **Ce qui change par rapport à REPRISE_90 :**
 - Les **zones de vent régionales sont suspendues**. Le **déventement est abandonné** et supprimé du code (décision de Ronan : inadéquat à cette échelle). Le vent est unique : ENE, 15 nœuds. Tout le § 3 de REPRISE_90 est donc en attente.
@@ -41,6 +41,7 @@ Branche `dev`, dernier commit de code : `0745843`. C'est Ronan qui pousse, avec 
 | `d2c2849` | Couleurs de l'affichage d'accès, lac Nicaragua en côtière + fluviale. |
 | `6083045` | Durée réduite de 10 % au niveau 5, déventement supprimé, encadré Test MJ calé sur le niveau et la catégorie réels (il affichait 0 et 1 au chargement). |
 | `0745843` | Recherche accélérée, routes identiques. |
+| `3646e62` | Passes pilotées vers Kingston, San Juan et Charlotte Amalie (22/12). |
 
 ## 3. Fonctionnement actuel
 
@@ -129,7 +130,8 @@ Ces éléments viennent d'extraits et de résumés en ligne, pas des documents d
 **À faire**
 - **Audit des points d'accès des ports**, une fois le moteur stabilisé. En attendant, Santa Marta, Riohacha, Nieuw Middelburg, Villahermosa, Porta de Sal et Fort San Lorenzo sont fermés aux Cat 3 et plus, sauf barge et grand flibot.
 - Guide utilisateur (`Journal/Guide_Utilisateur_Navigation.md`) : mis à jour le 21/12 (vitesses de voyage, fleuves, voilure, restrictions). À tenir à jour avec le moteur.
-- **Ports de mer fermés aux Cat 4 et 5**, parce qu'ils se trouvent dans un haut-fond interdit : Kingston (Banc de Pedro), San Juan et Charlotte Amalie (Banc de Porto Rico), Harbour Island (Banc des Bahamas). À traiter dans l'audit des accès.
+- **Passes pilotées** (`3646e62`, décision de Ronan du 22/12) : Kingston, San Juan et Charlotte Amalie sont dans un haut-fond interdit aux Cat 4-5 (et aux Cat 3 sous le niveau requis). Un navire interdit sur ce haut-fond en sort et y entre par une passe : port → passe → large, à la vitesse de la mer, vent compris (`routeAvecPasses`, `Physique.enHautFondInterdit`, `cout(…, passe = true)`). Les autres navires gardent leurs routes. La passe ne sert jamais de raccourci : elle ne dessert que son port. Tracés **provisoires** en ligne droite (`PASSES_PROVISOIRES`, `navigation-jaillot.js`) : Ronan dessinera des axes `passe-kingston`, `passe-san-juan`, `passe-charlotte-amalie` dans le SVG de référence fluviale ; le générateur de rails devra alors les écrire dans `FLEUVES_RAILS.passes` (`{ id, port, points }`, du port exclu vers le large), qui remplace la table provisoire. Contours des hauts-fonds non définitifs (chantier Bathymétrie inachevé) : n'ajuster que l'extrémité au large. Harbour Island reste fermé aux Cat 4 et 5. Repères : frégate Kingston → Portobelo 6,0 j ; galion San Juan → La Havane 18,7 j. Routes témoins et worker inchangés.
+- Harbour Island → Nassau échoue même pour une chaloupe en Nav 0 (« Aucune route praticable ») : constaté le 22/12, non examiné.
 - Calme plat non modélisé.
 
 **Repris de REPRISE_90, toujours ouverts**

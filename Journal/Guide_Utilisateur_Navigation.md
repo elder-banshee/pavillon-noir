@@ -119,6 +119,13 @@ Chaque haut-fond a ainsi son propre couple (catégorie maximale libre / catégor
 expérience / niveau de Navigation requis pour cette exception). Sans indication spécifique, la
 limite par défaut de franchissement est la catégorie 3.
 
+**Les passes pilotées.** Kingston, San Juan et Charlotte Amalie se trouvent à l'intérieur d'un
+haut-fond. Un navire qui n'a pas le droit de le franchir y entre et en sort quand même, par une
+passe où le guide un pilote du port : le Pilote trace alors la route port → passe → large, ou
+l'inverse, à la vitesse habituelle en mer. Les navires autorisés sur le haut-fond n'en ont pas
+besoin et gardent leur route. Une passe ne sert qu'à rejoindre ou quitter son port, jamais à
+traverser le haut-fond. Harbour Island n'a pas de passe : il reste fermé aux catégories 4 et 5.
+
 ### 1.5 Les fleuves et les lacs
 
 Le Pilote passe librement de la mer à un fleuve ou à un lac, et inversement.
