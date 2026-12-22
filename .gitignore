@@ -4,3 +4,6 @@ tools/fluvial-rails/rapport/*.png
 tools/pilote-corpus/resultats/*.png
 # Sorties intermediaires de la generation du maillage (regenerables)
 tools/pilote-maillage/generation/sortie/
+# Caches Python (regenerables)
+__pycache__/
+*.pyc
