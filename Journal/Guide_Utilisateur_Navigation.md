@@ -164,7 +164,7 @@ Navigation 2 :
 
 | Navire | Vitesse propre sur un fleuve |
 |---|---|
-| **Navire fluvial** | sa vitesse moyenne |
+| **Navire fluvial** | la moitié de sa vitesse moyenne (on ne navigue guère que de jour) |
 | Navire à avirons | les deux tiers de sa vitesse à l'aviron |
 | Autre navire | 0,5 nœud (halage, perche, touage) |
 
@@ -189,7 +189,7 @@ Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
 |---|---|---|
 | Cúchulainn | 10,8 j | 2,1 j |
 | Pirogue | 4,7 j | 1,0 j |
-| Barge | 5,7 j | 1,0 j |
+| Barge | 10,8 j | 1,5 j |
 
 En dessous du niveau de Navigation 2, le Pilote compte la vitesse moyenne pour tout le monde.
 
@@ -483,8 +483,8 @@ longue et compliquée que prévu peut avoir des conséquences funestes selon l'a
 bord — en admettant que la destination soit effectivement atteinte.
 
 **Navire fluvial** — Navire conçu pour les rivières (barge ou chaland, flibots, hourque, poon de
-Hollande). Il garde sa vitesse moyenne sur les fleuves et compte une catégorie de moins pour y
-entrer (§1.5).
+Hollande). Il avance à la moitié de sa vitesse moyenne sur les fleuves et compte une catégorie de
+moins pour y entrer (§1.5).
 
 **Niveau de Navigation** — Compétence individuelle d'un pilote (0 à 5), qui conditionne son accès
 au Pilote Automatique et les informations/mécaniques qu'il prend en compte dans ses calculs.

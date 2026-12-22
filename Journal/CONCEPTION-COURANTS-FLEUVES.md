@@ -6,7 +6,7 @@
 
 Remplacer les vitesses arbitraires (0,6 à 0,9 nœud partout) par des vitesses plausibles, pour que les fleuves pèsent sur les voyages : remonter coûte cher, descendre va vite, un grand fleuve ne coule pas comme une crique.
 
-Hors sujet : vitesses propres des navires, minimum de 0,5 nœud, accès par catégorie, directions des courants.
+Hors sujet : vitesses propres des navires (sauf les navires fluviaux, revus au § 10), minimum de 0,5 nœud, accès par catégorie, directions des courants.
 
 ## 2. Approches étudiées
 
@@ -50,7 +50,7 @@ Vitesse moyenne de l'année au milieu du cours, puis effet de la saison (± 20 %
 | Baily (1836-1838), San Juan | 1 à 1,5 mille/h hors rapides, soit 0,9 à 1,3 nd ; 90 milles de San Carlos à la mer | 1,25 nd |
 | *Bongos* du San Juan (1820-1850) | Granada → mer : 8 jours ; retour : 10 jours. Froebel, 1850 : 12 jours à la montée | chaloupe : 5,5 à 6,2 j, puis 11,2 à 11,5 j |
 | *Bongos* du Chagres (Castillero) | montée : 4,5 à 5 jours en moyenne, plus du double de la descente ; 1 jour à la descente en 1790 | chaloupe : 3,9 à 4,1 j, puis 0,9 à 1,0 j |
-| *Chatas* du Chagres, début du XIXe | 10 à 12 jours à la montée en saison des pluies | non rendu (barge : 1,2 j) |
+| *Chatas* du Chagres, début du XIXe | 10 à 12 jours à la montée en saison des pluies | cas de forte crue, non rendu (§ 10) |
 | Illinois State Museum, convois du Mississippi | 2 à 3 semaines à la descente, 3 à 4 mois à la montée | rapport de 4 à 9 environ |
 
 Sans source directe, donc estimés par Claude : les vitesses des fleuves moyens et des rivières, les basses eaux hors Mississippi, le profil d'amont en aval, le classement et le régime de chaque cours. Les courants de marée ne sont pas modélisés : ils s'annulent sur plusieurs jours.
@@ -58,6 +58,8 @@ Sans source directe, donc estimés par Claude : les vitesses des fleuves moyens 
 Liens : pubs.usgs.gov/of/1983/0679/report.pdf ; penn.manifoldapp.org (Gruenwald, chapitre 2) ; banrepcultural.org/humboldt/mompox1.htm ; edition-humboldt.de (chronologie) ; dgan.go.cr (Baily) ; revistas.utn.ac.cr (bongos) ; enriquebolanos.org (Froebel) ; pdfcoffee.com, « Portobelo y el San Lorenzo del Chagres » (extraits seulement) ; exhibits.museum.state.il.us (Royal Convoy).
 
 ## 5. Durées obtenues à l'essai (jours, Nav 5)
+
+**La colonne Barge est dépassée** : voir le § 10.
 
 Calculées par le moteur réel, avec les nouvelles vitesses posées en mémoire. Colonnes : actuel / hiver / été.
 
@@ -116,3 +118,21 @@ Liste relue le 22/12. **La source est désormais `tools/fleuves/types-cours.json
 - **Dulce** : rivière, crue d'été, au lieu d'estuaire. Le courant y est continu, Izabal et Golfete compris : dans une surface, le moteur lit déjà le courant des cellules OCEAN. Les deux rails ajoutés par Ronan dans `pavillon-noir-reference-fluviale-corrections.svg` ne sont donc pas nécessaires, et `generer-rails.js` ignorerait la partie d'un axe intérieure à une surface du même cours. Non intégrés. Leurs noms sont inversés : `dulce--axe-el-golfete` traverse Izabal, `dulce--axe-izabal` traverse le Golfete.
 - **San Juan** (`colorado`) et ses bras Yayrepo, Boccades et Trigu : rivière. Le courant mesuré par Baily correspond ; en fleuve moyen, il serait trop fort. Les rapides ne sont pas modélisés.
 - **Chagres** : rivière. En fleuve moyen, la descente deviendrait encore plus rapide (0,7 à 0,9 j en chaloupe) que les sources.
+
+## 10. Navires fluviaux à la moitié de leur vitesse moyenne (22/12, validé par Ronan)
+
+Sur les fleuves, à partir de Nav 2, un navire fluvial avance à la **moitié de sa vitesse moyenne** (`CONFIG.piloteFluvialFleuve`), au lieu de sa vitesse moyenne entière. Remplace la décision du 21/12. Raison : la barge remontait le Chagres en 1 jour.
+
+| Barge (jours, hiver / été) | Avant | Après | Sources |
+|---|---|---|---|
+| Chagres, montée | 1,0 / 1,2 | 3,1 / 4,0 | 4 j (Ulloa, 23-27/12/1735) |
+| Chagres, descente | 0,6 / 0,5 | 0,9 / 0,8 | 1 j (1790) ; 4 j pour Morgan, fouille comprise |
+| San Juan, mer → Granada | 4,1 / 4,3 | 10,7 / 10,9 | 10 j (*bongos*) |
+| San Juan, Granada → mer | 4,3 / 3,9 | 5,0 / 4,5 | 8 j (*bongos*) |
+| Malambo → Mopox | 5,7 | 10,8 | 4 j en *champán* à 10 rameurs, trajet plus court |
+| Mopox → Malambo | 1,0 | 1,5 | |
+
+**Sources sur le Chagres**
+- Juan et Ulloa, *A Voyage to South America*, livre III, ch. I (darwin-online.org.uk, A556.1) : départ de la bouche le 23/12/1735, Cruces le 27 à 11 h. *Chatas* de 600 à 700 quintaux, *bongos* de 400 à 500, 18 à 20 hommes au moins. Courant mesuré sur 10 toises, converti : 0,95 nd le 24, 1,4 le 25, 2,6 le 26, 2,4 à Cruces. Le barème est donc un peu faible dans le haut du fleuve.
+- Morgan, 1671, saison sèche (Exquemelin, czbrats.com) : 18 janvier → Cruces le 24, mais bateaux laissés dès le deuxième soir faute d'eau : inutilisable pour le calibrage. Retour du 5 au 9 mars.
+- 10 à 12 jours en *chata* (Castillero), jusqu'à 15 : temps des pluies et crue, pas la durée normale. Aucune source trouvée sur une surcharge.

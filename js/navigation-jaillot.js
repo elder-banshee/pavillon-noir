@@ -25,6 +25,7 @@
     pilotePortant: 0.90,     // grand largue et vent arrière, part de la vitesse moyenne
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
+    piloteFluvialFleuve: 1 / 2, // navires fluviaux en rivière, sur la vitesse moyenne : navigation de jour (Ulloa, Chagres, 1735)
     reductionMaitrePilote: 0.10, // Nav 5 : part retirée à la durée du trajet
     modificateurPiloteParNoeud: 0.10, // pilote : 1 nœud de bonus/malus des règles = 10 % de vitesse
   };
@@ -234,14 +235,15 @@
   }
 
   // Vitesse propre sur les fleuves, avant courant. Le vent n'y porte pas : seuls avancent les
-  // navires fluviaux (perimetreNaturel 'fluviale'), à leur vitesse moyenne, et les navires à
+  // navires fluviaux (perimetreNaturel 'fluviale'), à la moitié de leur vitesse moyenne, et les navires à
   // avirons. Les autres rendent 0 : le moteur leur laisse la progression minimale (halage,
   // touage, perche). Tant que le vent n'est pas pris en compte (Nav < 2), vitesse moyenne.
   function vitesseFluvialePiloteNoeuds() {
     const navire = navireActif();
     const avirons = vitesseAvironsPiloteNoeuds(navire, CONFIG.piloteAvironsFleuve);
-    if (modificateurActif(2) && perimetreNaturelNavire(navire) !== 'fluviale') return avirons;
-    return Math.max(vitesseNavireMoyenneNoeuds(), avirons);
+    if (!modificateurActif(2)) return Math.max(vitesseNavireMoyenneNoeuds(), avirons);
+    if (perimetreNaturelNavire(navire) !== 'fluviale') return avirons;
+    return Math.max(CONFIG.piloteFluvialFleuve * vitesseNavireMoyenneNoeuds(), avirons);
   }
 
   function allureSegment(a, b, point) {
