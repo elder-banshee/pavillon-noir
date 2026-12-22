@@ -296,7 +296,8 @@ Deux régimes, selon le niveau de Navigation actif :
 | Allure | Angle par rapport au vent | Vitesse de voyage |
 |---|---|---|
 | Bout au vent | 0–44° | nulle en ligne droite : il faut louvoyer |
-| Près | 45–89° | 20 % de la vitesse moyenne + 25 % du près de la fiche |
+| Près | 45–66° | 20 % de la vitesse moyenne + 25 % du près de la fiche |
+| Petit largue (près bon plein) | 67–89° | à mi-chemin entre le près et le largue |
 | Largue | 90–134° | 60 % de la vitesse moyenne |
 | Grand largue | 135–179° | 90 % de la vitesse moyenne |
 | Vent arrière | 180° | 90 % de la vitesse moyenne |
@@ -310,6 +311,7 @@ l'écart entre bons et mauvais remonteurs.
 |---|---|---|
 | Vitesse moyenne | 3,54 nd | — |
 | Près | 3,5 nd | 1,6 nd |
+| Petit largue | — | 1,9 nd |
 | Largue | 9,5 nd | 2,1 nd |
 | Grand largue | 7 nd | 3,2 nd |
 | Vent arrière | 4 nd | 3,2 nd |
@@ -420,7 +422,7 @@ Manœuvrabilité. Il ne ralentit pas le navire dans les calculs du Pilote.
 fleuve ; 2 par défaut (§1.5).
 
 **Allure** — Position du navire par rapport à la direction d'où vient le vent (bout au vent, près,
-largue, grand largue, vent arrière), qui détermine sa vitesse possible.
+petit largue, largue, grand largue, vent arrière), qui détermine sa vitesse possible.
 
 **Carénage** — État d'entretien de la coque (nettoyage/calfatage récent ou ancien) ; modifie la
 vitesse du navire à partir du niveau de Navigation 3.
