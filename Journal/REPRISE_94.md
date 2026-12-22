@@ -30,7 +30,7 @@ Les journaux et reprises antérieurs citent des chemins d'avant ce rangement : c
 
 - `Prompts\` ne contient plus que les feuilles de route bathymétrie et océanographie.
 - `Reference-fluviale-2026-12-14\Audit-OCEAN\` ne contient plus que `Migration-index\`, lu et écrit par les générateurs de `fleuves-data.js`.
-- `Outils generation\` : les scripts et essais de courants de juin-juillet sont archivés. Restent `gen_sea_data.py`, `gen_zones_data.py`, `svg_to_zones.py`, la bathymétrie et, dans `Sources\`, le fichier Copernicus `.nc`, les vents NCEP, `courants-copernicus-quiver.svg` et `courants-marionnette.svg` (lus par la bathymétrie).
+- `Outils generation\` : les scripts et essais de courants de juin-juillet sont archivés. Restent `gen_zones_data.py`, `svg_to_zones.py`, la bathymétrie et, dans `Sources\`, le fichier Copernicus `.nc`, les vents NCEP, `courants-copernicus-quiver.svg` et `courants-marionnette.svg` (lus par la bathymétrie).
 
 ## 4. Contrôles
 
@@ -48,5 +48,6 @@ Non exécutés, car ils réécrivent des données : `generate-fleuves-current.js
 - `Reference-fluviale-2026-12-14\` ne garde que le SVG principal, le SVG de corrections de Ronan, `381AA961.jpeg` et, dans `Audit-OCEAN\Migration-index\`, `identites-svg.json` et `familles-svg-suivi.json`. Tous ses documents de session et son sous-dossier `Archives\` sont archivés. Ronan y travaille régulièrement : ne plus y laisser de document de session.
 - `pavillon-noir-reference-fluviale-corrections-passes.svg` archivé : ses passes sont dans le SVG principal.
 - `Sources SVG\` : `oceanBounds.svg` (19/07) est la dernière de sa série mais **n'est plus à jour** : la référence du masque est `ZONES_OCEAN_BOUNDS` (`js/zones-data.js`), retouchée jusqu'en décembre. Ne pas régénérer `zones-data.js` depuis ce SVG avec `gen_sea_data.py`. `README.txt` réécrit : il indique le fichier de référence. Les quatre anciennes versions, `overlay-maritime-rognage.svg` et le sous-dossier `Archives\` sont archivés.
-- Archivés ensuite de `Sources SVG\` : `oceanBounds.svg`, `earthBounds-01.svg`, `jaillot-1708 - ContourGlobal+fleuves.svg` et `jaillot-1708 - Fleuves-centerlines.svg`. `gen_sea_data.py` n'a donc plus de source par défaut dans ce dossier.
+- Archivés ensuite de `Sources SVG\` : `oceanBounds.svg`, `earthBounds-01.svg`, `jaillot-1708 - ContourGlobal+fleuves.svg` et `jaillot-1708 - Fleuves-centerlines.svg`.
+- `gen_sea_data.py` archivé (ses sources le sont, et `sea-data.js` n'existe plus) ; `Outils generation\README.txt` réécrit. `gen_zones_data.py` ne doit pas tre lancé sur `js/zones-data.js` : il n'écrit que `ZONES_DATA` et effacerait le reste du fichier.
 - Branches locales supprimées : `backup/dev-before-repair-20260719` (`cfb8265`), `claude/zone-editor-nav-limits-01bhr7` (`8aecd84`), `claude/code-natural-language-question-fbc42d` (`71dd6da`, dont la REPRISE_71 est identique à celle du Journal).
