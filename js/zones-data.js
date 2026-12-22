@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════
 // zones-data.js — Contours territoriaux
-// Généré automatiquement par gen_zones_data.py
+// Édité dans Zone Editor ; ne pas régénérer
 // ═══════════════════════════════════════════════════════════
 
 const ZONES_DATA = {
