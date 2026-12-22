@@ -2414,6 +2414,33 @@ path.leaflet-interactive:focus-visible {
   line-height: 1.25;
 }
 
+.nav-modale-saison {
+  align-items: center;
+  color: var(--gold-light);
+  display: flex;
+  font-family: 'Cinzel', serif;
+  font-size: 0.74rem;
+  gap: 0.6rem;
+  justify-content: space-between;
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+}
+
+.nav-modale-saison select {
+  background: rgba(200, 151, 58, 0.08);
+  border: 1px solid rgba(200, 151, 58, 0.25);
+  border-radius: 3px;
+  color: var(--gold-light);
+  flex: 1;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0.3rem 0.4rem;
+}
+
+.nav-modale-saison option {
+  background: #1a1510;
+}
+
 .nav-modale-navire {
   width: 100%;
   background: rgba(200, 151, 58, 0.08);

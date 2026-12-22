@@ -3800,6 +3800,15 @@
     document.getElementById('nav-modale-tracer')?.addEventListener('click', () => fermerModale(true, false));
     document.getElementById('nav-modale-navire')?.addEventListener('click', () => ouvrirModaleNavire());
 
+    // Saison des vents : choisie ici pour la session (variable globale saisonVents, lue par le
+    // moteur et transmise au worker) ; par défaut CARTE_SAISON.
+    const selectSaison = document.getElementById('nav-modale-saison');
+    if (selectSaison) {
+      selectSaison.value = saisonVentsActive() || 'hiver';
+      window.saisonVents = selectSaison.value;
+      selectSaison.addEventListener('change', () => { window.saisonVents = selectSaison.value; });
+    }
+
     document.getElementById('nav-modale-ajouter')?.addEventListener('click', () => {
       if (etatModale && etatModale.length < MAX_ETAPES) {
         etatModale.push(etapeVide());
