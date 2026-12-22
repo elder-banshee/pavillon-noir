@@ -55,6 +55,12 @@ est le plus complet (et donc le plus lent à obtenir, le plus prudent) met en va
 face à un pilote qui annonce un trajet "trop simple pour être vrai". Au niveau 5, l'expérience du
 pilote va plus loin encore : elle raccourcit réellement la traversée (§2.2).
 
+**Point libre.** Départ, arrivée et étapes ne sont pas limités aux ports connus : le bouton à
+mire, à droite de chaque champ, permet de cliquer directement sur la carte (Échap pour annuler).
+Un clic sur la terre est ramené à l'eau navigable la plus proche (mer, lac ou fleuve). Le point
+est nommé d'après le port le plus proche, par exemple « Point à 22 milles au sud-est de
+Kingston ». Cette possibilité est ouverte à tous, quel que soit le niveau de Navigation.
+
 ### 1.2 Le vent
 
 Le **vent varie selon les régions** : chaque case de la grille de navigation porte son propre vent,
