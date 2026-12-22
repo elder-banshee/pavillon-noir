@@ -2337,6 +2337,24 @@
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }
 
+  // Passes pilotées : seul accès des navires interdits sur un haut-fond au port qui s'y
+  // trouve (Kingston, San Juan, Charlotte Amalie). Points du port vers le large, port non
+  // compris. Tracés provisoires en ligne droite (22/12/2026), à remplacer par les axes
+  // passe-* du SVG de référence fluviale (FLEUVES_RAILS.passes, quand le générateur les produira).
+  const PASSES_PROVISOIRES = [
+    { id: 'passe-kingston', port: 'kingston', points: [[4873, 2969]] },
+    { id: 'passe-san-juan', port: 'san-juan', points: [[6595, 2636]] },
+    { id: 'passe-charlotte-amalie', port: 'charlotte-amalie', points: [[6770, 2772]] },
+  ];
+
+  function passesPilote() {
+    const source = (typeof FLEUVES_RAILS !== 'undefined' && FLEUVES_RAILS.passes) || PASSES_PROVISOIRES;
+    return source.flatMap(s => {
+      const ville = typeof VILLES !== 'undefined' && VILLES.find(v => v.id === s.port);
+      return ville ? [{ id: s.id, port: pointRoutePort(ville), pts: s.points.map(([x, y]) => ({ x, y })) }] : [];
+    });
+  }
+
   const PLANCHER_NOEUDS = 0.5; // 12 milles par jour : les pires remontées au vent des sources du XVIIe siècle
   const POIDS_HEURISTIQUE = 1; // recherche exacte : aussi rapide que l'approchée avec les vitesses de voyage
 
@@ -2345,7 +2363,7 @@
   // Distance et durée du moteur sont jointes au tableau.
   function calculerRouteMaillage(depart, arrivee) {
     const a = { x: depart.x, y: depart.y }, b = { x: arrivee.x, y: arrivee.y };
-    const r = window.PiloteMaillage.routeIntegree(getReseauMaillage(), physiqueMaillage(), a, b, true, POIDS_HEURISTIQUE);
+    const r = window.PiloteMaillage.routeAvecPasses(getReseauMaillage(), physiqueMaillage(), a, b, passesPilote(), true, POIDS_HEURISTIQUE);
     if (mesureRouteActive) {
       mesureRouteActive.iterationsMacro = r.visites || 0;
       mesureRouteActive.statutMoteur = r.statut;
@@ -2369,6 +2387,7 @@
       distanceFluvialeNm: r.distanceFluvialeNm, distanceAssisteeNm: r.distanceAssisteeNm,
       distanceSansCelluleNm: r.distanceSansCelluleNm, visites: r.visites,
       interfaceApproche: r.interfaceApproche || null,
+      passes: r.passes || [],
       distancePlancherNm: r.distancePlancherNm || 0,
     };
     return points;

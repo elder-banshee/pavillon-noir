@@ -186,11 +186,18 @@
           && !(this.restrictions && this.I.segmentRestrictionInterdite(a, b));
       }
 
-      cout(a, b, detail = null) {
+      // Le navire est-il interdit sur le haut-fond où se trouve ce point ? Il n'en sort
+      // alors que par une passe.
+      enHautFondInterdit(q) {
+        return this.I.segmentTraverseHautFond(q, q);
+      }
+
+      // passe : segment d'une passe pilotée, où le haut-fond ne s'applique pas.
+      cout(a, b, detail = null, passe = false) {
         const dx = b.x - a.x, dy = b.y - a.y;
         const longueur = Math.hypot(dx, dy);
         if (longueur < EPS) return 0;
-        if (!this.autorise(a, b)) return Infinity;
+        if (passe ? this.restrictions && this.I.segmentRestrictionInterdite(a, b) : !this.autorise(a, b)) return Infinity;
         const x = dx / longueur, y = dy / longueur;
         let h = 0;
         let sansOCEAN = 0;
@@ -935,7 +942,47 @@
       }
       return {...best,visites,limiteAtteinte:limite};
     }
-    return { Regimes, routeIntegree, routeGraphe };
+
+    // Passes : chenaux pilotés vers un port situé dans un haut-fond interdit au navire
+    // (passes = [{ id, port: {x, y}, pts: [{x, y}, ...] }], du port vers le large). Seuls les
+    // navires interdits sur ce haut-fond les empruntent, et seulement pour quitter ou
+    // rejoindre ce port : port → passe → large, ou l'inverse. Vitesse de la mer, vent compris.
+    function routeAvecPasses(reseau, physique, a, b, passes = [], vraisPorts = true, poids = 1.65) {
+      const passeDe = q => (physique.enHautFondInterdit(q) && passes.find(s => d(q, s.port) < 1)) || null;
+      const pa = passeDe(a), pb = passeDe(b);
+      if ((!pa && !pb) || pa === pb) return routeIntegree(reseau, physique, a, b, vraisPorts, poids);
+      const passe = (s, sortie) => {
+        const pts = [s.port, ...s.pts];
+        return morceau('passe', sortie ? pts : pts.reverse(), { passe: s.id });
+      };
+      const debut = pa && passe(pa, true), fin = pb && passe(pb, false);
+      const x = debut ? debut.pts.at(-1) : a, y = fin ? fin.pts[0] : b;
+      const milieu = d(x, y) < EPS
+        ? { statut: 'route', heures: 0, distanceNm: 0, distanceFluvialeNm: 0, distanceAssisteeNm: 0,
+          distanceSansCelluleNm: 0, heuresAvantSimplification: 0, morceaux: [], visites: 0 }
+        : routeIntegree(reseau, physique, x, y, vraisPorts, poids);
+      if (milieu.statut !== 'route') return milieu;
+      const detail = { distanceSansCelluleNm: milieu.distanceSansCelluleNm || 0 };
+      let heures = 0, distanceNm = 0;
+      for (const m of [debut, fin].filter(Boolean)) {
+        for (let i = 1; i < m.pts.length; i++) {
+          heures += physique.cout(m.pts[i - 1], m.pts[i], detail, true);
+          distanceNm += d(m.pts[i - 1], m.pts[i]) * physique.nmPx;
+        }
+      }
+      if (!Number.isFinite(heures)) return { statut: 'aucun_chemin_avec_physique', visites: milieu.visites };
+      const morceaux = [...(debut ? [{ ...debut, pts: plat(debut.pts) }] : []), ...milieu.morceaux,
+        ...(fin ? [{ ...fin, pts: plat(fin.pts) }] : [])];
+      const parcours = [];
+      for (const m of morceaux) for (const q of m.pts) {
+        if (!parcours.length || Math.hypot(parcours.at(-1)[0] - q[0], parcours.at(-1)[1] - q[1]) > EPS) parcours.push(q);
+      }
+      return { ...milieu, heures: milieu.heures + heures, distanceNm: milieu.distanceNm + distanceNm,
+        heuresAvantSimplification: milieu.heuresAvantSimplification + heures,
+        distanceSansCelluleNm: detail.distanceSansCelluleNm, parcours, morceaux,
+        passes: [pa, pb].filter(Boolean).map(s => s.id) };
+    }
+    return { Regimes, routeIntegree, routeGraphe, routeAvecPasses };
   })();
 
   // Bassins auxquels un point peut se rattacher (mêmes ancrages que la recherche).
@@ -955,6 +1002,7 @@
     Regimes: moduleIntegre.Regimes,
     routeIntegree: moduleIntegre.routeIntegree,
     routeGraphe: moduleIntegre.routeGraphe,
+    routeAvecPasses: moduleIntegre.routeAvecPasses,
     bassinsDuPoint,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
