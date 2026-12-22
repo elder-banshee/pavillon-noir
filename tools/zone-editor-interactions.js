@@ -329,7 +329,7 @@
     // ═══════════════════════════════════════════════════════════
     function setTool(tool) {
       if (ctx.isOcean) {
-        tool = OCEAN_TOOLS.some(item => item.id === tool) ? tool : 'select';
+        tool = (ctx.isVent ? VENT_TOOLS : OCEAN_TOOLS).some(item => item.id === tool) ? tool : 'select';
       }
       if (tool === currentTool && tool !== 'draw') return;
 

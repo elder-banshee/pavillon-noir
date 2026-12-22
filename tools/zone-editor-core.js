@@ -21,6 +21,7 @@
       { id: 'ocean-lasso', label: 'Lasso', icon: '⌁', title: 'Ajouter au lot les cellules entourées' },
       { id: 'ocean-adjust', label: 'Accentuer/Estomper', icon: '⇕', title: 'Cliquer une cellule (ou un groupe déjà sélectionné) pour amplifier/atténuer sa vitesse' },
     ];
+    const VENT_TOOLS = OCEAN_TOOLS.filter(tool => tool.id !== 'ocean-adjust');
     const OCEAN_TOOL_ACTIONS = [
       { id: 'copy', label: 'Copier', icon: '⎘', title: 'Copier les vecteurs des cellules sélectionnées' },
       { id: 'paste', label: 'Coller', icon: '↧', title: 'Coller les vecteurs copiés sur la sélection ou depuis la cellule active' },
@@ -69,7 +70,7 @@
     // ÉTAT
     // ═══════════════════════════════════════════════════════════
     let map = null;
-    let activeMode = 'topo'; // 'semaphore' | 'topo' | 'ocean'
+    let activeMode = 'topo'; // 'semaphore' | 'topo' | 'ocean' | 'vent'
     let activeTab = 'geo'; // 'geo' | 'info' | 'ocean-bounds'  (actif seulement en mode topo)
     let currentTool = 'select'; // topo: select/handle-lasso/draw/erase/insert/split ; ocean: select/ocean-lasso
     let undoStack = [];
@@ -80,7 +81,8 @@
       isTopoInfo: false,
       isTopoOceanBounds: false,
       isZoneEditTab: true,
-      isOcean: false,
+      isOcean: false, // vrai aussi en ANÉMOLOGIE, qui reprend la grille et les outils OCEAN
+      isVent: false,
       isSemaphore: false,
     };
 
@@ -88,7 +90,8 @@
       ctx.isTopoGeo = activeMode === 'topo' && activeTab === 'geo';
       ctx.isTopoInfo = activeMode === 'topo' && activeTab === 'info';
       ctx.isTopoOceanBounds = activeMode === 'topo' && activeTab === 'ocean-bounds';
-      ctx.isOcean = activeMode === 'ocean';
+      ctx.isOcean = activeMode === 'ocean' || activeMode === 'vent';
+      ctx.isVent = activeMode === 'vent';
       ctx.isSemaphore = activeMode === 'semaphore';
       // Onglets où le pipeline générique de zones (drag/insert/erase/split,
       // panneau #section-topo-geo) est actif — Géo (territoires/hauts-fonds)
@@ -98,7 +101,7 @@
       ctx.modeKey = ctx.isSemaphore
         ? 'semaphore'
         : ctx.isOcean
-          ? 'ocean'
+          ? (ctx.isVent ? 'vent' : 'ocean')
           : ctx.isTopoGeo
             ? 'topo-geo'
             : ctx.isTopoOceanBounds
@@ -277,6 +280,7 @@
       nature: new Set(['hauturiere', 'fluviale', 'cotiere', 'multiple', 'non-renseigne']),
       current: new Set(['renseigne', 'double', 'fluvial', 'non-renseigne']),
       fluvialStatus: new Set(['standard', 'multiple', 'valid', 'invalid']),
+      vent: new Set(['renseigne', 'non-renseigne']),
     };
     let oceanInspectorWatercourseId = '';
     const oceanInspectorConnectionTypes = new Set();
@@ -423,7 +427,7 @@
     function renderToolButtons() {
       if (ctx.isTopoInfo || ctx.isSemaphore) { document.getElementById('tool-group').innerHTML = ''; return; }
       const tools = ctx.isOcean
-        ? OCEAN_TOOLS
+        ? (ctx.isVent ? VENT_TOOLS : OCEAN_TOOLS)
         : ZONE_TOOLS; // TOPOGRAPHIE — Géo : un polygone est un polygone, territoire ou haut-fond
       const group = document.getElementById('tool-group');
       const toolHtml = tools.map(tool => `
@@ -431,7 +435,7 @@
       <span class="icon">${tool.icon}</span> ${tool.label}
     </button>
   `).join('');
-      const actionHtml = ctx.isOcean
+      const actionHtml = ctx.isOcean && !ctx.isVent
         ? '<div class="tb-sep"></div>' + OCEAN_TOOL_ACTIONS.map(action => `
     <button class="tool-btn" data-ocean-toolbar-action="${action.id}" title="${action.title}">
       <span class="icon">${action.icon}</span> ${action.label}
@@ -445,7 +449,7 @@
       // Le champ % personnalisé prévaut sur le curseur 5/10/15% s'il est
       // renseigné — pour une bride plus large que celle, volontairement
       // modeste, du curseur.
-      const adjustSettingsHtml = (ctx.isOcean && currentTool === 'ocean-adjust')
+      const adjustSettingsHtml = (ctx.isOcean && !ctx.isVent && currentTool === 'ocean-adjust')
         ? `<div class="tb-sep"></div>
     <div class="ocean-adjust-settings">
       <label class="ocean-adjust-inline"><input type="checkbox" id="ocean-adjust-attenuate"${oceanAdjustAttenuate ? ' checked' : ''}> Atténuer</label>
@@ -465,7 +469,7 @@
       // 0.01 nd (au lieu de 0.05) et boutons ± de part et d'autre : un
       // curseur seul ne permet pas d'atteindre une valeur précise sous 1 nd,
       // là où se trouvent la plupart des courants à corriger.
-      const eqSettingsHtml = ctx.isOcean
+      const eqSettingsHtml = ctx.isOcean && !ctx.isVent
         ? `<div class="tb-sep"></div>
     <div class="ocean-adjust-settings">
       <button class="tool-btn${oceanEqActive ? ' active' : ''}" id="ocean-eq-toggle-btn" data-ocean-toolbar-action="eq-toggle" title="Isoler visuellement une bande de vitesse pour repérer un courant à corriger">
@@ -531,8 +535,8 @@
     }
 
     function updateEditorChrome() {
-      const modeLabels = { topo: 'Topographie', ocean: 'Océanographie', semaphore: 'Sémaphore' };
-      const modeClasses = { topo: 'mode-topo', ocean: 'mode-ocean', semaphore: 'mode-semaphore' };
+      const modeLabels = { topo: 'Topographie', ocean: 'Océanographie', vent: 'Anémologie', semaphore: 'Sémaphore' };
+      const modeClasses = { topo: 'mode-topo', ocean: 'mode-ocean', vent: 'mode-vent', semaphore: 'mode-semaphore' };
       document.getElementById('editor-switch-btn').textContent = modeLabels[activeMode] || 'Mode';
       document.getElementById('editor-switch-btn').className =
         'tb-mode-btn ' + (modeClasses[activeMode] || '');
@@ -554,6 +558,11 @@
       document.getElementById('section-topo-geo').style.display = ctx.isZoneEditTab ? 'block' : 'none';
       document.getElementById('section-topo-info').style.display = ctx.isTopoInfo ? 'block' : 'none';
       document.getElementById('section-ocean').style.display = ctx.isOcean ? 'block' : 'none';
+      // ANÉMOLOGIE : même panneau, sans les réglages propres aux courants.
+      document.querySelectorAll('#section-ocean .ocean-courants-seul').forEach(el => { el.style.display = ctx.isVent ? 'none' : ''; });
+      document.querySelectorAll('#section-ocean .ocean-vent-seul').forEach(el => { el.style.display = ctx.isVent ? '' : 'none'; });
+      const titreOcean = document.getElementById('ocean-panel-title');
+      if (titreOcean) titreOcean.textContent = ctx.isVent ? 'Grille OCEAN — vents' : 'Grille OCEAN';
       document.getElementById('section-sea').style.display = ctx.isSemaphore ? 'block' : 'none';
 
       document.getElementById('export-area').style.display = ctx.isZoneEditTab ? 'block' : 'none';
@@ -617,6 +626,8 @@
         hint.innerHTML = 'Génère <code>zones-data.js</code> complet (géométrie + métadonnées territoires et hauts-fonds). Remplacer dans le dépôt.';
       } else if (ctx.isTopoOceanBounds) {
         hint.innerHTML = 'Génère <code>zones-ocean-bounds.js</code> (extérieur + trous, séparé). À coller dans le bloc <code>ZONES_OCEAN_BOUNDS</code> de <code>zones-data.js</code>.';
+      } else if (ctx.isVent) {
+        hint.innerHTML = 'Génère <code>ocean-hex-grid.js</code> complet (vents et courants). Remplacer dans le dépôt.';
       } else if (ctx.isOcean) {
         hint.innerHTML = 'Génère <code>ocean-hex-grid.js</code> (cellules éditées manuellement). Remplacer dans le dépôt.';
       }

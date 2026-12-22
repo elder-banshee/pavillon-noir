@@ -952,7 +952,7 @@
     // l'inverse de l'objectif. Les tranches s'élargissent donc vers le haut,
     // pour que les vitesses élevées (rares mais réparties sur un grand
     // intervalle) restent visuellement distinguables entre elles.
-    function oceanSpeedColor(speed) {
+    function oceanSpeedColor(speed, cap = oceanSpeedColorCap) {
       const stops = [
         { at: 0.0000, rgb: OCEAN_CALM_COLOR },  // 0.00 nd — ancrage calme
         { at: 0.0352, rgb: [20, 60, 130] },     // 0.15 nd
@@ -970,7 +970,7 @@
         { at: 0.8333, rgb: [225, 35, 20] },     // 3.55 nd
         { at: 1.0000, rgb: [235, 15, 15] },     // 4.26 nd (plafond réel)
       ];
-      const t = Math.max(0, Math.min(1, speed / oceanSpeedColorCap));
+      const t = Math.max(0, Math.min(1, speed / cap));
       for (let i = 1; i < stops.length; i++) {
         if (t <= stops[i].at) {
           const prev = stops[i - 1];
@@ -1033,19 +1033,20 @@
         fill: showCurrent,
         fillOpacity: showCurrent ? 1 : 0,
         interactive: false,
+        ...(ctx.isVent ? ventStyleRemplissage(cell) : {}),
       };
     }
 
     function filteredOceanEntries() {
       const grid = getOceanGrid();
       if (!grid) return [];
-      const diagnostics = buildOceanFluvialDiagnostics();
+      const diagnostics = ctx.isVent ? null : buildOceanFluvialDiagnostics();
       return Object.entries(grid.cells)
         .filter(([, cell]) => !oceanGridDomainFilter
           || (oceanGridDomainFilter === OCEAN_DOMAIN_UNASSIGNED ? !cell.domain : cell.domain === oceanGridDomainFilter))
         .filter(([, cell]) => oceanNatureFilterMatches(cell))
-        .filter(([, cell]) => oceanCurrentFilterMatches(cell))
-        .filter(([key, cell]) => oceanFluvialStatusFilterMatches(key, cell, diagnostics));
+        .filter(([, cell]) => (ctx.isVent ? ventFiltreAccepte(cell) : oceanCurrentFilterMatches(cell)))
+        .filter(([key, cell]) => ctx.isVent || oceanFluvialStatusFilterMatches(key, cell, diagnostics));
     }
 
     function oceanFluvialWatercourseCatalog() {
@@ -1163,7 +1164,7 @@
       }
       const data = oceanFluvialInspectorData();
       updateOceanFluvialInspectorSummary(data);
-      if (!data.cells.size || !map || !ctx.isOcean || !oceanGridVisible) return;
+      if (!data.cells.size || !map || !ctx.isOcean || ctx.isVent || !oceanGridVisible) return;
       const grid = getOceanGrid();
       oceanInspectorLayer = L.layerGroup([], { pane: 'oceanInspectorPane' }).addTo(map);
       data.cells.forEach((types, cellKey) => {
@@ -1234,14 +1235,14 @@
     }
 
     function renderOceanArrowLayer(entries) {
-      if (!oceanGridArrowsVisible || !oceanGridFilters.current.size) return;
+      if (!oceanGridArrowsVisible || (!ctx.isVent && !oceanGridFilters.current.size)) return;
       const grid = getOceanGrid();
       const radius = Number(grid.radiusPx) || SEA_CELL_SIZE / 2;
       const size = Math.max(16, Math.min(30, radius * 0.42));
       const coastalSize = size * 0.86;
       const fluvialSize = size * 0.72;
-      const arrows = [];
-      entries.forEach(([key, cell]) => {
+      const arrows = ctx.isVent ? ventFleches(entries) : [];
+      if (!ctx.isVent) entries.forEach(([key, cell]) => {
         const center = oceanCellCenterFromKey(key, cell);
         const hasCoastal = hasOceanCoastalCurrent(cell);
         const mainAngle = oceanCellDisplayAngle(cell);
@@ -1285,7 +1286,7 @@
       }
       const entries = filteredOceanEntries();
       const fluvialDiagnostics = buildOceanFluvialDiagnostics();
-      const fluvialAccess = oceanFluvialAccessVisible ? FleuvesAcces.calculer(getOceanGrid()) : null;
+      const fluvialAccess = !ctx.isVent && oceanFluvialAccessVisible ? FleuvesAcces.calculer(getOceanGrid()) : null;
       if (entries.length) {
         oceanGridLayer = L.layerGroup([], { pane: 'oceanGridPane' }).addTo(map);
         entries.forEach(([key, cell]) => {
@@ -1293,7 +1294,7 @@
           const mainShape = L.polygon(latLngs, oceanCellStyle(cell));
           mainShape._oceanCell = cell;
           mainShape.addTo(oceanGridLayer);
-          if (oceanGridFilters.current.size && hasOceanCoastalCurrent(cell)) {
+          if (!ctx.isVent && oceanGridFilters.current.size && hasOceanCoastalCurrent(cell)) {
             const zoom = Number(map?.getZoom()) || 0;
             const doubleWeight = Math.max(0.35, Math.min(1.8, 0.4 + (zoom + 2) * 0.22));
             const doubleShape = L.polygon(oceanCellLatLngsFromKey(key, cell, 0.7), {
@@ -1307,7 +1308,7 @@
             doubleShape._oceanDoubleCurrent = true;
             doubleShape.addTo(oceanGridLayer);
           }
-          if (!fluvialAccess && oceanGridFilters.current.size && hasOceanFluvialCurrent(cell)) {
+          if (!ctx.isVent && !fluvialAccess && oceanGridFilters.current.size && hasOceanFluvialCurrent(cell)) {
             const zoom = Number(map?.getZoom()) || 0;
             const fluvialWeight = Math.max(0.45, Math.min(2.1, 0.5 + (zoom + 2) * 0.24));
             const fluvialShape = L.polygon(oceanCellLatLngsFromKey(key, cell, 0.55), {
@@ -1399,6 +1400,10 @@
         return;
       }
       const entries = filteredOceanEntries();
+      if (ctx.isVent) {
+        el.innerHTML = '<span>Vents :</span> ' + escapeHtmlText(ventResume(entries));
+        return;
+      }
       const speeds = entries.map(([, cell]) => oceanCellSpeed(cell));
       const max = speeds.length ? Math.max(...speeds) : 0;
       const manualCount = entries.filter(([, cell]) => isOceanManualCell(cell)).length;
@@ -1419,6 +1424,7 @@
     }
 
     function formatOceanCellForPanel(seaKey) {
+      if (ctx.isVent) return formatVentCellForPanel(seaKey);
       const grid = getOceanGrid();
       const oceanKey = seaKey;
       const cell = oceanKey ? grid?.cells?.[oceanKey] : null;
@@ -1537,6 +1543,7 @@
     }
 
     function formatOceanBatchPanel() {
+      if (ctx.isVent) return formatVentBatchPanel();
       const entries = selectedOceanEntries();
       const manualCount = entries.filter(([, cell]) => isOceanManualCell(cell)).length;
       const coastalCount = entries.filter(([, cell]) => hasOceanCoastalCurrent(cell)).length;
@@ -3164,9 +3171,12 @@
     }
 
     function handleOceanCellAction(action) {
+      // ANÉMOLOGIE : ni copier-coller ni suppression de cellules, ni réglages des courants.
+      if (ctx.isVent && !['edit', 'cancel', 'apply', 'vent-effacer', 'clear-selection'].includes(action)) return;
       if (action === 'edit') setOceanCellEditing(true);
       else if (action === 'cancel') setOceanCellEditing(false);
-      else if (action === 'apply') applyOceanCellEdit();
+      else if (action === 'apply') (ctx.isVent ? applyVentCellEdit : applyOceanCellEdit)();
+      else if (action === 'vent-effacer') effacerVentCellules();
       else if (action === 'restore') restoreOceanCellCopernicus();
       else if (action === 'copy') copyOceanCells();
       else if (action === 'paste') pasteOceanCells();

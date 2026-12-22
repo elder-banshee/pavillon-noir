@@ -165,6 +165,16 @@
       background: rgba(160, 80, 210, 0.12);
     }
 
+    .tb-mode-btn.mode-vent {
+      color: #f3d28a;
+      border-color: rgba(220, 175, 80, 0.5);
+      background: rgba(210, 165, 60, 0.12);
+    }
+
+    .tb-mode-btn.mode-vent:hover {
+      background: rgba(210, 165, 60, 0.22);
+    }
+
     .tb-mode-btn.mode-semaphore {
       color: #8fd8f2;
       border-color: rgba(70, 170, 210, 0.45);
@@ -1101,6 +1111,12 @@
     .ocean-arrow.coastal path {
       stroke: #5eead4;
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 4px rgba(14, 165, 233, 0.7));
+    }
+
+    .ocean-arrow.vent path {
+      stroke: #f8fafc;
+      stroke-width: 2.4;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95));
     }
 
     .ocean-arrow.fluvial path {

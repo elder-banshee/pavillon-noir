@@ -27,6 +27,7 @@
         <div id="editor-menu" class="editor-menu">
           <button type="button" data-editor="topo">Topographie</button>
           <button type="button" data-editor="ocean">Océanographie</button>
+          <button type="button" data-editor="vent">Anémologie</button>
           <button type="button" data-editor="semaphore">Sémaphore</button>
         </div>
       </div>
@@ -137,7 +138,7 @@
 
       <!-- Section : OCÉANOGRAPHIE (contrôle grille OCEAN + inspection cellule) -->
       <div id="section-ocean" style="display:none">
-        <div class="panel-title">Grille OCEAN</div>
+        <div id="ocean-panel-title" class="panel-title">Grille OCEAN</div>
         <div class="ocean-controls">
           <div class="ocean-grid-loader">
             <button type="button" id="ocean-grid-load-btn" class="tool-btn">Charger une grille…</button>
@@ -158,11 +159,11 @@
             <span>Édition courante</span>
             <input id="ocean-session-edits-visible" type="checkbox" checked>
           </label>
-          <label>
+          <label class="ocean-courants-seul">
             <span>Accès fluvial (Cat max)</span>
             <input id="ocean-fluvial-access-visible" type="checkbox">
           </label>
-          <div id="ocean-fluvial-access-legend" class="ocean-fluvial-access-legend" hidden></div>
+          <div id="ocean-fluvial-access-legend" class="ocean-fluvial-access-legend ocean-courants-seul" hidden></div>
           <label>
             <span>Domaine</span>
             <select id="ocean-grid-domain">
@@ -179,21 +180,26 @@
               <label><input type="checkbox" data-ocean-filter-group="nature" value="multiple" checked>Multiple</label>
               <label><input type="checkbox" data-ocean-filter-group="nature" value="non-renseigne" checked>Non renseignée</label>
             </fieldset>
-            <fieldset>
+            <fieldset class="ocean-vent-seul" style="display:none">
+              <legend>2 — Vent</legend>
+              <label><input type="checkbox" data-ocean-filter-group="vent" value="renseigne" checked>Renseigné</label>
+              <label><input type="checkbox" data-ocean-filter-group="vent" value="non-renseigne" checked>Non renseigné</label>
+            </fieldset>
+            <fieldset class="ocean-courants-seul">
               <legend>2 — Courants</legend>
               <label><input type="checkbox" data-ocean-filter-group="current" value="renseigne" checked>Renseigné</label>
               <label><input type="checkbox" data-ocean-filter-group="current" value="double" checked>Double</label>
               <label><input type="checkbox" data-ocean-filter-group="current" value="fluvial" checked>Fluvial</label>
               <label><input type="checkbox" data-ocean-filter-group="current" value="non-renseigne" checked>Non renseigné</label>
             </fieldset>
-            <fieldset>
+            <fieldset class="ocean-courants-seul">
               <legend>3 — Topologie fluviale</legend>
               <label><input type="checkbox" data-ocean-filter-group="fluvialStatus" value="standard" checked>0–1 courant fluvial</label>
               <label><input type="checkbox" data-ocean-filter-group="fluvialStatus" value="multiple" checked>Plusieurs courants</label>
               <label><input type="checkbox" data-ocean-filter-group="fluvialStatus" value="valid" checked>Valide</label>
               <label><input type="checkbox" data-ocean-filter-group="fluvialStatus" value="invalid" checked>Invalide</label>
             </fieldset>
-            <details id="ocean-fluvial-inspector" class="ocean-fluvial-inspector">
+            <details id="ocean-fluvial-inspector" class="ocean-fluvial-inspector ocean-courants-seul">
               <summary>Inspecteur fluvial avancé</summary>
               <div class="ocean-fluvial-inspector-body">
                 <label>
@@ -277,6 +283,7 @@
        remplace l'ancien fichier unique zone-editor.js et porte les dépendances. -->
   <script src="zone-editor-core.js"></script>
   <script src="zone-editor-ocean.js"></script>
+  <script src="zone-editor-vent.js"></script>
   <script src="zone-editor-map.js"></script>
   <script src="zone-editor-interactions.js"></script>
   <script src="zone-editor-panels.js"></script>
