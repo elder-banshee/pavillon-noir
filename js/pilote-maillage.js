@@ -441,8 +441,11 @@
       const objectifs = new Set(fb);
       const arriver = sup + 1;
       const terminauxActifs = terminaux && physique.amont;
-      const departLiens = physique.amont ? reseau.approches(a) : [];
-      const arriveeLiens = new Set(physique.amont ? reseau.approches(b) : []);
+      // Liens d'approche du départ et de l'arrivée, à tous les niveaux : sans eux, un port
+      // dont la vue directe vers le maillage traverse une zone interdite au navire reste
+      // inaccessible. Seule l'assistance (aide) dépend du vent.
+      const departLiens = reseau.approches(a);
+      const arriveeLiens = new Set(reseau.approches(b));
       const aide = (p, q) => terminauxActifs && dist(p, q) <= APPROCHE_PX && physique.autorise(p, q)
         && ((p.x === a.x && p.y === a.y) || (q.x === b.x && q.y === b.y));
       const coutAvecApproche = (p, q, detail) => {
@@ -866,7 +869,7 @@
       const finaux = new Set(arrivee.points.map(cle));
       if (sortiesB.length) finaux.add(temporaireB.id);
       const origineMer = new Map(), versPort = new Map();
-      if (physique.amont) {
+      {
         for (const n of depart.points) if (bassinMer(n.region)) {
           origineMer.set(n.id, n.region.r.approches(n).map(i => n.region.nodes[i]));
         }
