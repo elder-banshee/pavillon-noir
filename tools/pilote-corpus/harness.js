@@ -17,6 +17,7 @@ const SCRIPTS = [
   'js/fleuves-rails.js',
   'js/pilote-maillage-data.js',
   'js/pilote-maillage.js',
+  'js/passes-data.js',
   'js/navigation-jaillot.js',
 ];
 

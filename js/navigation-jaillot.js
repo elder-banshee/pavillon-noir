@@ -2337,19 +2337,12 @@
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }
 
-  // Passes pilotées : seul accès des navires interdits sur un haut-fond au port qui s'y
-  // trouve (Kingston, San Juan, Charlotte Amalie). Points du port vers le large, port non
-  // compris. Tracés provisoires en ligne droite (22/12/2026), à remplacer par les axes
-  // passe-* du SVG de référence fluviale (FLEUVES_RAILS.passes, quand le générateur les produira).
-  const PASSES_PROVISOIRES = [
-    { id: 'passe-kingston', port: 'kingston', points: [[4873, 2969]] },
-    { id: 'passe-san-juan', port: 'san-juan', points: [[6595, 2636]] },
-    { id: 'passe-charlotte-amalie', port: 'charlotte-amalie', points: [[6770, 2772]] },
-  ];
-
+  // Passes pilotées (js/passes-data.js, tiré du SVG de référence fluviale par
+  // tools/fluvial-rails/generer-passes.js) : seul accès des navires interdits sur un
+  // haut-fond au port qui s'y trouve. Points du port (exclu) vers le large.
   function passesPilote() {
-    const source = (typeof FLEUVES_RAILS !== 'undefined' && FLEUVES_RAILS.passes) || PASSES_PROVISOIRES;
-    return source.flatMap(s => {
+    if (typeof PASSES_PILOTE === 'undefined') return [];
+    return PASSES_PILOTE.flatMap(s => {
       const ville = typeof VILLES !== 'undefined' && VILLES.find(v => v.id === s.port);
       return ville ? [{ id: s.id, port: pointRoutePort(ville), pts: s.points.map(([x, y]) => ({ x, y })) }] : [];
     });

@@ -19,7 +19,7 @@ self.document = {
 importScripts(
   'zones-data.js', 'carte-data.js', 'villes-data.js', 'ships-data.js', 'recherche-commune.js',
   'ocean-hex-grid.js', 'fleuves-acces.js', 'fleuves-rails.js', 'pilote-maillage-data.js', 'pilote-maillage.js',
-  'navigation-jaillot.js'
+  'passes-data.js', 'navigation-jaillot.js'
 );
 
 const NAV = self.NavigationJaillot;
