@@ -58,8 +58,8 @@ pilote va plus loin encore : elle raccourcit réellement la traversée (§2.2).
 **Point libre.** Départ, arrivée et étapes ne sont pas limités aux ports connus : le bouton à
 mire, à droite de chaque champ, permet de cliquer directement sur la carte (Échap pour annuler).
 Un clic sur la terre est ramené à l'eau navigable la plus proche (mer, lac ou fleuve). Le point
-est nommé d'après le port le plus proche, par exemple « Point à 22 milles au sud-est de
-Kingston ». Cette possibilité est ouverte à tous, quel que soit le niveau de Navigation.
+est désigné par ses coordonnées sur la carte, par exemple « Point 4859, 2951 ». Cette possibilité
+est ouverte à tous, quel que soit le niveau de Navigation.
 
 ### 1.2 Le vent
 

@@ -2674,30 +2674,16 @@
 
   // ── Point libre, choisi sur la carte ───────────────────────────────────────
   // Identifiant « _point:x,y » (pixels de la carte), comme une ville pour le calculateur.
-  // Ouvert à tous, quel que soit le niveau de Navigation.
+  // Ouvert à tous, quel que soit le niveau de Navigation. Nommé par ses coordonnées
+  // (pixels de la carte) : un nom plus long ne tient pas dans le champ.
   // Icône du bouton « Choisir sur la carte » : une mire (cercle et réticule).
   const ICONE_CHOIX_CARTE = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v4M8 11v4M1 8h4M11 8h4"/></svg>';
-  const DIRECTIONS_POINT = ['au nord', 'au nord-est', 'à l\'est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l\'ouest', 'au nord-ouest'];
 
   function entreePointLibre(id) {
     const [x, y] = String(id).slice('_point:'.length).split(',').map(Number);
     if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-    const nom = nomPointLibre(x, y);
+    const nom = `Point ${x}, ${y}`;
     return { id: `_point:${x},${y}`, nom, label: nom, type: 'point', coords: [x, y], tags: [] };
-  }
-
-  // « Point à 12 milles au sud-est de Nassau », d'après le port le plus proche.
-  function nomPointLibre(x, y) {
-    let proche = null, dmin = Infinity;
-    for (const v of portsDisponibles()) {
-      const d = distanceNm({ x, y }, pointRoutePort(v));
-      if (d < dmin) { dmin = d; proche = v; }
-    }
-    if (!proche) return `Point ${x} / ${y}`;
-    if (dmin < 1) return `Point devant ${proche.nom}`;
-    const p = pointRoutePort(proche);
-    const cap = (Math.atan2(x - p.x, p.y - y) * 180 / Math.PI + 360) % 360;
-    return `Point à ${Math.round(dmin)} milles ${DIRECTIONS_POINT[Math.round(cap / 45) % 8]} de ${proche.nom}`;
   }
 
   // Le point cliqué s'il s'ancre au réseau (mer, lac, fleuve), sinon l'eau navigable
