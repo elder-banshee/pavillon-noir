@@ -750,6 +750,22 @@
       };
     }
 
+    // Directions de courant saisies et affichées au compas (0 = Nord, 90 = Est), dans le
+    // sens où porte le courant, comme les vents d'ANÉMOLOGIE (qui donnent la provenance).
+    // Stockage inchangé : dirToDeg, angle des axes de la carte (0 = Est, 90 = Sud).
+    function capDepuisDirToDeg(dirToDeg) {
+      return normalizeAngle(Number(dirToDeg) + 90);
+    }
+
+    function dirToDegDepuisCap(cap) {
+      return normalizeAngle(Number(cap) - 90);
+    }
+
+    function formatCapCourant(dirToDeg) {
+      if (dirToDeg === null || dirToDeg === undefined || !Number.isFinite(Number(dirToDeg))) return 'n/a';
+      return `${capDepuisDirToDeg(dirToDeg).toFixed(1)}°`;
+    }
+
     function oceanCellMainVector(cell) {
       return {
         xKnot: cell?.xKnot,
@@ -1453,7 +1469,7 @@
           const technicalId = courseId
             ? ` <small class="ocean-fluvial-course-id">tracé <code>${escapeHtmlText(courseId)}</code></small>`
             : '';
-          return `<div class="sea-prop"><span>Courant fluvial — ${escapeHtmlText(courseLabel)} :</span> ${currentSpeed.toFixed(2)} nd (${(currentSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatMaybeNumber(current.dirToDeg, 1, '°')}${technicalId}</div>`
+          return `<div class="sea-prop"><span>Courant fluvial — ${escapeHtmlText(courseLabel)} :</span> ${currentSpeed.toFixed(2)} nd (${(currentSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatCapCourant(current.dirToDeg)}${technicalId}</div>`
             + formatOceanFluvialAccess(oceanKey, courseId, grid);
         }).join('')
         : '<div class="sea-prop"><span>Courant fluvial :</span> aucun</div>';
@@ -1493,9 +1509,9 @@
         `<div class="ocean-cell-title">${escapeHtmlText(oceanKey)}${badges}</div>`,
         `<div class="sea-prop"><span>Domaine :</span> ${escapeHtmlText(domain)}</div>`,
         `<div class="sea-prop"><span>Nature :</span> ${escapeHtmlText(nature)}</div>`,
-        `<div class="sea-prop"><span>Courant principal :</span> ${speed.toFixed(2)} nd (${(speed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatMaybeNumber(cell.dirToDeg, 1, '°')}</div>`,
+        `<div class="sea-prop"><span>Courant principal :</span> ${speed.toFixed(2)} nd (${(speed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatCapCourant(cell.dirToDeg)}</div>`,
         coastal
-          ? `<div class="sea-prop"><span>Courant côtier :</span> ${coastalSpeed.toFixed(2)} nd (${(coastalSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatMaybeNumber(coastal.dirToDeg, 1, '°')}</div>`
+          ? `<div class="sea-prop"><span>Courant côtier :</span> ${coastalSpeed.toFixed(2)} nd (${(coastalSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatCapCourant(coastal.dirToDeg)}</div>`
           : '<div class="sea-prop"><span>Courant côtier :</span> aucun</div>',
         fluvialDetails,
         fluvialTopologyDetails,
@@ -1751,7 +1767,7 @@
         const multipleMouth = policy?.type === 'sea' && policy?.mouthMode === 'multiple';
         const speed = enabled ? oceanCellSpeed(current) : 0.8;
         const direction = enabled && Number.isFinite(Number(current.dirToDeg))
-          ? normalizeAngle(Number(current.dirToDeg))
+          ? capDepuisDirToDeg(current.dirToDeg)
           : 0;
         return [
           `<div class="ocean-fluvial-current" data-fluvial-index="${index}" data-original-course-id="${escapeAttr(oceanFluvialCourseId(current))}">`,
@@ -1765,7 +1781,7 @@
           '<label>Vitesse fluviale (nd)',
           `<input type="number" min="0" step="0.01" data-fluvial-field="speed" data-initial="${escapeAttr(speed.toFixed(2))}" value="${escapeAttr(speed.toFixed(2))}"${enabled ? '' : ' disabled'}>`,
           '</label>',
-          '<label>Direction fluviale (°)',
+          '<label>Direction fluviale, vers (° compas)',
           `<input type="number" min="0" max="359.9" step="0.1" data-fluvial-field="direction" data-initial="${escapeAttr(direction.toFixed(1))}" value="${escapeAttr(direction.toFixed(1))}"${enabled ? '' : ' disabled'}>`,
           '</label>',
           formatFluvialAdvancedFields(current, enabled),
@@ -1919,15 +1935,15 @@
         ? ''
         : navigationValue;
       const explicitCalm = cell.calmeRenseigne === true && mainSpeed === 0;
-      const mainDir = Number.isFinite(Number(cell.dirToDeg))
-        ? normalizeAngle(Number(cell.dirToDeg))
-        : normalizeAngle(Math.atan2(Number(cell.yKnot) || 0, Number(cell.xKnot) || 0) * 180 / Math.PI);
+      const mainDir = capDepuisDirToDeg(Number.isFinite(Number(cell.dirToDeg))
+        ? Number(cell.dirToDeg)
+        : Math.atan2(Number(cell.yKnot) || 0, Number(cell.xKnot) || 0) * 180 / Math.PI);
       const hasCoastal = hasOceanCoastalCurrent(cell);
       const coastal = cell.coastal || cell;
       const coastalSpeed = oceanCellSpeed(coastal);
-      const coastalDir = Number.isFinite(Number(coastal.dirToDeg))
-        ? normalizeAngle(Number(coastal.dirToDeg))
-        : normalizeAngle(Math.atan2(Number(coastal.yKnot) || 0, Number(coastal.xKnot) || 0) * 180 / Math.PI);
+      const coastalDir = capDepuisDirToDeg(Number.isFinite(Number(coastal.dirToDeg))
+        ? Number(coastal.dirToDeg)
+        : Math.atan2(Number(coastal.yKnot) || 0, Number(coastal.xKnot) || 0) * 180 / Math.PI);
       const restoreButton = isOceanManualCell(cell) || hasCoastal
         ? '<button type="button" class="tool-btn" data-ocean-action="restore">Rétablir Copernicus</button>'
         : '';
@@ -1936,7 +1952,7 @@
         '<label>Vitesse (nd)',
         `<input id="ocean-main-speed" type="number" min="0" step="0.01" value="${escapeAttr(mainSpeed.toFixed(2))}" data-initial="${escapeAttr(mainSpeed.toFixed(2))}"${explicitCalm ? ' disabled' : ''}>`,
         '</label>',
-        '<label>Direction (°)',
+        '<label>Direction, vers (° compas, 0 = N)',
         `<input id="ocean-main-dir" type="number" min="0" max="359.9" step="0.1" value="${escapeAttr(mainDir.toFixed(1))}" data-initial="${escapeAttr(mainDir.toFixed(1))}"${explicitCalm ? ' disabled' : ''}>`,
         '</label>',
         '<label class="ocean-cell-toggle">',
@@ -1951,7 +1967,7 @@
         '<label>Vitesse côtière (nd)',
         `<input id="ocean-coastal-speed" type="number" min="0" step="0.01" value="${escapeAttr(coastalSpeed.toFixed(2))}" data-initial="${escapeAttr(coastalSpeed.toFixed(2))}">`,
         '</label>',
-        '<label>Direction côtière (°)',
+        '<label>Direction côtière, vers (° compas)',
         `<input id="ocean-coastal-dir" type="number" min="0" max="359.9" step="0.1" value="${escapeAttr(coastalDir.toFixed(1))}" data-initial="${escapeAttr(coastalDir.toFixed(1))}">`,
         '</label>',
         '</div>',
@@ -2351,14 +2367,14 @@
         for (const key of targetKeys) {
           const cell = grid.cells[key];
           if (!cell || oceanCellSpeed(cell) > 0 || Number.isFinite(Number(cell.dirToDeg))) continue;
-          const val = window.prompt(`La cellule ${key} n'a ni vecteur ni direction résiduelle.\nDirection à utiliser pour amplifier (°) :`, '0');
+          const val = window.prompt(`La cellule ${key} n'a ni vecteur ni direction résiduelle.\nDirection à utiliser pour amplifier (° compas, vers où porte le courant, 0 = N) :`, '0');
           if (val === null) return;
           const num = Number(val);
           if (!Number.isFinite(num)) {
             alert(`Direction invalide pour ${key}.`);
             return;
           }
-          manualDirs[key] = normalizeAngle(num);
+          manualDirs[key] = dirToDegDepuisCap(num);
         }
       }
 
@@ -2420,7 +2436,7 @@
       const domainInput = document.getElementById('ocean-domain');
       const fluvialContainer = document.getElementById('ocean-fluvial-currents');
       const mainSpeed = Number(mainSpeedInput?.value);
-      const mainDir = Number(mainDirInput?.value);
+      const mainDir = dirToDegDepuisCap(Number(mainDirInput?.value));
       if (!Number.isFinite(mainSpeed) || mainSpeed < 0) {
         alert('La vitesse doit être un nombre positif ou nul.');
         mainSpeedInput?.focus();
@@ -2437,7 +2453,7 @@
       let coastalDir = 0;
       if (hasCoastal) {
         coastalSpeed = Number(speedInput?.value);
-        coastalDir = Number(dirInput?.value);
+        coastalDir = dirToDegDepuisCap(Number(dirInput?.value));
         if (!Number.isFinite(coastalSpeed) || coastalSpeed < 0) {
           alert('La vitesse côtière doit être un nombre positif ou nul.');
           speedInput?.focus();
@@ -2484,7 +2500,7 @@
         if (!enabled) continue;
         const riverId = String(riverIdInput?.value || '').trim();
         const speedKnot = Number(speedField?.value);
-        const dirToDeg = Number(directionField?.value);
+        const dirToDeg = dirToDegDepuisCap(Number(directionField?.value));
         if (!riverId) {
           alert('Chaque courant fluvial doit avoir un identifiant de fleuve.');
           riverIdInput?.focus();
