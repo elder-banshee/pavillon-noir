@@ -40,7 +40,9 @@ Non exécutés, car ils réécrivent des données : `generate-fleuves-current.js
 
 ## 5. Points ouverts
 
-- `tools/pilote-maillage/assembler-module.js` ne peut plus fonctionner (ses sources, `Prompts/Pilote-Etape-3` et `4`, sont archivées). Son en-tête disait déjà de ne plus l'exécuter : à archiver si Ronan est d'accord.
-- Restes possibles à trier dans `Reference-fluviale-2026-12-14\` : images JPEG non liées, copie `- backup.svg`, anciens diagnostics.
-- Trois branches locales anciennes : `backup/dev-before-repair-20260719` et `claude/zone-editor-nav-limits-01bhr7` (fusionnées dans `dev`), `claude/code-natural-language-question-fbc42d` (un commit propre, une version de REPRISE_71 à la racine).
 - Points ouverts de REPRISE_93, § 7, inchangés.
+
+## 6. Complément (accord de Ronan)
+
+- Archivés aux mêmes chemins relatifs, hors inventaires : `tools/pilote-maillage/assembler-module.js` et, depuis `Reference-fluviale-2026-12-14\`, quatre JPEG non liées, `apercu-reference-fluviale.jpg`, la copie `- backup.svg`, les `diagnostic-*.json` et `Diagnostic-Panuco\`.
+- Branches locales supprimées : `backup/dev-before-repair-20260719` (`cfb8265`), `claude/zone-editor-nav-limits-01bhr7` (`8aecd84`), `claude/code-natural-language-question-fbc42d` (`71dd6da`, dont la REPRISE_71 est identique à celle du Journal).
