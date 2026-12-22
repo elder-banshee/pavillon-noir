@@ -35,6 +35,7 @@
         this.amont = vent ? [-souffle.x / vent, -souffle.y / vent] : null;
         this.moyenne = I.vitesseNavireMoyenneNoeuds();
         this.acces = new Map();
+        this.crues = new Map();
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
         this.allures = Object.fromEntries(['boutAuVent', 'pres', 'petit_largue', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
@@ -60,7 +61,7 @@
         if (this.courantActif) {
           for (const c of Object.values(this.ocean.cells)) {
             if (c.xKnot || c.yKnot) courants.push([c.xKnot || 0, c.yKnot || 0]);
-            for (const f of c.fluvialCurrents || []) fluviaux.push(Math.hypot(f.xKnot || 0, f.yKnot || 0));
+            for (const f of c.fluvialCurrents || []) fluviaux.push(this.crueCours(f.courseId) * Math.hypot(f.xKnot || 0, f.yKnot || 0));
           }
         }
         const fluvial = fluviaux.reduce((m, v) => Math.max(m, v));
@@ -199,6 +200,12 @@
           else if (reste < 0) return 0;
         }
         return max >= min ? max : 0;
+      }
+
+      // Facteur de saison du courant d'un cours d'eau (crue ou basses eaux).
+      crueCours(cours) {
+        if (!this.crues.has(cours)) this.crues.set(cours, this.I.facteurCrueCours(cours));
+        return this.crues.get(cours);
       }
 
       // Accès du navire à un cours d'eau : 'ouvert', 'ferme' ou 'mixte' (limite variable d'une
@@ -553,8 +560,9 @@
       const dx = (b.x - a.x) / dist, dy = (b.y - a.y) / dist;
       for (const { debut, fin, cellule } of physique.intervalles(a, b)) {
         const nm = (fin - debut) * dist * physique.nmPx;
-        const c = cellule?.fluvialCurrents?.find(x => x.courseId === cours) || cellule;
-        const long = physique.courantActif ? dx * (c?.xKnot || 0) + dy * (c?.yKnot || 0) : 0;
+        const fluvial = cellule?.fluvialCurrents?.find(x => x.courseId === cours);
+        const c = fluvial || cellule, crue = fluvial ? physique.crueCours(cours) : 1;
+        const long = physique.courantActif ? crue * (dx * (c?.xKnot || 0) + dy * (c?.yKnot || 0)) : 0;
         duree += nm / Math.max(physique.plancher, physique.fluviale + long);
         if (detail && physique.courantActif && !cellule) detail.distanceSansCelluleNm += nm;
       }

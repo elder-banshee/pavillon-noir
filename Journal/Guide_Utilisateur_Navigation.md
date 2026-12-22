@@ -169,13 +169,27 @@ Navigation 2 :
 | Autre navire | 0,5 nœud (halage, perche, touage) |
 
 Le courant s'ajoute à la descente et se retranche à la montée, sans jamais faire descendre la
-progression sous 0,5 nœud. Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
+progression sous 0,5 nœud. Sa force dépend du cours d'eau et de la saison choisie (§1.2) :
+
+| Cours d'eau | Basses eaux | Hautes eaux |
+|---|---|---|
+| Grand fleuve (Mississippi, Orénoque, Madalena…) | 2 nœuds | 3 nœuds |
+| Fleuve moyen (Panuco, Suriname, Balsas…) | 1,5 nœud | 2,2 nœuds |
+| Rivière (San Juan, Chagres, Dulce…) | 1 nœud | 1,5 nœud |
+| Estuaire, bras de marée, lac | nul | nul |
+
+- Le courant faiblit près de la mer et forcit vers l'amont.
+- Les hautes eaux tombent en **été** presque partout ; en **hiver** dans le nord de la Floride, sur
+  l'Ochio et l'Ouachita. La Madalena, le Mississippi et le San Juan gardent un courant moyen toute
+  l'année.
+
+Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
 
 | Navire | Montée | Descente |
 |---|---|---|
-| Cúchulainn | 10,8 j | 4,1 j |
-| Pirogue | 2,1 j | 1,3 j |
-| Barge | 2,3 j | 1,4 j |
+| Cúchulainn | 10,8 j | 2,1 j |
+| Pirogue | 4,7 j | 1,0 j |
+| Barge | 5,7 j | 1,0 j |
 
 En dessous du niveau de Navigation 2, le Pilote compte la vitesse moyenne pour tout le monde.
 

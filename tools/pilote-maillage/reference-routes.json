@@ -96,12 +96,12 @@
  },
  "complet/FL-01": {
   "succes": true,
-  "heures": 258.077815,
+  "heures": 258.069074,
   "nm": 129.054025
  },
  "complet/FL-02": {
   "succes": true,
-  "heures": 387.32067,
+  "heures": 387.311929,
   "nm": 256.750198
  },
  "complet/FL-03": {
@@ -121,22 +121,22 @@
  },
  "complet/FL-06": {
   "succes": true,
-  "heures": 599.822028,
+  "heures": 599.796234,
   "nm": 342.311952
  },
  "complet/FL-07": {
   "succes": true,
-  "heures": 83.87855,
+  "heures": 84.224966,
   "nm": 66.519674
  },
  "complet/FL-08": {
   "succes": true,
-  "heures": 104.692593,
+  "heures": 104.682654,
   "nm": 52.392804
  },
  "complet/FL-09": {
   "succes": true,
-  "heures": 66.895554,
+  "heures": 66.867438,
   "nm": 219.680401
  },
  "complet/IM-01": {
@@ -153,7 +153,7 @@
  },
  "complet/FL-10": {
   "succes": true,
-  "heures": 533.917865,
+  "heures": 533.898508,
   "nm": 299.888381
  },
  "complet/FL-11": {
@@ -163,7 +163,7 @@
  },
  "complet/FL-12": {
   "succes": true,
-  "heures": 793.283014,
+  "heures": 794.37324,
   "nm": 1710.439583
  },
  "geometrie/HM-01": {

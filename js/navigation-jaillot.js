@@ -792,6 +792,23 @@
     return cell?.[champVentSaison()] || cell?.vent || null;
   }
 
+  // Crues des fleuves : la grille porte la vitesse annuelle du courant, et chaque cours la saison
+  // de ses hautes eaux (fluvialCourses[...].regime, écrit par tools/fleuves/generer-courants.js).
+  // Sans saison, ou pour un cours sans régime (créé depuis dans Zone Editor) : vitesse annuelle.
+  const CRUES_FLUVIALES = {
+    ete: { hiver: 0.8, ete: 1.2 },
+    hiver: { hiver: 1.2, ete: 0.8 },
+    egal: { hiver: 1, ete: 1 },
+  };
+
+  function facteurCrueCours(courseId) {
+    const saison = saisonVentsActive();
+    const regime = sourceOceanGrid()?.fluvialCourses?.[courseId]?.regime;
+    if (!saison || !regime) return 1;
+    if (!CRUES_FLUVIALES[regime]) throw new Error('Régime de crue inconnu pour ' + courseId + ' : ' + regime);
+    return CRUES_FLUVIALES[regime][saison];
+  }
+
   // Vent de la cellule OCEAN du point, s'il est renseigné (grille saisie en ANÉMOLOGIE dans
   // Zone Editor : cell.vent, provenance au compas et force) ; sinon vent dominant, qui est
   // aussi celui de ventEnPoint(null). null tant que le niveau Nav n'en tient pas compte.
@@ -2371,6 +2388,7 @@
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
       segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, accesCours, ventCelluleSaison,
+      facteurCrueCours,
     };
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }

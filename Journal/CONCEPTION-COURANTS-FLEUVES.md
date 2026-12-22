@@ -1,6 +1,6 @@
 # Conception : vitesses du courant des fleuves (22/12/2026)
 
-État : à relire par Ronan. Rien n'est encore codé.
+État : validée par Ronan le 22/12/2026, réalisée le même jour (Dulce, San Juan et Chagres revus, § 9).
 
 ## 1. But
 
@@ -47,11 +47,15 @@ Vitesse moyenne de l'année au milieu du cours, puis effet de la saison (± 20 %
 | Gruenwald, Mississippi | 5 milles/h au printemps, 2 en été et début d'automne, soit 4,3 et 1,7 nd | 2,5 nd toute l'année |
 | Humboldt, Madalena, avril 1801 | 1,8 m/s (3,5 nd), mais son propre chronométrage donne 0,7 à 0,8 m/s (environ 1,5 nd) | 2,5 nd |
 | Humboldt, *champán*, Barranca Nueva (21/04) à Mompós (25/04) | environ 4 jours | pirogue : 4,7 j depuis Baranca de Malambo, en aval |
+| Baily (1836-1838), San Juan | 1 à 1,5 mille/h hors rapides, soit 0,9 à 1,3 nd ; 90 milles de San Carlos à la mer | 1,25 nd |
+| *Bongos* du San Juan (1820-1850) | Granada → mer : 8 jours ; retour : 10 jours. Froebel, 1850 : 12 jours à la montée | chaloupe : 5,5 à 6,2 j, puis 11,2 à 11,5 j |
+| *Bongos* du Chagres (Castillero) | montée : 4,5 à 5 jours en moyenne, plus du double de la descente ; 1 jour à la descente en 1790 | chaloupe : 3,9 à 4,1 j, puis 0,9 à 1,0 j |
+| *Chatas* du Chagres, début du XIXe | 10 à 12 jours à la montée en saison des pluies | non rendu (barge : 1,2 j) |
 | Illinois State Museum, convois du Mississippi | 2 à 3 semaines à la descente, 3 à 4 mois à la montée | rapport de 4 à 9 environ |
 
 Sans source directe, donc estimés par Claude : les vitesses des fleuves moyens et des rivières, les basses eaux hors Mississippi, le profil d'amont en aval, le classement et le régime de chaque cours. Les courants de marée ne sont pas modélisés : ils s'annulent sur plusieurs jours.
 
-Liens : pubs.usgs.gov/of/1983/0679/report.pdf ; penn.manifoldapp.org (Gruenwald, chapitre 2) ; banrepcultural.org/humboldt/mompox1.htm ; edition-humboldt.de (chronologie) ; exhibits.museum.state.il.us (Royal Convoy).
+Liens : pubs.usgs.gov/of/1983/0679/report.pdf ; penn.manifoldapp.org (Gruenwald, chapitre 2) ; banrepcultural.org/humboldt/mompox1.htm ; edition-humboldt.de (chronologie) ; dgan.go.cr (Baily) ; revistas.utn.ac.cr (bongos) ; enriquebolanos.org (Froebel) ; pdfcoffee.com, « Portobelo y el San Lorenzo del Chagres » (extraits seulement) ; exhibits.museum.state.il.us (Royal Convoy).
 
 ## 5. Durées obtenues à l'essai (jours, Nav 5)
 
@@ -63,8 +67,8 @@ Calculées par le moteur réel, avec les nouvelles vitesses posées en mémoire.
 | Mopox → Baranca de Malambo | 4,1 / 2,1 / 2,1 | 1,3 / 1,0 / 1,0 | 1,4 / 1,0 / 1,0 |
 | Puerto España → Santo Tomé | 25,0 / 25,0 / 25,0 | 9,4 / 11,5 / 16,9 | 9,5 / 12,1 / 18,6 |
 | Santo Tomé → Puerto España | 10,7 / 8,5 / 7,8 | 4,3 / 4,0 / 3,7 | 5,2 / 4,8 / 4,5 |
-| Portobelo → Granada | 14,5 / 14,5 / 14,2 | 12,8 / 14,1 / 14,1 | 10,1 / 11,6 / 11,6 |
-| Granada → Portobelo | 10,1 / 8,6 / 8,4 | 6,7 / 6,5 / 6,5 | 7,9 / 7,6 / 7,4 |
+| Portobelo → Granada | 14,5 / 14,5 / 14,2 | 12,8 / 13,2 / 13,2 | 10,1 / 10,5 / 10,5 |
+| Granada → Portobelo | 10,1 / 9,3 / 9,1 | 6,7 / 6,6 / 6,6 | 7,9 / 7,8 / 7,5 |
 | Fort San Lorenzo → Venta de Cruzes | 4,4 / 4,4 / 4,4 | 0,8 / 0,9 / 1,1 | 0,9 / 1,0 / 1,2 |
 | Venta de Cruzes → Fort San Lorenzo | 1,9 / 1,8 / 1,4 | 0,5 / 0,5 / 0,5 | 0,6 / 0,6 / 0,5 |
 | Nieuw Middelburg → Fort Kyk-over-al | 3,5 / 3,5 / 3,5 | 1,4 / 1,6 / 2,4 | 1,3 / 1,6 / 2,5 |
@@ -91,7 +95,7 @@ Le Cúchulainn n'a pas d'avirons : il remonte déjà au minimum de 0,5 nœud. Le
 
 ## 8. Classement proposé
 
-À corriger librement. Entre parenthèses : l'identifiant du cours.
+Liste relue le 22/12. **La source est désormais `tools/fleuves/types-cours.json`** : corriger là, puis relancer `node tools/fleuves/generer-courants.js --ecrire`. Entre parenthèses : l'identifiant du cours.
 
 | Type | Régime | Cours |
 |---|---|---|
@@ -100,9 +104,15 @@ Le Cúchulainn n'a pas d'avirons : il remonte déjà au minimum de 0,5 nœud. Le
 | Grand fleuve | égal | Rio Grande de la Madalena (grande-de-la-madalena), Rio Grande de Santa Martha (grande-de-santa-martha), Rio Grande del Darien (grande-del-darien), Mississippi (mississippi) |
 | Fleuve moyen | crue d'été | Rio Amachara (amachara), Rio Atoyac (atoyac), Rio Balsas (balsas), Berbice (berbice), Brave (North) River (brave-north), Rio Capuri (capuri), Rio Cenu (cenu), Rio Chepo (chepo), Copanama (copanama), Corentyne (corretine), Rio de Aluerado (de-aluerado), Rio de los Yopes (de-los-yopes), Rio Europa (europa), Rio Guazacoalco (guazacoalco-ou-guashigwalp), Rio Lempa (lempa), Rio Maritere (maritere), Marrawini (marrawini), N. Segovia River (n-segovia), Rio Pánuco (panuco), Rio Pato (pato), Rio San Pedro (san-pedro), San Pedro y San Pablo River (san-pedro-y-san-pablo), S. Maria River (santa-maria), Rio Sebarrima (sebarrima), Suriname (suriname), Rio Tamesí (tamesi), Rio Yare (yare), Rio Zacatula (zacatula) |
 | Fleuve moyen | crue d'hiver | Rio del Canaveral (del-canaveral), Rio Nieves (nieves), Rivière Ouachita (ouachita) |
-| Fleuve moyen | égal | Rio Boccades (boccades), Rio Cesar Pompatao (cesar-pompatao), San Juan / Colorado (colorado), Rio de Carare (de-carare), Rio Granda (granda), Rio Pech (pech), Rivière Sablomuere (sablomuere), Rio San Jorge (san-jorge), Rio Trigu (trigu), Rio Xagua (xagua), Rio Yayrepo (yayrepo) |
-| Rivière | crue d'été | Almaria (almaria), Rio Amacuro (amacuro), Rio Barania (barania), Rio Belem (belem), Rio Buchia (buchia), Buria o de San Pedro (buria-o-de-san-pedro), Rio Caimito (caimito), Rio Candelaria (candelaria), Rio Caranaco (caranaco), Rio Carrizal (carrizal), Rio Caturi Voari (caturi-voari), Rio Cempel (cempel), Rio Chagre (chagre), Chequapeque (chequapeque), Rio Chico (chico), Rio Chiriquí (chiriqui), Rio Chiriquí Viejo (chiriqui-viejo), Rio Cihuatlán (cihuatlan), Commewijne (commewijne), Rio Congo (congo), Rio Coqueto (coqueto), Rio Corobana (corobana), Rio Coyrama (coyrama), Rio Coyuquilla (coyuquilla), Rio David (david), Rio de Medelin (de-medelin), Rio de Vera Cruz (de-vera-cruz), Rio del Spirito Sancto (del-spirito-sancto), Rio Dulce (dulce-1), Rio Dulce (dulce-2), Rio Dulce (dulce-3), Rio Dulce (dulce-4), Rio Dulce (dulce-5), Rio Galer (galer), Rio Grande de Coclé (grande-de-cocle), Rio Indio (indio), Rio Jiboa (jiboa), Affluent du lac Nicaragua (lac-nicaragua-bras-1), Affluent du lac Nicaragua (lac-nicaragua-bras-2), Affluent du lac Nicaragua (lac-nicaragua-bras-3), Affluent du lac Nicaragua (lac-nicaragua-bras-4), Affluent du lac Nicaragua (lac-nicaragua-bras-5), Marateka (marateka), Maryowapaneko (maryowapaneko), Rio Matapec (matapec), Rio Michataya (michataya), Rio Palmas dos Bogas (palmas-dos-bogas), Pomeroon (poumaron), Rio Quemades (quemades), Rio de la Sabana (sabana), Rio Sampoval (sampoval), Rio San Juan (Monagas) (san-juan-monagas), Rio Saramacca (saramacca), Rio Sarstún (sarstun), Sholes (sholes), Spruyt (spruyt), St Anns (st-anns), Subutla (subutla), Rio Talamanca (talamanca), Rio Testa (testa), Rio Tispe (tispe), Tondelo (tondelo), Río Tucutí (tucuti), Rio Tuira (tuira), Rio Tuquesa (tuquesa), Rio Uracoa (uracoa), Rio Veragua (veragua), R. Waymy (waymy), Rio Zuata (zuata) |
+| Fleuve moyen | égal | Rio Cesar Pompatao (cesar-pompatao), Rio de Carare (de-carare), Rio Granda (granda), Rio Pech (pech), Rivière Sablomuere (sablomuere), Rio San Jorge (san-jorge), Rio Xagua (xagua) |
+| Rivière | crue d'été | Almaria (almaria), Rio Amacuro (amacuro), Rio Barania (barania), Rio Belem (belem), Rio Buchia (buchia), Buria o de San Pedro (buria-o-de-san-pedro), Rio Caimito (caimito), Rio Candelaria (candelaria), Rio Caranaco (caranaco), Rio Carrizal (carrizal), Rio Caturi Voari (caturi-voari), Rio Cempel (cempel), Rio Chagre (chagre), Chequapeque (chequapeque), Rio Chico (chico), Rio Chiriquí (chiriqui), Rio Chiriquí Viejo (chiriqui-viejo), Rio Cihuatlán (cihuatlan), Commewijne (commewijne), Rio Congo (congo), Rio Coqueto (coqueto), Rio Corobana (corobana), Rio Coyrama (coyrama), Rio Coyuquilla (coyuquilla), Rio David (david), Rio de Medelin (de-medelin), Rio de Vera Cruz (de-vera-cruz), Rio del Spirito Sancto (del-spirito-sancto), Rio Dulce (dulce), Rio Dulce (dulce-1), Rio Dulce (dulce-2), Rio Dulce (dulce-3), Rio Dulce (dulce-4), Rio Dulce (dulce-5), Rio Galer (galer), Rio Grande de Coclé (grande-de-cocle), Rio Indio (indio), Rio Jiboa (jiboa), Affluent du lac Nicaragua (lac-nicaragua-bras-1), Affluent du lac Nicaragua (lac-nicaragua-bras-2), Affluent du lac Nicaragua (lac-nicaragua-bras-3), Affluent du lac Nicaragua (lac-nicaragua-bras-4), Affluent du lac Nicaragua (lac-nicaragua-bras-5), Marateka (marateka), Maryowapaneko (maryowapaneko), Rio Matapec (matapec), Rio Michataya (michataya), Rio Palmas dos Bogas (palmas-dos-bogas), Pomeroon (poumaron), Rio Quemades (quemades), Rio de la Sabana (sabana), Rio Sampoval (sampoval), Rio San Juan (Monagas) (san-juan-monagas), Rio Saramacca (saramacca), Rio Sarstún (sarstun), Sholes (sholes), Spruyt (spruyt), St Anns (st-anns), Subutla (subutla), Rio Talamanca (talamanca), Rio Testa (testa), Rio Tispe (tispe), Tondelo (tondelo), Río Tucutí (tucuti), Rio Tuira (tuira), Rio Tuquesa (tuquesa), Rio Uracoa (uracoa), Rio Veragua (veragua), R. Waymy (waymy), Rio Zuata (zuata) |
 | Rivière | crue d'hiver | Rio Escambia (escambia), Rio Flores (flores), Marpequeue (marpequeue), Ochlockonee River (ochlockonee), Ostras (ostras), Perdido (perdido), Rio Snelo (snelo), St Marks River (st-marks), Yellow River (yellow) |
-| Rivière | égal | Rio Auyamas (auyamas), Rio Auzuelos (auzuelos), Rio Chama (chama), Rio de Costaricha (de-costaricha), Rio de los Redes (de-los-redes), Rio Guaiapo (guaiapo), Meracaybo River (meracaybo), Rio Negro (negro), Rivière aux Vaches (riviere-aux-vaches), Rio Sal (sal), Rio Serapique (serapique), Suere (suere-ou-blewfield), Rio Turbo (turbo), Rio Vergues (vergues) |
-| Estuaire, bras de marée, lagune | sans effet | Arba de Canaveral (arba-de-canaveral), Ashley River (ashley), Caño Bariquen (cano-bariquen), Baie de Charleston (charleston-harbor), Cooper River (cooper), Rio de Cuyutlán (cuyutlan), Rio Dulce (dulce), Five Fathom Creek (five-fathom-creek), Folly River (folly), Green Creek (green-creek), Laguna Termina (laguna-termina), Rivière de May (may), Rio Ovarabiche (ovarabiche), Rat Island Creek (rat-island-creek), Salinas (salinas), Stono River (stono), Rio Valladolid (valladolid), Wando River (wando), Baie de Zacatula (zacatula-harbor) |
+| Rivière | égal | San Juan / Colorado (colorado), Rio Boccades (boccades), Rio Trigu (trigu), Rio Yayrepo (yayrepo), Rio Auyamas (auyamas), Rio Auzuelos (auzuelos), Rio Chama (chama), Rio de Costaricha (de-costaricha), Rio de los Redes (de-los-redes), Rio Guaiapo (guaiapo), Meracaybo River (meracaybo), Rio Negro (negro), Rivière aux Vaches (riviere-aux-vaches), Rio Sal (sal), Rio Serapique (serapique), Suere (suere-ou-blewfield), Rio Turbo (turbo), Rio Vergues (vergues) |
+| Estuaire, bras de marée, lagune | sans effet | Arba de Canaveral (arba-de-canaveral), Ashley River (ashley), Caño Bariquen (cano-bariquen), Baie de Charleston (charleston-harbor), Cooper River (cooper), Rio de Cuyutlán (cuyutlan), Five Fathom Creek (five-fathom-creek), Folly River (folly), Green Creek (green-creek), Laguna Termina (laguna-termina), Rivière de May (may), Rio Ovarabiche (ovarabiche), Rat Island Creek (rat-island-creek), Salinas (salinas), Stono River (stono), Rio Valladolid (valladolid), Wando River (wando), Baie de Zacatula (zacatula-harbor) |
 | Lac | sans effet | Lac de Caslipa (lac-de-caslipa), Lac de Mexico (lac-de-mexico), Lac Maracaibo (lac-maracaibo), Lac Nicaragua (lac-nicaragua) |
+
+## 9. Révisions du 22/12 (demandes de Ronan)
+
+- **Dulce** : rivière, crue d'été, au lieu d'estuaire. Le courant y est continu, Izabal et Golfete compris : dans une surface, le moteur lit déjà le courant des cellules OCEAN. Les deux rails ajoutés par Ronan dans `pavillon-noir-reference-fluviale-corrections.svg` ne sont donc pas nécessaires, et `generer-rails.js` ignorerait la partie d'un axe intérieure à une surface du même cours. Non intégrés. Leurs noms sont inversés : `dulce--axe-el-golfete` traverse Izabal, `dulce--axe-izabal` traverse le Golfete.
+- **San Juan** (`colorado`) et ses bras Yayrepo, Boccades et Trigu : rivière. Le courant mesuré par Baily correspond ; en fleuve moyen, il serait trop fort. Les rapides ne sont pas modélisés.
+- **Chagres** : rivière. En fleuve moyen, la descente deviendrait encore plus rapide (0,7 à 0,9 j en chaloupe) que les sources.
