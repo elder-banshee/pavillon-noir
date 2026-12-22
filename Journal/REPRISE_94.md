@@ -1,0 +1,46 @@
+# REPRISE 94 — Nettoyage du dépôt et du dossier parent (session du 22/12/2026 au soir)
+
+Session hors série, sans changement du site ni du moteur. L'état fonctionnel reste celui de REPRISE_93 et REPRISE_92. Ce document existe aussi dans les documents du projet, sous `claude/REPRISE_94.md`.
+
+## 1. Où sont les archives
+
+`C:\AI\Site Pavillon Noir\Accessoires site pavillon noir\Archives\`, hors dépôt :
+
+- `depot-2026-12-22\` : 268 fichiers retirés du dépôt (80,9 Mo), arborescence d'origine conservée, `inventaire.json` (SHA-256, commit source). Ils restent aussi dans l'historique Git.
+- `dossier-parent-2026-12-22\` : 177 éléments déplacés (369,5 Mo), plus `Audit-OCEAN.zip` et `Controles.zip`, `inventaire.json`.
+
+Les journaux et reprises antérieurs citent des chemins d'avant ce rangement : chercher le fichier au même chemin relatif dans ces deux dossiers.
+
+## 2. Dépôt
+
+**Archivé** : `Archives/` sauf l'ancien pilote ; 175 fichiers à la racine de `tools/` (surtout des scripts fluviaux ponctuels) ; `tools/fluvial-research/` sauf deux fichiers ; `tools/fluvial-currents/` ; `tools/coastal-navigation/` ; `tools/bathymetrie/output/` sauf `global/` ; résultats suivis de `tools/pilote-corpus/resultats/`. Caches Python supprimés et ignorés.
+
+**Gardé, parce qu'encore utilisé :**
+
+| Fichier | Raison |
+|---|---|
+| `Archives/pilote-grille-ocean-2026-12-20/` | Lu par `tools/fluvial-rails/generer-rails.js`. |
+| `tools/prepare-fluvial-index.py`, `tools/generate-fleuves-current.js`, `tools/fluvial-research/` (2 fichiers) | Régénération de `js/fleuves-data.js` avant publication. |
+| `tools/sync-ocean-hex-grid-ocean-bounds.js` | Synchronisation de la grille avec `oceanBounds`. |
+| `tools/bathymetrie/` et `output/global/` | Chantier non terminé ; `prioritize_gebco_global.py` lit `output/global/`. |
+| `tools/zones-vent*` | À laisser tel quel (décision de Ronan). |
+| `Journal/` en entier | Décision de Ronan. |
+
+## 3. Dossier parent
+
+- `Prompts\` ne contient plus que les feuilles de route bathymétrie et océanographie.
+- `Reference-fluviale-2026-12-14\Audit-OCEAN\` ne contient plus que `Migration-index\`, lu et écrit par les générateurs de `fleuves-data.js`.
+- `Outils generation\` : les scripts et essais de courants de juin-juillet sont archivés. Restent `gen_sea_data.py`, `gen_zones_data.py`, `svg_to_zones.py`, la bathymétrie et, dans `Sources\`, le fichier Copernicus `.nc`, les vents NCEP, `courants-copernicus-quiver.svg` et `courants-marionnette.svg` (lus par la bathymétrie).
+
+## 4. Contrôles
+
+Identiques avant et après : `verifier-routes.js` (0 route différente), `tester-worker.js` (12 identiques, 0 écart). Harnais de l'ancien pilote chargé, syntaxe des fichiers JS et liens locaux des pages vérifiés. `audit-text-integrity.js --strict-eol` : 3 erreurs antérieures (`vents-ncep*.json`), contre 4 auparavant.
+
+Non exécutés, car ils réécrivent des données : `generate-fleuves-current.js`, `generer-rails.js`, `generer-tout.js`. Leurs fichiers d'entrée ont été vérifiés présents.
+
+## 5. Points ouverts
+
+- `tools/pilote-maillage/assembler-module.js` ne peut plus fonctionner (ses sources, `Prompts/Pilote-Etape-3` et `4`, sont archivées). Son en-tête disait déjà de ne plus l'exécuter : à archiver si Ronan est d'accord.
+- Restes possibles à trier dans `Reference-fluviale-2026-12-14\` : images JPEG non liées, copie `- backup.svg`, anciens diagnostics.
+- Trois branches locales anciennes : `backup/dev-before-repair-20260719` et `claude/zone-editor-nav-limits-01bhr7` (fusionnées dans `dev`), `claude/code-natural-language-question-fbc42d` (un commit propre, une version de REPRISE_71 à la racine).
+- Points ouverts de REPRISE_93, § 7, inchangés.
