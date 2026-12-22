@@ -45,4 +45,5 @@ Non exécutés, car ils réécrivent des données : `generate-fleuves-current.js
 ## 6. Complément (accord de Ronan)
 
 - Archivés aux mêmes chemins relatifs, hors inventaires : `tools/pilote-maillage/assembler-module.js` et, depuis `Reference-fluviale-2026-12-14\`, quatre JPEG non liées, `apercu-reference-fluviale.jpg`, la copie `- backup.svg`, les `diagnostic-*.json` et `Diagnostic-Panuco\`.
+- `Reference-fluviale-2026-12-14\` ne garde que le SVG principal, les deux SVG de corrections, `381AA961.jpeg` et, dans `Audit-OCEAN\Migration-index\`, `identites-svg.json` et `familles-svg-suivi.json`. Tous ses documents de session et son sous-dossier `Archives\` sont archivés. Ronan y travaille régulièrement : ne plus y laisser de document de session.
 - Branches locales supprimées : `backup/dev-before-repair-20260719` (`cfb8265`), `claude/zone-editor-nav-limits-01bhr7` (`8aecd84`), `claude/code-natural-language-question-fbc42d` (`71dd6da`, dont la REPRISE_71 est identique à celle du Journal).
