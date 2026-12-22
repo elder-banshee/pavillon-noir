@@ -7,7 +7,11 @@ const V = h.globale('VILLES'); const N = h.globale('CARTE_NAVIRE'); const G = h.
 const P = id => { const v = V.find(v => v.id === id); if (!v) throw new Error('port ' + id); return I.pointRoutePort(v); };
 // Usage : node tools/pilote-corpus/calibrer-polaire.js [port de depart pour Cap Mongon]
 // Cap Mongon (Labat) n'est pas un port de la carte : santo-domingo par defaut, approximation.
-const MONGON = process.argv[2] || 'santo-domingo';
+const args = process.argv.slice(2);
+const iSaison = args.indexOf('--saison');
+const SAISON = iSaison >= 0 ? args.splice(iSaison, 2)[1] : null; // 'hiver', 'ete' ou rien (année)
+const MONGON = args[0] || 'santo-domingo';
+console.log('Saison des vents :', SAISON || 'année');
 const T = [
   ['basseterre', 'kingston', 7, 'cal'], ['kingston', 'veracruz', 13, 'cal'], ['veracruz', 'la-havane', 19, 'cal'],
   ['cartagena', 'kingston', 10, 'cal'], [MONGON, 'charlotte-amalie', 13, 'cal'], ['fort-royal-martinique', 'bridgetown', 3, 'cal'],
@@ -16,15 +20,16 @@ const T = [
   ['fort-royal-martinique', 'kingston', 8, 'ver'], ['kingston', 'la-havane', 7, 'ver'],
   ['kingston', 'bridgetown', null, 'pred'],
 ];
-const vents = new Map(Object.entries(G.cells).filter(([, c]) => c.vent).map(([k, c]) => [k, c.vent]));
+const CHAMPS = ['vent', 'ventHiver', 'ventEte'];
+const vents = new Map(Object.entries(G.cells).map(([k, c]) => [k, Object.fromEntries(CHAMPS.filter(ch => c[ch]).map(ch => [ch, c[ch]]))]));
 const configs = [['A unique, 4 allures', false, 90], ['B grille, 4 allures', true, 90], ['C unique, petit largue', false, 67], ['D grille, petit largue', true, 67]];
 const res = {};
 for (const navire of ['brigantin', 'navire-pj']) {
-  N.navireId = navire; h.definirConditions({ niveau: 4 });
+  N.navireId = navire; h.definirConditions({ niveau: 4, saison: SAISON });
   for (const [nom, grille, angle] of configs) {
-    for (const [k, v] of vents) { if (grille) G.cells[k].vent = v; else delete G.cells[k].vent; }
+    for (const [k, v] of vents) for (const ch of CHAMPS) { if (grille && v[ch]) G.cells[k][ch] = v[ch]; else delete G.cells[k][ch]; }
     I.CONFIG.piloteAnglePetitLargue = angle;
-    h.definirConditions({ niveau: 4 });
+    h.definirConditions({ niveau: 4, saison: SAISON });
     const n = I.navireActif(); const e = I.etatNavireParDefaut(n);
     const utile = Number(n.tonnage?.utile ?? n.tonnage?.total) || 0;
     I.setEtatNavire({ ...e, carenage: 'normal', tonnageOccupe: Math.round(utile * 50) / 100, toilage: null });
@@ -34,7 +39,7 @@ for (const navire of ['brigantin', 'navire-pj']) {
     }
   }
 }
-for (const [k, v] of vents) G.cells[k].vent = v;
+for (const [k, v] of vents) Object.assign(G.cells[k], v);
 for (const navire of ['brigantin', 'navire-pj']) {
   console.log(`\n== ${navire}`);
   console.log('Trajet'.padEnd(42) + 'cible  ' + configs.map(c => c[0].slice(0, 1).padStart(6)).join(''));

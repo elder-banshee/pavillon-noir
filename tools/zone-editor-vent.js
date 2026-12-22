@@ -8,12 +8,22 @@
     //   xKnot/yKnot : vecteur vers lequel souffle le vent, axes de la carte (x vers l'Est,
     //                 y vers le Sud), calculé depuis les deux champs précédents.
     // Une cellule sans champ vent n'est pas renseignée.
+    // Saisons : mêmes données dans ventHiver (novembre à avril) et ventEte (mai à octobre) ; le
+    // menu « Saison » choisit le champ affiché et édité.
+
+    const VENT_SAISONS = { vent: 'année', ventHiver: 'hiver', ventEte: 'été' };
+    let ventChampEdite = 'vent';
+    document.getElementById('vent-saison')?.addEventListener('change', (e) => {
+      ventChampEdite = VENT_SAISONS[e.target.value] ? e.target.value : 'vent';
+      oceanCellEditing = false;
+      refresh(R.OCEAN_HEX_GRID | R.SEA_PANEL);
+    });
 
     const VENT_ECHELLE_NOEUDS = 30; // haut du dégradé de couleur
     const VENT_ROSE = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
 
     function ventCellule(cell) {
-      const v = cell?.vent;
+      const v = cell?.[ventChampEdite];
       return v && Number.isFinite(Number(v.speedKnot)) && Number.isFinite(Number(v.dirFromDeg)) ? v : null;
     }
 
@@ -76,7 +86,7 @@
       const max = forces.length ? Math.max(...forces) : 0;
       const calmes = forces.filter(speed => speed === 0).length;
       const session = entries.filter(([key]) => sessionEditedOceanCellKeys.has(key)).length;
-      return `${entries.length} cellules - vent renseigné ${renseignes.length} (dont calme ${calmes}) - non renseigné ${entries.length - renseignes.length} - max ${max.toFixed(1)} nd - session ${session}`;
+      return `${VENT_SAISONS[ventChampEdite]} - ${entries.length} cellules - vent renseigné ${renseignes.length} (dont calme ${calmes}) - non renseigné ${entries.length - renseignes.length} - max ${max.toFixed(1)} nd - session ${session}`;
     }
 
     function ventTexte(cell) {
@@ -100,7 +110,7 @@
         `<div class="ocean-cell-title">${escapeHtmlText(key)}${badge}</div>`,
         `<div class="sea-prop"><span>Domaine :</span> ${escapeHtmlText(domain)}</div>`,
         `<div class="sea-prop"><span>Nature :</span> ${escapeHtmlText(nature)}</div>`,
-        `<div class="sea-prop"><span>Vent :</span> ${escapeHtmlText(ventTexte(cell))}</div>`,
+        `<div class="sea-prop"><span>Vent (${VENT_SAISONS[ventChampEdite]}) :</span> ${escapeHtmlText(ventTexte(cell))}</div>`,
         oceanCellEditing ? formatVentEditForm(cell) : oceanCellActionsHtml({ editLabel: 'Éditer' }),
         '</div>',
       ].join('');
@@ -165,21 +175,21 @@
       }
       pushUndo('Modifier le vent');
       const vent = ventDepuisProvenance(dir, speed);
-      targets.forEach(cell => { cell.vent = { ...vent }; });
+      targets.forEach(cell => { cell[ventChampEdite] = { ...vent }; });
       oceanTargetKeys().forEach(key => sessionEditedOceanCellKeys.add(key));
       oceanCellEditing = false;
       refresh(R.OCEAN_HEX_GRID | R.OCEAN_SELECTION | R.SEA_PANEL);
     }
 
     function effacerVentCellules() {
-      const targets = oceanEditTargets().filter(cell => ventRenseigne(cell) || cell.vent);
+      const targets = oceanEditTargets().filter(cell => cell[ventChampEdite]);
       if (!targets.length) {
         oceanCellEditing = false;
         refresh(R.SEA_PANEL);
         return;
       }
       pushUndo('Effacer le vent');
-      targets.forEach(cell => { delete cell.vent; });
+      targets.forEach(cell => { delete cell[ventChampEdite]; });
       oceanTargetKeys().forEach(key => sessionEditedOceanCellKeys.add(key));
       oceanCellEditing = false;
       refresh(R.OCEAN_HEX_GRID | R.OCEAN_SELECTION | R.SEA_PANEL);

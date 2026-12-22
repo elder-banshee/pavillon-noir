@@ -9,6 +9,7 @@
 // dans Zone Editor (mode Anémologie) ou ici, puis relancer.
 // Usage : node tools/vents/generer-vents.js            (aperçu, rien n'est écrit)
 //         node tools/vents/generer-vents.js --ecrire   (réécrit js/ocean-hex-grid.js)
+//         node tools/vents/generer-vents.js --depuis tools/vents/vents-ncep-hiver.json --champ ventHiver --ecrire
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -92,17 +93,22 @@ const grille = JSON.parse(texte.slice(debut, fin));
 const iDepuis = process.argv.indexOf('--depuis');
 const depuis = iDepuis > 0 ? JSON.parse(fs.readFileSync(process.argv[iDepuis + 1], 'utf8')) : null;
 if (depuis) console.log(`Directions lues dans ${process.argv[iDepuis + 1]}.`);
+// --champ : vent (moyenne annuelle, par défaut), ventHiver (novembre-avril) ou ventEte (mai-octobre).
+const iChamp = process.argv.indexOf('--champ');
+const champ = iChamp > 0 ? process.argv[iChamp + 1] : 'vent';
+if (!['vent', 'ventHiver', 'ventEte'].includes(champ)) throw new Error(`Champ inconnu : ${champ}`);
+console.log(`Champ écrit : ${champ}.`);
 
 let ecrites = 0, laissees = 0;
 const ROSE = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
 const rose = {};
 for (const cell of Object.values(grille.cells)) {
-  if (seulementFluviale(cell)) { laissees++; continue; }
+  if (seulementFluviale(cell)) { delete cell[champ]; laissees++; continue; } // les rails ignorent le vent
   const cle = `${cell.r}_${cell.q}`;
   if (depuis && !(cle in depuis)) throw new Error(`Cellule ${cle} absente de --depuis.`);
   const dir = depuis ? Number(depuis[cle]) : Math.round(ventEn(cell.x, cell.y) * 10) / 10;
   const vers = (dir + 180) * Math.PI / 180;
-  cell.vent = {
+  cell[champ] = {
     dirFromDeg: dir, speedKnot: FORCE,
     xKnot: Math.round(Math.sin(vers) * FORCE * 1000) / 1000,
     yKnot: Math.round(-Math.cos(vers) * FORCE * 1000) / 1000,

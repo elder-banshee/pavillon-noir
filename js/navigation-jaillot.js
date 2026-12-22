@@ -774,6 +774,24 @@
     return DIRECTIONS_COURANT[Math.round(angle / 22.5) % 16];
   }
 
+  // Saison des vents : variable globale saisonVents (page, worker, harnais), sinon CARTE_SAISON.
+  // Champ de la cellule OCEAN lu : ventHiver, ventEte, ou vent (moyenne de l'année), qui sert
+  // aussi quand la saison n'est pas renseignée dans la cellule.
+  function saisonVentsActive() {
+    const s = typeof saisonVents !== 'undefined' && saisonVents ? saisonVents
+      : (typeof CARTE_SAISON !== 'undefined' ? CARTE_SAISON : null);
+    return s === 'hiver' || s === 'ete' ? s : null;
+  }
+
+  function champVentSaison() {
+    const s = saisonVentsActive();
+    return s === 'hiver' ? 'ventHiver' : s === 'ete' ? 'ventEte' : 'vent';
+  }
+
+  function ventCelluleSaison(cell) {
+    return cell?.[champVentSaison()] || cell?.vent || null;
+  }
+
   // Vent de la cellule OCEAN du point, s'il est renseigné (grille saisie en ANÉMOLOGIE dans
   // Zone Editor : cell.vent, provenance au compas et force) ; sinon vent dominant, qui est
   // aussi celui de ventEnPoint(null). null tant que le niveau Nav n'en tient pas compte.
@@ -781,7 +799,7 @@
     if (!modificateurActif(2)) return null;
     const grid = point ? sourceOceanGrid() : null;
     const cellKey = grid ? oceanCellKey(point) : null;
-    const v = cellKey ? grid.cells[cellKey]?.vent : null;
+    const v = cellKey ? ventCelluleSaison(grid.cells[cellKey]) : null;
     const dir = Number(v?.dirFromDeg), force = Number(v?.speedKnot);
     if (v && Number.isFinite(dir) && Number.isFinite(force)) {
       const vers = (dir + 180) * Math.PI / 180;
@@ -2352,7 +2370,7 @@
     const nav = { distanceNm, ventEnPoint, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
-      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, accesCours,
+      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, accesCours, ventCelluleSaison,
     };
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
   }
@@ -2457,6 +2475,7 @@
       categorieTailleTest: typeof categorieTailleTest !== 'undefined' ? categorieTailleTest : 0,
       navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
       etatNavire: { ...etatNavireActif() },
+      saisonVents: saisonVentsActive(),
     };
   }
 
@@ -3927,6 +3946,7 @@
   }
 
   window.NavigationJaillot = {
+    saisonVentsActive,
     init,
     calculerRoute,
     mesurerRoute,

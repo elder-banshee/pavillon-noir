@@ -133,7 +133,7 @@
       // en est le cas courant. Chaque côté du polygone est un demi-plan nx*x + ny*y <= k.
       // Polaire du vent de la cellule : vent renseigné dans la grille, sinon vent dominant.
       polaireCellule(cellule) {
-        const v = this.amont && cellule?.vent;
+        const v = this.amont && this.I.ventCelluleSaison(cellule);
         const dir = Number(v?.dirFromDeg), force = Number(v?.speedKnot);
         if (!v || !Number.isFinite(dir) || !Number.isFinite(force)) return this.polaireDefaut;
         const cle = force > 0 ? String(dir) : 'calme';

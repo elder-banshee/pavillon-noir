@@ -33,6 +33,10 @@ const CARTE_NAVIRE = {
 // ─── Résolution de l'image ───────────────────────────────────
 // Vent dominant utilise par le calculateur de navigation.
 // Direction = provenance du vent: NNE signifie qu'il vient du NNE et souffle vers le SSW.
+// Saison des vents de la grille OCEAN : 'hiver' (novembre à avril, saison sèche), 'ete' (mai à
+// octobre, saison des pluies et des ouragans) ou null (moyenne de l'année).
+const CARTE_SAISON = null;
+
 const CARTE_VENT_DOMINANT = {
     id: 'alizes-atlantiques',
     label: 'Alizes atlantiques',
