@@ -57,8 +57,11 @@ pilote va plus loin encore : elle raccourcit réellement la traversée (§2.2).
 
 ### 1.2 Le vent
 
-Un seul **vent dominant** s'applique à toute la carte : l'alizé d'**ENE, 15 nœuds** (pas de
-variation géographique ni saisonnière pour l'instant). Sa direction est exprimée en
+Le **vent varie selon les régions** : chaque case de la grille de navigation porte son propre vent,
+relevé à grands traits. Là où aucun vent n'est renseigné, le Pilote compte le **vent dominant**,
+l'alizé d'**ENE, 15 nœuds**. Il n'y a pas de variation saisonnière pour l'instant, et seule la
+direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
+n'avance qu'aux avirons, ou à la progression minimale. Sa direction est exprimée en
 **provenance** : un vent d'ENE vient de l'ENE et souffle vers l'OSO — ce n'est pas la direction
 vers laquelle il pousse.
 
@@ -467,8 +470,8 @@ qu'à partir du niveau de Navigation 4 ; en dessous, c'est un simulateur de proj
 **Test MJ** — Encadré réservé au mode MJ permettant de simuler temporairement un niveau de
 Navigation et/ou une catégorie de navire différents, sans modifier les valeurs réelles.
 
-**Vent dominant** — Vent unique appliqué à toute la carte, défini par une direction de provenance
-et une force.
+**Vent dominant** — Vent appliqué là où la grille ne renseigne aucun vent (alizé d'ENE, 15 nœuds),
+défini par une direction de provenance et une force.
 
 **Vitesse moyenne** — Vitesse de croisière du navire. Utilisée telle quelle quand le vent n'est pas
 encore pris en compte (niveau de Navigation inférieur à 2), elle sert ensuite de base aux vitesses
