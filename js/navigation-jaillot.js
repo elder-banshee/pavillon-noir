@@ -2639,6 +2639,7 @@
     if (!q) return null;
     // Cas spécial : navire-PJ
     if (brut === '_navire_pj') return entreeNavirePJ();
+    if (brut.startsWith('_point:')) return entreePointLibre(brut);
     const ports = portsDisponibles();
     return ports.find(v => window.RC.normaliser(v.nom) === q || window.RC.normaliser(v.label) === q || v.id === brut)
       || ports.find(v => (v.tags || []).some(tag => window.RC.normaliser(tag) === q))
@@ -2669,6 +2670,101 @@
       coords: pos,
       tags:   ['navire', 'position navire', nom.toLowerCase()],
     };
+  }
+
+  // ── Point libre, choisi sur la carte ───────────────────────────────────────
+  // Identifiant « _point:x,y » (pixels de la carte), comme une ville pour le calculateur.
+  // Ouvert à tous, quel que soit le niveau de Navigation.
+  // Icône du bouton « Choisir sur la carte » : une mire (cercle et réticule).
+  const ICONE_CHOIX_CARTE = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v4M8 11v4M1 8h4M11 8h4"/></svg>';
+  const DIRECTIONS_POINT = ['au nord', 'au nord-est', 'à l\'est', 'au sud-est', 'au sud', 'au sud-ouest', 'à l\'ouest', 'au nord-ouest'];
+
+  function entreePointLibre(id) {
+    const [x, y] = String(id).slice('_point:'.length).split(',').map(Number);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const nom = nomPointLibre(x, y);
+    return { id: `_point:${x},${y}`, nom, label: nom, type: 'point', coords: [x, y], tags: [] };
+  }
+
+  // « Point à 12 milles au sud-est de Nassau », d'après le port le plus proche.
+  function nomPointLibre(x, y) {
+    let proche = null, dmin = Infinity;
+    for (const v of portsDisponibles()) {
+      const d = distanceNm({ x, y }, pointRoutePort(v));
+      if (d < dmin) { dmin = d; proche = v; }
+    }
+    if (!proche) return `Point ${x} / ${y}`;
+    if (dmin < 1) return `Point devant ${proche.nom}`;
+    const p = pointRoutePort(proche);
+    const cap = (Math.atan2(x - p.x, p.y - y) * 180 / Math.PI + 360) % 360;
+    return `Point à ${Math.round(dmin)} milles ${DIRECTIONS_POINT[Math.round(cap / 45) % 8]} de ${proche.nom}`;
+  }
+
+  // Le point cliqué s'il s'ancre au réseau (mer, lac, fleuve), sinon l'eau navigable
+  // la plus proche, cherchée par cercles de 3 px jusqu'à 240 px (environ 75 milles).
+  function ancrerPointLibre(x, y) {
+    const reseau = getReseauMaillage();
+    const dansLEau = p => [...reseau.regions.values()].some(reg => reg.r.chercherFaces(p).length > 0);
+    if (bassinsDuPoint({ x, y }).size) return { x: Math.round(x), y: Math.round(y) };
+    for (let r = 3; r <= 240; r += 3) {
+      const n = Math.max(8, Math.round(2 * Math.PI * r / 3));
+      for (let i = 0; i < n; i++) {
+        const a = 2 * Math.PI * i / n;
+        const p = { x: Math.round(x + r * Math.cos(a)), y: Math.round(y + r * Math.sin(a)) };
+        if (dansLEau(p) && bassinsDuPoint(p).size) return p;
+      }
+    }
+    return null;
+  }
+
+  let choixPointEnCours = null;
+
+  // Bouton « Choisir sur la carte » : le prochain clic sur la carte remplit le champ.
+  function choisirPointSurCarte(input) {
+    if (!carte || !input || choixPointEnCours) return;
+    const overlay = document.getElementById('nav-modale-overlay');
+    const dansModale = !!input.closest('#nav-modale');
+    const conteneur = carte.getContainer();
+    const aide = document.createElement('div');
+    aide.className = 'nav-choix-point-aide';
+    aide.textContent = 'Cliquez sur la carte pour placer le point (Échap pour annuler)';
+    conteneur.parentNode.appendChild(aide);
+    conteneur.classList.add('nav-choix-point');
+    if (dansModale) overlay?.classList.add('nav-modale-overlay--choix');
+
+    const finir = (point) => {
+      carte.off('click', surClic);
+      document.removeEventListener('keydown', surTouche, true);
+      conteneur.classList.remove('nav-choix-point');
+      aide.remove();
+      if (dansModale) overlay?.classList.remove('nav-modale-overlay--choix');
+      choixPointEnCours = null;
+      if (point) {
+        const entree = entreePointLibre(`_point:${point.x},${point.y}`);
+        input.value = entree.nom;
+        input.dataset.portId = entree.id;
+        input.dispatchEvent(new Event('change'));
+      }
+    };
+    function surClic(e) {
+      const x = e.latlng.lng;
+      const y = CARTE_IMAGE.height - e.latlng.lat;
+      const point = ancrerPointLibre(x, y);
+      if (!point) {
+        aide.textContent = 'Aucune eau navigable à proximité : cliquez plus près de la mer ou d\'un fleuve (Échap pour annuler)';
+        return;
+      }
+      finir(point);
+    }
+    function surTouche(e) {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      e.preventDefault();
+      finir(null);
+    }
+    choixPointEnCours = finir;
+    carte.on('click', surClic);
+    document.addEventListener('keydown', surTouche, true);
   }
 
   function resultatsPorts(q) {
@@ -3122,6 +3218,7 @@
           <span class="nav-jaillot-fantome carte-recherche-fantome" id="nav-jaillot-a-fantome" aria-hidden="true"></span>
           <ul class="nav-jaillot-suggestions carte-recherche-suggestions" id="nav-jaillot-a-suggestions" role="listbox"></ul>
         </div>
+        <button type="button" class="nav-choix-carte" data-choix-carte="nav-jaillot-a" title="Choisir sur la carte" aria-label="Choisir le départ sur la carte">${ICONE_CHOIX_CARTE}</button>
       </div>
       <div class="nav-jaillot-ligne">
         <span class="nav-jaillot-lettre">B</span>
@@ -3131,6 +3228,7 @@
           <span class="nav-jaillot-fantome carte-recherche-fantome" id="nav-jaillot-b-fantome" aria-hidden="true"></span>
           <ul class="nav-jaillot-suggestions carte-recherche-suggestions" id="nav-jaillot-b-suggestions" role="listbox"></ul>
         </div>
+        <button type="button" class="nav-choix-carte" data-choix-carte="nav-jaillot-b" title="Choisir sur la carte" aria-label="Choisir l'arrivée sur la carte">${ICONE_CHOIX_CARTE}</button>
       </div>
       <div class="nav-jaillot-ligne nav-jaillot-ligne--actions">
         <button id="nav-jaillot-swap" type="button" title="Intervertir">↔</button>
@@ -3180,6 +3278,9 @@
 
     initChampPort(inputA, panneau.querySelector('#nav-jaillot-a-fantome'), panneau.querySelector('#nav-jaillot-a-suggestions'));
     initChampPort(inputB, panneau.querySelector('#nav-jaillot-b-fantome'), panneau.querySelector('#nav-jaillot-b-suggestions'));
+    panneau.querySelectorAll('[data-choix-carte]').forEach(bouton => {
+      bouton.addEventListener('click', () => choisirPointSurCarte(panneau.querySelector('#' + bouton.dataset.choixCarte)));
+    });
 
     panneau.querySelector('#nav-jaillot-swap').addEventListener('click', () => {
       [inputA.value, inputB.value] = [inputB.value, inputA.value];
@@ -3540,6 +3641,7 @@
         <span class="carte-recherche-fantome" id="${fantomeId}" aria-hidden="true"></span>
         <ul class="nav-jaillot-suggestions carte-recherche-suggestions" id="${suggestId}" role="listbox"></ul>
       </div>
+      <button class="nav-choix-carte nav-modale-etape-carte" type="button" title="Choisir sur la carte" aria-label="Choisir cette étape sur la carte">${ICONE_CHOIX_CARTE}</button>
       <button class="nav-modale-etape-suppr" type="button" aria-label="Supprimer cette étape">×</button>
     `;
 
@@ -3557,6 +3659,8 @@
     input.addEventListener('input', () => {
       if (etatModale[index]) etatModale[index] = { portId: '', valeur: input.value };
     });
+
+    li.querySelector('.nav-modale-etape-carte').addEventListener('click', () => choisirPointSurCarte(input));
 
     li.querySelector('.nav-modale-etape-suppr').addEventListener('click', () => {
       etatModale.splice(index, 1);

@@ -2414,6 +2414,57 @@ path.leaflet-interactive:focus-visible {
   line-height: 1.25;
 }
 
+/* Point libre : choix sur la carte */
+.nav-choix-carte {
+  background: none;
+  border: 1px solid rgba(200, 151, 58, 0.25);
+  border-radius: 3px;
+  color: var(--gold-light);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  height: 28px;
+  line-height: 1;
+  padding: 0;
+  width: 28px;
+}
+
+.nav-choix-carte svg {
+  display: block;
+  margin: auto;
+}
+
+.nav-choix-carte:hover {
+  background: rgba(200, 151, 58, 0.15);
+}
+
+.nav-modale-overlay.nav-modale-overlay--choix {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.leaflet-container.nav-choix-point,
+.leaflet-container.nav-choix-point .leaflet-interactive {
+  cursor: crosshair !important;
+}
+
+.nav-choix-point-aide {
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  left: 50%;
+  letter-spacing: 0.03em;
+  padding: 0.45rem 0.8rem;
+  pointer-events: none;
+  position: absolute;
+  top: 0.8rem;
+  transform: translateX(-50%);
+  z-index: 1200;
+}
+
 .nav-modale-saison {
   align-items: center;
   color: var(--gold-light);
