@@ -20,6 +20,8 @@
     pilotePresMoyenne: 0.20, // près = 20 % de la vitesse moyenne + 25 % du près de la fiche
     pilotePresFiche: 0.25,
     piloteLargue: 0.60,      // part de la vitesse moyenne
+    piloteAnglePetitLargue: 67, // règles : le près va de 45 à 67°, puis vient le petit largue (près bon plein)
+    pilotePetitLargue: 0.5,  // petit largue : à mi-chemin entre la vitesse du près et celle du largue
     pilotePortant: 0.90,     // grand largue et vent arrière, part de la vitesse moyenne
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
@@ -191,7 +193,8 @@
 
   function allureDepuisAngleVent(angle) {
     if (angle < 45) return 'boutAuVent';
-    if (angle < 90) return 'pres';
+    if (angle < CONFIG.piloteAnglePetitLargue) return 'pres';
+    if (angle < 90) return 'petit_largue';
     if (angle < 135) return 'largue';
     if (angle < 179.5) return 'grand_largue';
     return 'vent_arriere';
@@ -217,9 +220,9 @@
     if (allure === 'boutAuVent' || !(pres > 0)) return 0; // face au vent, ou navire sans voiles (pirogue)
     const moyenne = vitesseNavireMoyenneNoeuds();
     const largue = CONFIG.piloteLargue * moyenne;
-    if (allure === 'pres') {
-      return Math.min(largue, CONFIG.pilotePresMoyenne * moyenne + CONFIG.pilotePresFiche * vitesseModifieeNoeuds(pres));
-    }
+    const auPres = Math.min(largue, CONFIG.pilotePresMoyenne * moyenne + CONFIG.pilotePresFiche * vitesseModifieeNoeuds(pres));
+    if (allure === 'pres') return auPres;
+    if (allure === 'petit_largue') return auPres + CONFIG.pilotePetitLargue * (largue - auPres);
     return allure === 'largue' ? largue : CONFIG.pilotePortant * moyenne;
   }
 

@@ -36,7 +36,7 @@
         this.moyenne = I.vitesseNavireMoyenneNoeuds();
         this.acces = new Map();
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
-        this.allures = Object.fromEntries(['boutAuVent', 'pres', 'largue', 'grand_largue', 'vent_arriere']
+        this.allures = Object.fromEntries(['boutAuVent', 'pres', 'petit_largue', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
         // Une polaire par vent : celle du vent dominant, puis une par provenance rencontrée
         // dans la grille (cell.vent, saisi en ANÉMOLOGIE dans Zone Editor). Force 0 : calme.
@@ -150,8 +150,8 @@
         const [ax, ay] = amont;
         const vitesse = angle => this.allures[this.I.allureDepuisAngleVent(angle)];
         const sommets = [];
-        for (let angle = 0; angle <= 180; angle += 7.5) {
-          // Aux limites d'allure (45, 90, 135 degrés), la plus rapide des deux est praticable.
+        for (let angle = 0; angle <= 180; angle += 1) {
+          // Aux limites d'allure (45, 67, 90, 135 degrés), la plus rapide des deux est praticable.
           const v = Math.max(vitesse(angle), vitesse(Math.max(0, angle - 1e-6)));
           const c = v * Math.cos(angle / RAD), s = v * Math.sin(angle / RAD);
           sommets.push([c * ax - s * ay, c * ay + s * ax], [c * ax + s * ay, c * ay - s * ax]);
