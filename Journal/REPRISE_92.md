@@ -2,7 +2,7 @@
 
 Ce document s'adresse à la prochaine instance de travail. Il fait suite à REPRISE_90 (moteur à maillage, calibrage du vent en cours) et à REPRISE_91 (outil des zones de vent). Il existe aussi dans les documents du projet, sous `claude/REPRISE_92.md`.
 
-Branche `dev`, dernier commit : `b0eeaee` (22/12 au soir). C'est Ronan qui pousse, avec GitHub Desktop ; `origin/dev` est à `2ca1d41`. **Six commits restent à pousser** : `0c63a10`, `6589f33`, `be413cf`, `cead3b2`, `a2ad749`, `b0eeaee`.
+Branche `dev`, dernier commit de code : `b0eeaee` (22/12 au soir), suivi des commits de ce document. C'est Ronan qui pousse, avec GitHub Desktop ; au 22/12 au soir, `origin/dev` est à `2ca1d41` et **tous les commits suivants restent à pousser** (de `0c63a10` au dernier commit de ce document).
 
 **Prochaine session : refonte des vitesses du courant des fleuves (§ 9).** Le Pilote est par ailleurs jugé prêt par Ronan, aux broutilles près.
 
