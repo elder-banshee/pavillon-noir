@@ -771,9 +771,26 @@
     return DIRECTIONS_COURANT[Math.round(angle / 22.5) % 16];
   }
 
-  // Vent uniforme sur toute la carte ; null tant que le niveau Nav n'en tient pas compte.
-  function ventEnPoint() {
+  // Vent de la cellule OCEAN du point, s'il est renseigné (grille saisie en ANÉMOLOGIE dans
+  // Zone Editor : cell.vent, provenance au compas et force) ; sinon vent dominant, qui est
+  // aussi celui de ventEnPoint(null). null tant que le niveau Nav n'en tient pas compte.
+  function ventEnPoint(point) {
     if (!modificateurActif(2)) return null;
+    const grid = point ? sourceOceanGrid() : null;
+    const cellKey = grid ? oceanCellKey(point) : null;
+    const v = cellKey ? grid.cells[cellKey]?.vent : null;
+    const dir = Number(v?.dirFromDeg), force = Number(v?.speedKnot);
+    if (v && Number.isFinite(dir) && Number.isFinite(force)) {
+      const vers = (dir + 180) * Math.PI / 180;
+      return {
+        id: 'grille-' + cellKey,
+        label: force > 0 ? 'Vent de la cellule' : 'Calme',
+        direction: DIRECTIONS_COURANT[Math.round((((dir % 360) + 360) % 360) / 22.5) % 16],
+        speedKnots: force,
+        cellKey,
+        vecteur: force > 0 ? { x: Math.sin(vers) * force, y: -Math.cos(vers) * force } : null,
+      };
+    }
     const vent = ventDominant();
     const vecteur = directionVersVecteur(vent.direction, Number(vent.speedKnots) || 0);
     return vecteur ? { ...vent, vecteur } : null;

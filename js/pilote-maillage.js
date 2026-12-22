@@ -29,7 +29,8 @@
         this.origineY = ocean.radiusPx - 2 * this.hauteur;
         this.nmPx = nav.distanceNm({ x: 0, y: 0 }, { x: 1, y: 0 });
         this.courantActif = I.modificateurActif(1);
-        const souffle = I.modificateurActif(2) ? nav.ventEnPoint({ x: 4600, y: 1800 })?.vecteur : null;
+        // Vent dominant : celui des cellules OCEAN sans vent renseigné (et hors grille).
+        const souffle = I.modificateurActif(2) ? nav.ventEnPoint(null)?.vecteur : null;
         const vent = souffle ? Math.hypot(souffle.x, souffle.y) : 0;
         this.amont = vent ? [-souffle.x / vent, -souffle.y / vent] : null;
         this.moyenne = I.vitesseNavireMoyenneNoeuds();
@@ -37,7 +38,16 @@
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
         this.allures = Object.fromEntries(['boutAuVent', 'pres', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
-        this.cotesPolaire = this.amont ? this.enveloppePolaire() : null;
+        // Une polaire par vent : celle du vent dominant, puis une par provenance rencontrée
+        // dans la grille (cell.vent, saisi en ANÉMOLOGIE dans Zone Editor). Force 0 : calme.
+        this.polaires = new Map();
+        this.polaireDefaut = this.amont ? this.enveloppePolaire(this.amont) : null;
+        this.ventsGrille = false;
+        if (this.amont) {
+          for (const c of Object.values(ocean.cells)) {
+            if (this.polaireCellule(c) !== this.polaireDefaut) this.ventsGrille = true;
+          }
+        }
         this.majorants = this.majorantsVitesse();
         this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
       }
@@ -58,7 +68,10 @@
           const nx = Math.cos(i * Math.PI / 12), ny = Math.sin(i * Math.PI / 12);
           const porte = vecteurs => vecteurs.reduce((m, [x, y]) => Math.max(m, nx * x + ny * y), 0);
           const courant = porte(courants);
-          const navire = this.sommetsPolaire ? porte(this.sommetsPolaire) : this.moyenne;
+          const navire = this.polaireDefaut
+            ? Math.max(...[this.polaireDefaut, ...this.polaires.values()]
+              .map(p => p.sommets ? porte(p.sommets) : p.rayon))
+            : this.moyenne;
           const k = Math.max(navire + courant, this.moyenne, this.plancher, this.fluviale + Math.max(courant, fluvial));
           return [nx / k, ny / k];
         });
@@ -89,7 +102,7 @@
 
       // Lignes support des trois familles de côtés des hexagones. Les coupures
       // supplémentaires sont fusionnées si les deux intervalles ont la même cellule.
-      intervalles(a, b, avecCellules = this.courantActif) {
+      intervalles(a, b, avecCellules = this.courantActif || this.ventsGrille) {
         if (!avecCellules) return [{ debut: 0, fin: 1, cellule: null }];
         const u = a.x / this.largeur, v = (a.y - this.origineY) / this.hauteur;
         const du = (b.x - a.x) / this.largeur, dv = (b.y - a.y) / this.hauteur;
@@ -118,8 +131,23 @@
       // Vitesses praticables dans l'eau, en moyenne sur la durée : l'enveloppe convexe de la
       // polaire. Alterner deux caps donne toute vitesse intermédiaire ; louvoyer face au vent
       // en est le cas courant. Chaque côté du polygone est un demi-plan nx*x + ny*y <= k.
-      enveloppePolaire() {
-        const [ax, ay] = this.amont;
+      // Polaire du vent de la cellule : vent renseigné dans la grille, sinon vent dominant.
+      polaireCellule(cellule) {
+        const v = this.amont && cellule?.vent;
+        const dir = Number(v?.dirFromDeg), force = Number(v?.speedKnot);
+        if (!v || !Number.isFinite(dir) || !Number.isFinite(force)) return this.polaireDefaut;
+        const cle = force > 0 ? String(dir) : 'calme';
+        if (!this.polaires.has(cle)) {
+          // Calme : avirons seuls, dans toutes les directions (0 : progression minimale).
+          this.polaires.set(cle, force > 0
+            ? this.enveloppePolaire([Math.sin(dir / RAD), -Math.cos(dir / RAD)])
+            : { rayon: this.allures.boutAuVent });
+        }
+        return this.polaires.get(cle);
+      }
+
+      enveloppePolaire(amont) {
+        const [ax, ay] = amont;
         const vitesse = angle => this.allures[this.I.allureDepuisAngleVent(angle)];
         const sommets = [];
         for (let angle = 0; angle <= 180; angle += 7.5) {
@@ -128,7 +156,7 @@
           const c = v * Math.cos(angle / RAD), s = v * Math.sin(angle / RAD);
           sommets.push([c * ax - s * ay, c * ay + s * ax], [c * ax + s * ay, c * ay - s * ax]);
         }
-        this.sommetsPolaire = sommets;
+        const sommetsBruts = sommets.slice();
         sommets.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
         const tourne = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
         const chaine = liste => {
@@ -141,25 +169,30 @@
           return h;
         };
         const contour = [...chaine(sommets), ...chaine([...sommets].reverse())];
-        return contour.map((p, i) => {
+        const cotes = contour.map((p, i) => {
           const q = contour[(i + 1) % contour.length];
           const nx = q[1] - p[1], ny = p[0] - q[0], l = Math.hypot(nx, ny);
           return [nx / l, ny / l, (nx * p[0] + ny * p[1]) / l];
         });
+        return { cotes, sommets: sommetsBruts };
       }
 
       // Vitesse sur le fond la plus rapide dans la direction (x, y), dans un courant (cx, cy).
       // Sans vent actif : vitesse moyenne, dérive latérale compensée. Avec vent : la vitesse
       // dans l'eau (route moins courant) doit rester dans l'enveloppe de la polaire ; le
       // navire peut donc louvoyer dans une eau qui le porte. 0 si la route est intenable.
-      vitesseFond(x, y, cx, cy) {
-        if (!this.cotesPolaire) {
+      // polaire : celle du vent de la cellule ; sans vent actif, la vitesse moyenne dans toutes
+      // les directions ; par calme, la vitesse aux avirons.
+      vitesseFond(x, y, cx, cy, polaire = this.polaireDefaut) {
+        if (!polaire?.cotes) {
+          const v = polaire ? polaire.rayon : this.moyenne;
+          if (!(v > 0)) return 0;
           const lateral = -y * cx + x * cy;
-          return Math.abs(lateral) >= this.moyenne - EPS ? 0
-            : Math.sqrt(Math.max(0, this.moyenne ** 2 - lateral ** 2)) + x * cx + y * cy;
+          return Math.abs(lateral) >= v - EPS ? 0
+            : Math.sqrt(Math.max(0, v ** 2 - lateral ** 2)) + x * cx + y * cy;
         }
         let max = Infinity, min = 0;
-        for (const [nx, ny, k] of this.cotesPolaire) {
+        for (const [nx, ny, k] of polaire.cotes) {
           const pente = nx * x + ny * y, reste = k + nx * cx + ny * cy;
           if (pente > EPS) max = Math.min(max, reste / pente);
           else if (pente < -EPS) min = Math.max(min, reste / pente);
@@ -208,9 +241,9 @@
           const t = (debut + fin) / 2;
           const shoal = this.courantActif && cellule &&
             this.I.pointDansHautFond({ x: a.x + dx * t, y: a.y + dy * t });
-          const cx = shoal ? 0 : (cellule?.xKnot || 0);
-          const cy = shoal ? 0 : (cellule?.yKnot || 0);
-          const sol = this.vitesseFond(x, y, cx, cy);
+          const cx = shoal || !this.courantActif ? 0 : (cellule?.xKnot || 0);
+          const cy = shoal || !this.courantActif ? 0 : (cellule?.yKnot || 0);
+          const sol = this.vitesseFond(x, y, cx, cy, this.polaireCellule(cellule));
           if (sol < this.plancher || sol <= EPS) {
             if (!this.plancher) return Infinity;
             if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + nm;
