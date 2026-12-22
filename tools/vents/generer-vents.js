@@ -87,12 +87,20 @@ const fin = texte.indexOf(";\nif (typeof window !== 'undefined')", debut);
 if (debut < marque.length || fin < 0) throw new Error('Format de js/ocean-hex-grid.js inattendu.');
 const grille = JSON.parse(texte.slice(debut, fin));
 
+// --depuis fichier.json : directions déjà calculées ({ cellule: provenance }), par exemple
+// par tools/vents/vents-ncep.py, au lieu des repères.
+const iDepuis = process.argv.indexOf('--depuis');
+const depuis = iDepuis > 0 ? JSON.parse(fs.readFileSync(process.argv[iDepuis + 1], 'utf8')) : null;
+if (depuis) console.log(`Directions lues dans ${process.argv[iDepuis + 1]}.`);
+
 let ecrites = 0, laissees = 0;
 const ROSE = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
 const rose = {};
 for (const cell of Object.values(grille.cells)) {
   if (seulementFluviale(cell)) { laissees++; continue; }
-  const dir = Math.round(ventEn(cell.x, cell.y) * 10) / 10;
+  const cle = `${cell.r}_${cell.q}`;
+  if (depuis && !(cle in depuis)) throw new Error(`Cellule ${cle} absente de --depuis.`);
+  const dir = depuis ? Number(depuis[cle]) : Math.round(ventEn(cell.x, cell.y) * 10) / 10;
   const vers = (dir + 180) * Math.PI / 180;
   cell.vent = {
     dirFromDeg: dir, speedKnot: FORCE,
