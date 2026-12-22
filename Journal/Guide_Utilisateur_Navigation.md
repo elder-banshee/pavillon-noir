@@ -59,7 +59,10 @@ pilote va plus loin encore : elle raccourcit réellement la traversée (§2.2).
 
 Le **vent varie selon les régions** : chaque case de la grille de navigation porte son propre vent,
 relevé à grands traits. Là où aucun vent n'est renseigné, le Pilote compte le **vent dominant**,
-l'alizé d'**ENE, 15 nœuds**. Il n'y a pas de variation saisonnière pour l'instant, et seule la
+l'alizé d'**ENE, 15 nœuds**. Les vents sont tirés des moyennes climatiques modernes (réanalyse
+NCEP/NCAR, 1991-2020), en trois versions : moyenne de l'année, **hiver** (novembre à avril, saison
+sèche, alizés plus au nord-est) et **été** (mai à octobre, saison des pluies). Le MJ choisit la
+saison de la campagne. Seule la
 direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
 n'avance qu'aux avirons, ou à la progression minimale. Sa direction est exprimée en
 **provenance** : un vent d'ENE vient de l'ENE et souffle vers l'OSO — ce n'est pas la direction
