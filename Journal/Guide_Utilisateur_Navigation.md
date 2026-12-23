@@ -123,8 +123,8 @@ de Navigation 1, deux hauts-fonds sont révélés sur la carte, le **Banc des Ba
 Caicos**. Cela ne signifie *pas* que ton navire peut les traverser au niveau 1 :
 - les catégories 1 et 2 les franchissent toujours librement (elles n'ont pas besoin de compétence
   particulière) ;
-- la catégorie 3 ne peut les franchir qu'à partir du niveau de Navigation 3 — bien après le niveau
-  qui les a rendus visibles ;
+- la catégorie 3 ne peut franchir le premier qu'à partir du niveau de Navigation 3, et le second
+  qu'à partir du niveau 4 — bien après le niveau qui les a rendus visibles ;
 - les catégories 4 et 5 n'ont, à ce jour, aucune exception : le passage leur reste interdit.
 
 Chaque haut-fond a ainsi son propre couple (catégorie maximale libre / catégorie maximale avec
@@ -238,13 +238,14 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 
 **Niveau 3 — Connaissance du navire et des bancs**
 - Le modificateur de **carénage** devient actif (§3.4).
-- Un navire de catégorie 3 peut franchir le **Banc des Bahamas** et le **Banc de Caicos** (§1.4).
+- Un navire de catégorie 3 peut franchir le **Banc des Bahamas** (§1.4).
 - Fiche navire : tirant d'eau, carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
-- Un navire de catégorie 3 peut franchir le **Banc de Pedro**, au sud de la Jamaïque (§1.4).
+- Un navire de catégorie 3 peut franchir le **Banc de Pedro**, au sud de la Jamaïque, et le
+  **Banc de Caicos** (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).
 - Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
   partir de ce niveau).
