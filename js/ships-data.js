@@ -240,7 +240,7 @@ const SHIPS_DATA = [
     tirantEau: 2,
     greement: 'aurique',
     manoeuvrabilite: 2,
-    restrictionNav: { fluviale: -1 },
+    restrictionNav: { fluviale: -1, hauturiere: -1 },
     navigation: {
       vitesse_naive: 3.75,
       pres: 4, largue: 10.5, grand_largue: 7.5, vent_arriere: 4,
@@ -266,7 +266,7 @@ const SHIPS_DATA = [
       pres: 4, largue: 10.5, grand_largue: 9.5, vent_arriere: 5,
       avirons: null,
     },
-    tonnage:  { total: 60, utile: 48, fourchette: true }, // TSV : 20~100 / 15~80
+    tonnage:  { total: 85, utile: 65, fourchette: true }, // Règles : 70~100 / 50~80
     equipage: { max: 60, min: 10, standard: 16, fourchette: false },
     niveauNav: 1,
     regionRestriction: [],
@@ -342,7 +342,7 @@ const SHIPS_DATA = [
     greement: 'aurique',
     manoeuvrabilite: 2,
     navigation: {
-      vitesse_naive: 3.5,
+      vitesse_naive: 3.33,
       pres: 3, largue: 8.5, grand_largue: 7.5, vent_arriere: 4.5,
       avirons: 1.5
     },
@@ -360,7 +360,7 @@ const SHIPS_DATA = [
     categorieTaille: 2,
     tirantEau: 2.5,
     greement: 'aurique',
-    manoeuvrabilite: 2,
+    manoeuvrabilite: 1,
     navigation: {
       vitesse_naive: 3.5,
       pres: 3.5, largue: 9.5, grand_largue: 7, vent_arriere: 4,
@@ -429,7 +429,7 @@ const SHIPS_DATA = [
     manoeuvrabilite: 0,
     restrictionNav: { hauturiere: 'interdit' },
     navigation: {
-      vitesse_naive: 3.5,
+      vitesse_naive: 3.33,
       pres: 6, largue: 12.5, grand_largue: 10, vent_arriere: 5.5,
       avirons: 3,
     },
@@ -507,7 +507,7 @@ const SHIPS_DATA = [
     tirantEau: 2,
     greement: 'tierce',
     manoeuvrabilite: 1,
-    restrictionNav: { fluviale: -2 },
+    restrictionNav: { fluviale: 'interdit' },
     navigation: {
       vitesse_naive: 4.15,
       pres: 4, largue: 10, grand_largue: 10, vent_arriere: 7,
@@ -688,12 +688,12 @@ const SHIPS_DATA = [
     id: 'flibot_grand',
     nom: 'Flibot (grand)',
     categorieTaille: 3,
-    tirantEau: 2,
+    tirantEau: 3,
     greement: 'carree',
     manoeuvrabilite: 0,
     restrictionNav: { hauturiere: -1 },
     navigation: {
-      vitesse_naive: 3.5,
+      vitesse_naive: 3.33,
       pres: 3, largue: 7, grand_largue: 7, vent_arriere: 4.5,
       avirons: null,
     },
@@ -834,7 +834,7 @@ const SHIPS_DATA = [
     manoeuvrabilite: -2,
     restrictionNav: { fluviale: 'interdit' },
     navigation: {
-      vitesse_naive: 3.5,
+      vitesse_naive: 3.33,
       pres: 2, largue: 7, grand_largue: 7.5, vent_arriere: 5,
       avirons: null,
     },
@@ -911,7 +911,7 @@ const SHIPS_DATA = [
     id: 'marchand',
     nom: 'Marchand',
     categorieTaille: 4,
-    tirantEau: 5,
+    tirantEau: 3.5,
     greement: 'carree',
     manoeuvrabilite: -1,
     restrictionNav: { fluviale: -2 },
@@ -924,14 +924,14 @@ const SHIPS_DATA = [
     equipage: { max: 170, min: 21, standard: 37, fourchette: false },
     niveauNav: 2,
     regionRestriction: [],
-    notes: '',
+    notes: 'De 200 à 800 tonneaux. Le tirant d\'eau de 3,5 m vaut pour 200 tonneaux ; compter 0,5 m de plus par tranche de 100.',
   },
 
   {
     id: 'marchand_negrier',
     nom: 'Marchand (négrier)',
     categorieTaille: 4,
-    tirantEau: 5,
+    tirantEau: 3.5,
     greement: 'carree',
     manoeuvrabilite: -1,
     restrictionNav: { fluviale: -2 },
@@ -962,7 +962,7 @@ const SHIPS_DATA = [
       pres: 2.5, largue: 7.5, grand_largue: 8.5, vent_arriere: 5,
       avirons: null,
     },
-    tonnage:  { total: 775, utile: 660, fourchette: false },
+    tonnage:  { total: 755, utile: 660, fourchette: false },
     equipage: { max: 550, min: 75, standard: 351, fourchette: false },
     niveauNav: 2,
     regionRestriction: [],
@@ -1060,8 +1060,8 @@ const SHIPS_DATA = [
     manoeuvrabilite: -3,
     restrictionNav: { fluviale: 'interdit' },
     navigation: {
-      vitesse_naive: 3,
-      pres: 1.5, largue: 6, grand_largue: 6.6, vent_arriere: 4.5,
+      vitesse_naive: 2.92,
+      pres: 1.5, largue: 6, grand_largue: 6.5, vent_arriere: 4.5,
       avirons: null,
     },
     tonnage:  { total: 1600, utile: 1250, fourchette: false },

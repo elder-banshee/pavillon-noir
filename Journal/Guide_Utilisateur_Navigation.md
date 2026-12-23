@@ -161,7 +161,7 @@ Navigation 1. Au niveau 0, le pilote ignore ces limites et engagerait un galion 
   2,5 m.
 - Un navire qui cale trop reçoit le message « Tirant d'eau trop fort pour les cours d'eau à
   emprunter ».
-- Quelques navires (flûte, galion, grands vaisseaux) ne vont jamais en rivière (§3.7).
+- Quelques navires (flûte, galion, grands vaisseaux, lougre) ne vont jamais en rivière (§3.7).
 
 **La vitesse n'y dépend pas du vent**, qui porte mal entre les rives. À partir du niveau de
 Navigation 2 :
@@ -198,8 +198,9 @@ Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
 En dessous du niveau de Navigation 2, le Pilote compte la vitesse moyenne pour tout le monde.
 
 **Les navires fluviaux** — barge ou chaland, petit et grand flibot, hourque, poon de Hollande —
-calent peu : tous entrent dans les cours d'eau ordinaires, et la barge (0,9 m), le petit flibot
-(1 m) et le poon (1,5 m) jusque dans les petits bras.
+calent peu : tous entrent dans les cours d'eau ordinaires, sauf le grand flibot (3 m), fait pour les
+rivières profondes comme l'Orénoque ou la Madalena. La barge (0,9 m), le petit flibot (1 m) et le
+poon (1,5 m) vont jusque dans les petits bras.
 
 **Les lacs de Maracaibo et de Nicaragua** se naviguent comme la mer, vent compris.
 
