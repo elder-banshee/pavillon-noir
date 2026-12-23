@@ -628,7 +628,7 @@ const SHIPS_DATA = [
     id: 'brick',
     nom: 'Brick',
     categorieTaille: 3,
-    tirantEau: 5,
+    tirantEau: 3.5,
     greement: 'carree',
     manoeuvrabilite: 0,
     restrictionNav: { fluviale: -2 },
@@ -641,7 +641,7 @@ const SHIPS_DATA = [
     equipage: { max: 150, min: 22, standard: 34, fourchette: false },
     niveauNav: 2,
     regionRestriction: [],
-    notes: '',
+    notes: 'Brick de commerce : de 150 à 600 tonneaux. Tirant d\'eau de 3,5 m jusqu\'à 299 tonneaux, puis 0,5 m de plus par tranche de 100 (4 m dès 300, 4,5 m dès 400, 5 m dès 500).',
   },
 
   {

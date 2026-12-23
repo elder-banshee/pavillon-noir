@@ -114,4 +114,5 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 - **Test MJ** : simule un tirant d'eau (`tirantEauTest`, pas de 0,5 m, saisie libre au dixième).
 - **Nav 0** (décision de Ronan) : cours d'eau ouverts à tous les navires, y compris ceux dont `restrictionNav.fluviale` vaut `interdit`. Les limites et l'affichage du tirant d'eau sur la fiche commencent au **Nav 1**.
 - **Contrôles** : 10 293 accès comparés avant et après ; seuls changent felouque, prao caraïbe, barge, grand flibot et goélette balaou (gagnent), hourque (petits bras), bisquine, brick et trois-mâts goélette (perdent). Aucun changement pour le Cúchulainn et la goélette à huniers. 0 route témoin différente. Carte et Zone Editor vérifiés dans le navigateur.
-- **À trancher par Ronan** : tirant d'eau du brick et du trois-mâts goélette (5 m, donc exclus de tous les bancs et de l'Orénoque ou de la Madalena) ; limite des bancs de Porto Rico et de Pickerling (3,5 m pour l'instant).
+- **Brick** (décision de Ronan) : 3,5 m jusqu'à 299 tonneaux, puis 0,5 m de plus par tranche de 100. La fiche du site (200 tonneaux) passe à 3,5 m et retrouve ses accès. Le trois-mâts goélette garde ses 5 m (pêche hauturière). Source des règles : `Catalogue navires.pdf` de Ronan.
+- **À trancher par Ronan** : limite des bancs de Porto Rico et de Pickerling (3,5 m pour l'instant).
