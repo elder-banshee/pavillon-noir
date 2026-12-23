@@ -141,8 +141,9 @@ limite par défaut est de 3,5 m.
 | Vasières de Paria ; barre de Gracias a Dios ; cayes des Perles et de Manglares | Nav 3 | 2,5 m | 3,5 m à Nav 3 |
 | Bancs de Cozumel ; cayes de Margarita ; banc de Coro ; banc des îles des Perles | Nav 3 | 3,5 m | 5 m à Nav 4 |
 
-**Campêche et Manzanillo** (Cuba) se trouvent dans un haut-fond et n'ont pas de passe pilotée : un
-navire qui cale trop ne peut pas y entrer. À Campêche, il mouille au large, à six ou sept lieues.
+**Campêche et Manzanillo** (Cuba) se trouvent dans un haut-fond. Un navire qui cale trop ne peut pas
+entrer à Manzanillo. Campêche a une passe pilotée : un gros navire chargé y mouille en fait au large, à
+six ou sept lieues, et des allèges portent sa cargaison jusqu'au port.
 
 **Dérives relevables.** Le poon de Hollande et le petit flibot relèvent leurs dérives pour passer :
 c'est leur tirant d'eau dérives relevées qui compte, sur les hauts-fonds comme sur les fleuves.
@@ -152,8 +153,8 @@ qui n'a pas le droit de franchir le haut-fond y entre et en sort quand même, pa
 guide un pilote du port : le Pilote trace alors la route port → passe → large, ou
 l'inverse, à la vitesse habituelle en mer. Les navires autorisés sur le haut-fond n'en ont pas
 besoin et gardent leur route. Une passe ne sert qu'à rejoindre ou quitter son port, jamais à
-traverser le haut-fond. Aucun port n'en a besoin actuellement : Kingston, San Juan et Charlotte
-Amalie, qui en ont une, ne sont plus dans un haut-fond.
+traverser le haut-fond. Seul Campêche s'en sert actuellement : Kingston, San Juan et Charlotte
+Amalie, qui en ont une aussi, ne sont plus dans un haut-fond.
 
 ### 1.5 Les fleuves et les lacs
 

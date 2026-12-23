@@ -904,6 +904,8 @@ L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les r
 ✅ Enceinte fortifiée commencée en 1686, huit bastions : établi — aujourd'hui classée à l'UNESCO.
 ✅ Bois de campêche comme richesse principale : établi.
 ✅ Accès au port (Juan de Dios González, 1766) : les grands navires chargés mouillent à 6 ou 7 lieues ; déchargés, ils approchent à une lieue ou trois quarts de lieue. Deux chenaux mènent au port, avec un pilote. On décharge par 2 brasses et demie à 4 brasses d'eau, soit 4 à 7 m (derrotero de Valderrama, fin XVIIIe siècle). Un navire de 1 270 tonneaux y a déchargé en 1755 : le port reçoit tout le monde, mais les gros restent au large.
+✅ Passe pilotée du Pilote Automatique : de la rade vers l'ouest, jusqu'au bord du banc, à une vingtaine de milles de la ville, soit le mouillage des grands navires chargés (6 à 7 lieues). Elle sert aux navires de plus de 5 m de tirant d'eau (3,5 m sous Navigation 4).
+⚠️ En jeu, le trajet s'affiche jusqu'au port ; un gros navire chargé s'arrête en fait au bout de la passe, et sa cargaison finit la route sur des allèges. Compter le transbordement en plus.
 ⚠️ Garnison : estimation d'après Calderón Quijano, <em>Historia de las Fortificaciones en Nueva España (1984)</em> → couvre l'ensemble de la période coloniale — extrapolation pour 1712.`,
     },
 
@@ -4318,15 +4320,17 @@ Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tr
         contexte: [
             {
                 de: 1712,
-                texte: `Port modeste sur la côte méridionale de Cuba orientale, dans le golfe de Guacanayabo. Manzanillo est un port de cabotage actif malgré sa taille réduite — sa position sur la côte méridionale cubaine en fait une escale sur la route entre Santiago de Cuba et La Havane par le sud, et un point de contact commercial avec les boucaniers et les marchands de Saint-Domingue français à travers le canal du Vent. Le commerce interlope avec la partie française d'Hispaniola y est structurel.`,
+                texte: `Une plage, un mouillage de sable au fond du golfe de Guacanayabo, quelques cabanes : Manzanillo n'est pas une ville, mais l'embarcadère de Bayamo, à une dizaine de lieues dans les terres. On n'y voit presque personne, sauf quand un navire étranger jette l'ancre. Alors descendent de Bayamo les cuirs, le tabac et le bétail, échangés contre des étoffes, des outils et des esclaves venus de la Jamaïque ou de Saint-Domingue. Le commerce est interdit, ancien, et tout le monde y trouve son compte.`,
             },
         ],
 
-        population: `~1 500 habitants`,
+        population: `quelques dizaines d'habitants`,
 
-        note_mj: `✅ Manzanillo sur la côte méridionale de Cuba, commerce avec Saint-Domingue : cohérent avec les sources sur le commerce interlope cubain.
+        note_mj: `✅ Pas de ville en 1712 : la fondation date de la fin du XVIIIe siècle (1784 ou 1792 selon les sources), le classement en « puerto menor » de 1794. En 1761, on ne trouve au « Monte de Manzanillo » qu'un caporal et quatre soldats, postés contre la contrebande. D'où une fiche d'embarcadère, et non de port habité.
+✅ Contrebande de Bayamo : ancienne et massive. En 1603, la ville se soulève contre l'envoyé du gouverneur venu enquêter. Manzanilla figure parmi les ports de Cuba fréquentés par les Anglais et les Hollandais au XVIIIe siècle.
+⚠️ Marchandises échangées et aspect du lieu : reconstitution plausible, sans source directe pour 1712.
 ✅ Accès (rapport de Domingo Vivero, vers 1767) : mouillage à portée de fusil de terre, fond de sable, pour des navires de dix canons au plus. Voisins : Niquero, quatorze canons, avec carénage ; Ensenada de las Playas, seize canons, avec carénage.
-⚠️ Population en 1712 : douteuse. La ville n'est fondée qu'à la fin du XVIIIe siècle (port reconnu en 1794) ; en 1712, c'est l'embarcadère de Bayamo, connu pour la contrebande.`,
+⚠️ Population : estimation. L'ancienne valeur (1 500 habitants) ne correspondait à aucune source.`,
     },
 
     // ── SPANISH TOWN ─────────────────────────────────────────────────────────────
