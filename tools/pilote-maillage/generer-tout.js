@@ -1,6 +1,7 @@
 // Régénère le maillage du pilote automatique après une modification du masque
-// (js/zones-data.js) ou des rails fluviaux (js/fleuves-rails.js), puis l'exporte
-// vers js/pilote-maillage-data.js et rejoue les contrôles.
+// (ZONES_OCEAN_BOUNDS) ou des rails fluviaux (js/fleuves-rails.js), puis l'exporte
+// vers js/pilote-maillage-data.js et rejoue les contrôles. Les rails partent aussi du
+// masque : s'il a changé, lancer d'abord tools/fluvial-rails/generer-rails.js.
 // Prérequis : Node 20, Python 3.10+ avec shapely 2.1 (GEOS 3.13) et numpy.
 //   node tools/pilote-maillage/generer-tout.js
 // Étapes (tools/pilote-maillage/generation, sorties intermédiaires dans sortie/) :

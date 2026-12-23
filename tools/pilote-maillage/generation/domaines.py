@@ -2,8 +2,8 @@
 
 Construit, à partir de sortie/sources.json, l'eau maritime (union du masque
 ZONES_OCEAN_BOUNDS, contours interprétés selon la règle de parité du pilote) et
-l'emprise praticable de chaque surface fluviale ou lac maritime (surface ∩ masque,
-moins les îlots qu'elle contient). Écrit sortie/domaines.geojson.
+l'emprise praticable de chaque surface fluviale ou lac maritime (surface ∩ masque ;
+le masque exclut déjà les îlots). Écrit sortie/domaines.geojson.
 Repris de Prompts/Pilote-Etape-0/inventorier.py (partie nécessaire à la génération ;
 les audits de l'inventaire initial n'y sont pas repris).
 
@@ -90,25 +90,13 @@ def main():
     anomalies = []
     masks = [read_polygon(m["rings"], anomalies, m["id"]) for m in d["masks"]]
     mask = sh.union_all(masks)
-    land_items = [(x["id"], read_polygon([x["points"]], anomalies, x["id"])) for x in d["lands"]]
     marine = polygonal(mask)
     comps_marine = ordered(marine)
     layer = [feature(p, couche="mer", id=i, **info(p)) for i, p in enumerate(comps_marine, 1)]
     for s in d["rails"]["surfaces"]:
         source = read_polygon([s["points"]], anomalies, s["id"])
-        # Le pilote sélectionne les îlots par boîte englobante, terre augmentée de 4 px.
-        xmin, ymin, xmax, ymax = source.bounds
-        islands = []
-        for name, land in land_items:
-            if land.is_empty:
-                continue
-            a, b, c, e = land.bounds
-            if a - 4 >= xmin and b - 4 >= ymin and c + 4 <= xmax and e + 4 <= ymax:
-                if land.intersection(source).area > 0:
-                    islands.append((name, land))
-        wet = polygonal(source.intersection(mask).difference(sh.union_all([p for _, p in islands])))
         # Lacs et surfaces sont des étiquettes intérieures au masque.
-        runtime = polygonal(source.intersection(marine)) if s.get("maritime") else wet
+        runtime = polygonal(source.intersection(marine))
         layer.append(feature(runtime, couche="lac-maritime-existant" if s.get("maritime") else "surface-fluviale",
                              id=s["id"], cours=s["courseId"]))
     write(SORTIE / "domaines.geojson", {"type": "FeatureCollection", "features": layer})

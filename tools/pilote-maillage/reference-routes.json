@@ -106,8 +106,8 @@
  },
  "complet/FL-03": {
   "succes": true,
-  "heures": 344.261931,
-  "nm": 466.025091
+  "heures": 345.172879,
+  "nm": 466.480565
  },
  "complet/FL-04": {
   "succes": true,
@@ -121,8 +121,8 @@
  },
  "complet/FL-06": {
   "succes": true,
-  "heures": 599.494692,
-  "nm": 342.082624
+  "heures": 598.171447,
+  "nm": 341.421001
  },
  "complet/FL-07": {
   "succes": true,
@@ -273,8 +273,8 @@
  },
  "geometrie/FL-03": {
   "succes": true,
-  "heures": 110.413739,
-  "nm": 390.864635
+  "heures": 110.546657,
+  "nm": 391.335167
  },
  "geometrie/FL-04": {
   "succes": true,
@@ -288,8 +288,8 @@
  },
  "geometrie/FL-06": {
   "succes": true,
-  "heures": 96.621445,
-  "nm": 342.039917
+  "heures": 96.434546,
+  "nm": 341.378294
  },
  "geometrie/FL-07": {
   "succes": true,

@@ -9,7 +9,6 @@ Repris de Prompts/Pilote-Etape-4/preparer.py (seuls les chemins changent).
     python -B tools/pilote-maillage/generation/reseau.py
 """
 
-import hashlib
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -22,7 +21,6 @@ from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parent
 SORTIE = ROOT / "sortie"
-DEPOT = ROOT.parent.parent.parent
 sys.path.insert(0, str(ROOT))
 from maillage import construire_graphe, trianguler, raffiner, ecrire, lire  # noqa: E402
 
@@ -30,10 +28,6 @@ EPS = 1e-7
 JOINT_PX = 1.05
 PRES_MER_PX = 2.0
 LONGUEUR_RACCORD_PX = 96
-
-
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def parties_polygonales(g):
@@ -257,7 +251,7 @@ def main():
     # Les 33 maillages ci-dessous isolent les politiques des surfaces et lacs.
     maillages = [mailler(nom, geom, regimes[nom]) for nom, geom in geoms.items()]
     raccords, manquants = raccorder(src, masque, geoms, brutes)
-    donnees = {"version": 1, "sources": {f: sha(DEPOT / f) for f in ("js/fleuves-rails.js", "js/zones-data.js")},
+    donnees = {"version": 1, "sources": lire(SORTIE / "sources.json")["empreintes"],
         "maillages": maillages, "raccords": raccords, "raccordsManquants": manquants}
     ecrire(SORTIE / "reseau-integre.json.gz", donnees)
     ecrire(SORTIE / "regimes.geojson", {"type": "FeatureCollection", "features": [

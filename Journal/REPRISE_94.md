@@ -69,3 +69,12 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 - Axes et surfaces identiques à ceux du 19/12 : le SVG principal n'avait changé que par les passes, déjà lues par `generer-passes.js`. Les écarts de durée viennent du nouveau tracé des amorces.
 - Un portail de plus au bord du lac Nicaragua (2975,8 ; 4020), dû au classement « côtière + fluviale » : il donne sur une poche d'eau fermée, sans effet. Frégate, galion et flûte restent interdits vers Granada.
 - **Point clos** : les raccords mer manquants de REPRISE_90 et 92 (Meracaybo, Charleston, St Anns). Plus aucun raccord manquant ; St Anns passe par sa surface fluviale.
+
+## 8. Le maillage ne dépend plus que du masque (23/12/2026)
+
+**Décision de Ronan** : le maillage dépend du masque `ZONES_OCEAN_BOUNDS` et des rails, pas des territoires de `ZONES_DATA`. Les îlots sont dans le masque, mieux définis.
+
+- `domaines.py` ne retranche plus les îlots de `ZONES_DATA` aux surfaces fluviales ; `exporter-sources.js` ne les exporte plus.
+- `tools/pilote-maillage/empreintes.js` : empreinte du contenu du masque, et non du fichier `zones-data.js` entier. Une retouche de frontière, de haut-fond ou de commentaire ne déclare plus le maillage périmé. Contrôle : `exporter-donnees.js --verifier`.
+- Si le masque change : `generer-rails.js`, puis `generer-tout.js`.
+- Effet : les 27 îlots concernés (Mississippi, Orénoque, San Juan, rade de Charles Town) sont tous présents dans le masque. Les chenaux y sont un peu plus larges (+0,3 % à +15 % de surface d'eau selon le cours). Deux trajets témoins changent, de moins de 0,3 % : Portobelo → Granada et FL-06. Référence des routes réenregistrée.

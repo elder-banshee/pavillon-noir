@@ -2,7 +2,7 @@
 // Sources : réseau intégré et interfaces d'approche produits par la chaîne de
 // génération (tools/pilote-maillage/generation/sortie : reseau-integre.json.gz,
 // interfaces-approche.json).
-// Contrôle : le masque (js/zones-data.js) et les rails (js/fleuves-rails.js) du dépôt
+// Contrôle : le masque (ZONES_OCEAN_BOUNDS) et les rails (js/fleuves-rails.js) du dépôt
 // doivent être ceux qui ont servi à générer le maillage (empreintes du réseau).
 //   node tools/pilote-maillage/exporter-donnees.js            (export)
 //   node tools/pilote-maillage/exporter-donnees.js --verifier (contrôle seul)
@@ -11,20 +11,17 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { createHash } = require('crypto');
+const { empreintesMaillage } = require('./empreintes');
 
 const RACINE = path.resolve(__dirname, '..', '..');
 const SORTIE = path.join(RACINE, 'js', 'pilote-maillage-data.js');
 const GENERATION = path.join(__dirname, 'generation', 'sortie');
 const sha = buf => createHash('sha256').update(buf).digest('hex');
-const shaFichier = f => sha(fs.readFileSync(f));
-// Fichiers du dépôt dont dépend la géométrie (clés des empreintes du réseau).
-const DEPENDANCES = ['js/zones-data.js', 'js/fleuves-rails.js'];
 
 function verifierDepot(manifeste) {
   const ecarts = [];
-  for (const rel of DEPENDANCES) {
+  for (const [rel, actuel] of Object.entries(empreintesMaillage())) {
     const attendu = manifeste.sources[rel];
-    const actuel = shaFichier(path.join(RACINE, rel));
     if (attendu !== actuel) ecarts.push(`${rel} : ${actuel.slice(0, 12)} (maillage généré avec ${String(attendu).slice(0, 12)})`);
   }
   return ecarts;
@@ -35,7 +32,7 @@ if (process.argv.includes('--verifier')) {
   const manifeste = JSON.parse(code.match(/\/\/ MANIFESTE (\{.*\})/)[1]);
   const ecarts = verifierDepot(manifeste);
   console.log(ecarts.length
-    ? 'MAILLAGE PERIME :\n  ' + ecarts.join('\n  ') + '\n  -> node tools/pilote-maillage/generer-tout.js'
+    ? 'MAILLAGE PERIME :\n  ' + ecarts.join('\n  ') + '\n  -> si le masque a change : node tools/fluvial-rails/generer-rails.js\n  -> puis : node tools/pilote-maillage/generer-tout.js'
     : 'Maillage a jour : masque et rails identiques a ceux de la generation.');
   process.exit(ecarts.length ? 1 : 0);
 }
