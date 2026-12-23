@@ -234,3 +234,20 @@ et un calque nommé par seuil. Les parents `0–50 m` ne servent plus à la règ
 générale ; ils restent disponibles pour quelques enveloppes historiques
 exceptionnelles, comme Pedro Bank, si les seuils absolus sous-représentent un
 danger documenté.
+
+### Bancs simples à dessiner
+
+```powershell
+python .\tools\bathymetrie\simplifier_bancs.py
+```
+
+À utiliser pour dessiner les hauts-fonds du jeu : les sorties précédentes sont trop détaillées pour
+cela. Une seule couche (fonds de 6 m ou moins), sans franges côtières ni miettes, une dizaine à une
+trentaine de points par banc. Les cellules GEBCO sont projetées une à une, car la projection des
+contours (`bathymetrie-08`) en perd de grands, dont les Keys de Floride. Les bancs dessinés à la main
+(`--garder`, Bahamas et Caicos par défaut) sont exclus et repris en calque de référence.
+
+Réglages en pixels de la carte : `--fermeture`, `--ouverture`, `--surface-min`, `--simplification`.
+`--deux-couches` ajoute les fonds de 3,6 m ou moins, pour contrôle.
+
+Sorties hors dépôt dans `bathymetrie-09-bancs-simples` : SVG à calques, aperçu numéroté, JSON.
