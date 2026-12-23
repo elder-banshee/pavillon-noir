@@ -158,6 +158,6 @@ Source : `bathymetrie-09-bancs-simples-jaillot-adaptés.svg` (dossier Bathymétr
 
 - **`banc-de-cajadzal`** (Cay Sal) : quatrième contour des Bahamas, détaché avec sa propre fiche (accord de Ronan). Visible au Nav 1, libre jusqu'à 5 m, interdit au-delà. Chez Jaillot, « Cajadzal » est l'îlot de l'ouest, « Auguilla » celui de l'est.
 - Limites et niveaux de visibilité proposés par Claude d'après les profondeurs GEBCO : à relire par Ronan.
-- **Effet**, 84 trajets depuis Kingston (navire des PJ, goélette à huniers, frégate, galion) : 11 changent. Manzanillo raccourcit de 1 à 9 % (le courant ne compte pas sur un banc). Le galion (plus de 5 m) n'entre plus à **Campêche** ni à **Manzanillo**, situés dans un banc sans passe pilotée. À tout niveau inférieur au Nav 4, la limite y est de 3,5 m dès que le banc est visible.
+- **Effet**, 84 trajets depuis Kingston (navire des PJ, goélette à huniers, frégate, galion) : 11 changent. La durée vers Manzanillo baisse de 4 à 10 % (le courant ne compte pas sur un banc). Le galion (plus de 5 m) n'entre plus à **Campêche** ni à **Manzanillo**, situés dans un banc sans passe pilotée. À tout niveau inférieur au Nav 4, la limite y est de 3,5 m dès que le banc est visible.
 - Neuf routes témoins changent, toutes conformes ; référence réenregistrée. Maillage inchangé, `tester-worker.js` 12 identiques, carte vérifiée dans le navigateur.
 - **À trancher par Ronan** : passes pilotées pour Campêche et Manzanillo ; suppression de Pickerling ; nouveau tracé pour Porto Rico et Pedro.
