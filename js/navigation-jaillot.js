@@ -735,7 +735,8 @@
       const point = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
       const typesZone = typesZoneNavigationEnPoint(point) || [];
       if (typesZone.length
-        && typesZone.every(typeZone => restrictionNavPourZone(navire, typeZone) === 'interdit')) return true;
+        && typesZone.every(typeZone => restrictionNavPourZone(navire, typeZone) === 'interdit'
+          && (typeZone !== 'fluviale' || modificateurActif(1)))) return true; // Nav 0 : fleuves ouverts à tous
     }
     return false;
   }
@@ -2192,7 +2193,7 @@
     return true;                                                                  // interdit
   }
 
-  // Accès à un cours d'eau : tirant d'eau du navire.
+  // Accès à un cours d'eau : tirant d'eau du navire. Au Nav 0, le pilote ignore ces limites.
   // Un tronçon sans cours identifié reste libre ; « mixte » : à vérifier cellule par cellule.
   // Limites réglées dans Zone Editor (tirantMax des courants fluviaux d'OCEAN).
   function accesCours(cours) {
@@ -2201,7 +2202,7 @@
     const tirant = tirantEauActif();
     const max = limites?.max ?? window.FleuvesAcces.DEFAUT, min = limites?.min ?? max;
     return {
-      etat: !cours || tirant <= min ? 'ouvert' : tirant > max ? 'ferme' : 'mixte',
+      etat: !cours || tirant <= min || !modificateurActif(1) ? 'ouvert' : tirant > max ? 'ferme' : 'mixte',
       cellule: cle => tirant <= (limites?.cellules.get(cle)?.max ?? max),
     };
   }

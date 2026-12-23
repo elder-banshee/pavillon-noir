@@ -145,8 +145,8 @@ traverser le haut-fond.
 
 Le Pilote passe librement de la mer à un fleuve ou à un lac, et inversement.
 
-**L'accès dépend du tirant d'eau du navire**, comme pour les hauts-fonds, et à tous les niveaux de
-Navigation. Par défaut, un cours d'eau est ouvert jusqu'à **2,5 m**. Les exceptions actuelles :
+**L'accès dépend du tirant d'eau du navire**, comme pour les hauts-fonds, à partir du niveau de
+Navigation 1. Au niveau 0, le pilote ignore ces limites et engagerait un galion dans un bayou. Par défaut, un cours d'eau est ouvert jusqu'à **2,5 m**. Les exceptions actuelles :
 
 | Accès | Cours d'eau |
 |---|---|
@@ -223,13 +223,16 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 - **Pilote Automatique ouvert à tous** : calcul à l'estime, en eau calme et sans vent (§1.1).
 - Aucun haut-fond n'est connu : le Pilote trace tout droit au travers, même quand le navire n'a
   pas le droit de les franchir (§1.4). Une route trop courte peut donc mener à l'échouage.
+- Les limites des **cours d'eau** ne le sont pas davantage : le Pilote y engage n'importe quel
+  navire, même un galion (§1.5).
 - Fiche navire limitée aux informations publiques : modèle, vitesse moyenne par jour,
   restrictions régionales.
 
 **Niveau 1 — Notions de base**
 - Le **Banc des Bahamas** et le **Banc de Caicos** deviennent visibles sur la carte, et le Pilote
   les fait contourner aux navires qui n'ont pas le droit de les franchir (§1.4).
-- Fiche navire : tonnage total et occupé, équipage maximal, Manœuvrabilité.
+- Les **cours d'eau** trop peu profonds pour le navire lui sont fermés (§1.5).
+- Fiche navire : **tirant d'eau**, tonnage total et occupé, équipage maximal, Manœuvrabilité.
 - Sept navires courants s'ajoutent à celui des PJ dans le catalogue.
 
 **Niveau 2 — Lecture du vent et de la mer**
@@ -243,7 +246,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 **Niveau 3 — Connaissance du navire et des bancs**
 - Le modificateur de **carénage** devient actif (§3.4).
 - Un navire calant jusqu'à 3,5 m peut franchir le **Banc des Bahamas** (§1.4).
-- Fiche navire : tirant d'eau, carénage, malus de zone (§3.7).
+- Fiche navire : carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
@@ -422,7 +425,8 @@ qu'elle occupe), et faire en sorte que tout effectif au-delà de l'équipage max
 
 Certains navires sont, par conception, limités dans leur usage : navigation **fluviale**,
 **côtière** ou **hauturière** (haute mer). Ces restrictions sont une propriété du **modèle** de
-navire, et le Pilote applique les interdictions à tous les niveaux de Navigation.
+navire, et le Pilote applique les interdictions à tous les niveaux de Navigation, sauf celle des
+fleuves, ignorée au niveau 0.
 
 Deux types de restriction, à ne pas confondre :
 

@@ -94,7 +94,7 @@ const SHIP_FIELD_VISIBILITY = {
   greement: 2,
   vitesses_completes: 2,
   malus_navigation: 3,
-  tirantEau: 3,
+  tirantEau: 1,
   carenage: 3,
   carene: 3,
   toilage: 4,
