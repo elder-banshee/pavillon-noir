@@ -108,72 +108,6 @@ const ZONES_DATA = {
     ],
   ],
 
-'banc-de-cuba': [  // haut-fond — 1 contour, 47 pts
-    [
-      [4186, 2648], [3902, 2746], [3799, 2779], [3739, 2800], [3702, 2816], [3686, 2824],
-      [3676, 2830], [3669, 2837], [3667, 2842], [3668, 2848], [3671, 2853], [3676, 2857],
-      [3681, 2859], [3692, 2861], [3704, 2862], [3717, 2861], [3742, 2857], [3785, 2846],
-      [3830, 2832], [3869, 2816], [3932, 2786], [3943, 2782], [3966, 2776], [4011, 2767],
-      [4069, 2758], [4099, 2755], [4154, 2752], [4179, 2750], [4204, 2746], [4221, 2742],
-      [4237, 2736], [4252, 2729], [4268, 2718], [4281, 2707], [4293, 2694], [4301, 2684],
-      [4306, 2673], [4309, 2662], [4309, 2657], [4307, 2652], [4302, 2641], [4299, 2636],
-      [4294, 2632], [4289, 2628], [4282, 2626], [4277, 2625], [4272, 2625],
-    ],
-  ],
-
-  'banc-de-jamaique': [  // haut-fond — contour extérieur (trous ignorés)
-    [
-      [5155, 2874], [5149, 2873], [5144, 2871], [5142, 2866], [5142, 2860], [5141, 2854],
-      [5136, 2851], [5131, 2852], [5125, 2850], [5120, 2847], [5119, 2841], [5122, 2836],
-      [5122, 2830], [5110, 2828], [5106, 2825], [5101, 2826], [5089, 2827], [5088, 2822],
-      [5093, 2818], [5097, 2816], [5099, 2809], [5103, 2805], [5108, 2803], [5120, 2803],
-      [5125, 2800], [5131, 2800], [5137, 2802], [5141, 2797], [5136, 2795], [5097, 2804],
-      [5062, 2812], [5025, 2819], [4993, 2824], [4961, 2828], [4936, 2829], [4906, 2829],
-      [4885, 2828], [4866, 2825], [4845, 2820], [4825, 2814], [4806, 2807], [4770, 2791],
-      [4703, 2757], [4687, 2750], [4675, 2746], [4658, 2742], [4626, 2740], [4561, 2731],
-      [4539, 2730], [4528, 2731], [4518, 2733], [4512, 2735], [4502, 2740], [4445, 2780],
-      [4402, 2812], [4374, 2836], [4360, 2850], [4353, 2859], [4346, 2867], [4341, 2878],
-      [4339, 2884], [4339, 2889], [4353, 2924], [4369, 2941], [4379, 2948], [4423, 2962],
-      [4440, 2971], [4451, 2980], [4456, 2986], [4466, 2999], [4473, 3008], [4483, 3016],
-      [4497, 3025], [4514, 3031], [4538, 3037], [4565, 3043], [4598, 3048], [4676, 3058],
-      [4718, 3062], [4740, 3063], [4746, 3062], [4755, 3057], [4763, 3049], [4805, 3009],
-      [4832, 2986], [4859, 2967], [4873, 2960], [4888, 2953], [4914, 2943], [4978, 2925],
-      [5076, 2897], [5111, 2888], [5154, 2880], [5166, 2874], [5161, 2872],
-    ],
-  ],
-
-  'banc-de-porto-rico': [  // haut-fond — contour extérieur
-    [
-      [6780, 2747], [6783, 2743], [6789, 2743], [6794, 2739], [6808, 2721], [6811, 2715],
-      [6815, 2712], [6826, 2695], [6831, 2685], [6829, 2680], [6829, 2674], [6826, 2671],
-      [6820, 2668], [6815, 2667], [6803, 2667], [6777, 2673], [6771, 2673], [6739, 2672],
-      [6684, 2668], [6667, 2665], [6635, 2654], [6607, 2647], [6583, 2641], [6552, 2636],
-      [6520, 2632], [6480, 2629], [6446, 2628], [6406, 2628], [6373, 2630], [6340, 2632],
-      [6309, 2637], [6279, 2642], [6250, 2649], [6230, 2655], [6204, 2664], [6187, 2672],
-      [6172, 2681], [6175, 2685], [6181, 2686], [6186, 2689], [6192, 2689], [6197, 2688],
-      [6203, 2690], [6209, 2690], [6213, 2693], [6216, 2698], [6214, 2702], [6209, 2706],
-      [6205, 2710], [6200, 2712], [6194, 2713], [6191, 2718], [6194, 2723], [6195, 2735],
-      [6193, 2740], [6188, 2743], [6176, 2743], [6171, 2746], [6159, 2747], [6154, 2746],
-      [6148, 2756], [6145, 2767], [6151, 2769], [6175, 2768], [6195, 2769], [6206, 2772],
-      [6242, 2782], [6259, 2785], [6289, 2783], [6293, 2780], [6299, 2783], [6304, 2783],
-      [6364, 2782], [6393, 2780], [6403, 2778], [6393, 2770], [6394, 2759], [6397, 2754],
-      [6393, 2750], [6388, 2746], [6381, 2737], [6380, 2726], [6371, 2718], [6370, 2712],
-      [6373, 2708], [6385, 2707], [6391, 2707], [6396, 2710], [6403, 2720], [6409, 2721],
-      [6419, 2714], [6430, 2714], [6436, 2715], [6441, 2718], [6448, 2720], [6453, 2719],
-      [6459, 2717], [6470, 2716], [6481, 2712], [6493, 2712], [6499, 2709], [6504, 2707],
-      [6521, 2706], [6527, 2704], [6531, 2700], [6537, 2700], [6543, 2701], [6547, 2705],
-      [6550, 2710], [6556, 2713], [6560, 2709], [6566, 2708], [6578, 2708], [6584, 2709],
-      [6590, 2708], [6594, 2703], [6599, 2700], [6617, 2702], [6622, 2700], [6634, 2699],
-      [6638, 2695], [6643, 2693], [6649, 2693], [6655, 2694], [6663, 2703], [6667, 2706],
-      [6671, 2711], [6682, 2715], [6687, 2720], [6689, 2725], [6690, 2730], [6689, 2736],
-      [6685, 2739], [6679, 2739], [6673, 2741], [6670, 2746], [6667, 2751], [6662, 2755],
-      [6657, 2756], [6651, 2759], [6648, 2763], [6647, 2769], [6644, 2774], [6638, 2777],
-      [6643, 2779], [6667, 2781], [6674, 2782], [6679, 2780], [6685, 2780], [6690, 2783],
-      [6695, 2784], [6721, 2784], [6732, 2783], [6749, 2776], [6760, 2770], [6770, 2763],
-      [6783, 2752],
-    ],
-  ],
-
   'banc-des-bahamas': [  // haut-fond — 4 contours, 267 pts
     [
       [4577, 1585], [4568, 1519], [4561, 1477], [4561, 1453], [4549, 1427], [4528, 1392],
@@ -3045,15 +2979,6 @@ const ZONES_DEMO = {
 // ═══════════════════════════════════════════════════════════
 const ZONES_SHOAL = {
 
-  'banc-de-cuba': {
-    label: 'Banc de Pickerling / Cayman Ridge',
-    visibiliteNav: 3,
-    tirantMax: 3.5,
-    risque: "Les navires de plus de 3,5 m de tirant d'eau doivent contourner la zone sous peine de heurter des récifs de corail tranchants. Contrairement aux Bahamas, toucher le fond ici signifie voie d'eau majeure (roche/corail).",
-    contexte: "Relief rocheux sous-marin et récifs coralliens profonds, liés à la fosse des Caïmans — un navire trop grand ou mal piloté risque des dégâts structurels majeurs à la coque.",
-    note_mj: "Ce n'est pas un banc de sable meuble, mais une dorsale montagneuse sous-marine. Les hauts-fonds y sont très localisés (récifs coralliens entourant directement les îles). La navigation générale est possible jusqu'à 3,5 m de tirant d'eau.",
-  },
-
   'banc-de-caicos': {
     label: 'Banc de Caicos',
     visibiliteNav: 1,
@@ -3063,26 +2988,6 @@ const ZONES_SHOAL = {
     risque: "Échouage sur le sable ou choc contre une tête de corail isolée, selon l'endroit. Jusqu'à 2,5 m de tirant d'eau, on passe librement, de jour et avec une vigie. De 2,5 à 3,5 m, on touche presque partout sans un pilote expérimenté. Interdit au-delà.\nPassage autorisé jusqu'à 3,5 m à partir de Navigation 4.",
     contexte: "Vaste plateau de sable presque circulaire, bordé de récifs et de cayes basses, au sud-est des Bahamas. On n'y trouve guère qu'une à deux brasses d'eau, semées de têtes de corail. Tout autour, le fond plonge d'un coup : la sonde n'avertit pas. À l'est, un passage profond le sépare des Turks Islands et de leurs salines.",
     note_mj: "Une vingtaine de lieues de large. Les sauniers des Bermudes fréquentent les Turks Islands voisines depuis les années 1670 ; les Espagnols les en chassent en 1710, mais ils reviennent. Leurs sloops chargés de sel sont des proies faciles, et le banc un refuge pour un petit navire poursuivi par plus gros que lui. Profondeurs tirées des guides nautiques modernes (2 à 4 m, 6 m au plus).",
-  },
-
-  'banc-de-jamaique': {
-    label: 'Banc de Pedro',
-    visibiliteNav: 2,
-    tirantMax: 2.5,
-    tirantMaxNav: 3.5,
-    passageNav: 4,
-    risque: "C'est la zone la plus piégeuse. Seuls les navires de 2,5 m de tirant d'eau au plus naviguent en sécurité. De 2,5 à 3,5 m (goélettes, corvettes), on court de lourds risques de naufrage en s'aventurant sur le Banc de Pedro. Strictement interdit au-delà. Un échec ici détruit le navire sur le corail.\nPassage autorisé jusqu'à 3,5 m si Navigation > 3.",
-    contexte: "C'est une zone de hauts-fonds massifs composés de structures coralliennes vivantes, de lagons intérieurs et de cayes sableuses (comme les Morant Cays). Les profondeurs chutent et remontent de façon totalement imprévisible.",
-    note_mj: "Immense plateforme carbonatée et l'un des plus grands systèmes de récifs coralliens des Caraïbes (notamment le Pedro Bank juste au sud de la Jamaïque).",
-  },
-
-  'banc-de-porto-rico': {
-    label: 'Banc de Porto Rico',
-    visibiliteNav: 2,
-    tirantMax: 3.5,
-    risque: "Zone très dangereuse à cause de la houle de l'Atlantique qui se brise sur le relief. Jusqu'à 3,5 m de tirant d'eau, on navigue, mais avec des malus de maniabilité par gros temps. Au-delà, interdit à moins de 3 milles des côtes à cause des têtes de roche invisibles juste sous la surface.",
-    contexte: "Montagne sous-marine volcanique et tectonique, bordée au nord par des barrières de corail.",
-    note_mj: "Au nord de Porto Rico et à l'est d'Hispaniola (passage de la Mona), le fond remonte brutalement depuis la fosse océanique profonde (8 000 m+) pour former des plateaux rocheux côtiers et des récifs.",
   },
 
   'banc-de-cajadzal': {
@@ -3112,8 +3017,8 @@ const ZONES_SHOAL = {
     tirantMaxNav: 5,
     passageNav: 4,
     risque: "Fond de sable et de vase en pente très douce : on s'échoue loin de la côte, sans grand dommage, mais à la vue de tous.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
-    contexte: "Le long de la côte ouest du Yucatan, la mer reste peu profonde très loin au large. Les gros navires mouillent à plusieurs milles de Campêche, et des allèges font la navette.",
-    note_mj: "Absent de la carte Jaillot, mais réel : 6 m d'eau à 7 milles de la côte, 10 m à 14 milles (GEBCO 2026). Le port de Campêche est sur le banc.",
+    contexte: "Le long de la côte ouest du Yucatan, la mer reste peu profonde très loin au large. Les gros navires chargés mouillent à six ou sept lieues de Campêche ; une fois allégés, ils approchent à moins d'une lieue. Deux chenaux mènent au port, à prendre avec un pilote du lieu.",
+    note_mj: "Absent de la carte Jaillot, mais réel : 6 m d'eau à 7 milles de la côte, 10 m à 14 milles (GEBCO 2026). Le port de Campêche est sur le banc. Mouillages et chenaux : Juan de Dios González, 1766.",
   },
 
   'banc-de-catumal': {

@@ -903,6 +903,7 @@ L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les r
         note_mj: `✅ Raids flibustiers (L'Olonnais 1666, Lorencillo 1685–1686, Myngs 1663) : établis. Morgan n'est pas encore commandant en 1663 — le raid sur Campeche est conduit par Christopher Myngs.
 ✅ Enceinte fortifiée commencée en 1686, huit bastions : établi — aujourd'hui classée à l'UNESCO.
 ✅ Bois de campêche comme richesse principale : établi.
+✅ Accès au port (Juan de Dios González, 1766) : les grands navires chargés mouillent à 6 ou 7 lieues ; déchargés, ils approchent à une lieue ou trois quarts de lieue. Deux chenaux mènent au port, avec un pilote. On décharge par 2 brasses et demie à 4 brasses d'eau, soit 4 à 7 m (derrotero de Valderrama, fin XVIIIe siècle). Un navire de 1 270 tonneaux y a déchargé en 1755 : le port reçoit tout le monde, mais les gros restent au large.
 ⚠️ Garnison : estimation d'après Calderón Quijano, <em>Historia de las Fortificaciones en Nueva España (1984)</em> → couvre l'ensemble de la période coloniale — extrapolation pour 1712.`,
     },
 
@@ -4324,7 +4325,8 @@ Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tr
         population: `~1 500 habitants`,
 
         note_mj: `✅ Manzanillo sur la côte méridionale de Cuba, commerce avec Saint-Domingue : cohérent avec les sources sur le commerce interlope cubain.
-⚠️ Population en 1712 : estimation.`,
+✅ Accès (rapport de Domingo Vivero, vers 1767) : mouillage à portée de fusil de terre, fond de sable, pour des navires de dix canons au plus. Voisins : Niquero, quatorze canons, avec carénage ; Ensenada de las Playas, seize canons, avec carénage.
+⚠️ Population en 1712 : douteuse. La ville n'est fondée qu'à la fin du XVIIIe siècle (port reconnu en 1794) ; en 1712, c'est l'embarcadère de Bayamo, connu pour la contrebande.`,
     },
 
     // ── SPANISH TOWN ─────────────────────────────────────────────────────────────

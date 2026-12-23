@@ -142,17 +142,18 @@ limite par défaut est de 3,5 m.
 | Bancs de Cozumel ; cayes de Margarita ; banc de Coro ; banc des îles des Perles | Nav 3 | 3,5 m | 5 m à Nav 4 |
 
 **Campêche et Manzanillo** (Cuba) se trouvent dans un haut-fond et n'ont pas de passe pilotée : un
-navire qui cale trop ne peut pas y entrer.
+navire qui cale trop ne peut pas y entrer. À Campêche, il mouille au large, à six ou sept lieues.
 
 **Dérives relevables.** Le poon de Hollande et le petit flibot relèvent leurs dérives pour passer :
 c'est leur tirant d'eau dérives relevées qui compte, sur les hauts-fonds comme sur les fleuves.
 
-**Les passes pilotées.** Kingston, San Juan et Charlotte Amalie se trouvent à l'intérieur d'un
-haut-fond. Un navire qui n'a pas le droit de le franchir y entre et en sort quand même, par une
-passe où le guide un pilote du port : le Pilote trace alors la route port → passe → large, ou
+**Les passes pilotées.** Un port situé à l'intérieur d'un haut-fond peut avoir une passe. Un navire
+qui n'a pas le droit de franchir le haut-fond y entre et en sort quand même, par cette passe où le
+guide un pilote du port : le Pilote trace alors la route port → passe → large, ou
 l'inverse, à la vitesse habituelle en mer. Les navires autorisés sur le haut-fond n'en ont pas
 besoin et gardent leur route. Une passe ne sert qu'à rejoindre ou quitter son port, jamais à
-traverser le haut-fond.
+traverser le haut-fond. Aucun port n'en a besoin actuellement : Kingston, San Juan et Charlotte
+Amalie, qui en ont une, ne sont plus dans un haut-fond.
 
 ### 1.5 Les fleuves et les lacs
 
@@ -268,8 +269,8 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
-- Un navire calant jusqu'à 3,5 m peut franchir le **Banc de Pedro**, au sud de la Jamaïque, et le
-  **Banc de Caicos** ; jusqu'à 5 m, les hauts-fonds semés d'écueils, comme les Jardines (§1.4).
+- Un navire calant jusqu'à 3,5 m peut franchir le **Banc de Caicos** et les Martyrs ; jusqu'à 5 m,
+  les hauts-fonds semés d'écueils, comme les Jardines (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).
 - Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
   partir de ce niveau).
