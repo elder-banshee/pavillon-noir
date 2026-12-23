@@ -13,7 +13,7 @@
  *   manoeuvrabilite   {number}   score de Manœuvre de base du navire (Nav ≥ 1)
  *   toilage           {string?}  configuration de voilure éditable (Nav ≥ 4) : 'tres_sous_toile' ·
  *                                'sous_toile' · 'sur_toile' · 'tres_sur_toile' · absent = standard
- *                                Modifie vitesse ET Manœuvrabilité (voir nav-jaillot.js) :
+ *                                Modifie vitesse ET Manœuvrabilité (voir navigation-jaillot.js) :
  *                                très sous-toilé -2V/+2M · sous-toilé -1V/+1M ·
  *                                sur-toilé +1V/-2M · très sur-toilé +2V/-4M (déséquilibre voulu)
  *   restrictionNav    {object?}  malus/interdiction par type de zone, ex. { hauturiere: -1 }
@@ -30,8 +30,7 @@
  *                                Pilote l'affichage de la fiche (bandeau-titre, sélecteur de
  *                                conditions, puce de sélection).
  *                                'fluviale' : le pilote garde aussi au navire sa vitesse moyenne
- *                                sur les fleuves, où le vent ne porte pas, et compte une catégorie
- *                                de taille de moins pour l'accès aux cours d'eau.
+ *                                sur les fleuves, où le vent ne porte pas.
  *   origineExotique   {boolean?} true si le navire est d'un type inhabituel pour les Caraïbes
  *                                (Méditerranée, Indes orientales...) — n'affecte aucun calcul,
  *                                remplace le badge de zone par "Exotique" dans la modale et la
@@ -63,7 +62,7 @@
  *   etatNavigation    {object?}  état initial optionnel : encombrementPct, carenage
  *   notes             {string}   contexte géographique/historique (Nav 5) ou note technique
  *
- * Modificateurs de vitesse (nav-jaillot.js) :
+ * Modificateurs de vitesse (navigation-jaillot.js) :
  *   Encombrement (Nav ≥ 2) : < 25 % utile → +1 nœud ; > 75 % → −1 nœud  (≈ 70 kg/membre)
  *   Carénage     (Nav ≥ 3) : < 2 mois → +1 nœud ; > 12 mois → −1 nœud
  *   Par défaut : 50 % encombrement, 6 mois → modificateur nul
@@ -80,12 +79,9 @@ const SHIP_CATEGORIES = {
 };
 
 const SHIP_FIELD_VISIBILITY = {
-  model: 0,
-  vitesse_naive_jour: 0,
   regionRestriction: 0,
   manoeuvrabilite: 1,
   tonnage_total: 1,
-  tonnage_occupe_total: 1,
   equipage_max: 1,
   tonnage_utile: 2,
   tonnage_occupe_utile: 2,
@@ -96,7 +92,6 @@ const SHIP_FIELD_VISIBILITY = {
   malus_navigation: 3,
   tirantEau: 1,
   carenage: 3,
-  carene: 3,
   toilage: 4,
   notes: 5,
 };
@@ -1103,8 +1098,6 @@ function canAccessShipField(field, navLevel) {
 }
 
 window.SHIPS_DATA = SHIPS_DATA;
-window.SHIP_CATEGORIES = SHIP_CATEGORIES;
-window.SHIP_FIELD_VISIBILITY = SHIP_FIELD_VISIBILITY;
 window.getShipsForNavLevel = getShipsForNavLevel;
 window.getShipById = getShipById;
 window.getShipCategoryLabel = getShipCategoryLabel;

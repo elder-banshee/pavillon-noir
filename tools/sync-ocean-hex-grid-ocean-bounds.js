@@ -69,19 +69,6 @@ function pointOnSegment(point, a, b, epsilon = 1e-7) {
   return dot <= lengthSq + epsilon;
 }
 
-function pointInRing(point, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
-    const a = { x: Number(ring[j][0]), y: Number(ring[j][1]) };
-    const b = { x: Number(ring[i][0]), y: Number(ring[i][1]) };
-    if (pointOnSegment(point, a, b)) return true;
-    const crosses = (a.y > point.y) !== (b.y > point.y)
-      && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x;
-    if (crosses) inside = !inside;
-  }
-  return inside;
-}
-
 function ringBounds(ring) {
   const xs = ring.map(point => Number(point[0]));
   const ys = ring.map(point => Number(point[1]));

@@ -91,7 +91,7 @@ const sortie = {
   conditions: {
     profils: Object.fromEntries(profilsDemandes.map(p => [p, corpus.profils[p]])),
     navire: { id: navire?.navireId, nom: navire?.nom, navigation: navire?.navigation },
-    vent: globale('CARTE_VENT_DOMINANT'),
+    saison: globale('CARTE_SAISON'),
     node: process.version,
   },
   resultats,

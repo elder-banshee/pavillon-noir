@@ -29,10 +29,7 @@ function normaliserContourZone(contour) {
 }
 
 function contoursZonePour(juridiction) {
-  const source = (typeof ZONES_DATA !== 'undefined' && ZONES_DATA[juridiction.id])
-    ? ZONES_DATA[juridiction.id]
-    : (juridiction.zone && juridiction.zone.length >= 3 ? [juridiction.zone] : null);
-
+  const source = ZONES_DATA[juridiction.id];
   return source
     ? source.map(normaliserContourZone).filter(c => c && c.points.length >= 3)
     : null;

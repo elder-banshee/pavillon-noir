@@ -176,3 +176,38 @@ Source : `bathymetrie-09-bancs-simples-jaillot-adaptés.svg` (dossier Bathymétr
 - **Manzanillo** (accord de Ronan) : fiche réécrite en embarcadère de contrebande de Bayamo, quelques dizaines d'habitants. Justification dans `note_mj`.
 - **Retouche du masque : que régénérer ?** Le maillage, toujours (`generer-tout.js`, environ 1 minute). Les rails, seulement si la retouche est à moins de 125 px (environ 40 milles) d'une embouchure, d'une surface fluviale ou d'un lac (`generer-rails.js`, moins d'une minute, à lancer avant). Dans le doute, lancer les deux. Essai sur les retouches en cours (nord d'Hispaniola, Belize) : rails identiques, à la date près.
 - **À trancher par Ronan** : bancs à dessiner parmi ceux de Jaillot.
+
+## 16. Ménage dans le code (23/12/2026 au soir)
+
+Relecture des fichiers de `js/`, hors données. Environ 750 lignes nettes retirées, sans changement de comportement voulu, sauf les deux corrections ci-dessous.
+
+**Supprimé**
+
+- **Vent unique ENE** : `CARTE_VENT_DOMINANT`, `ventDominant()` et la polaire par défaut du moteur. Jamais lu sur 79 routes et 56 567 milles : seules 1 190 cellules purement fluviales n'ont pas de vent. Si une route en mer en touchait une, elle y compterait un calme. Outils adaptés : `run-corpus.js`, `analyser-route.js` (allures sous le vent de chaque cellule), `calibrer-polaire.js`.
+- **`carte.js`** : ancienne couche « courants » (sa source renvoyait toujours une liste vide), onglet « Vents dominants » (texte provisoire), anciens formats de polygones. Styles CSS correspondants.
+- **`navigation-jaillot.js`** : anciennes zones maritimes explicites, ancienne physique vent et courant (remplacée par le moteur à maillage), alias `speedKnots`, API publique réduite de 32 à 14 entrées, écouteurs en double de la fiche navire.
+- **`carte-mobile.js`** : boutons et libellés absents de la page. **`ships-data.js`** : clés de visibilité sans usage. Quelques fonctions orphelines dans `tools/`.
+
+**Corrigé au passage** : les cases de carénage de la fiche navire levaient une erreur JavaScript à chaque clic (masquée par un second écouteur) ; sur mobile, le panneau d'un territoire affichait l'identifiant de la puissance (« britannique ») au lieu de son nom.
+
+**Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, carte (ordinateur et mobile), fiche navire et Zone Editor vérifiés dans le navigateur sans erreur.
+
+**À vérifier ou à trancher par Ronan**
+
+1. `js/fleuves-data.js` (7 987 lignes) : aucune page ni aucun outil ne le lit ; `generate-fleuves-current.js` l'écrit. S'il est abandonné, sa régénération avant publication n'a plus d'objet, et ses générateurs partent avec lui.
+2. Hauts-fonds sur la carte : bouton et couche réservés au mode MJ dans `carte.js`, alors que le guide les annonce visibles selon le niveau de Navigation.
+3. Bouton « Tracer route » du panneau de ville : réservé au mode MJ, alors que le Pilote est ouvert à tous.
+4. Mobile : le volet « Filtres » n'a plus de bouton d'ouverture ; ses cases cachées servent encore aux puces du haut.
+5. Mobile : « Chroniques » et « Personnages » liés à une ville ne s'affichent jamais (variable `PNJ` inexistante, champ `lieux` absent des données).
+6. Mobile : le bouton « Itinéraire » est désactivé, mais le moteur et la grille (environ 10 Mo) sont chargés quand même.
+7. `audio.js` : désactivé (`AUDIO_ENABLED = false`), chargé par les cinq pages.
+8. `regionRestriction` (5 navires) : affiché sur la fiche, ignoré du Pilote, qui lit `restrictionNav`. Doublon probable.
+9. `chroniques.js` : ancien format `chapitres`, vide dans les données depuis les rapports Markdown.
+10. Légende de densité sur ordinateur : les libellés (0,15 / 0,45 / 1,5...) ne correspondent pas aux seuils (0,05 / 0,15 / 0,5...). Ceux du mobile sont justes.
+
+Non relus : `css/` (hors styles ci-dessus) et le détail des outils de `tools/`.
+
+## 17. Prochaine séance (programme de Ronan)
+
+1. Dessiner les derniers bancs (§ 15) et clore le chantier Bathymétrie. Penser à régénérer rails et maillage si le masque a été retouché.
+2. Créer un **SVG de référence unique**, un calque par sujet (hauts-fonds, réseau fluvial, passes, etc.), pour remplacer les versions éparpillées. À adapter : `CFG.SVG_PRINCIPAL` (`tools/fluvial-rails/config.js`) et les scripts de `tools/bathymetrie/`.

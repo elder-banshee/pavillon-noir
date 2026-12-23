@@ -13,7 +13,7 @@ const CARTE_ANNEE_REFERENCE = 1716;
 // ─── Position actuelle du navire des aventuriers ─────────────
 // À mettre à jour manuellement après chaque session.
 // Coordonnées pixel [x, y] dans le référentiel de CARTE_IMAGE.
-const CARTE_NAVIRE_POSITION = [7362, 4004]; // Nassau, New Providence
+const CARTE_NAVIRE_POSITION = [7362, 4004]; // Port-d'Espagne, Trinidad
 
 // Navire actif des PJ — seuls l'id et le nom sont définis ici.
 // Les stats complètes sont lues dans ships-data.js via l'id.
@@ -30,21 +30,12 @@ const CARTE_NAVIRE = {
     },
 };
 
-// ─── Résolution de l'image ───────────────────────────────────
-// Vent dominant utilise par le calculateur de navigation.
-// Direction = provenance du vent: NNE signifie qu'il vient du NNE et souffle vers le SSW.
 // Saison des vents par défaut de la grille OCEAN : 'hiver' (novembre à avril, saison sèche), 'ete'
 // (mai à octobre, saison des pluies et des ouragans) ou null (moyenne de l'année). Le sélecteur
 // « Saison » du calculateur d'itinéraire la remplace pour la session.
 const CARTE_SAISON = 'hiver';
 
-const CARTE_VENT_DOMINANT = {
-    id: 'alizes-atlantiques',
-    label: 'Alizes atlantiques',
-    direction: 'ENE',
-    speedKnots: 15,
-};
-
+// ─── Résolution de l'image ───────────────────────────────────
 const CARTE_IMAGE = {
     src: 'medias/cartes/jaillot-1708.jpg',
     width: 8500,

@@ -204,22 +204,14 @@
       return Number.isFinite(distance) ? `${distance.toFixed(1)} M` : 'indéfinie';
     }
 
-    function formatAttenuationCourant(inspect, center) {
-      return 'désactivée';
-    }
-
     function summarizeJaillotCurrent(current) {
       if (!current) return 'aucun courant retenu';
       const parts = [
         current.direction || 'direction n/a',
-        formatMaybeNumber(current.speedKnot ?? current.speedKnots, 2, ' nd'),
-        current.zoneNom ? `zone ${escapeHtmlText(current.zoneNom)}` : null,
-        current.typeZone ? `type ${escapeHtmlText(current.typeZone)}` : null,
+        formatMaybeNumber(current.speedKnot, 2, ' nd'),
+        `cellule ${escapeHtmlText(current.cellKey)}`,
       ];
-      if (Array.isArray(current.courants) && current.courants.length) {
-        parts.push(current.courants.map(c => escapeHtmlText(c.nom || c.id || '?')).join(', '));
-      }
-      return parts.filter(Boolean).join(' - ');
+      return parts.join(' - ');
     }
 
     function summarizeJaillotWind(wind) {
@@ -227,7 +219,7 @@
       return [
         wind.label || 'vent',
         wind.direction || 'direction n/a',
-        formatMaybeNumber(wind.speedKnots, 2, ' nd'),
+        formatMaybeNumber(wind.speedKnot, 2, ' nd'),
       ].map(escapeHtmlText).join(' - ');
     }
 
@@ -267,7 +259,7 @@
         `<span>Courant retenu :</span> ${summarizeJaillotCurrent(inspect.courant)}`,
         `<span>Vent retenu :</span> ${summarizeJaillotWind(inspect.vent)}`,
         `<span>Hauts-fonds calculateur :</span> ${summarizeJaillotShoals(inspect.hautsFonds)}`,
-        `<span>Cote :</span> distance ${formatDistanceCote(inspect)} - attenuation courant ${formatAttenuationCourant(inspect, center)}`,
+        `<span>Cote :</span> distance ${formatDistanceCote(inspect)}`,
         `<span>Centre case :</span> ${Math.round(center[0])}, ${Math.round(center[1])}`,
         `<span>Filtre :</span> Navigation ${semaphoreNavLevel}`,
       ].join('<br>');

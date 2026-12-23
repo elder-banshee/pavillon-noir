@@ -37,13 +37,6 @@ let sheetAnneeOuverte = false;
 let sheetHauteur = 'reduite'; // 'peek' | 'reduite' | 'pleine'
 
 // ─── Constantes overlay ───────────────────────────────────────
-const OVERLAY_LABELS = {
-  geo: 'Géopolitique',
-  densite: 'Densité Pop.',
-  esclavage: 'Esclavage & Encomienda',
-  autochtones: 'Foyers autochtones',
-  masque: 'Carte Jaillot (1708)',
-};
 
 // ─── Paliers et couleurs des overlays ────────────────────────
 const DENSITE_PALIERS = [
@@ -80,14 +73,6 @@ const ZOOM_FACTEUR = 1.5;
 function normaliser(str) {
   return window.RC.normaliser(str);
 }
-
-// ─── Couleurs overlay ─────────────────────────────────────────
-
-// ═══════════════════════════════════════════════════════════
-// SVG BUILDERS
-// ═══════════════════════════════════════════════════════════
-
-// ─── Icônes villes — helpers ─────────────────────────────────
 
 // ═══════════════════════════════════════════════════════════
 // Calcul année max MJ
@@ -734,8 +719,8 @@ function renderZones() {
   const juridictionsTri = [...JURIDICTIONS]
     .filter(j => !j.visible_mj || modeMJ || attenteClic_IleDuMais)
     .sort((a, b) => {
-      const sa = surfaceApprox(ZONES_DATA?.[a.id] ?? (a.zone?.length >= 3 ? [a.zone] : null));
-      const sb = surfaceApprox(ZONES_DATA?.[b.id] ?? (b.zone?.length >= 3 ? [b.zone] : null));
+      const sa = surfaceApprox(ZONES_DATA[a.id]);
+      const sb = surfaceApprox(ZONES_DATA[b.id]);
       return sb - sa;
     });
 
@@ -898,7 +883,7 @@ function fermerPanneauVille() {
 function construireContenuPanneauJuridiction(j) {
   const puissanceId = resoudre(j.puissance, anneeActive);
   const puissance = PUISSANCES[puissanceId] || {};
-  const nomPuissance = puissance.nom || puissanceId || '';
+  const nomPuissance = puissance.label || puissanceId || '';
 
   const pop = rendreChamp(j.population_approx, anneeActive);
   const capitale = rendreChamp(j.capitale, anneeActive);
@@ -1170,8 +1155,6 @@ function fermerToutesSheets() {
 
 // ─── Sheet ville (bottom sheet expandable) ───────────────────
 
-const NIVEAUX_SHEET = ['fermee', 'peek', 'reduite', 'pleine'];
-
 let _hauteurPleinePx = null; // cache — recalculé au resize/fullscreenchange
 
 function _recalculerHauteurPleine() {
@@ -1345,7 +1328,6 @@ function fermerSheetVille() {
   }
   // ← villeActive, zoneActive, pinActive : NE PAS toucher ici
 }
-window.fermerSheetVille = fermerSheetVille;
 
 // ─── Sheet filtres (drawer complet depuis le bas) ────────────
 function initSheetFiltres() {
@@ -1467,9 +1449,6 @@ function initSheetCalques() {
       majLegende();
       renderZones();
       renderVilles();
-      // Mettre à jour le bouton flottant
-      const label = document.getElementById('mob-btn-calques-label');
-      if (label) label.textContent = OVERLAY_LABELS[mode] || '';
     });
   });
 }
@@ -1503,8 +1482,6 @@ function initSheetAnnee() {
 
   const slider = document.getElementById('mob-annee-slider');
   const affichage = document.getElementById('mob-annee-affichage');
-  const prevBtn = document.getElementById('mob-annee-prev');
-  const nextBtn = document.getElementById('mob-annee-next');
 
   if (!slider) return;
 
@@ -1526,15 +1503,6 @@ function initSheetAnnee() {
   }
 
   slider.addEventListener('input', majDepuisSlider);
-
-  prevBtn?.addEventListener('click', () => {
-    const anneeMin = parseInt(slider.min);
-    if (anneeActive > anneeMin) { slider.value = --anneeActive; majDepuisSlider(); }
-  });
-  nextBtn?.addEventListener('click', () => {
-    const anneeMax = parseInt(slider.max);
-    if (anneeActive < anneeMax) { slider.value = ++anneeActive; majDepuisSlider(); }
-  });
 }
 
 function majCurseurAnnee() {
@@ -2224,8 +2192,6 @@ function majLegende() {
     return;
   }
 }
-
-// resoudre() est définie dans carte-data.js — pas besoin de stub ici.
 
 function fermerTooltipsOrphelins() {
   carte?.eachLayer(l => { if (l.getTooltip?.() && l.isTooltipOpen?.()) l.closeTooltip(); });

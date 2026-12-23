@@ -68,8 +68,7 @@ tiré des moyennes climatiques modernes (réanalyse NCEP/NCAR, 1991-2020). Il en
 versions : **hiver** (novembre à avril, saison sèche, alizés plus forts et plus au nord-est) et
 **été** (mai à octobre, saison des pluies et des ouragans, vents plus à l'est ou à l'est-sud-est).
 On choisit la saison dans la fenêtre « Planifier un itinéraire » ; l'hiver est proposé par
-défaut. Là où aucun vent n'est renseigné, le Pilote compte le **vent dominant**, l'alizé d'**ENE,
-15 nœuds**. Seule la direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
+défaut. Seule la direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
 n'avance qu'aux avirons, ou à la progression minimale. Sa direction est exprimée en
 **provenance** : un vent d'ENE vient de l'ENE et souffle vers l'OSO — ce n'est pas la direction
 vers laquelle il pousse.
@@ -521,9 +520,6 @@ Navigation et/ou un tirant d'eau différents, sans modifier les valeurs réelles
 
 **Tirant d'eau** — Hauteur de coque sous l'eau, en mètres, inscrite sur la fiche du navire. Décide
 de l'accès aux hauts-fonds et aux cours d'eau (§1.4, §1.5).
-
-**Vent dominant** — Vent appliqué là où la grille ne renseigne aucun vent (alizé d'ENE, 15 nœuds),
-défini par une direction de provenance et une force.
 
 **Vitesse moyenne** — Vitesse de croisière du navire. Utilisée telle quelle quand le vent n'est pas
 encore pris en compte (niveau de Navigation inférieur à 2), elle sert ensuite de base aux vitesses

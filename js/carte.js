@@ -29,9 +29,8 @@ let ecartementsActifs = {}; // clé = "idA:idB" → durée ms
 const boundsFitTerritoires = new Map();
 
 // ─── Mode d'overlay ──────────────────────────────────────────
-// 'geo' | 'densite' | 'esclavage' | 'autochtones' | 'masque' | 'isolation' | 'isolationVille'
+// 'geo' | 'densite' | 'esclavage' | 'autochtones' | 'maritime' | 'masque' | 'isolation' | 'isolationVille'
 let overlayMode = 'geo';
-let maritimeView = 'fonds'; // 'fonds' | 'vents'
 let overlayModeAvantIsolation = 'geo'; // mode à restaurer à la fermeture
 let isolationJuridictionId = null;     // juridiction actuellement isolée
 let isolationLayer = null;             // couche Leaflet du contour doré
@@ -131,41 +130,7 @@ const WEIGHTS = {
 };
 const ZOOM_FACTEUR = 1.5;
 
-// ─── Utilitaires purs ────────────────────────────────────────
-
-// ─── Fonctions de couleur overlay ────────────────────────────
-
-function maritimeKey(type, id) {
-  return `${type}:${id}`;
-}
-
-function estListePointsMaritime(valeur) {
-  return Array.isArray(valeur) && Array.isArray(valeur[0]) && typeof valeur[0][0] === 'number';
-}
-
-function normaliserAnneauxMaritimes(polygone) {
-  if (estListePointsMaritime(polygone)) return [polygone];
-  if (Array.isArray(polygone)) return polygone.filter(estListePointsMaritime);
-  if (polygone && estListePointsMaritime(polygone.exterior)) {
-    return [polygone.exterior, ...(Array.isArray(polygone.holes) ? polygone.holes.filter(estListePointsMaritime) : [])];
-  }
-  return [];
-}
-
-function normaliserPolygonesMaritimes(zone) {
-  if (!zone) return [];
-  if (estListePointsMaritime(zone)) return [[zone]];
-  if (Array.isArray(zone)) return zone.map(normaliserAnneauxMaritimes).filter(anneaux => anneaux.length);
-  if (Array.isArray(zone.polygons)) return zone.polygons.map(normaliserAnneauxMaritimes).filter(anneaux => anneaux.length);
-  if (estListePointsMaritime(zone.exterior)) {
-    return [[zone.exterior, ...(Array.isArray(zone.holes) ? zone.holes.filter(estListePointsMaritime) : [])]];
-  }
-  return [];
-}
-
-function sourceMaritimeCourants() {
-  return [];
-}
+// ─── Hauts-fonds : source et style ───────────────────────────
 
 function sourceMaritimeHautsFonds() {
   if (typeof ZONES_DATA === 'undefined' || typeof ZONES_SHOAL === 'undefined') return [];
@@ -178,46 +143,21 @@ function sourceMaritimeHautsFonds() {
   return all.filter(s => (s.visibiliteNav ?? 2) <= niveauNavigation);
 }
 
-function styleMaritime(feature, type, active = false) {
-  if (type === 'shoal') {
-    return {
-      color: active ? '#f2e8d5' : '#e2b96a',
-      weight: weightPourZoom(active ? 1.8 : 0.7, carte.getZoom()),
-      opacity: active ? 0.95 : 0.72,
-      fillColor: '#c8973a',
-      fillOpacity: active ? 0.34 : 0.18,
-      fillRule: 'evenodd',
-      className: 'carte-zone carte-zone--maritime carte-zone--shoal' + (active ? ' carte-zone--active' : ''),
-      renderer: rendererZones,
-    };
-  }
-
-  const speed = Number(feature.speedKnot ?? feature.speedKnots ?? 0);
-  const fillOpacity = Math.max(0.1, Math.min(0.34, 0.12 + speed * 0.045));
+function styleMaritime(active = false) {
   return {
-    color: active ? '#b7e6ff' : '#5fa8c8',
-    weight: weightPourZoom(active ? 1.7 : 0.6, carte.getZoom()),
-    opacity: active ? 0.95 : 0.68,
-    fillColor: '#2a5a72',
-    fillOpacity: active ? Math.min(0.42, fillOpacity + 0.12) : fillOpacity,
+    color: active ? '#f2e8d5' : '#e2b96a',
+    weight: weightPourZoom(active ? 1.8 : 0.7, carte.getZoom()),
+    opacity: active ? 0.95 : 0.72,
+    fillColor: '#c8973a',
+    fillOpacity: active ? 0.34 : 0.18,
     fillRule: 'evenodd',
-    className: 'carte-zone carte-zone--maritime carte-zone--current' + (active ? ' carte-zone--active' : ''),
+    className: 'carte-zone carte-zone--maritime carte-zone--shoal' + (active ? ' carte-zone--active' : ''),
     renderer: rendererZones,
   };
 }
 
-function labelMaritime(feature, type) {
-  if (type === 'shoal') return 'Banc / recif / haut-fond';
-  const typeZone = feature.type ? `zone ${feature.type}` : null;
-  const speed = Number(feature.speedKnot ?? feature.speedKnots);
-  const vitesse = Number.isFinite(speed) && speed > 0 ? `${Math.round(speed * 10) / 10} nd` : null;
-  return ['Zone maritime', typeZone, vitesse].filter(Boolean).join(' - ');
-}
-
 // ─── Calcul / année ──────────────────────────────────────────
 const ANNEE_MAX_MJ = calculerAnneeMax();
-
-// ─── SVG builders ────────────────────────────────────────────
 
 // ─── Icônes villes — helpers ─────────────────────────────────
 
@@ -972,8 +912,8 @@ function renderZones() {
   const juridictionsTri = [...JURIDICTIONS]
     .filter(j => !j.visible_mj || modeMJ || attenteClic_IleDuMais)
     .sort((a, b) => {
-      const sa = surfaceApprox(ZONES_DATA?.[a.id] ?? (a.zone?.length >= 3 ? [a.zone] : null));
-      const sb = surfaceApprox(ZONES_DATA?.[b.id] ?? (b.zone?.length >= 3 ? [b.zone] : null));
+      const sa = surfaceApprox(ZONES_DATA[a.id]);
+      const sb = surfaceApprox(ZONES_DATA[b.id]);
       return sb - sa;
     });
 
@@ -1099,170 +1039,48 @@ function renderZones() {
 
 // ─── Pins de scénarios ───────────────────────────────────────
 
-// ─── Utilitaires centerline maritime ─────────────────────────
-// Copie fidèle de la logique de zone-editor.html
-
-function _maritimePtInRing(pt, ring) {
-  const [x, y] = pt;
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi))
-      inside = !inside;
-  }
-  return inside;
-}
-
-function _maritimePtInZone(pt, zone) {
-  if (!zone) return false;
-  return normaliserPolygonesMaritimes(zone).some(anneaux =>
-    anneaux.length && _maritimePtInRing(pt, anneaux[0]) &&
-    !anneaux.slice(1).some(hole => _maritimePtInRing(pt, hole))
-  );
-}
-
-function _maritimeSpeedAtSeg(current, segIdx) {
-  return 0;
-}
-
-function _maritimeArrowSpacing(spd) {
-  if (spd >= 4.5) return 230; if (spd >= 3.2) return 280; if (spd >= 1.6) return 350; return 430;
-}
-
-function _maritimeZoneAtPoint(pt) {
-  return sourceMaritimeCourants().find(zone => _maritimePtInZone(pt, zone.zone)) || null;
-}
-
-// Même table que zone-editor : directions encodées en provenance + inversion axe Y Leaflet
-function _maritimeDirToAngle(dir) {
-  const a = {
-    N: 90,   NNE: 112.5, NE: 135,  ENE: 157.5,
-    E: 180,  ESE: 202.5, SE: 225,  SSE: 247.5,
-    S: 270,  SSW: 292.5, SW: 315,  WSW: 337.5,
-    W: 0,    WNW: 22.5,  NW: 45,   NNW: 67.5,
-  };
-  return a[dir] !== undefined ? a[dir] : 0;
-}
-
-// Copie exacte de seaArrowSamples, avec double filtre : zone ET MAP_BOUNDS_POLYGON
-function _maritimeArrowSamples(current) {
-  const cl = current.centerline || [];
-  if (cl.length < 2) return [];
-  const segmentCount = current.closed ? cl.length : cl.length - 1;
-  const segments = [];
-  let total = 0;
-  for (let i = 0; i < segmentCount; i++) {
-    const a = cl[i], b = cl[(i + 1) % cl.length];
-    const dx = b[0] - a[0], dy = b[1] - a[1];
-    const len = Math.sqrt(dx * dx + dy * dy);
-    if (len < 1) continue;
-    segments.push({ a, b, len, start: total, dirIdx: i });
-    total += len;
-  }
-  if (!segments.length) return [];
-  const samples = [];
-  let target = Math.min(350 / 2, total / 2);
-  while (target < total) {
-    const seg = segments.find(s => target >= s.start && target <= s.start + s.len) || segments[segments.length - 1];
-    const t = Math.max(0, Math.min(1, (target - seg.start) / seg.len));
-    const x = seg.a[0] + (seg.b[0] - seg.a[0]) * t;
-    const y = seg.a[1] + (seg.b[1] - seg.a[1]) * t;
-    const zone = _maritimeZoneAtPoint([x, y]);
-    const spd = Number(zone?.speedKnot ?? zone?.speedKnots ?? 0);
-    const nextTarget = target + _maritimeArrowSpacing(spd);
-    if (pointInMapBounds(x, y) && zone) {
-      samples.push({ x, y, direction: current.directions?.[seg.dirIdx] || 'E' });
-    }
-    target = nextTarget;
-  }
-  return samples;
-}
-
-// Découpe la centerline en runs de points dans MAP_BOUNDS_POLYGON (bisection sur les bords)
-function _maritimeClipCenterline(cl, closed) {
-  if (!cl || cl.length < 2) return [];
-  const segmentCount = closed ? cl.length : cl.length - 1;
-  const runs = [];
-  let cur = [];
-  for (let i = 0; i < segmentCount; i++) {
-    const a = cl[i], b = cl[(i + 1) % cl.length];
-    const aIn = pointInMapBounds(a[0], a[1]);
-    const bIn = pointInMapBounds(b[0], b[1]);
-    if (aIn) {
-      if (!cur.length) cur.push(a);
-      if (bIn) {
-        cur.push(b);
-      } else {
-        // Sortie — interpoler le point de bord par bisection
-        let lo = 0, hi = 1;
-        for (let k = 0; k < 10; k++) {
-          const m = (lo + hi) / 2;
-          pointInMapBounds(a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m) ? lo = m : hi = m;
-        }
-        cur.push([a[0] + (b[0] - a[0]) * lo, a[1] + (b[1] - a[1]) * lo]);
-        runs.push(cur); cur = [];
-      }
-    } else if (bIn) {
-      // Entrée — interpoler le point de bord par bisection
-      let lo = 0, hi = 1;
-      for (let k = 0; k < 10; k++) {
-        const m = (lo + hi) / 2;
-        pointInMapBounds(a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m) ? hi = m : lo = m;
-      }
-      cur = [[a[0] + (b[0] - a[0]) * hi, a[1] + (b[1] - a[1]) * hi], b];
-    }
-  }
-  if (cur.length >= 2) runs.push(cur);
-  return runs;
-}
+// ─── Hauts-fonds ─────────────────────────────────────────────
 
 function renderMaritime() {
   nettoyerCouchesMaritimes();
-  if (overlayMode !== 'maritime' || !modeMJ || maritimeView !== 'fonds') return;
+  if (overlayMode !== 'maritime' || !modeMJ) return;
 
-  const features = sourceMaritimeHautsFonds().map(item => ({ item, type: 'shoal' }));
-
-  features.forEach(({ item, type }) => {
-    const key = maritimeKey(type, item.id);
-    const isActive = maritimeActive === key;
-    const polygonesSource = normaliserPolygonesMaritimes(item.zone);
-    const polygones = polygonesSource
-      .filter(anneaux => anneaux[0]?.length >= 3)
-      .map(anneaux => L.polygon(
-        anneaux.map(points => points.map(([x, y]) => pixelToLatLng(x, y))),
-        styleMaritime(item, type, isActive)
-      ));
+  sourceMaritimeHautsFonds().forEach(hautFond => {
+    const { id } = hautFond;
+    const polygones = hautFond.zone
+      .filter(contour => contour.length >= 3)
+      .map(contour => L.polygon(contour.map(([x, y]) => pixelToLatLng(x, y)), styleMaritime(maritimeActive === id)));
 
     if (!polygones.length) return;
 
     polygones.forEach(poly => {
       poly.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
-        if (maritimeActive === key) {
+        if (maritimeActive === id) {
           fermerPanneauMaritime();
         } else {
-          ouvrirPanneauMaritime(type, item.id);
+          ouvrirPanneauMaritime(id);
         }
       });
       poly.on('mouseover', () => {
         fermerTooltipsOrphelins();
-        if (maritimeActive !== key) poly.setStyle(styleMaritime(item, type, true));
+        if (maritimeActive !== id) poly.setStyle(styleMaritime(true));
       });
       poly.on('mouseout', () => {
-        if (maritimeActive !== key) poly.setStyle(styleMaritime(item, type, false));
+        if (maritimeActive !== id) poly.setStyle(styleMaritime(false));
       });
-      poly.bindTooltip(item.nom || item.label || item.id, {
+      poly.bindTooltip(hautFond.label || id, {
         permanent: false, direction: 'top', className: 'carte-tooltip', opacity: 1,
       });
     });
 
-    const layers = [...polygones];
-
-    const groupe = L.layerGroup(layers);
+    const groupe = L.layerGroup(polygones);
     groupe.addTo(carte);
-    layersMaritimes[key] = groupe;
+    layersMaritimes[id] = groupe;
   });
 }
+
+// ─── Pins de scénarios ───────────────────────────────────────
 
 function renderPins() {
   Object.values(markersMap).forEach(m => carte.removeLayer(m));
@@ -1652,40 +1470,13 @@ function majLegende() {
   }
 
   if (overlayMode === 'maritime') {
-    const wrap = document.createElement('div');
-    wrap.className = 'carte-maritime-legende';
-
-    [
-      { id: 'fonds', label: 'Hauts-fonds' },
-      { id: 'vents', label: 'Vents dominants' },
-    ].forEach(item => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'carte-maritime-toggle' + (maritimeView === item.id ? ' active' : '');
-      btn.textContent = item.label;
-      btn.addEventListener('click', () => {
-        maritimeView = item.id;
-        maritimeActive = null;
-        fermerPanneau();
-        majLegende();
-        renderMaritime();
-      });
-      wrap.appendChild(btn);
-    });
-
     const hautFond = document.createElement('span');
     hautFond.className = 'carte-puissance-check carte-puissance-check--static';
-    hautFond.innerHTML = '<span class="carte-puissance-pastille carte-puissance-pastille--shoal"></span>Bancs / recifs / hauts-fonds';
+    hautFond.innerHTML = '<span class="carte-puissance-pastille carte-puissance-pastille--shoal"></span>Bancs / récifs / hauts-fonds';
     const note = document.createElement('span');
     note.className = 'carte-maritime-note';
-    note.textContent = maritimeView === 'vents'
-      ? 'Affichage pret pour les vents dominants lorsque les donnees seront ajoutees.'
-      : `${sourceMaritimeHautsFonds().length} zones sous-marines.`;
-
-    liste.appendChild(wrap);
-    if (maritimeView === 'fonds') {
-      liste.appendChild(hautFond);
-    }
+    note.textContent = `${sourceMaritimeHautsFonds().length} zones sous-marines.`;
+    liste.appendChild(hautFond);
     liste.appendChild(note);
     legende.setAttribute('aria-hidden', 'false');
     return;
@@ -1875,13 +1666,12 @@ function ouvrirPanneau(juridictionId) {
   panneau.removeAttribute('inert');
 }
 
-function ouvrirPanneauMaritime(type, id) {
-  const source = type === 'shoal' ? sourceMaritimeHautsFonds() : sourceMaritimeCourants();
-  const feature = source.find(item => item.id === id);
+function ouvrirPanneauMaritime(id) {
+  const feature = sourceMaritimeHautsFonds().find(item => item.id === id);
   if (!feature) return;
 
   const precedent = maritimeActive;
-  maritimeActive = maritimeKey(type, id);
+  maritimeActive = id;
   if (precedent && layersMaritimes[precedent]) majMaritime(precedent);
   majMaritime(maritimeActive);
 
@@ -1889,16 +1679,12 @@ function ouvrirPanneauMaritime(type, id) {
   if (villeActive) { setIconeVilleActive(villeActive, false); rapprocherVille(villeActive); villeActive = null; }
   fermerPopup();
 
-  const speed = Number(feature.speedKnot ?? feature.speedKnots);
   const metres = v => `${String(v).replace('.', ',')} m`;
   const metaItems = [
-    { label: 'Type', value: type === 'current' ? (feature.type || 'haute-mer') : null },
-    { label: 'Vitesse', value: type === 'current' && Number.isFinite(speed) && speed > 0 ? `${Math.round(speed * 10) / 10} nd` : null },
-    { label: 'Passage libre', value: type === 'shoal' && feature.tirantMax ? `jusqu’à ${metres(feature.tirantMax)} de tirant d’eau` : null },
-    { label: 'Passage Nav', value: type === 'shoal' && feature.tirantMaxNav ? `jusqu’à ${metres(feature.tirantMaxNav)} si Nav ≥ ${feature.passageNav ?? '?'}` : null },
-    { label: 'Toujours interdit', value: type === 'shoal' && feature.tirantMax ? `au-delà de ${metres(feature.tirantMaxNav ?? feature.tirantMax)}` : null },
-    { label: 'Trace', value: feature.zoneSource === 'svg' ? 'import SVG' : null },
-  ].filter(m => m.value != null && m.value !== '');
+    { label: 'Passage libre', value: feature.tirantMax ? `jusqu’à ${metres(feature.tirantMax)} de tirant d’eau` : null },
+    { label: 'Passage Nav', value: feature.tirantMaxNav ? `jusqu’à ${metres(feature.tirantMaxNav)} si Nav ≥ ${feature.passageNav ?? '?'}` : null },
+    { label: 'Toujours interdit', value: feature.tirantMax ? `au-delà de ${metres(feature.tirantMaxNav ?? feature.tirantMax)}` : null },
+  ].filter(m => m.value != null);
 
   const meta = modeMJ && metaItems.length ? metaItems.map(m => `
     <div class="panneau-meta-item">
@@ -1906,21 +1692,18 @@ function ouvrirPanneauMaritime(type, id) {
       <span class="panneau-meta-value">${escapeHtml(String(m.value))}</span>
     </div>`).join('') : '';
 
-  const segments = '';
-
   const inner = document.getElementById('carte-panneau-inner');
   const contexte = rendreContexte(feature.contexte, anneeActive);
   inner.innerHTML = `
     <div class="panneau-puissance panneau-puissance--maritime">
-      <span class="panneau-maritime-pastille panneau-maritime-pastille--${type}"></span>
-      <span class="panneau-puissance-label">${type === 'shoal' ? 'Banc / recif / haut-fond' : 'Courant marin'}</span>
+      <span class="panneau-maritime-pastille panneau-maritime-pastille--shoal"></span>
+      <span class="panneau-puissance-label">Banc / récif / haut-fond</span>
     </div>
-    <h2 class="panneau-nom">${escapeHtml(feature.nom || feature.label || feature.id)}</h2>
+    <h2 class="panneau-nom">${escapeHtml(feature.label || feature.id)}</h2>
     ${meta ? `
-      <div class="panneau-section-titre">Donnees</div>
+      <div class="panneau-section-titre">Données</div>
       <div class="panneau-meta">${meta}</div>
     ` : ''}
-    ${segments}
     ${modeMJ && feature.risque ? `
       <div class="panneau-section-titre">Risque</div>
       <p class="panneau-note">${feature.risque}</p>
@@ -1929,7 +1712,6 @@ function ouvrirPanneauMaritime(type, id) {
       <div class="panneau-section-titre">Description</div>
       <p class="panneau-contexte">${contexte}</p>
     ` : ''}
-    ${feature.note ? `<p class="panneau-note">${feature.note}</p>` : ''}
     ${modeMJ && feature.note_mj ? `
       <div class="panneau-note panneau-note--mj">
         <span class="panneau-note-mj-label">Note confidentielle - MJ</span>
@@ -1955,8 +1737,7 @@ function resetEtatsVisuels() {
   });
   // Referme tous les écartements actifs
   Object.keys(ecartementsActifs).forEach(cle => {
-    const [idA, idB] = cle.split(':');
-    rapprocherVille(idA);
+    rapprocherVille(cle.split(':')[0]);
   });
 }
 
@@ -2136,40 +1917,8 @@ function majZone(juridictionId) {
   });
 }
 
-function majMaritime(key) {
-  const groupe = layersMaritimes[key];
-  if (!groupe) return;
-  const [type, id] = key.split(':');
-  const source = type === 'shoal' ? sourceMaritimeHautsFonds() : sourceMaritimeCourants();
-  const feature = source.find(item => item.id === id);
-  if (!feature) return;
-  const active = maritimeActive === key;
-  // setStyle uniquement sur les polygones — les markers (flèches divIcon) n'ont pas de setStyle
-  groupe.eachLayer(layer => {
-    if (layer instanceof L.Polygon) {
-      layer.setStyle(styleMaritime(feature, type, active));
-    }
-  });
-  // Reconstruire les flèches avec la bonne couleur (doré si actif, bleu sinon)
-  if (type === 'current') {
-    // Retirer les anciens markers du groupe
-    const toRemove = [];
-    groupe.eachLayer(layer => { if (layer instanceof L.Marker) toRemove.push(layer); });
-    toRemove.forEach(m => groupe.removeLayer(m));
-    // Recréer avec la couleur correcte
-    if (Array.isArray(feature.centerline) && feature.centerline.length >= 2) {
-      const arrowColor = active ? 'rgba(104, 180, 243, 0.95)' : 'rgba(67, 152, 216, 0.92)';
-      _maritimeArrowSamples(feature).forEach(({ x, y, direction }) => {
-        const angle = _maritimeDirToAngle(direction);
-        const icon = L.divIcon({
-          className: '',
-          html: `<div style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;transform:rotate(${angle}deg);font-size:16px;color:${arrowColor};text-shadow:0 0 4px rgba(0,0,0,0.9);pointer-events:none;">➤</div>`,
-          iconSize: [20, 20], iconAnchor: [10, 10],
-        });
-        groupe.addLayer(L.marker(pixelToLatLng(x, y), { icon, interactive: false, keyboard: false }));
-      });
-    }
-  }
+function majMaritime(id) {
+  layersMaritimes[id]?.eachLayer(poly => poly.setStyle(styleMaritime(maritimeActive === id)));
 }
 
 function majWeightsZones() {

@@ -15,7 +15,6 @@
     millesImperiauxReference: 300,
     metresParMilleImperial: 1609,
     metresParMilleNautique: 1852,
-    rayonRechercheCoteNm: 30,
     vitesseMinSegmentNoeuds: 0.25,
     pilotePresMoyenne: 0.20, // près = 20 % de la vitesse moyenne + 25 % du près de la fiche
     pilotePresFiche: 0.25,
@@ -31,8 +30,6 @@
   };
   const DIRECTIONS_COURANT = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
     'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-  const KMH_TO_KNOTS = 0.539956803;
-  const KNOTS_TO_KMH = 1.852;
 
   let carte = null;
   let pixelToLatLngFn = null;
@@ -45,7 +42,6 @@
   const navigabiliteCache = new Map();
   const distanceCoteCache = new Map();
   const courantPointCache = new Map();
-  let zonesNavigationIndexCache = null;
   let oceanBoundsIndexCache = null;
   let etatNavire = {
     id: null,
@@ -149,10 +145,6 @@
     return distance(a, b) * millesNautiquesParPx();
   }
 
-  function rayonRechercheCotePx() {
-    return CONFIG.rayonRechercheCoteNm / millesNautiquesParPx();
-  }
-
   function vitesseNavireMoyenneNoeuds() {
     const navire = navireActif();
     const vitesse = Number(navire.navigation?.vitesse_naive);
@@ -172,24 +164,6 @@
     if (mjSansTest) return true;
     const nav = typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0;
     return nav >= niveauRequis;
-  }
-
-  function ventDominant() {
-    if (typeof CARTE_VENT_DOMINANT !== 'undefined') return CARTE_VENT_DOMINANT;
-    return {
-      id: 'alizes-atlantiques',
-      label: 'Alizes atlantiques',
-      direction: 'NNE',
-      speedKnots: 15,
-    };
-  }
-
-  function angleDegEntreVecteurs(a, b) {
-    const la = Math.hypot(a.x, a.y);
-    const lb = Math.hypot(b.x, b.y);
-    if (la < 0.000001 || lb < 0.000001) return 0;
-    const dot = (a.x * b.x + a.y * b.y) / (la * lb);
-    return Math.acos(Math.max(-1, Math.min(1, dot))) * 180 / Math.PI;
   }
 
   function allureDepuisAngleVent(angle) {
@@ -246,26 +220,6 @@
     return Math.max(CONFIG.piloteFluvialFleuve * vitesseNavireMoyenneNoeuds(), avirons);
   }
 
-  function allureSegment(a, b, point) {
-    const vent = ventEnPoint(point);
-    if (!vent) return { allure: null, angleVentDeg: null }; // Nav < 2 : pas de vent, pas d'allure
-    const souffle = vent.vecteur;
-    if (!souffle) return { allure: 'largue', angleVentDeg: 90 };
-    const route = { x: b.x - a.x, y: b.y - a.y };
-    const provenanceVent = { x: -souffle.x, y: -souffle.y };
-    const angle = angleDegEntreVecteurs(route, provenanceVent);
-    return {
-      allure: allureDepuisAngleVent(angle),
-      angleVentDeg: angle,
-    };
-  }
-
-  function vitesseVoileSegmentNoeuds(a, b, point) {
-    const { allure } = allureSegment(a, b, point);
-    if (allure === null) return vitesseNavireMoyenneNoeuds(); // Nav < 2 : vitesse naive directe
-    return vitesseNavireAllureNoeuds(allure);
-  }
-
   function vitesseModifieeNoeuds(vitesse) {
     const base = Number(vitesse);
     if (!Number.isFinite(base) || base <= 0) return base;
@@ -277,77 +231,6 @@
   // nœud entier serait disproportionné : le pilote le convertit en pourcentage.
   function facteurVitessePilote(modificateurNoeuds = modificateurVitesseActuelNoeuds()) {
     return 1 + CONFIG.modificateurPiloteParNoeud * modificateurNoeuds;
-  }
-
-  function projectionCourantAuPointNoeuds(a, b, point) {
-    const composantes = composantesCourantSegmentNoeuds(a, b, point);
-    return composantes ? composantes.parallele : 0;
-  }
-
-  function vecteurCourantNoeuds(point) {
-    const courant = courantEnPoint(point);
-    if (!courant?.vecteur) return { x: 0, y: 0 };
-    return {
-      x: courant.vecteur.x,
-      y: courant.vecteur.y,
-    };
-  }
-
-  function composantesCourantSegmentNoeuds(a, b, point) {
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const len = Math.hypot(dx, dy);
-    if (len < 0.000001) return null;
-    const ux = dx / len;
-    const uy = dy / len;
-    const courant = vecteurCourantNoeuds(point);
-    return {
-      parallele: courant.x * ux + courant.y * uy,
-      laterale: courant.x * -uy + courant.y * ux,
-    };
-  }
-
-  function projectionCourantNoeuds(a, b) {
-    return projectionCourantAuPointNoeuds(a, b, {
-      x: (a.x + b.x) / 2,
-      y: (a.y + b.y) / 2,
-    });
-  }
-
-  function compensationCourantSegment(a, b, point, vitesseNavire = vitesseVoileSegmentNoeuds(a, b, point)) {
-    const composantes = composantesCourantSegmentNoeuds(a, b, point);
-    if (!composantes) {
-      return {
-        possible: true,
-        vitesseSolNoeuds: 0,
-        courantParalleleNoeuds: 0,
-        courantLateralNoeuds: 0,
-        navireAvantNoeuds: 0,
-        navireCorrectionNoeuds: 0,
-      };
-    }
-
-    const lateralAbs = Math.abs(composantes.laterale);
-    if (lateralAbs > vitesseNavire) {
-      return {
-        possible: false,
-        vitesseSolNoeuds: -Infinity,
-        courantParalleleNoeuds: composantes.parallele,
-        courantLateralNoeuds: composantes.laterale,
-        navireAvantNoeuds: 0,
-        navireCorrectionNoeuds: -composantes.laterale,
-      };
-    }
-
-    const navireAvant = Math.sqrt(Math.max(0, vitesseNavire * vitesseNavire - lateralAbs * lateralAbs));
-    return {
-      possible: true,
-      vitesseSolNoeuds: navireAvant + composantes.parallele,
-      courantParalleleNoeuds: composantes.parallele,
-      courantLateralNoeuds: composantes.laterale,
-      navireAvantNoeuds: navireAvant,
-      navireCorrectionNoeuds: -composantes.laterale,
-    };
   }
 
 
@@ -367,16 +250,6 @@
     if (!len2) return { x: a.x, y: a.y };
     const t = Math.max(0, Math.min(1, ((point.x - a.x) * dx + (point.y - a.y) * dy) / len2));
     return { x: a.x + t * dx, y: a.y + t * dy };
-  }
-
-  function distSegmentSegment(a, b, c, d) {
-    if (segmentsIntersectent(a, b, c, d)) return 0;
-    return Math.min(
-      distPointSegment(a, c, d),
-      distPointSegment(b, c, d),
-      distPointSegment(c, a, b),
-      distPointSegment(d, a, b)
-    );
   }
 
   function orientation(a, b, c) {
@@ -418,18 +291,6 @@
   // ═══════════════════════════════════════════════════════════════════════════
   // Zones maritimes, oceanBounds et types fluvial/côtier/hauturier
   // ═══════════════════════════════════════════════════════════════════════════
-
-  function pointDansAnneauSea(point, ring) {
-    let dedans = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const pi = { x: ring[i][0], y: ring[i][1] };
-      const pj = { x: ring[j][0], y: ring[j][1] };
-      const croise = ((pi.y > point.y) !== (pj.y > point.y))
-        && (point.x < (pj.x - pi.x) * (point.y - pi.y) / ((pj.y - pi.y) || 0.000001) + pi.x);
-      if (croise) dedans = !dedans;
-    }
-    return dedans;
-  }
 
   function zoneSeaPolygons(zone) {
     if (Array.isArray(zone)) {
@@ -480,58 +341,13 @@
     return { minX, minY, maxX, maxY };
   }
 
-  function zonesNavigationExplicites() {
-    // Bascule actée (post REPRISE_70, TODO PN-SEA-EXPLICIT levé) : le moteur
-    // exige désormais qu'un point soit dans oceanBounds pour être navigable,
-    // en plus du masque terres.
-    return true;
-  }
-
-  function sourceZonesNavigationCalculateur() {
-    return [];
-  }
-
   function sourceOceanBoundsCalculateur() {
-    // Source du masque navigable explicite (ZONES_OCEAN_BOUNDS, zones-data.js).
-    // Pas de repli silencieux : mode explicite actif + module absent = erreur
-    // franche (principe REPRISE_69 « fail fast, fail loud »).
-    if (typeof ZONES_OCEAN_BOUNDS === 'undefined') {
-      if (zonesNavigationExplicites())
-        throw new Error('ZONES_OCEAN_BOUNDS absent — vérifier zones-data.js (mode zones explicites actif).');
-      return [];
-    }
+    // Masque navigable (ZONES_OCEAN_BOUNDS, zones-data.js). Pas de repli silencieux : absent = erreur franche.
+    if (typeof ZONES_OCEAN_BOUNDS === 'undefined') throw new Error('ZONES_OCEAN_BOUNDS absent — vérifier zones-data.js.');
     return Object.entries(ZONES_OCEAN_BOUNDS).map(([id, bounds]) => ({
       id,
       zone: bounds.zone,
-      zoneSource: bounds.zoneSource,
     }));
-  }
-
-  function modeNavigationMaritime() {
-    const zones = sourceZonesNavigationCalculateur();
-    const oceanBounds = sourceOceanBoundsCalculateur();
-    return {
-      zonesExplicites: zonesNavigationExplicites(),
-      flagZonesExplicites: false,
-      compatLegacy: true,
-      nbZonesNavigation: zones.length,
-      nbOceanBounds: oceanBounds.length,
-      fallbackCalmeOceanBounds: false,
-      nbCourants: 0,
-    };
-  }
-
-  function getZonesNavigationIndex() {
-    if (zonesNavigationIndexCache) return zonesNavigationIndexCache;
-    const source = sourceZonesNavigationCalculateur();
-    zonesNavigationIndexCache = source.map(zone => {
-      const anneaux = zoneSeaRings(zone.zone);
-      return {
-        zone,
-        bbox: bboxAnneauxSea(anneaux),
-      };
-    });
-    return zonesNavigationIndexCache;
   }
 
   function getOceanBoundsIndex() {
@@ -575,7 +391,7 @@
 
   // Parité pair-impair sur les arêtes de la bande du point : équivalent à
   // « dans l'extérieur et hors des trous » pour des anneaux bien formés,
-  // exactement comme pointDansZoneSea, mais en ne visitant que ~1/256 des arêtes.
+  // en ne visitant que ~1/256 des arêtes.
   function pointDansBandesAnneaux(point, bbox, index) {
     const hauteur = Math.max(1e-9, bbox.maxY - bbox.minY);
     const k = Math.max(0, Math.min(index.nbBandes - 1,
@@ -589,26 +405,6 @@
     return dedans;
   }
 
-  function pointDansZoneSea(point, zone) {
-    return zoneSeaPolygons(zone).some(poly => (
-      pointDansAnneauSea(point, poly.exterior)
-      && !poly.holes.some(trou => pointDansAnneauSea(point, trou))
-    ));
-  }
-
-  function zonesNavigationAuPoint(point) {
-    return getZonesNavigationIndex()
-      .filter(({ bbox }) => point.x >= bbox.minX && point.x <= bbox.maxX
-        && point.y >= bbox.minY && point.y <= bbox.maxY)
-      .map(({ zone }) => zone)
-      .filter(zone => pointDansZoneSea(point, zone.zone));
-  }
-
-  function zoneNavigationEnPoint(point) {
-    const zones = zonesNavigationAuPoint(point);
-    return zones[0] || null;
-  }
-
   function pointDansOceanBounds(point) {
     return getOceanBoundsIndex()
       .filter(({ bbox }) => point.x >= bbox.minX && point.x <= bbox.maxX
@@ -617,9 +413,7 @@
   }
 
   function pointDansZoneNavigation(point) {
-    if (!zonesNavigationExplicites()) return true;
-    if (getOceanBoundsIndex().length) return pointDansOceanBounds(point);
-    return !!zoneNavigationEnPoint(point);
+    return pointDansOceanBounds(point);
   }
 
   function segmentDansZonesNavigation(a, b, options = {}) {
@@ -627,7 +421,6 @@
     // segment doit être dans oceanBounds, en complément du masque terres.
     // Les extrémités posées à terre (ports, segments terminaux) sont exemptées
     // via les mêmes options ignorer* que le test de terres de segmentNavigable.
-    if (!zonesNavigationExplicites()) return true;
     const px = distance(a, b);
     const parts = Math.max(1, Math.ceil(px / Math.max(8, CONFIG.grilleApprochePx * 2)));
     for (let i = 0; i <= parts; i++) {
@@ -662,13 +455,7 @@
     return [(nature === 'fluviale' || nature === 'cotiere') ? nature : 'hauturiere'];
   }
 
-  function typeZoneNavigationEnPoint(point) {
-    return typesZoneNavigationEnPoint(point)?.[0] || null;
-  }
-
-  const LABELS_ZONE_NAV = { fluviale: 'fluviale', cotiere: 'côtière', hauturiere: 'hauturière' };
   // Labels de la caractéristique "périmètre naturel" affichée sur la fiche navire
-  // (distincts des labels ci-dessus, pensés pour être lus en un coup d'œil).
   // "Navigation illimitée" reprend la mention réelle du Bureau Veritas
   // (unrestricted navigation) pour les navires sans aucune restriction de zone.
   const LABELS_PERIMETRE_NATUREL = {
@@ -741,35 +528,9 @@
     return false;
   }
 
-  function libelleRestrictionNav(navire) {
-    const restrictions = navire?.restrictionNav;
-    if (restrictions && typeof restrictions === 'object') {
-      const entrees = Object.entries(restrictions).filter(([, v]) => v !== 0 && v !== undefined);
-      if (!entrees.length) return 'Aucune';
-      return entrees.map(([zone, valeur]) => {
-        const label = LABELS_ZONE_NAV[zone] || zone;
-        if (valeur === 'interdit') return `${label} : interdite`;
-        const malus = Number(valeur);
-        return `${label} : malus ${Number.isFinite(malus) ? malus : valeur}`;
-      }).join(' · ');
-    }
-    return 'Aucune';
-  }
-
   // ═══════════════════════════════════════════════════════════════════════════
-  // Sources environnementales : courant OCEAN et vent dominant
+  // Sources environnementales : courants et vents de la grille OCEAN
   // ═══════════════════════════════════════════════════════════════════════════
-
-  function directionVersVecteur(direction, force = 1) {
-    const index = DIRECTIONS_COURANT.indexOf(direction);
-    if (index < 0) return null;
-    // Les directions de sea-data.js sont encodees en provenance : un courant N vient du nord et porte vers le sud.
-    const angle = (index * 22.5 + 90) * Math.PI / 180;
-    return {
-      x: Math.cos(angle) * force,
-      y: Math.sin(angle) * force,
-    };
-  }
 
   function vecteurVersDirection(vecteur) {
     if (!vecteur || Math.hypot(vecteur.x, vecteur.y) < 0.000001) return null;
@@ -813,28 +574,21 @@
   }
 
   // Vent de la cellule OCEAN du point, s'il est renseigné (grille saisie en ANÉMOLOGIE dans
-  // Zone Editor : cell.vent, provenance au compas et force) ; sinon vent dominant, qui est
-  // aussi celui de ventEnPoint(null). null tant que le niveau Nav n'en tient pas compte.
+  // Zone Editor : cell.vent, provenance au compas et force). null sans vent renseigné, et tant
+  // que le niveau Nav n'en tient pas compte. Sert à l'inspection ; le moteur lit la grille.
   function ventEnPoint(point) {
     if (!modificateurActif(2)) return null;
-    const grid = point ? sourceOceanGrid() : null;
-    const cellKey = grid ? oceanCellKey(point) : null;
+    const grid = sourceOceanGrid();
+    const cellKey = oceanCellKey(point);
     const v = cellKey ? ventCelluleSaison(grid.cells[cellKey]) : null;
     const dir = Number(v?.dirFromDeg), force = Number(v?.speedKnot);
-    if (v && Number.isFinite(dir) && Number.isFinite(force)) {
-      const vers = (dir + 180) * Math.PI / 180;
-      return {
-        id: 'grille-' + cellKey,
-        label: force > 0 ? 'Vent de la cellule' : 'Calme',
-        direction: DIRECTIONS_COURANT[Math.round((((dir % 360) + 360) % 360) / 22.5) % 16],
-        speedKnots: force,
-        cellKey,
-        vecteur: force > 0 ? { x: Math.sin(vers) * force, y: -Math.cos(vers) * force } : null,
-      };
-    }
-    const vent = ventDominant();
-    const vecteur = directionVersVecteur(vent.direction, Number(vent.speedKnots) || 0);
-    return vecteur ? { ...vent, vecteur } : null;
+    if (!v || !Number.isFinite(dir) || !Number.isFinite(force)) return null;
+    return {
+      label: force > 0 ? 'Vent de la cellule' : 'Calme',
+      direction: DIRECTIONS_COURANT[Math.round((((dir % 360) + 360) % 360) / 22.5) % 16],
+      speedKnot: force,
+      cellKey,
+    };
   }
 
   function courantEnPoint(point) {
@@ -864,27 +618,10 @@
       courantPointCache.set(cacheKey, null);
       return null;
     }
-    const vecteur = { x, y };
     const resultat = {
-      zoneId: null,
-      zoneNom: 'OCEAN',
-      typeZone: 'haute-mer',
       cellKey,
       speedKnot: vitesseNoeudsResultat,
-      speedKnots: vitesseNoeudsResultat, // TODO PN-SEA-EXPLICIT: alias legacy UI, supprimer apres migration.
-      speedKmh: vitesseNoeudsResultat * KNOTS_TO_KMH,
-      distanceCoteNm: distanceCotePointNm(point),
-      direction: vecteurVersDirection(vecteur),
-      dirToDeg: Number.isFinite(Number(cell.dirToDeg)) ? Number(cell.dirToDeg) : null,
-      vecteur,
-      courants: [{
-        id: cellKey,
-        nom: `OCEAN ${cellKey}`,
-        speedKnot: vitesseNoeudsResultat,
-        speedKnots: vitesseNoeudsResultat, // TODO PN-SEA-EXPLICIT: alias legacy UI, supprimer apres migration.
-        maxSpeedKnot: Number.isFinite(Number(cell.maxSpeedKnot)) ? Number(cell.maxSpeedKnot) : null,
-        sources: Number.isFinite(Number(cell.sources)) ? Number(cell.sources) : null,
-      }],
+      direction: vecteurVersDirection({ x, y }),
     };
     courantPointCache.set(cacheKey, resultat);
     return resultat;
@@ -1269,7 +1006,7 @@
     ].filter(Boolean).join('');
 
     fiche.innerHTML = `
-      ${sectionTitreNavire(navire)}
+      <section class="navire-modale-identite" aria-hidden="true"></section>
       <div class="navire-modale-fiche-colonnes">
         ${colonneGauche ? `<div class="navire-modale-fiche-colonne">${colonneGauche}</div>` : ''}
         ${colonneDroite ? `<div class="navire-modale-fiche-colonne">${colonneDroite}</div>` : ''}
@@ -1284,16 +1021,7 @@
       majAffichageManoeuvrabilite(navire, etatNavire);
     });
     initControleTonnageNavire(navire);
-    initControleCarenageNavire();
-    initControleToilageNavire();
-    initControleDeriveLeveeNavire(navire);
     majAffichageVitessesModifiees(navire);
-  }
-
-  function sectionTitreNavire(navire) {
-    return `
-      <section class="navire-modale-identite" aria-hidden="true"></section>
-    `;
   }
 
   function sectionEquipageNavire(navire, ctx) {
@@ -1513,7 +1241,7 @@
     if (accesChampNavire('malus_navigation', niveau)) {
       // La fiche n'est pas liée à une position réelle sur la carte : on évalue les
       // conditions choisies par l'utilisateur (etat.conditionsZone, sélecteur de la
-      // section Caractéristiques), pas typeZoneNavigationEnPoint() qui suppose un point.
+      // section Caractéristiques), pas typesZoneNavigationEnPoint() qui suppose un point.
       const typeZone = etat.conditionsZone || zoneEvaluationNavire(navire);
       const valeur = Number(restrictionNavPourZone(navire, typeZone));
       if (Number.isFinite(valeur)) score += valeur;
@@ -1629,33 +1357,6 @@
     appliquerDepuisTonnage(Number(etatNavire.tonnageOccupe), 'init');
   }
 
-  function initControleCarenageNavire() {
-    const recent = document.getElementById('navire-carenage-recent');
-    const ancien = document.getElementById('navire-carenage-ancien');
-    if (!recent || !ancien) return;
-
-    function appliquer(valeur) {
-      etatNavire.carenage = normaliserCarenage(valeur);
-      recent.checked = etatNavire.carenage === 'recent';
-      ancien.checked = etatNavire.carenage === 'ancien';
-      recent.closest('.navire-carenage-option')?.classList.toggle('navire-bonus', recent.checked);
-      ancien.closest('.navire-carenage-option')?.classList.toggle('navire-alerte', ancien.checked);
-      majAffichageVitessesModifiees(navire, etatNavire);
-      invaliderCacheHautsFonds();
-    }
-
-    const appliquerRecent = () => appliquer(recent.checked ? 'recent' : 'normal');
-    const appliquerAncien = () => appliquer(ancien.checked ? 'ancien' : 'normal');
-    const appliquerRecentApresToggle = () => setTimeout(appliquerRecent, 0);
-    const appliquerAncienApresToggle = () => setTimeout(appliquerAncien, 0);
-    recent.addEventListener('click', appliquerRecentApresToggle);
-    ancien.addEventListener('click', appliquerAncienApresToggle);
-    recent.addEventListener('input', appliquerRecent);
-    ancien.addEventListener('input', appliquerAncien);
-    recent.addEventListener('change', appliquerRecent);
-    ancien.addEventListener('change', appliquerAncien);
-  }
-
   function appliquerCarenageDepuisControle(target) {
     if (!target || (target.id !== 'navire-carenage-recent' && target.id !== 'navire-carenage-ancien')) return;
     const navire = navireActif();
@@ -1715,16 +1416,6 @@
     majAffichageManoeuvrabilite(navire, etat);
   }
 
-  function initControleToilageNavire() {
-    const cases = document.querySelectorAll('[data-toilage]');
-    if (!cases.length) return;
-    cases.forEach(input => {
-      input.addEventListener('click', () => setTimeout(() => appliquerToilageDepuisControle(input), 0));
-      input.addEventListener('input', () => appliquerToilageDepuisControle(input));
-      input.addEventListener('change', () => appliquerToilageDepuisControle(input));
-    });
-  }
-
   // Dérive relevée : n'existe que pour les navires à double dérive (ex. Poon de Hollande).
   function appliquerDeriveLeveeDepuisControle(target) {
     if (!target || target.id !== 'navire-derive-levee') return;
@@ -1735,14 +1426,6 @@
     majAffichageManoeuvrabilite(navire, etat);
     majAffichageTirantEau(navire, etat);
     invaliderCacheHautsFonds();
-  }
-
-  function initControleDeriveLeveeNavire() {
-    const input = document.getElementById('navire-derive-levee');
-    if (!input) return;
-    input.addEventListener('click', () => setTimeout(() => appliquerDeriveLeveeDepuisControle(input), 0));
-    input.addEventListener('input', () => appliquerDeriveLeveeDepuisControle(input));
-    input.addEventListener('change', () => appliquerDeriveLeveeDepuisControle(input));
   }
 
   function majStyleEncombrement(input, navire, pct) {
@@ -2010,11 +1693,6 @@
     return valeur;
   }
 
-  function pointNavigable(point, options = {}) {
-    if (typeof pointInMapBounds === 'function' && !pointInMapBounds(point.x, point.y)) return false;
-    return segmentNavigable(point, point, { margePx: options.margePx ?? CONFIG.margeCotePx });
-  }
-
   function cleCelluleIndex(cx, cy) {
     return `${cx},${cy}`;
   }
@@ -2039,9 +1717,7 @@
 
   function getTerres() {
     if (terresCache) return terresCache;
-    // Les anciennes zones maritimes explicites ont été retirées en dev :
-    // ZONES_DATA continue donc d'autoriser la mer via le masque historique,
-    // en plus de servir aux collisions terre et aux distances de côte.
+    // ZONES_DATA sert aux collisions avec la terre et aux distances de côte.
     // Les hauts-fonds (ZONES_SHOAL) partagent ZONES_DATA mais ne sont pas des terres :
     // leur franchissement depend du navire et du niveau Nav (segmentTraverseHautFond).
     const source = typeof ZONES_DATA !== 'undefined' ? ZONES_DATA : {};
@@ -2242,37 +1918,6 @@
   }
 
 
-  function distanceCotePoint(point) {
-    const cacheKey = ['P', coordCle(point.x), coordCle(point.y)].join('|');
-    if (distanceCoteCache.has(cacheKey)) return distanceCoteCache.get(cacheKey);
-    const rayon = rayonRechercheCotePx();
-    let meilleure = Infinity;
-    const terres = getTerresSegment(point, point, rayon);
-    for (const poly of terres) {
-      if (!polygoneCompteCommeCote(poly)) continue;
-      if (!bboxCroise(point, point, poly.bbox, rayon)) continue;
-      if (pointDansPolygone(point, poly)) {
-        distanceCoteCache.set(cacheKey, 0);
-        return 0;
-      }
-      for (let i = 0; i < poly.points.length; i++) {
-        const c = poly.points[i];
-        const d = poly.points[(i + 1) % poly.points.length];
-        meilleure = Math.min(meilleure, distPointSegment(point, c, d));
-        if (meilleure <= 0.000001) {
-          distanceCoteCache.set(cacheKey, 0);
-          return 0;
-        }
-      }
-    }
-    distanceCoteCache.set(cacheKey, meilleure);
-    return meilleure;
-  }
-
-  function distanceCotePointNm(point) {
-    return distanceCotePoint(point) * millesNautiquesParPx();
-  }
-
   function distanceCotePointPrecise(point) {
     const cacheKey = ['P', 'precise', coordCle(point.x), coordCle(point.y)].join('|');
     if (distanceCoteCache.has(cacheKey)) return distanceCoteCache.get(cacheKey);
@@ -2336,10 +1981,6 @@
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // Pathfinding et calcul de route
-  // ═══════════════════════════════════════════════════════════════════════════
-
-  // ═══════════════════════════════════════════════════════════════════════════
   // Pilote automatique : moteur à maillage (depuis le 20/12/2026)
   // ═══════════════════════════════════════════════════════════════════════════
   // La géométrie vient d'un maillage triangulaire du domaine navigable (mer, lacs
@@ -2377,7 +2018,7 @@
   // Physique du moteur à maillage : lit les conditions courantes (navire, niveau Nav,
   // modificateurs, vent, hauts-fonds) ; reconstruite à chaque calcul, coût négligeable.
   function physiqueMaillage() {
-    const nav = { distanceNm, ventEnPoint, navireActif };
+    const nav = { distanceNm, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
       segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, accesCours, ventCelluleSaison,
@@ -3081,7 +2722,6 @@
   // maillage, lui, ne dépend pas de ces conditions (la physique les lit à chaque calcul).
   function invaliderCacheHautsFonds() {
     hautsFondsIndexCache = null;
-    zonesNavigationIndexCache = null;
     oceanBoundsIndexCache = null;
     navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et du tirant d eau
     courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(2)
@@ -3127,10 +2767,6 @@
     valeur.textContent = `${formatDureeHeures(dureeH)} · ${formatDistanceMilles(distanceNm)}`;
     detail.textContent = segments > 1 ? `${segments} segments` : '';
     volet.classList.add('visible');
-  }
-
-  function masquerResultatOutils() {
-    document.getElementById('nav-outils-resultat')?.classList.remove('visible');
   }
 
   // ── Départ navire-PJ ─────────────────────────────────────────────────────
@@ -3718,7 +3354,7 @@
 
   // Badge de niveau de Navigation actif, affiché en permanence dans la modale
   // "options avancées" (nav-modale) — seul endroit où le tracé de route est
-  // effectivement lancé. Rappelé depuis carte.js à chaque changement de niveau.
+  // effectivement lancé. Suit l'événement navigation-level-change.
   // Le X de fermeture ayant été retiré du header, le badge occupe naturellement
   // sa place à droite (flex space-between sur .nav-modale-header, 2 enfants).
   function majBadgeNiveauNavModale() {
@@ -3741,7 +3377,6 @@
     const niveau = typeof niveauNavigation !== 'undefined' ? Number(niveauNavigation) : 0;
     badge.textContent = `Navigation ${Number.isFinite(niveau) ? niveau : 0}`;
   }
-  window.majBadgeNiveauNavModale = majBadgeNiveauNavModale;
   window.addEventListener('navigation-level-change', majBadgeNiveauNavModale);
 
   function ouvrirModale() {
@@ -3957,7 +3592,6 @@
     getIndexTerres();
     getIndexHautsFonds();
     getOceanBoundsIndex();
-    getZonesNavigationIndex();
     mesureRouteActive = mesure;
     const debut = maintenantMs();
     try {
@@ -3974,16 +3608,6 @@
       mesureRouteActive = null;
     }
     return mesure;
-  }
-
-  function mesurerRouteEntrePorts(depart, arrivee, options = {}) {
-    const portDepart = trouverPort(depart);
-    const portArrivee = trouverPort(arrivee);
-    if (!portDepart || !portArrivee) throw new Error('Port de départ ou d’arrivée introuvable.');
-    return {
-      ports: { depart: portDepart.nom, arrivee: portArrivee.nom },
-      ...mesurerRoute(pointRoutePort(portDepart), pointRoutePort(portArrivee), options),
-    };
   }
 
   function init(options) {
@@ -4028,7 +3652,6 @@
     return {
       point: p,
       niveauNavigation: Number.isFinite(niveauNav) ? niveauNav : 0,
-      modeNavigationMaritime: modeNavigationMaritime(),
       modificateurs: {
         courants: modificateurActif(2),
         vent: modificateurActif(2),
@@ -4042,7 +3665,6 @@
         carenage: etat.carenage || null,
         modificateurVitesseNoeuds: modificateurVitesseActuelNoeuds(navire, etat),
       },
-      zoneNavigation: zoneNavigationEnPoint(p),
       dansOceanBounds: pointDansOceanBounds(p),
       courant: courantEnPoint(p),
       vent: ventEnPoint(p),
@@ -4053,38 +3675,19 @@
   }
 
   window.NavigationJaillot = {
-    saisonVentsActive,
     init,
     calculerRoute,
     mesurerRoute,
-    mesurerRouteEntrePorts,
-    // Bassins de navigation d'un point (futur filtre des destinations du calculateur).
     bassinsDuPoint,
     premierPointHorsBassin,
     setEtatNavire,
     inspecterPointNavigation,
-    modeNavigationMaritime,
     segmentNavigable,
-    zoneNavigationEnPoint,
-    courantEnPoint,
-    ventEnPoint,
-    allureSegment,
-    vitesseVoileSegmentNoeuds,
     navireActif,
     distanceNm,
     distanceRouteNm,
     dureeRouteHeures,
-    formatDureeHeures,
-    formatDistanceMilles,
-    projectionCourantNoeuds,
-    compensationCourantSegment,
-    millesNautiquesParPx,
-    distanceCotePointNm,
-    distanceCotePointPreciseNm,
     coteLaPlusProchePoint,
-    afficherResultatOutils,
-    masquerResultatOutils,
     ouvrirModaleAvecDestination,
-    config: CONFIG,
   };
 })();

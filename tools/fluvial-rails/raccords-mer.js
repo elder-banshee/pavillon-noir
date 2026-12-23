@@ -7,7 +7,6 @@
 // l'ouverture, puis tendus en ligne droite avec un controle exact des bords.
 // Aucune dependance envers le pilote : seules comptent les geometries.
 'use strict';
-const G = require('./geometrie');
 
 const PORTEE_PX = 110;        // longueur visee d'une amorce (96 px lus par reseau.py)
 const DEMI_FENETRE = 124;     // la trame depasse la portee

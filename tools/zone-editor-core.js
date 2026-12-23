@@ -58,7 +58,6 @@
     const STYLE_OCEAN_BOUNDS = { color: 'rgba(0,122,255,0.95)', weight: 2, fillColor: 'rgba(0,122,255,0.08)', fillOpacity: 1 };
     const STYLE_OCEAN_BOUNDS_HOVER = { color: 'rgba(0,174,255,1)', weight: 3, fillColor: 'rgba(0,122,255,0.15)', fillOpacity: 1 };
     const STYLE_OCEAN_BOUNDS_SELECTED = { color: 'rgba(0,174,255,1)', weight: 3.5, fillColor: 'rgba(0,122,255,0.2)', fillOpacity: 1 };
-    const STYLE_DRAW_PREVIEW = { color: 'rgba(80,180,120,0.9)', weight: 1.5, fillColor: 'rgba(80,180,120,0.12)', fillOpacity: 1, dashArray: '6 4' };
 
     // ─── Styles des poignées ──────────────────────────────────────
     const HANDLE_NORMAL = { radius: 5, color: 'rgba(226,185,106,0.9)', weight: 1.5, fillColor: 'rgba(14,12,9,0.9)', fillOpacity: 1 };
@@ -322,7 +321,6 @@
     // ═══════════════════════════════════════════════════════════
     function pxToLatLng(x, y) { return L.latLng(IMG_H - y, x); }
     function latLngToPx(latlng) { return [Math.round(latlng.lng), Math.round(IMG_H - latlng.lat)]; }
-    function eventToPx(e) { return latLngToPx(e.latlng); }
 
     // Convertit un contour [[x,y],...] en tableau de LatLng
     function contourToLatLngs(pts) { return pts.map(([x, y]) => pxToLatLng(x, y)); }
@@ -635,11 +633,4 @@
 
     function isPxInsideImage(pt) {
       return pt[0] >= 0 && pt[0] < IMG_W && pt[1] >= 0 && pt[1] < IMG_H;
-    }
-
-    function seaCellScreenSize() {
-      if (!map) return SEA_CELL_SIZE;
-      const a = map.latLngToContainerPoint(pxToLatLng(0, 0));
-      const b = map.latLngToContainerPoint(pxToLatLng(SEA_CELL_SIZE, 0));
-      return Math.max(8, Math.abs(b.x - a.x));
     }

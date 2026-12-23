@@ -1,9 +1,9 @@
-// Calibrage sur les trajets historiques (claude/CORPUS-ROUTES-HISTORIQUES.md, § 6 ter) : polaire (avec ou sans petit largue) x vent (unique ENE ou grille), Nav 4,
+// Calibrage sur les trajets historiques (claude/CORPUS-ROUTES-HISTORIQUES.md, § 6 ter) : polaire avec ou sans petit largue, vents de la grille, Nav 4,
 // carénage normal, encombrement 50 %.
 const h = require('./harness');
 const nav = h.creerPilote({ niveau: 4, internes: ['pointRoutePort', 'CONFIG', 'setEtatNavire', 'etatNavireParDefaut', 'navireActif'] });
 const I = globalThis.NavigationJaillotInternes;
-const V = h.globale('VILLES'); const N = h.globale('CARTE_NAVIRE'); const G = h.globale('OCEAN_HEX_GRID');
+const V = h.globale('VILLES'); const N = h.globale('CARTE_NAVIRE');
 const P = id => { const v = V.find(v => v.id === id); if (!v) throw new Error('port ' + id); return I.pointRoutePort(v); };
 // Usage : node tools/pilote-corpus/calibrer-polaire.js [port de depart pour Cap Mongon]
 // Cap Mongon (Labat) n'est pas un port de la carte : santo-domingo par defaut, approximation.
@@ -20,14 +20,11 @@ const T = [
   ['fort-royal-martinique', 'kingston', 8, 'ver'], ['kingston', 'la-havane', 7, 'ver'],
   ['kingston', 'bridgetown', null, 'pred'],
 ];
-const CHAMPS = ['vent', 'ventHiver', 'ventEte'];
-const vents = new Map(Object.entries(G.cells).map(([k, c]) => [k, Object.fromEntries(CHAMPS.filter(ch => c[ch]).map(ch => [ch, c[ch]]))]));
-const configs = [['A unique, 4 allures', false, 90], ['B grille, 4 allures', true, 90], ['C unique, petit largue', false, 67], ['D grille, petit largue', true, 67]];
+const configs = [['A 4 allures', 90], ['B petit largue', 67]];
 const res = {};
 for (const navire of ['brigantin', 'navire-pj']) {
   N.navireId = navire; h.definirConditions({ niveau: 4, saison: SAISON });
-  for (const [nom, grille, angle] of configs) {
-    for (const [k, v] of vents) for (const ch of CHAMPS) { if (grille && v[ch]) G.cells[k][ch] = v[ch]; else delete G.cells[k][ch]; }
+  for (const [nom, angle] of configs) {
     I.CONFIG.piloteAnglePetitLargue = angle;
     h.definirConditions({ niveau: 4, saison: SAISON });
     const n = I.navireActif(); const e = I.etatNavireParDefaut(n);
@@ -39,7 +36,6 @@ for (const navire of ['brigantin', 'navire-pj']) {
     }
   }
 }
-for (const [k, v] of vents) Object.assign(G.cells[k], v);
 for (const navire of ['brigantin', 'navire-pj']) {
   console.log(`\n== ${navire}`);
   console.log('Trajet'.padEnd(42) + 'cible  ' + configs.map(c => c[0].slice(0, 1).padStart(6)).join(''));

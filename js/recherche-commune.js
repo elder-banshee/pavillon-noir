@@ -394,11 +394,9 @@
       else if (e.key === 'Escape') { onEchap(gh); vider(); }
     });
 
-    if (onBlur !== (() => {})) {
-      input.addEventListener('blur', () => setTimeout(() => onBlur(gh), 120));
-    }
+    input.addEventListener('blur', () => setTimeout(() => onBlur(gh), 120));
 
-    return { gh, vider, rendu };
+    return { vider };
   }
 
   // ── Export ────────────────────────────────────────────────────────────────
@@ -407,8 +405,6 @@
     escapeHtml,
     surlignerMatch,
     rechercheVilles,
-    texteFantome,
-    initFantome,
     initChampRecherche,
   };
 

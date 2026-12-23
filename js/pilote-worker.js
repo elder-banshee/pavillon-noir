@@ -2,7 +2,7 @@
 // Le worker charge les mêmes scripts que la carte (données, moteur à maillage et
 // navigation-jaillot.js, avec un document minimal) : la recherche s'exécute avec
 // exactement le code du site, sans bloquer l'interface. Les conditions de calcul
-// (mode MJ, niveau Nav, catégorie de test, navire et son état) sont transmises à chaque demande.
+// (mode MJ, niveau Nav, tirant d'eau de test, navire et son état) sont transmises à chaque demande.
 // Messages reçus  : { id, type: 'route', depart, arrivee, conditions }
 //                   { id, type: 'bassins', points, conditions }
 //                   { id, type: 'prechauffer', conditions }

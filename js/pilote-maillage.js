@@ -29,26 +29,17 @@
         this.origineY = ocean.radiusPx - 2 * this.hauteur;
         this.nmPx = nav.distanceNm({ x: 0, y: 0 }, { x: 1, y: 0 });
         this.courantActif = I.modificateurActif(2);
-        // Vent dominant : celui des cellules OCEAN sans vent renseigné (et hors grille).
-        const souffle = I.modificateurActif(2) ? nav.ventEnPoint(null)?.vecteur : null;
-        const vent = souffle ? Math.hypot(souffle.x, souffle.y) : 0;
-        this.amont = vent ? [-souffle.x / vent, -souffle.y / vent] : null;
+        this.ventActif = I.modificateurActif(2);
         this.moyenne = I.vitesseNavireMoyenneNoeuds();
         this.acces = new Map();
         this.crues = new Map();
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
         this.allures = Object.fromEntries(['boutAuVent', 'pres', 'petit_largue', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
-        // Une polaire par vent : celle du vent dominant, puis une par provenance rencontrée
-        // dans la grille (cell.vent, saisi en ANÉMOLOGIE dans Zone Editor). Force 0 : calme.
+        // Une polaire par provenance du vent rencontrée dans la grille (cell.vent, saisi en
+        // ANÉMOLOGIE dans Zone Editor). Force 0 : calme.
         this.polaires = new Map();
-        this.polaireDefaut = this.amont ? this.enveloppePolaire(this.amont) : null;
-        this.ventsGrille = false;
-        if (this.amont) {
-          for (const c of Object.values(ocean.cells)) {
-            if (this.polaireCellule(c) !== this.polaireDefaut) this.ventsGrille = true;
-          }
-        }
+        if (this.ventActif) for (const c of Object.values(ocean.cells)) this.polaireCellule(c);
         this.majorants = this.majorantsVitesse();
         this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
       }
@@ -69,9 +60,8 @@
           const nx = Math.cos(i * Math.PI / 12), ny = Math.sin(i * Math.PI / 12);
           const porte = vecteurs => vecteurs.reduce((m, [x, y]) => Math.max(m, nx * x + ny * y), 0);
           const courant = porte(courants);
-          const navire = this.polaireDefaut
-            ? Math.max(...[this.polaireDefaut, ...this.polaires.values()]
-              .map(p => p.sommets ? porte(p.sommets) : p.rayon))
+          const navire = this.ventActif
+            ? Math.max(...[...this.polaires.values()].map(p => p.sommets ? porte(p.sommets) : p.rayon))
             : this.moyenne;
           const k = Math.max(navire + courant, this.moyenne, this.plancher, this.fluviale + Math.max(courant, fluvial));
           return [nx / k, ny / k];
@@ -103,7 +93,7 @@
 
       // Lignes support des trois familles de côtés des hexagones. Les coupures
       // supplémentaires sont fusionnées si les deux intervalles ont la même cellule.
-      intervalles(a, b, avecCellules = this.courantActif || this.ventsGrille) {
+      intervalles(a, b, avecCellules = this.courantActif || this.ventActif) {
         if (!avecCellules) return [{ debut: 0, fin: 1, cellule: null }];
         const u = a.x / this.largeur, v = (a.y - this.origineY) / this.hauteur;
         const du = (b.x - a.x) / this.largeur, dv = (b.y - a.y) / this.hauteur;
@@ -132,11 +122,12 @@
       // Vitesses praticables dans l'eau, en moyenne sur la durée : l'enveloppe convexe de la
       // polaire. Alterner deux caps donne toute vitesse intermédiaire ; louvoyer face au vent
       // en est le cas courant. Chaque côté du polygone est un demi-plan nx*x + ny*y <= k.
-      // Polaire du vent de la cellule : vent renseigné dans la grille, sinon vent dominant.
+      // Polaire du vent de la cellule ; null sans vent actif. Seules des cellules purement
+      // fluviales n'ont pas de vent : une route en mer qui en toucherait une y compte un calme.
       polaireCellule(cellule) {
-        const v = this.amont && this.I.ventCelluleSaison(cellule);
-        const dir = Number(v?.dirFromDeg), force = Number(v?.speedKnot);
-        if (!v || !Number.isFinite(dir) || !Number.isFinite(force)) return this.polaireDefaut;
+        if (!this.ventActif) return null;
+        const v = this.I.ventCelluleSaison(cellule);
+        const dir = Number(v?.dirFromDeg), force = v && Number.isFinite(dir) ? Number(v.speedKnot) : 0;
         const cle = force > 0 ? String(dir) : 'calme';
         if (!this.polaires.has(cle)) {
           // Calme : avirons seuls, dans toutes les directions (0 : progression minimale).
@@ -184,7 +175,7 @@
       // navire peut donc louvoyer dans une eau qui le porte. 0 si la route est intenable.
       // polaire : celle du vent de la cellule ; sans vent actif, la vitesse moyenne dans toutes
       // les directions ; par calme, la vitesse aux avirons.
-      vitesseFond(x, y, cx, cy, polaire = this.polaireDefaut) {
+      vitesseFond(x, y, cx, cy, polaire) {
         if (!polaire?.cotes) {
           const v = polaire ? polaire.rayon : this.moyenne;
           if (!(v > 0)) return 0;
@@ -447,7 +438,7 @@
       const sup = reseau.points.length;
       const objectifs = new Set(fb);
       const arriver = sup + 1;
-      const terminauxActifs = terminaux && physique.amont;
+      const terminauxActifs = terminaux && physique.ventActif;
       // Liens d'approche du départ et de l'arrivée, à tous les niveaux : sans eux, un port
       // dont la vue directe vers le maillage traverse une zone interdite au navire reste
       // inaccessible. Seule l'assistance (aide) dépend du vent.
@@ -969,7 +960,7 @@
         if(physique.dureeMinimale(a,i.q)+physique.dureeMinimale(i.q,b)>=(best.heures??Infinity)) continue;
         // L’approche est calculée par le même routeur que pour une destination
         // maritime. La sous-route commence du côté fluvial du point commun.
-        const m=route(mer,physique,aMer?a:i.q,aMer?i.q:b,!!physique.amont,null,poids);
+        const m=route(mer,physique,aMer?a:i.q,aMer?i.q:b,physique.ventActif,null,poids);
         visites+=m.visites||0; limite ||= m.statut==='limite_recherche'||!!m.limiteAtteinte;
         if(m.statut!=='route') continue;
         const f=aMer?routeGraphe(reseau,physique,i.q,b,true,poids,{depart:i.region,interdireMer:true})
