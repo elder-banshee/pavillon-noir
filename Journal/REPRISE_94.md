@@ -1,6 +1,6 @@
 # REPRISE 94 — Nettoyage du dépôt et du dossier parent (session du 22/12/2026 au soir)
 
-Session hors série, sans changement du site ni du moteur. L'état fonctionnel reste celui de REPRISE_93 et REPRISE_92. Ce document existe aussi dans les documents du projet, sous `claude/REPRISE_94.md`.
+Session hors série de rangement. Seul changement visible : rails et maillage régénérés le 23/12 (§ 7). L'état fonctionnel reste celui de REPRISE_93 et REPRISE_92. Ce document existe aussi dans les documents du projet, sous `claude/REPRISE_94.md`.
 
 ## 1. Où sont les archives
 
@@ -64,4 +64,8 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 
 **Comparaison ancien / nouveau générateur**, sur le même SVG et dans une copie du dépôt : mêmes nœuds, arêtes et surfaces ; mêmes ouvertures reliées ; 0 ouverture sans raccord (5 avant). Kingston ↔ 78 ports, 4 profils, 624 trajets : mêmes réussites et mêmes échecs, écart de durée médian nul, extrêmes −3,2 % et +2,0 %. Temps de calcul moyen 704 → 732 ms. Routes témoins toutes conformes, écarts de −4,3 % à +1,3 %.
 
-**Données du site non régénérées.** `js/fleuves-rails.js` date du 19/12 et le SVG principal a changé depuis. Pour l'actualiser : `generer-rails.js`, puis `generer-tout.js`, test de Ronan dans le navigateur, et `verifier-routes.js --referencer`. Quelques durées bougeront dans les limites ci-dessus.
+**Données régénérées et validées par Ronan dans le navigateur (23/12)** : `js/fleuves-rails.js`, `js/pilote-maillage-data.js`, et référence des routes réenregistrée.
+
+- Axes et surfaces identiques à ceux du 19/12 : le SVG principal n'avait changé que par les passes, déjà lues par `generer-passes.js`. Les écarts de durée viennent du nouveau tracé des amorces.
+- Un portail de plus au bord du lac Nicaragua (2975,8 ; 4020), dû au classement « côtière + fluviale » : il donne sur une poche d'eau fermée, sans effet. Frégate, galion et flûte restent interdits vers Granada.
+- **Point clos** : les raccords mer manquants de REPRISE_90 et 92 (Meracaybo, Charleston, St Anns). Plus aucun raccord manquant ; St Anns passe par sa surface fluviale.

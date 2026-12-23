@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-19T23:15:30.064Z",
+ "genereLe": "2026-12-23T07:16:21.556Z",
  "sources": {
-  "svgSha256": "6d10c3140fdebf522a2ca73dea126c6e7d3874d801cec24bfd30023d4efbea6d",
+  "svgSha256": "37df7caab7f2fef5561f6857575a80c201aaf3b9f881e367cd2b1e9ecd3c0448",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -10,12 +10,11 @@
   "entree-surface": 96,
   "source": 177,
   "embouchure": 104,
-  "portail-mer": 34,
+  "portail-mer": 35,
   "interface-surfaces": 12
  },
  "anomaliesParType": {
-  "relation-exclue": 3,
-  "ouverture-sans-raccord-mer": 3
+  "relation-exclue": 3
  },
  "anomalies": [
   {
@@ -47,42 +46,6 @@
     "toCourseId": "barania-b",
     "toCellKey": "49_13"
    }
-  },
-  {
-   "type": "ouverture-sans-raccord-mer",
-   "noeud": "n464",
-   "nature": "portail-mer",
-   "point": [
-    4422.02,
-    450.48
-   ],
-   "cours": [
-    "charleston-harbor"
-   ]
-  },
-  {
-   "type": "ouverture-sans-raccord-mer",
-   "noeud": "n465",
-   "nature": "portail-mer",
-   "point": [
-    4412.16,
-    447.43
-   ],
-   "cours": [
-    "charleston-harbor"
-   ]
-  },
-  {
-   "type": "ouverture-sans-raccord-mer",
-   "noeud": "n492",
-   "nature": "portail-mer",
-   "point": [
-    1764.75,
-    2865.35
-   ],
-   "cours": [
-    "st-anns"
-   ]
   }
  ],
  "informations": [
@@ -228,6 +191,27 @@
    "cours": [
     "san-pedro-b",
     "san-pedro"
+   ]
+  },
+  {
+   "type": "embouchure-dans-une-surface-de-son-cours",
+   "noeud": "n272",
+   "cours": [
+    "grande-de-la-madalena"
+   ]
+  },
+  {
+   "type": "embouchure-dans-une-surface-de-son-cours",
+   "noeud": "n347",
+   "cours": [
+    "panuco"
+   ]
+  },
+  {
+   "type": "embouchure-dans-une-surface-de-son-cours",
+   "noeud": "n400",
+   "cours": [
+    "st-anns"
    ]
   }
  ],
