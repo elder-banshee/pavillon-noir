@@ -279,7 +279,7 @@ const SHIPS_DATA = [
     categorieTaille: 2,
     tirantEau: 2.5,
     greement: 'aurique',
-    manoeuvrabilite: 2,
+    manoeuvrabilite: 1,
     restrictionNav: { fluviale: -1 },
     navigation: {
       vitesse_naive: 3.5,
