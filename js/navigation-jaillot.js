@@ -837,7 +837,7 @@
   }
 
   function courantEnPoint(point) {
-    if (!modificateurActif(1)) return null; // Nav < 1 : aucun courant connu
+    if (!modificateurActif(2)) return null; // Nav < 2 : aucun courant connu
     const cacheKey = pointCle(point);
     if (courantPointCache.has(cacheKey)) return courantPointCache.get(cacheKey);
     if (pointDansHautFond(point)) {
@@ -945,10 +945,7 @@
   }
 
   function etatNavireParDefaut(navire) {
-    const niveau = niveauCatalogueNavire();
-    const tonnage = accesChampNavire('tonnage_occupe_utile', niveau) && Number.isFinite(Number(navire.tonnage?.utile))
-      ? Number(navire.tonnage?.utile)
-      : Number(navire.tonnage?.total);
+    const tonnage = capaciteUtileNavire(navire);
     const defaults = defaultsNavigationNavire(navire);
     const encombrementPct = Number(defaults.encombrementPct);
     const tonnageOccupe = Number.isFinite(encombrementPct) && Number.isFinite(tonnage)
@@ -982,14 +979,22 @@
     return Object.prototype.hasOwnProperty.call(TOILAGE_OPTIONS, valeur) ? valeur : null;
   }
 
+  // Capacité de référence de l'encombrement, à tous les niveaux de Navigation : le niveau
+  // décide de ce que la fiche montre, jamais du chargement réel du navire.
+  function capaciteUtileNavire(navire) {
+    const utile = Number(navire.tonnage?.utile);
+    return Number.isFinite(utile) ? utile : Number(navire.tonnage?.total);
+  }
+
+  // Tonnage occupé maximal que la fiche laisse saisir : le total tant que l'utile est inconnu.
   function limiteTonnageOccupeNavire(navire, niveau = niveauCatalogueNavire()) {
     const utile = Number(navire.tonnage?.utile);
     const total = Number(navire.tonnage?.total);
     return accesChampNavire('tonnage_occupe_utile', niveau) && Number.isFinite(utile) ? utile : total;
   }
 
-  function encombrementNavirePct(navire = navireActif(), etat = etatNavireActif(navire), niveau = niveauCatalogueNavire()) {
-    const limite = limiteTonnageOccupeNavire(navire, niveau);
+  function encombrementNavirePct(navire = navireActif(), etat = etatNavireActif(navire)) {
+    const limite = capaciteUtileNavire(navire);
     const occupe = Number(etat.tonnageOccupe);
     if (!Number.isFinite(limite) || limite <= 0 || !Number.isFinite(occupe)) return null;
     return Math.max(0, Math.round((occupe / limite) * 100));
@@ -1235,12 +1240,12 @@
     const tonnageTotal = Number(navire.tonnage?.total);
     const tonnageLimite = limiteTonnageOccupeNavire(navire, niveau);
     const tonnageOccupe = Number(etat.tonnageOccupe);
-    const encombrement = encombrementNavirePct(navire, etat, niveau) ?? 0;
+    const encombrement = encombrementNavirePct(navire, etat) ?? 0;
     const equipageAlerte = Number.isFinite(equipage)
       && ((Number.isFinite(min) && equipage < min) || (Number.isFinite(max) && equipage > max));
     const encombrementBonus = encombrementEstBonus(navire, encombrement);
     const encombrementMalus = encombrementEstMalus(navire, encombrement);
-    const encombrementClasse = encombrementMalus ? 'navire-alerte' : (encombrementBonus ? 'navire-bonus' : '');
+    const encombrementClasse = !accesChampNavire('encombrement', niveau) ? '' : encombrementMalus ? 'navire-alerte' : (encombrementBonus ? 'navire-bonus' : '');
     const override = categorieOverrideActive(navire);
     const restrictions = Array.isArray(navire.regionRestriction) && navire.regionRestriction.length
       ? navire.regionRestriction.join(', ')
@@ -1586,9 +1591,7 @@
     const input = document.getElementById('navire-tonnage-occupe-input');
     const slider = document.getElementById('navire-encombrement-slider');
     const niveau = niveauCatalogueNavire();
-    const limite = accesChampNavire('tonnage_occupe_utile', niveau) && Number.isFinite(Number(navire.tonnage?.utile))
-      ? Number(navire.tonnage?.utile)
-      : Number(navire.tonnage?.total);
+    const limite = limiteTonnageOccupeNavire(navire, niveau);
     if (!input || !Number.isFinite(limite) || limite <= 0) {
       if (input) input.disabled = true;
       if (slider) slider.disabled = true;
@@ -1600,7 +1603,6 @@
         if (Number.isFinite(tonnage)) {
           etatNavire.tonnageOccupe = Math.round(tonnage * 10) / 10;
           if (Number(e.target.value) !== etatNavire.tonnageOccupe) input.value = String(etatNavire.tonnageOccupe);
-          majStyleEncombrement(input, navire, encombrementNavirePct(navire));
           majAffichageVitessesModifiees(navire, etatNavire);
           invaliderCacheHautsFonds();
         }
@@ -3093,7 +3095,7 @@
     zonesNavigationIndexCache = null;
     oceanBoundsIndexCache = null;
     navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et de la categorie
-    courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(1)
+    courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(2)
   }
   window.invaliderCacheHautsFonds = invaliderCacheHautsFonds;
 
@@ -4042,7 +4044,7 @@
       niveauNavigation: Number.isFinite(niveauNav) ? niveauNav : 0,
       modeNavigationMaritime: modeNavigationMaritime(),
       modificateurs: {
-        courants: modificateurActif(1),
+        courants: modificateurActif(2),
         vent: modificateurActif(2),
       },
       navire: {

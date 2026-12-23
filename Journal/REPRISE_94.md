@@ -89,3 +89,8 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 - Le Cúchulainn entre maintenant par le rail `colorado-bras-1` (356,6 h), devant `colorado-bras-2` (360,9 h) et l'embouchure principale (366,8 h) : tous à 0,5 nœud, le bras 1 est plus court de 5 milles. D'où la décision suivante.
 - **Décision de Ronan** : `colorado-bras-1` et `colorado-bras-2` limités à la **Cat 1** (`catMax` en `91_68`). Trop modestes pour porter un nom sur la carte, ils restent un raccourci pour les pirogues, fermé aux navires proprement dits. Le Cúchulainn (Cat 2) entre par l'embouchure principale.
 - `constructifs.json` ne cite plus d'identifiants de nœuds, qui changent à chaque génération ; `approches.py` retrouve le portail par sa position.
+
+## 10. Niveaux de Navigation et encombrement (23/12/2026)
+
+- **Décision de Ronan** : les courants comptent à partir du **Nav 2**, avec le vent (auparavant Nav 1). En Nav 1, le calcul se fait à l'estime : l'aller et le retour se valent. Guide mis à jour, dans les deux copies.
+- **Bug corrigé** : l'encombrement (72 % pour le Cúchulainn) était converti en tonneaux d'après le tonnage total sous Nav 2, puis comparé au tonnage utile au-dessus. Un premier calcul à bas niveau laissait donc un malus de surcharge (Portobelo → Granada, Nav 5 : 383 h au lieu de 368 h). L'encombrement se rapporte maintenant toujours au tonnage utile (`capaciteUtileNavire`) ; le niveau ne règle que l'affichage de la fiche.

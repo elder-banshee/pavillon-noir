@@ -28,7 +28,7 @@
         this.hauteur = ocean.centerSpacingPx.y / 3;
         this.origineY = ocean.radiusPx - 2 * this.hauteur;
         this.nmPx = nav.distanceNm({ x: 0, y: 0 }, { x: 1, y: 0 });
-        this.courantActif = I.modificateurActif(1);
+        this.courantActif = I.modificateurActif(2);
         // Vent dominant : celui des cellules OCEAN sans vent renseigné (et hors grille).
         const souffle = I.modificateurActif(2) ? nav.ventEnPoint(null)?.vecteur : null;
         const vent = souffle ? Math.hypot(souffle.x, souffle.y) : 0;

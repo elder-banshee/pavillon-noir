@@ -98,9 +98,9 @@ courant en deux composantes par rapport au cap suivi :
   de sa vitesse propre. Si la dérive dépasse ce que le navire peut compenser, il n'avance plus
   qu'à la progression minimale (§1.2).
 
-Les courants n'entrent dans le calcul qu'à partir du **niveau de Navigation 1**. En dessous, le
+Les courants n'entrent dans le calcul qu'à partir du **niveau de Navigation 2**, comme le vent. En dessous, le
 Pilote calcule "à l'estime" : il ignore purement et simplement tout courant marin, comme s'il
-naviguait en eau calme.
+naviguait en eau calme. L'aller et le retour suivent alors pratiquement la même route.
 
 Les données de courants sont en cours de recalibrage à partir de sources océanographiques réelles
 — les vitesses et directions affichées aujourd'hui peuvent encore évoluer sensiblement d'une
@@ -151,7 +151,7 @@ actuelles :
 | Libre | rade de Charles Town, lacs de Maracaibo et de Nicaragua, Laguna de Términos, port de Zacatula, Veracruz, Panuco jusqu'à Tampico |
 | Catégorie 4 au maximum | Mississippi |
 | Catégorie 3 au maximum | Orénoque, Madalena, Essequibo, Suriname, Corretine, Marrawini, Commewijne, Dulce |
-| Catégorie 1 seulement | petits bras de la côte de Caroline : Stono, Green Creek, Folly, Wando, Five Fathom Creek, Rat Island Creek |
+| Catégorie 1 seulement | petits bras de la côte de Caroline : Stono, Green Creek, Folly, Wando, Five Fathom Creek, Rat Island Creek ; les deux petits bras du delta du San Juan |
 
 - Le lac de Nicaragua est libre, mais on ne l'atteint depuis la mer que par le San Juan, ouvert
   jusqu'à la catégorie 2.
@@ -226,15 +226,15 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
   > assouplissant l'accès au Pilote pour cohérence.
 
 **Niveau 1 — Notions de base**
-- **Pilote Automatique débloqué** (calcul de route disponible, en eau calme et sans vent — voir
-  §1.1).
-- Les **courants** connus entrent dans le calcul de route (§1.3).
-- Le **Banc des Bahamas** devient visible sur la carte — sans que cela ne garantisse son
-  franchissement (§1.4).
-- Fiche navire : tonnage total, équipage maximal.
+- **Pilote Automatique débloqué** : calcul à l'estime, en eau calme et sans vent (§1.1).
+- Le **Banc des Bahamas** devient visible sur la carte, et le Pilote le fait contourner aux navires
+  qui n'ont pas le droit de le franchir (§1.4).
+- Fiche navire : tonnage total et occupé, équipage maximal, Manœuvrabilité.
+- Sept navires courants s'ajoutent à celui des PJ dans le catalogue.
 
-**Niveau 2 — Lecture du vent**
+**Niveau 2 — Lecture du vent et de la mer**
 - Le **vent** et les **allures** entrent dans le calcul (§1.2).
+- Les **courants** aussi, en mer comme sur les fleuves (§1.3, §1.5).
 - Les **avirons** et les règles de vitesse sur les **fleuves** entrent en jeu (§1.5, §3.2).
 - Le modificateur d'**encombrement** devient actif (§3.3).
 - Fiche navire : tonnage utile, encombrement, équipage minimal, voilure, vitesses détaillées par
