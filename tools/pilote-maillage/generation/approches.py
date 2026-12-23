@@ -2,7 +2,7 @@
 
 Échantillonne les frontières communes mer / surface près des raccords déclarés, et
 ajoute les repères de contrôle de constructifs.json (témoin Portobelo-Granada).
-Entrées : sortie/regimes.geojson, sortie/reseau-integre.json.gz, constructifs.json.
+Entrées : sortie/sources.json, sortie/regimes.geojson, sortie/reseau-integre.json.gz, constructifs.json.
 Sortie : sortie/interfaces-approche.json.
 Repris de Prompts/Pilote-Etape-4/preparer-approches.py (seuls les chemins changent).
 
@@ -25,12 +25,16 @@ def main():
     regions = {f["properties"]["id"]: shape(f["geometry"])
                for f in lire(SORTIE / "regimes.geojson")["features"]}
     reperes = lire(ROOT / "constructifs.json").values()
+    noeuds = lire(SORTIE / "sources.json")["rails"]["noeuds"]
     sortie = []
     for cas in reperes:
         q = Point(cas["interface"])
         s = cas["surface"]
         assert all(regions[x].boundary.distance(q) < 1e-8 for x in ("mer", s))
-        sortie.append({"noeud": cas["portail"], "region": s, "xy": cas["interface"], "repereControle": True})
+        # Les identifiants de nœuds changent à chaque génération : portail le plus proche.
+        portail = min((n for n in noeuds if n["type"] == "portail-mer" and s in n.get("surfaceIds", [])),
+                      key=lambda n: q.distance(Point(n["x"], n["y"])))
+        sortie.append({"noeud": portail["id"], "region": s, "xy": cas["interface"], "repereControle": True})
     raccords = lire(SORTIE / "reseau-integre.json.gz")["raccords"]
     joints = {a["noeud"]: a for a in raccords if a["genre"] == "joint"
               and a["region"] not in ("lac-nicaragua--surface", "lac-maracaibo--surface")}

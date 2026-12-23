@@ -328,7 +328,9 @@ for (const a of axes.values()) {
 // Portions du bord d'une surface qui donnent sur de l'eau navigable cotiere ou
 // hauturiere (masque, cellule OCEAN non exclusivement fluviale), hors de toute autre
 // surface. Un portail par portion continue, place au milieu, 1 px a l'interieur.
-const PAS_BORD_PX = 2; const SONDE_PX = 3;
+// Le rail prime sur le masque : la ou un axe quitte la surface, l'eau du dehors est celle
+// de ce cours d'eau (bras de delta, affluent), pas la mer. Aucun portail a cet endroit.
+const PAS_BORD_PX = 2; const SONDE_PX = 3; const DEMI_BRAS_PX = 8;
 function eauMaritime(p) {
   if (!NAV.pointDansZoneNavigation({ x: p[0], y: p[1] })) return false;
   if ([...surfaces.values()].some(S => G.dansPolygone(p, S.pts))) return false;
@@ -342,6 +344,8 @@ let compteurPortails = 0;
 for (const S of surfaces.values()) {
   const poly = S.pts[0][0] === S.pts.at(-1)[0] && S.pts[0][1] === S.pts.at(-1)[1] ? S.pts : S.pts.concat([S.pts[0]]);
   const s = G.abscisses(poly);
+  const sortiesRail = [...noeuds.values()].filter(n => n.type === 'entree-surface' && n.surfaceIds?.has(S.id));
+  const dansUnBras = p => sortiesRail.some(n => Math.hypot(n.x - p[0], n.y - p[1]) <= DEMI_BRAS_PX);
   const echantillons = [];
   for (let abs = 0; abs < s.at(-1); abs += PAS_BORD_PX) {
     const p = G.pointA(poly, s, abs);
@@ -351,7 +355,7 @@ for (const S of surfaces.values()) {
     let dehors = [p[0] + nrm[0] * SONDE_PX, p[1] + nrm[1] * SONDE_PX];
     let dedans = [p[0] - nrm[0], p[1] - nrm[1]];
     if (G.dansPolygone(dehors, S.pts)) { dehors = [p[0] - nrm[0] * SONDE_PX, p[1] - nrm[1] * SONDE_PX]; dedans = [p[0] + nrm[0], p[1] + nrm[1]]; }
-    echantillons.push({ abs, dedans, ouvert: eauMaritime(dehors) });
+    echantillons.push({ abs, dedans, ouvert: !dansUnBras(p) && eauMaritime(dehors) });
   }
   // Portions continues (le bord est cyclique).
   const n = echantillons.length;

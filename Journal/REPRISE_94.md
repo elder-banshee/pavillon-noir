@@ -78,3 +78,13 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 - `tools/pilote-maillage/empreintes.js` : empreinte du contenu du masque, et non du fichier `zones-data.js` entier. Une retouche de frontière, de haut-fond ou de commentaire ne déclare plus le maillage périmé. Contrôle : `exporter-donnees.js --verifier`.
 - Si le masque change : `generer-rails.js`, puis `generer-tout.js`.
 - Effet : les 27 îlots concernés (Mississippi, Orénoque, San Juan, rade de Charles Town) sont tous présents dans le masque. Les chenaux y sont un peu plus larges (+1 % à +15 % de surface d'eau selon le cours). Deux trajets témoins changent, de moins de 0,3 % : Portobelo → Granada et FL-06. Référence des routes réenregistrée.
+
+## 9. Faux accès à la mer dans les bras de fleuve (23/12/2026)
+
+**Constat de Ronan** : Portobelo → Granada fait un large détour par le nord, puis entre dans le San Juan par le plus petit bras du delta.
+
+- **Le détour est normal.** La grille de courants porte vers l'est le long de Veragua (environ 1 nœud), vers l'ouest plus au nord. De Portobelo à l'embouchure, hiver, Nav 5 : 98 h par le nord, 149 h par la côte. Aucune pénalité de manœuvre n'a été ajoutée.
+- **L'entrée par le petit bras était un défaut.** `generer-rails.js` créait un portail mer là où un axe quitte une surface fluviale : le navire remontait le bras « par la mer », plus vite que par le rail. Règle appliquée : le rail prime sur le masque, donc pas de portail à la sortie d'un rail (`DEMI_BRAS_PX`). Six portails retirés : Charles Town (2), Colorado, lac Nicaragua, Orénoque (Amachara), Panuco. Le SVG et le masque sont inchangés.
+- **Effet** : un seul trajet témoin change, Portobelo → Granada, 345,2 → 356,8 h. Référence réenregistrée.
+- Le Cúchulainn entre maintenant par le rail `colorado-bras-1` (356,6 h), devant `colorado-bras-2` (360,9 h) et l'embouchure principale (366,8 h) : tous à 0,5 nœud, le bras 1 est plus court de 5 milles. **Décision de Ronan** : ne pas limiter ces bras à la Cat 1 pour l'instant.
+- `constructifs.json` ne cite plus d'identifiants de nœuds, qui changent à chaque génération ; `approches.py` retrouve le portail par sa position.

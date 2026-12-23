@@ -1,5 +1,5 @@
 {
- "genereLe": "2026-12-23T07:16:21.556Z",
+ "genereLe": "2026-12-23T08:06:21.569Z",
  "sources": {
   "svgSha256": "37df7caab7f2fef5561f6857575a80c201aaf3b9f881e367cd2b1e9ecd3c0448",
   "svg": "pavillon-noir-reference-fluviale.svg",
@@ -10,7 +10,7 @@
   "entree-surface": 96,
   "source": 177,
   "embouchure": 104,
-  "portail-mer": 35,
+  "portail-mer": 29,
   "interface-surfaces": 12
  },
  "anomaliesParType": {
