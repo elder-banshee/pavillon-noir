@@ -116,4 +116,13 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 - **Contrôles** : 10 293 accès comparés avant et après ; seuls changent felouque, prao caraïbe, barge, grand flibot et goélette balaou (gagnent), hourque (petits bras), bisquine, brick et trois-mâts goélette (perdent). Aucun changement pour le Cúchulainn et la goélette à huniers. 0 route témoin différente. Carte et Zone Editor vérifiés dans le navigateur.
 - **Brick** (décision de Ronan) : 3,5 m jusqu'à 299 tonneaux, puis 0,5 m de plus par tranche de 100. La fiche du site (200 tonneaux) passe à 3,5 m et retrouve ses accès. Le trois-mâts goélette garde ses 5 m (pêche hauturière). Source des règles : `Catalogue navires.pdf` de Ronan.
 - **Catalogue comparé au PDF des règles**, corrections validées par Ronan : marchand et négrier 3,5 m (200 tx) ; grand flibot 3 m ; lougre interdit en rivière ; sloop malus de −1 en haute mer ; vitesses moyennes de la flûte, des flibots, du prao caraïbe (3,33 nd) et du trois-ponts (2,92 nd) ; cotre 85/65 tx (milieu de 70-100) ; deux-ponts trois-mâts barque 755 tx ; gabare +1. **Écarts volontaires, à garder** : barque à 2 nd au près (voilure carrée, avantage aux gréements auriques), marchand des Indes à −2, tirants corrigés du galion, de la flûte, de la galéasse et de la barge, petit prao ralenti.
-- **À trancher par Ronan** : limite des bancs de Porto Rico et de Pickerling (3,5 m pour l'instant).
+- **Cotre à tape-cul** : 72/60 tx (fourchette 55-90 / 45-75, décision de Ronan). `Carac_Navires_corrigées.tsv` (documents du projet) aligné sur les corrections du catalogue.
+
+## 13. Profondeurs réelles des bancs de Pickerling et de Porto Rico (23/12/2026)
+
+Mesures GEBCO 2026 (mailles d'environ 450 m, donc petits écueils invisibles), Coast Pilot 5 de la NOAA, carte Jaillot.
+
+- **Pickerling / Cayman Ridge** : le tracé, entre les Caïmans et la Jamaïque, tombe sur la fosse des Caïmans : 401 m au moins, 4 400 m de médiane. Le vrai Pickle Bank est au nord des Caïmans (20,417° N, 80,417° O), 5 km², 14 m au moins. Jaillot n'y dessine rien. Aucun navire n'y est gêné.
+- **Porto Rico** : le tracé couvre toute la côte nord et ferme le passage de la Mona et les îles Vierges. En réalité : plus de 480 m sur les trois quarts de la bande côtière nord, 384 m de seuil dans la Mona, 32 m dans le Virgin Passage. Les vrais dangers sont à l'ouest et au sud de l'île (Jaillot les borde de pointillés), au sud-est d'Hispaniola autour de Saona, et entre Porto Rico, Culebra et Vieques (écueils de 1,5 à 9 m).
+- **Effet en jeu**, frégate (5 m), Nav 5, sans les deux bancs : Willemstad → Cap-Français 1106 → 608 milles ; San Juan → Cartagena 932 → 738 ; Charlotte Amalie → San Juan 171 → 65.
+- **À trancher par Ronan** : supprimer le banc de Pickerling ; redessiner celui de Porto Rico. Rien n'est modifié pour l'instant.

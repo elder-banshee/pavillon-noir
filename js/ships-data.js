@@ -286,7 +286,7 @@ const SHIPS_DATA = [
       pres: 4, largue: 10.5, grand_largue: 9.5, vent_arriere: 5,
       avirons: null,
     },
-    tonnage:  { total: 57, utile: 47, fourchette: true }, // TSV : 25~90 / 20~75
+    tonnage:  { total: 72, utile: 60, fourchette: true }, // 55~90 / 45~75
     equipage: { max: 60, min: 12, standard: 16, fourchette: false },
     niveauNav: 3,
     regionRestriction: [],
