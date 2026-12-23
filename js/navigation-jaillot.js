@@ -2090,10 +2090,6 @@
     return terresIndexCache;
   }
 
-  function normaliserZoneSea(zone) {
-    return zoneSeaRings(zone).map(ring => ring.map(([x, y]) => ({ x, y })));
-  }
-
   // Hauts-fonds visibles par le calculateur selon niveauNavigation.
   // En mode MJ sans test actif : tous les hauts-fonds (connaissance totale).
   // En mode joueur ou test MJ : seulement ceux dont visibiliteNav <= niveauNavigation.
@@ -2119,12 +2115,13 @@
     if (hautsFondsIndexCache) return hautsFondsIndexCache;
     const taille = CONFIG.tailleCelluleIndexPx;
     const source = sourceHautsFondsCalculateur();
-    const hautsFonds = source.flatMap(hautFond => {
-      const anneaux = normaliserZoneSea(hautFond.zone || hautFond.points || hautFond);
-      if (!anneaux.length || anneaux[0].length < 3) return [];
+    // Un haut-fond peut compter plusieurs contours séparés : une entrée par polygone,
+    // anneaux = [extérieur, ...trous].
+    const hautsFonds = source.flatMap(hautFond => zoneSeaPolygons(hautFond.zone).map(poly => {
+      const anneaux = [poly.exterior, ...poly.holes].map(ring => ring.map(([x, y]) => ({ x, y })));
       const xs = anneaux.flatMap(ring => ring.map(p => p.x));
       const ys = anneaux.flatMap(ring => ring.map(p => p.y));
-      return [{
+      return {
         ...hautFond,
         anneaux,
         bbox: {
@@ -2133,8 +2130,8 @@
           minY: Math.min(...ys),
           maxY: Math.max(...ys),
         },
-      }];
-    });
+      };
+    }));
     const cellules = new Map();
     hautsFonds.forEach((hautFond, index) => {
       const minCx = Math.floor(hautFond.bbox.minX / taille);

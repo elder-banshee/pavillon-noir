@@ -119,12 +119,12 @@ appliquent, et il ne faut pas les confondre :
   haut-fond*, distinct du seuil de visibilité.
 
 **Un haut-fond visible n'est jamais automatiquement franchissable.** Exemple concret : au niveau
-de Navigation 1, un seul haut-fond est révélé sur la carte, le **Banc des Bahamas**. Cela ne
-signifie *pas* que ton navire peut le traverser au niveau 1 :
-- les catégories 1 et 2 le franchissent toujours librement (elles n'ont pas besoin de compétence
+de Navigation 1, deux hauts-fonds sont révélés sur la carte, le **Banc des Bahamas** et le **Banc de
+Caicos**. Cela ne signifie *pas* que ton navire peut les traverser au niveau 1 :
+- les catégories 1 et 2 les franchissent toujours librement (elles n'ont pas besoin de compétence
   particulière) ;
-- la catégorie 3 ne peut le franchir qu'à partir du niveau de Navigation 3 — bien après le niveau
-  qui l'a rendu visible ;
+- la catégorie 3 ne peut les franchir qu'à partir du niveau de Navigation 3 — bien après le niveau
+  qui les a rendus visibles ;
 - les catégories 4 et 5 n'ont, à ce jour, aucune exception : le passage leur reste interdit.
 
 Chaque haut-fond a ainsi son propre couple (catégorie maximale libre / catégorie maximale avec
@@ -136,8 +136,7 @@ haut-fond. Un navire qui n'a pas le droit de le franchir y entre et en sort quan
 passe où le guide un pilote du port : le Pilote trace alors la route port → passe → large, ou
 l'inverse, à la vitesse habituelle en mer. Les navires autorisés sur le haut-fond n'en ont pas
 besoin et gardent leur route. Une passe ne sert qu'à rejoindre ou quitter son port, jamais à
-traverser le haut-fond. Harbour Island n'a pas de passe : il reste fermé aux catégories 4 et 5,
-et à la catégorie 3 sous le niveau 3.
+traverser le haut-fond.
 
 ### 1.5 Les fleuves et les lacs
 
@@ -224,8 +223,8 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
   restrictions régionales.
 
 **Niveau 1 — Notions de base**
-- Le **Banc des Bahamas** devient visible sur la carte, et le Pilote le fait contourner aux navires
-  qui n'ont pas le droit de le franchir (§1.4).
+- Le **Banc des Bahamas** et le **Banc de Caicos** deviennent visibles sur la carte, et le Pilote
+  les fait contourner aux navires qui n'ont pas le droit de les franchir (§1.4).
 - Fiche navire : tonnage total et occupé, équipage maximal, Manœuvrabilité.
 - Sept navires courants s'ajoutent à celui des PJ dans le catalogue.
 
@@ -239,7 +238,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 
 **Niveau 3 — Connaissance du navire et des bancs**
 - Le modificateur de **carénage** devient actif (§3.4).
-- Un navire de catégorie 3 peut franchir le **Banc des Bahamas** (§1.4).
+- Un navire de catégorie 3 peut franchir le **Banc des Bahamas** et le **Banc de Caicos** (§1.4).
 - Fiche navire : tirant d'eau, carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
