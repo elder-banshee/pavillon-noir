@@ -119,8 +119,7 @@ appliquent, et il ne faut pas les confondre :
   du seuil de visibilité.
 
 **Un haut-fond visible n'est jamais automatiquement franchissable.** Exemple concret : au niveau
-de Navigation 1, deux hauts-fonds sont révélés sur la carte, le **Banc des Bahamas** et le **Banc de
-Caicos**. Cela ne signifie *pas* que ton navire peut les traverser au niveau 1 :
+de Navigation 1, le **Banc des Bahamas** et le **Banc de Caicos** sont révélés sur la carte. Cela ne signifie *pas* que ton navire peut les traverser au niveau 1 :
 - jusqu'à **2,5 m** de tirant d'eau, on les franchit toujours librement, sans compétence
   particulière ;
 - de 2,5 à **3,5 m**, on ne peut franchir le premier qu'à partir du niveau de Navigation 3, et le
@@ -130,6 +129,20 @@ Caicos**. Cela ne signifie *pas* que ton navire peut les traverser au niveau 1 :
 Chaque haut-fond a ainsi ses propres réglages (tirant d'eau maximal libre / tirant d'eau maximal
 avec expérience / niveau de Navigation requis pour cette exception). Sans indication spécifique, la
 limite par défaut est de 3,5 m.
+
+| Haut-fond | Visible dès | Passage libre | Avec expérience |
+|---|---|---|---|
+| Banc des Bahamas | Nav 1 | 2,5 m | 3,5 m à Nav 3 |
+| Banc de Caicos ; les Martyrs et les Tortugas | Nav 1 | 2,5 m | 3,5 m à Nav 4 |
+| Banc de Cajadzal | Nav 1 | 5 m | — |
+| Banc de Batabano ; Las Cavezas | Nav 2 | 1,5 m | 2,5 m à Nav 3 |
+| Jardines de la Reina ; Los Colorados ; Banc de Campêche | Nav 2 | 3,5 m | 5 m à Nav 4 |
+| Banc de Catumal | Nav 3 | 1,5 m | 2,5 m à Nav 3 |
+| Vasières de Paria ; barre de Gracias a Dios ; cayes des Perles et de Manglares | Nav 3 | 2,5 m | 3,5 m à Nav 3 |
+| Bancs de Cozumel ; cayes de Margarita ; banc de Coro ; banc des îles des Perles | Nav 3 | 3,5 m | 5 m à Nav 4 |
+
+**Campêche et Manzanillo** (Cuba) se trouvent dans un haut-fond et n'ont pas de passe pilotée : un
+navire qui cale trop ne peut pas y entrer.
 
 **Dérives relevables.** Le poon de Hollande et le petit flibot relèvent leurs dérives pour passer :
 c'est leur tirant d'eau dérives relevées qui compte, sur les hauts-fonds comme sur les fleuves.
@@ -230,8 +243,8 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
   restrictions régionales.
 
 **Niveau 1 — Notions de base**
-- Le **Banc des Bahamas** et le **Banc de Caicos** deviennent visibles sur la carte, et le Pilote
-  les fait contourner aux navires qui n'ont pas le droit de les franchir (§1.4).
+- Les hauts-fonds les plus connus (Bahamas, Caicos, Martyrs, Cajadzal) deviennent visibles sur la
+  carte, et le Pilote les fait contourner aux navires qui n'ont pas le droit de les franchir (§1.4).
 - Les **cours d'eau** trop peu profonds pour le navire lui sont fermés (§1.5).
 - Fiche navire : **tirant d'eau**, tonnage total et occupé, équipage maximal, Manœuvrabilité.
 - Sept navires courants s'ajoutent à celui des PJ dans le catalogue.
@@ -239,6 +252,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 **Niveau 2 — Lecture du vent et de la mer**
 - Le **vent** et les **allures** entrent dans le calcul (§1.2).
 - Les **courants** aussi, en mer comme sur les fleuves (§1.3, §1.5).
+- Les hauts-fonds de Cuba et de Campêche apparaissent sur la carte (§1.4).
 - Les **avirons** et les règles de vitesse sur les **fleuves** entrent en jeu (§1.5, §3.2).
 - Le modificateur d'**encombrement** devient actif (§3.3).
 - Fiche navire : tonnage utile, encombrement, équipage minimal, voilure, vitesses détaillées par
@@ -246,14 +260,16 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 
 **Niveau 3 — Connaissance du navire et des bancs**
 - Le modificateur de **carénage** devient actif (§3.4).
-- Un navire calant jusqu'à 3,5 m peut franchir le **Banc des Bahamas** (§1.4).
+- Les derniers hauts-fonds apparaissent : Yucatan, côte des Mosquitos, Terre Ferme, Panama (§1.4).
+- Un navire calant jusqu'à 3,5 m peut franchir le **Banc des Bahamas** ; jusqu'à 2,5 m, les lagons
+  de Batabano, de Las Cavezas et de Catumal (§1.4).
 - Fiche navire : carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
 - Un navire calant jusqu'à 3,5 m peut franchir le **Banc de Pedro**, au sud de la Jamaïque, et le
-  **Banc de Caicos** (§1.4).
+  **Banc de Caicos** ; jusqu'à 5 m, les hauts-fonds semés d'écueils, comme les Jardines (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).
 - Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
   partir de ce niveau).

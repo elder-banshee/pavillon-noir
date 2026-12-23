@@ -174,7 +174,7 @@ const ZONES_DATA = {
     ],
   ],
 
-  'banc-des-bahamas': [  // haut-fond — 5 contour(s), 292 pts
+  'banc-des-bahamas': [  // haut-fond — 4 contours, 267 pts
     [
       [4577, 1585], [4568, 1519], [4561, 1477], [4561, 1453], [4549, 1427], [4528, 1392],
       [4523, 1389], [4514, 1381], [4507, 1371], [4501, 1361], [4488, 1341], [4479, 1325],
@@ -196,13 +196,6 @@ const ZONES_DATA = {
       [5149, 2322], [5155, 2309], [5147, 2277], [5144, 2241], [5144, 2211], [5145, 2156],
       [5143, 2095], [5133, 2051], [5120, 2038], [5099, 2029], [5079, 2026], [5057, 2036],
       [5047, 2063], [5049, 2083], [5054, 2099], [5045, 2139], [5023, 2186], [5022, 2204],
-    ],
-    [
-      [4134, 1987], [4129, 1998], [4129, 2012], [4134, 2022], [4143, 2032], [4169, 2044],
-      [4196, 2061], [4208, 2077], [4236, 2097], [4260, 2107], [4270, 2124], [4289, 2142],
-      [4309, 2153], [4340, 2160], [4362, 2153], [4371, 2130], [4365, 2119], [4356, 2111],
-      [4327, 2099], [4292, 2085], [4269, 2061], [4254, 2053], [4182, 1993], [4170, 1986],
-      [4154, 1983],
     ],
     [
       [4454, 2080], [4528, 2127], [4557, 2150], [4587, 2169], [4640, 2188], [4683, 2210],
@@ -235,6 +228,238 @@ const ZONES_DATA = {
       [4235, 1662], [4217, 1673], [4203, 1691], [4195, 1715], [4188, 1771], [4193, 1805],
       [4200, 1846], [4204, 1869], [4222, 1901], [4264, 1954], [4284, 1989], [4288, 1993],
       [4292, 1996], [4315, 2007],
+    ],
+  ],
+
+  'banc-de-batabano': [  // haut-fond — 1 contour, 62 pts
+    [
+      [3565, 2293], [3626, 2324], [3701, 2349], [3757, 2363], [3874, 2377], [3930, 2393],
+      [3945, 2395], [3969, 2392], [3984, 2386], [4000, 2371], [4006, 2357], [4007, 2341],
+      [4000, 2322], [3996, 2322], [3994, 2319], [3993, 2312], [3987, 2307], [3971, 2312],
+      [3951, 2294], [3941, 2289], [3940, 2279], [3945, 2269], [3942, 2256], [3934, 2251],
+      [3922, 2251], [3911, 2246], [3894, 2251], [3875, 2262], [3871, 2260], [3865, 2248],
+      [3859, 2247], [3837, 2252], [3827, 2238], [3802, 2237], [3790, 2249], [3780, 2247],
+      [3772, 2239], [3759, 2243], [3750, 2240], [3741, 2232], [3717, 2235], [3706, 2222],
+      [3699, 2224], [3695, 2236], [3686, 2237], [3680, 2241], [3677, 2251], [3669, 2254],
+      [3638, 2228], [3625, 2234], [3616, 2235], [3610, 2232], [3594, 2231], [3586, 2221],
+      [3578, 2222], [3568, 2235], [3562, 2235], [3553, 2243], [3537, 2241], [3529, 2245],
+      [3528, 2252], [3536, 2272],
+    ],
+  ],
+
+  'banc-de-cajadzal': [  // haut-fond — 1 contour, 25 pts
+    [
+      [4134, 1987], [4129, 1998], [4129, 2012], [4134, 2022], [4143, 2032], [4169, 2044],
+      [4196, 2061], [4208, 2077], [4236, 2097], [4260, 2107], [4270, 2124], [4289, 2142],
+      [4309, 2153], [4340, 2160], [4362, 2153], [4371, 2130], [4365, 2119], [4356, 2111],
+      [4327, 2099], [4292, 2085], [4269, 2061], [4254, 2053], [4182, 1993], [4170, 1986],
+      [4154, 1983],
+    ],
+  ],
+
+  'banc-de-campeche': [  // haut-fond — 1 contour, 37 pts
+    [
+      [2314, 2454], [2305, 2461], [2294, 2475], [2288, 2488], [2258, 2616], [2251, 2634],
+      [2251, 2658], [2246, 2683], [2248, 2688], [2265, 2676], [2277, 2676], [2284, 2672],
+      [2286, 2665], [2284, 2655], [2286, 2643], [2283, 2633], [2286, 2627], [2307, 2630],
+      [2310, 2628], [2306, 2614], [2295, 2610], [2291, 2603], [2297, 2596], [2296, 2579],
+      [2301, 2568], [2301, 2556], [2307, 2545], [2307, 2539], [2302, 2529], [2303, 2519],
+      [2319, 2504], [2322, 2496], [2318, 2484], [2318, 2473], [2315, 2468], [2315, 2458],
+      [2320, 2453],
+    ],
+  ],
+
+  'banc-de-catumal': [  // haut-fond — 1 contour, 23 pts
+    [
+      [2527, 2957], [2541, 2953], [2542, 2959], [2548, 2964], [2561, 2956], [2562, 2958],
+      [2549, 2969], [2541, 2970], [2554, 2969], [2567, 2960], [2724, 2881], [2763, 2850],
+      [2794, 2817], [2809, 2794], [2811, 2782], [2809, 2777], [2803, 2776], [2787, 2780],
+      [2757, 2792], [2747, 2800], [2710, 2845], [2669, 2880], [2621, 2910],
+    ],
+  ],
+
+  'banc-de-coro': [  // haut-fond — 1 contour, 87 pts
+    [
+      [5949, 4002], [5955, 4007], [5963, 4010], [5950, 3998], [5950, 3991], [5964, 3994],
+      [6001, 3995], [6007, 3989], [6008, 3982], [6007, 3976], [5995, 3959], [5978, 3954],
+      [5966, 3954], [5951, 3944], [5932, 3952], [5926, 3935], [5933, 3926], [5933, 3918],
+      [5927, 3913], [5913, 3910], [5922, 3898], [5923, 3890], [5918, 3884], [5909, 3882],
+      [5907, 3872], [5903, 3868], [5905, 3857], [5899, 3852], [5896, 3844], [5902, 3839],
+      [5907, 3841], [5914, 3837], [5920, 3827], [5946, 3819], [5956, 3821], [5965, 3828],
+      [5981, 3830], [5984, 3834], [5986, 3846], [5992, 3856], [5993, 3873], [5999, 3883],
+      [5999, 3895], [6003, 3906], [6000, 3924], [6004, 3929], [6015, 3934], [6019, 3956],
+      [6030, 3969], [6030, 3981], [6034, 3986], [6053, 3985], [6059, 3980], [6068, 3967],
+      [6077, 3962], [6096, 3964], [6102, 3958], [6074, 3946], [6049, 3930], [6038, 3915],
+      [6019, 3862], [6005, 3837], [5985, 3817], [5964, 3809], [5942, 3810], [5911, 3823],
+      [5885, 3840], [5877, 3855], [5878, 3868], [5886, 3878], [5895, 3884], [5917, 3888],
+      [5921, 3891], [5920, 3900], [5910, 3911], [5914, 3915], [5932, 3918], [5930, 3929],
+      [5921, 3938], [5930, 3960], [5935, 3963], [5967, 3966], [5982, 3974], [5981, 3978],
+      [5977, 3981], [5954, 3983], [5947, 3990],
+    ],
+  ],
+
+  'banc-de-cozumel': [  // haut-fond — 2 contours, 53 pts
+    [
+      [2880, 2601], [2889, 2597], [2896, 2588], [2902, 2587], [2910, 2578], [2923, 2571],
+      [2925, 2573], [2925, 2576], [2912, 2596], [2912, 2608], [2905, 2615], [2902, 2621],
+      [2903, 2635], [2906, 2640], [2891, 2659], [2911, 2667], [2942, 2687], [2950, 2689],
+      [2957, 2685], [2975, 2655], [2984, 2633], [2990, 2608], [2991, 2591], [2988, 2584],
+      [2983, 2586], [2971, 2598], [2955, 2606], [2935, 2610], [2915, 2609], [2938, 2581],
+      [2948, 2561], [2964, 2484], [2961, 2476], [2956, 2475], [2948, 2481], [2901, 2537],
+      [2887, 2567],
+    ],
+    [
+      [2824, 2693], [2820, 2728], [2825, 2737], [2831, 2741], [2848, 2744], [2892, 2738],
+      [2907, 2730], [2911, 2723], [2908, 2718], [2862, 2723], [2850, 2719], [2846, 2713],
+      [2845, 2703], [2852, 2685], [2849, 2687], [2837, 2687],
+    ],
+  ],
+
+  'banc-de-gracias-a-dios': [  // haut-fond — 1 contour, 41 pts
+    [
+      [3560, 3510], [3569, 3485], [3589, 3454], [3589, 3445], [3583, 3434], [3577, 3432],
+      [3568, 3433], [3553, 3444], [3551, 3451], [3546, 3456], [3546, 3466], [3528, 3484],
+      [3522, 3484], [3519, 3473], [3524, 3460], [3526, 3442], [3530, 3438], [3533, 3439],
+      [3533, 3436], [3525, 3430], [3510, 3444], [3508, 3456], [3501, 3466], [3502, 3473],
+      [3508, 3483], [3509, 3495], [3517, 3499], [3530, 3496], [3535, 3485], [3549, 3476],
+      [3551, 3464], [3562, 3446], [3571, 3446], [3573, 3448], [3573, 3458], [3565, 3467],
+      [3563, 3478], [3557, 3489], [3556, 3496], [3561, 3506], [3558, 3510],
+    ],
+  ],
+
+  'banc-de-manglares': [  // haut-fond — 1 contour, 16 pts
+    [
+      [3461, 3951], [3476, 3969], [3487, 3975], [3499, 3977], [3512, 3970], [3517, 3961],
+      [3520, 3944], [3515, 3882], [3507, 3847], [3500, 3834], [3493, 3829], [3480, 3828],
+      [3470, 3834], [3461, 3874], [3451, 3894], [3450, 3918],
+    ],
+  ],
+
+  'banc-de-margarita': [  // haut-fond — 3 contours, 27 pts
+    [
+      [6914, 3924], [6923, 3921], [6940, 3921], [6942, 3914], [6932, 3900], [6921, 3896],
+      [6910, 3912], [6909, 3919],
+    ],
+    [
+      [6923, 3990], [6929, 4002], [6948, 4007], [6963, 4003], [6970, 3997], [6972, 3991],
+      [6970, 3986], [6964, 3981], [6941, 3976], [6928, 3980],
+    ],
+    [
+      [6855, 3946], [6860, 3951], [6864, 3942], [6866, 3916], [6862, 3900], [6856, 3893],
+      [6852, 3894], [6850, 3901], [6851, 3933],
+    ],
+  ],
+
+  'banc-de-panama': [  // haut-fond — 1 contour, 34 pts
+    [
+      [3960, 4497], [3966, 4513], [3973, 4522], [3980, 4524], [3983, 4519], [3988, 4489],
+      [4000, 4473], [4016, 4463], [4031, 4458], [4046, 4458], [4056, 4462], [4068, 4478],
+      [4081, 4512], [4090, 4550], [4096, 4600], [4102, 4617], [4114, 4633], [4121, 4634],
+      [4128, 4630], [4136, 4609], [4140, 4584], [4136, 4542], [4128, 4512], [4114, 4483],
+      [4096, 4458], [4085, 4448], [4060, 4433], [4046, 4429], [4031, 4427], [4011, 4430],
+      [3997, 4436], [3980, 4451], [3966, 4468], [3959, 4484],
+    ],
+  ],
+
+  'banc-de-paria': [  // haut-fond — 3 contours, 46 pts
+    [
+      [7320, 4256], [7319, 4245], [7322, 4241], [7331, 4238], [7352, 4246], [7361, 4254],
+      [7396, 4258], [7399, 4264], [7400, 4260], [7397, 4246], [7384, 4233], [7359, 4228],
+      [7321, 4206], [7290, 4200], [7267, 4201], [7251, 4206], [7221, 4224], [7216, 4232],
+      [7218, 4238], [7224, 4241], [7242, 4237], [7250, 4228], [7265, 4227], [7275, 4234],
+      [7282, 4235], [7299, 4232], [7310, 4241], [7311, 4253],
+    ],
+    [
+      [7281, 4120], [7285, 4124], [7290, 4123], [7297, 4114], [7299, 4100], [7295, 4096],
+      [7288, 4097], [7282, 4102], [7279, 4109],
+    ],
+    [
+      [7388, 4038], [7381, 4052], [7394, 4057], [7406, 4050], [7407, 4032], [7411, 4020],
+      [7408, 4012], [7402, 4008], [7394, 4007],
+    ],
+  ],
+
+  'banc-des-cavezas': [  // haut-fond — 1 contour, 99 pts
+    [
+      [4785, 2379], [4771, 2355], [4765, 2329], [4739, 2339], [4727, 2339], [4710, 2336],
+      [4667, 2322], [4635, 2319], [4588, 2292], [4535, 2285], [4483, 2261], [4429, 2258],
+      [4391, 2241], [4320, 2224], [4303, 2218], [4278, 2201], [4240, 2166], [4213, 2149],
+      [4174, 2133], [4109, 2115], [4092, 2107], [4084, 2099], [4077, 2086], [4073, 2071],
+      [4076, 2055], [4068, 2048], [4061, 2048], [4033, 2060], [4019, 2063], [4011, 2059],
+      [3996, 2045], [3986, 2042], [3976, 2048], [3981, 2049], [3994, 2076], [3998, 2081],
+      [4020, 2092], [4026, 2101], [4033, 2104], [4045, 2102], [4054, 2104], [4077, 2124],
+      [4089, 2124], [4098, 2132], [4114, 2135], [4122, 2145], [4145, 2149], [4152, 2158],
+      [4180, 2165], [4189, 2172], [4200, 2174], [4206, 2184], [4223, 2184], [4236, 2201],
+      [4252, 2207], [4257, 2213], [4281, 2214], [4299, 2235], [4303, 2247], [4334, 2246],
+      [4362, 2251], [4382, 2261], [4383, 2266], [4372, 2267], [4370, 2270], [4383, 2279],
+      [4390, 2280], [4392, 2273], [4399, 2269], [4421, 2277], [4433, 2275], [4468, 2277],
+      [4502, 2296], [4520, 2297], [4532, 2301], [4537, 2299], [4559, 2307], [4588, 2307],
+      [4597, 2313], [4602, 2323], [4617, 2334], [4635, 2333], [4641, 2336], [4658, 2337],
+      [4662, 2341], [4680, 2343], [4691, 2349], [4713, 2347], [4730, 2351], [4748, 2349],
+      [4756, 2353], [4762, 2352], [4764, 2355], [4756, 2356], [4757, 2364], [4764, 2368],
+      [4772, 2362], [4772, 2372], [4776, 2378],
+    ],
+  ],
+
+  'banc-des-colorados': [  // haut-fond — 1 contour, 43 pts
+    [
+      [3599, 2095], [3599, 2082], [3592, 2076], [3574, 2074], [3548, 2077], [3519, 2085],
+      [3431, 2121], [3363, 2160], [3340, 2180], [3331, 2205], [3333, 2235], [3337, 2250],
+      [3340, 2255], [3359, 2245], [3371, 2245], [3377, 2241], [3382, 2231], [3392, 2225],
+      [3397, 2205], [3403, 2201], [3401, 2177], [3398, 2172], [3400, 2165], [3411, 2163],
+      [3420, 2157], [3431, 2156], [3437, 2149], [3462, 2149], [3478, 2126], [3488, 2128],
+      [3496, 2119], [3502, 2119], [3509, 2110], [3524, 2109], [3527, 2125], [3535, 2126],
+      [3539, 2119], [3542, 2103], [3545, 2101], [3567, 2097], [3582, 2087], [3590, 2088],
+      [3593, 2100],
+    ],
+  ],
+
+  'banc-des-jardines': [  // haut-fond — 1 contour, 112 pts
+    [
+      [4093, 2372], [4096, 2382], [4096, 2378], [4100, 2382], [4098, 2385], [4103, 2389],
+      [4107, 2391], [4110, 2386], [4109, 2392], [4137, 2404], [4164, 2422], [4222, 2441],
+      [4245, 2462], [4257, 2469], [4283, 2475], [4324, 2475], [4337, 2477], [4389, 2504],
+      [4395, 2514], [4395, 2524], [4383, 2556], [4373, 2563], [4344, 2573], [4334, 2582],
+      [4336, 2590], [4350, 2602], [4352, 2600], [4376, 2600], [4382, 2596], [4398, 2591],
+      [4408, 2584], [4418, 2581], [4428, 2574], [4428, 2559], [4425, 2552], [4418, 2546],
+      [4417, 2539], [4432, 2534], [4437, 2529], [4441, 2522], [4439, 2511], [4445, 2506],
+      [4451, 2507], [4473, 2500], [4485, 2503], [4499, 2494], [4516, 2494], [4527, 2498],
+      [4539, 2496], [4544, 2492], [4549, 2483], [4555, 2483], [4560, 2478], [4565, 2468],
+      [4571, 2469], [4579, 2480], [4583, 2478], [4583, 2470], [4579, 2460], [4579, 2441],
+      [4566, 2436], [4548, 2436], [4542, 2438], [4534, 2437], [4532, 2434], [4533, 2426],
+      [4527, 2422], [4521, 2422], [4517, 2413], [4511, 2409], [4487, 2411], [4475, 2424],
+      [4472, 2424], [4469, 2419], [4460, 2419], [4456, 2413], [4446, 2419], [4434, 2419],
+      [4430, 2423], [4408, 2421], [4392, 2425], [4388, 2424], [4381, 2408], [4368, 2404],
+      [4360, 2409], [4366, 2426], [4365, 2430], [4362, 2432], [4340, 2434], [4330, 2429],
+      [4320, 2437], [4304, 2435], [4293, 2437], [4283, 2435], [4279, 2429], [4263, 2425],
+      [4254, 2410], [4241, 2413], [4238, 2412], [4230, 2403], [4211, 2402], [4200, 2407],
+      [4190, 2409], [4172, 2388], [4152, 2392], [4137, 2379], [4123, 2384], [4123, 2393],
+      [4120, 2396], [4121, 2383], [4109, 2376], [4100, 2357],
+    ],
+  ],
+
+  'banc-des-martyrs': [  // haut-fond — 2 contours, 106 pts
+    [
+      [3787, 1654], [3818, 1696], [3855, 1734], [3882, 1751], [3896, 1756], [3910, 1758],
+      [3927, 1755], [3952, 1726], [3987, 1696], [3994, 1682], [4000, 1632], [4006, 1549],
+      [4008, 1474], [4005, 1398], [4001, 1385], [3991, 1370], [3982, 1364], [3972, 1362],
+      [3971, 1372], [3962, 1381], [3962, 1387], [3970, 1405], [3968, 1417], [3972, 1426],
+      [3963, 1441], [3963, 1448], [3970, 1459], [3970, 1463], [3963, 1473], [3962, 1479],
+      [3966, 1496], [3964, 1507], [3960, 1512], [3968, 1550], [3965, 1555], [3965, 1567],
+      [3955, 1583], [3963, 1592], [3963, 1602], [3954, 1611], [3954, 1618], [3961, 1631],
+      [3953, 1645], [3959, 1662], [3951, 1678], [3958, 1696], [3952, 1697], [3947, 1694],
+      [3939, 1694], [3933, 1698], [3928, 1710], [3921, 1715], [3917, 1715], [3912, 1711],
+      [3900, 1715], [3882, 1715], [3873, 1722], [3864, 1720], [3858, 1714], [3860, 1711],
+      [3888, 1710], [3898, 1703], [3909, 1701], [3916, 1697], [3920, 1683], [3909, 1673],
+      [3896, 1671], [3877, 1686], [3871, 1686], [3856, 1694], [3835, 1681], [3838, 1671],
+      [3836, 1665], [3821, 1653], [3820, 1642], [3806, 1627], [3816, 1615], [3816, 1603],
+      [3829, 1592], [3830, 1583], [3826, 1578], [3820, 1575], [3808, 1575], [3803, 1571],
+      [3796, 1571], [3786, 1577], [3780, 1575], [3770, 1584], [3771, 1599], [3763, 1601],
+      [3760, 1599], [3759, 1588], [3752, 1581], [3759, 1606],
+    ],
+    [
+      [3656, 1762], [3654, 1780], [3662, 1797], [3675, 1806], [3694, 1813], [3722, 1806],
+      [3731, 1799], [3734, 1786], [3734, 1766], [3729, 1747], [3724, 1742], [3708, 1743],
     ],
   ],
 
@@ -2858,6 +3083,169 @@ const ZONES_SHOAL = {
     risque: "Zone très dangereuse à cause de la houle de l'Atlantique qui se brise sur le relief. Jusqu'à 3,5 m de tirant d'eau, on navigue, mais avec des malus de maniabilité par gros temps. Au-delà, interdit à moins de 3 milles des côtes à cause des têtes de roche invisibles juste sous la surface.",
     contexte: "Montagne sous-marine volcanique et tectonique, bordée au nord par des barrières de corail.",
     note_mj: "Au nord de Porto Rico et à l'est d'Hispaniola (passage de la Mona), le fond remonte brutalement depuis la fosse océanique profonde (8 000 m+) pour former des plateaux rocheux côtiers et des récifs.",
+  },
+
+  'banc-de-cajadzal': {
+    label: 'Banc de Cajadzal',
+    visibiliteNav: 1,
+    tirantMax: 5,
+    risque: "Récif en bordure du banc, eau plus profonde à l'intérieur.\nPassage libre jusqu'à 5 m de tirant d'eau. Interdit au-delà.",
+    contexte: "Banc isolé entre Cuba, la Floride et le Grand Banc de Bahama, bordé d'îlots bas. Cajadzal, à l'ouest, et Auguilla, à l'est, en marquent les extrémités ; on y trouve du sel.",
+    note_mj: "Cay Sal Bank. Son nom vient de l'îlot de Cajadzal (Cayo de Sal). Fonds de 6 à 12 m à près de 90 % (GEBCO 2026) : bien moins dangereux que le Grand Banc.",
+  },
+
+  'banc-de-batabano': {
+    label: "Banc de Batabano",
+    visibiliteNav: 2,
+    tirantMax: 1.5,
+    tirantMaxNav: 2.5,
+    passageNav: 3,
+    risque: "Échouage lent sur la vase et le sable, rarement fatal, mais dont on ne sort qu'à la marée ou en allégeant le navire. On se perd entre les cayes.\nPassage libre jusqu'à 1,5 m de tirant d'eau ; jusqu'à 2,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Vaste lagon entre la côte sud de Cuba et l'île des Pins, semé d'îlots de palétuviers. On n'y trouve guère plus d'une brasse et demie d'eau, sur un fond clair et mou.",
+    note_mj: "Jaillot y dessine les Iordans et los Hermanos. Fonds de 2 à 3 m presque partout (GEBCO 2026). Excellente cachette pour une embarcation à faible tirant d'eau poursuivie par plus gros qu'elle.",
+  },
+
+  'banc-de-campeche': {
+    label: "Banc de Campêche",
+    visibiliteNav: 2,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Fond de sable et de vase en pente très douce : on s'échoue loin de la côte, sans grand dommage, mais à la vue de tous.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Le long de la côte ouest du Yucatan, la mer reste peu profonde très loin au large. Les gros navires mouillent à plusieurs milles de Campêche, et des allèges font la navette.",
+    note_mj: "Absent de la carte Jaillot, mais réel : 6 m d'eau à 7 milles de la côte, 10 m à 14 milles (GEBCO 2026). Le port de Campêche est sur le banc.",
+  },
+
+  'banc-de-catumal': {
+    label: "Banc de Catumal",
+    visibiliteNav: 3,
+    tirantMax: 1.5,
+    tirantMaxNav: 2.5,
+    passageNav: 3,
+    risque: "Barrière de corail à l'extérieur, hauts-fonds de sable à l'intérieur. Franchir la barrière hors des passes ouvre la coque.\nPassage libre jusqu'à 1,5 m de tirant d'eau ; jusqu'à 2,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Longue barrière de récifs et de cayes devant la baie de Cheutumal, qui abrite derrière elle un lagon peu profond.",
+    note_mj: "Récif du Belize et lagon de Chetumal : 2 à 3 m d'eau (GEBCO 2026). Le pays des coupeurs de bois de campêche, qui s'y abritent des gardes-côtes espagnols.",
+  },
+
+  'banc-de-coro': {
+    label: "Banc de Coro",
+    visibiliteNav: 3,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Échouage sur le sable, avec une mer hachée par l'alizé qui rend le renflouage difficile.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Hauts-fonds de sable autour de la presqu'île de Paraguaná et dans le golfe de Coro, sur une côte sèche et battue par le vent.",
+    note_mj: "6 m d'eau en moyenne, 3 m au fond du golfe (GEBCO 2026).",
+  },
+
+  'banc-de-cozumel': {
+    label: "Bancs de Cozumel",
+    visibiliteNav: 3,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Récifs isolés et courant fort dans le canal entre l'île et le continent.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Hauts-fonds de sable et de corail aux deux extrémités de l'île de Cozumel.",
+    note_mj: "Tracé d'après la carte Jaillot. Seul le banc du nord est confirmé par les mesures actuelles (7 m en moyenne, GEBCO 2026).",
+  },
+
+  'banc-de-gracias-a-dios': {
+    label: "Barre de Gracias a Dios",
+    visibiliteNav: 3,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
+    passageNav: 3,
+    risque: "Barre de sable et de vase à l'entrée de la baie : échouage, et brisants par vent de nord.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Haut-fond qui borde la baie du cap Gracias a Dios, à l'embouchure du grand fleuve de la côte des Mosquitos.",
+    note_mj: "Tracé d'après la carte Jaillot. La baie sert de relâche aux flibustiers, en bons termes avec les Miskitos.",
+  },
+
+  'banc-de-manglares': {
+    label: "Cayes des Perles et de Manglares",
+    visibiliteNav: 3,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
+    passageNav: 3,
+    risque: "Échouage sur le sable, ou choc contre les récifs qui entourent les îlots.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Semis d'îlots et de récifs le long de la côte des Mosquitos, au nord de l'embouchure du San Juan.",
+    note_mj: "La moitié des fonds ne dépasse pas 3 m (GEBCO 2026). Relâche discrète, à l'écart des garnisons espagnoles.",
+  },
+
+  'banc-de-margarita': {
+    label: "Cayes de Margarita",
+    visibiliteNav: 3,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Hauts-fonds de sable resserrés entre les îles : échouage, plus rarement avarie.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Petits fonds entre l'île de Margarita, Coche et Cubagua, sur les anciennes pêcheries de perles.",
+    note_mj: "6 m d'eau en moyenne (GEBCO 2026). Les pêcheries de Cubagua sont épuisées depuis longtemps.",
+  },
+
+  'banc-de-panama': {
+    label: "Banc des îles des Perles",
+    visibiliteNav: 3,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Marées très fortes : un mouillage sûr à marée haute peut assécher quelques heures plus tard.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Hauts-fonds entre les îles de la baie de Panama, de Taboga aux îles des Perles. La mer du Sud y monte et descend de plusieurs brasses deux fois par jour.",
+    note_mj: "7 m d'eau en valeur médiane (GEBCO 2026), à moduler par la marée, qui dépasse 5 m aux vives-eaux.",
+  },
+
+  'banc-de-paria': {
+    label: "Vasières de Paria",
+    visibiliteNav: 3,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
+    passageNav: 3,
+    risque: "Échouage dans la vase. L'eau trouble de l'Orénoque cache le fond.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Bancs de vase apportés par l'Orénoque au fond du golfe de Paria. L'eau y est brune et les fonds changent d'une année à l'autre.",
+    note_mj: "3 m d'eau en valeur médiane (GEBCO 2026). La vase ne casse pas une coque, mais elle la retient.",
+  },
+
+  'banc-des-cavezas': {
+    label: "Las Cavezas",
+    visibiliteNav: 2,
+    tirantMax: 1.5,
+    tirantMaxNav: 2.5,
+    passageNav: 3,
+    risque: "Échouage sur la vase entre les cayes, ou choc sur le récif qui les borde du côté du large.\nPassage libre jusqu'à 1,5 m de tirant d'eau ; jusqu'à 2,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Cordon de cayes basses et de lagons le long de la côte nord de Cuba, de la pointe d'Hicacos au cap Romano. Le Vieux Canal de Bahama longe ce cordon : les navires le serrent de près, la sonde à la main.",
+    note_mj: "Archipels de Sabana et de Camagüey. 2 m d'eau dans les lagons (GEBCO 2026). Bon poste d'embuscade sur le Vieux Canal pour de petites embarcations.",
+  },
+
+  'banc-des-colorados': {
+    label: "Los Colorados",
+    visibiliteNav: 2,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Récif de corail parallèle à la côte : toucher ouvre la coque.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Ligne de récifs et de cayes devant la côte nord-ouest de Cuba, entre le cap San Antonio et Bahía Honda, sur la route de La Havane.",
+    note_mj: "6 m d'eau en moyenne, avec des récifs affleurants (GEBCO 2026). Les navires venant du golfe du Mexique vers La Havane doivent le parer.",
+  },
+
+  'banc-des-jardines': {
+    label: "Jardines de la Reina",
+    visibiliteNav: 2,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Le danger vient des récifs et des cayes isolées, non du fond lui-même : toucher signifie une voie d'eau.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Longue chaîne de cayes et de récifs au sud de Cuba, qui ferme le golfe de Manzanillo. Entre les îlots, l'eau est belle et souvent assez profonde, mais les têtes de corail affleurent sans prévenir.",
+    note_mj: "Fonds de 6 à 8 m le plus souvent, coupés de récifs (GEBCO 2026). Manzanillo se trouve derrière : un navire de plus de 5 m n'y accède pas.",
+  },
+
+  'banc-des-martyrs': {
+    label: "Les Martyrs et les Tortugas",
+    visibiliteNav: 1,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
+    passageNav: 4,
+    risque: "Récif de corail en bordure d'un courant violent : un navire drossé ici est généralement perdu, coque ouverte.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Chapelet d'îlots et de récifs à la pointe de la Floride, prolongé à l'ouest par les Tortugas. Le canal de Bahama passe tout contre, et son courant pousse vers le nord ceux qui s'approchent trop.",
+    note_mj: "Route de retour des flottes d'Espagne. La flotte de 1715 s'est perdue plus au nord, sur la côte orientale de Floride, dans un ouragan ; ses épaves attirent encore pêcheurs et pirates.",
   },
 
   'banc-des-bahamas': {

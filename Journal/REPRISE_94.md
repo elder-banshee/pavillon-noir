@@ -134,3 +134,30 @@ Mesures GEBCO 2026 (mailles d'environ 450 m, donc petits écueils invisibles), C
 - **Yucatan** : l'ouest est réellement moins profond que le nord (6 m à 7 milles de la côte contre 3 ; 10 m à 14 milles contre 7), à l'inverse de Jaillot.
 - **Honduras / côte des Mosquitos** : l'avancée de Jaillot a un équivalent réel, un plateau de 40 000 km² à 50 m ou moins, mais 5 % seulement à 6 m ou moins, surtout aux Cayos Miskitos (forme 12).
 - **Ronan reprend les tracés de Jaillot** pour 1, 2, 16, 10, 11 et 13. 19 écarté.
+
+## 14. Nouveaux bancs dessinés par Ronan (23/12/2026)
+
+Source : `bathymetrie-09-bancs-simples-jaillot-adaptés.svg` (dossier Bathymétrie, Générés), mêmes numéros que `bathymetrie-09`. Contours découpés au trait de côte (masque + 3 px) puis écrits dans `ZONES_DATA` ; fiches dans `ZONES_SHOAL`.
+
+| N° | Identifiant | Visible | Libre | Avec expérience |
+|---|---|---|---|---|
+| 01 | `banc-de-batabano` | Nav 2 | 1,5 m | 2,5 m à Nav 3 |
+| 02 | `banc-des-jardines` | Nav 2 | 3,5 m | 5 m à Nav 4 |
+| 03 | `banc-des-martyrs` | Nav 1 | 2,5 m | 3,5 m à Nav 4 |
+| 04 | `banc-de-catumal` | Nav 3 | 1,5 m | 2,5 m à Nav 3 |
+| 7 et 18 | `banc-des-cavezas` | Nav 2 | 1,5 m | 2,5 m à Nav 3 |
+| 8 | `banc-de-panama` | Nav 3 | 3,5 m | 5 m à Nav 4 |
+| 09 | `banc-de-campeche` | Nav 2 | 3,5 m | 5 m à Nav 4 |
+| 10 | `banc-de-margarita` | Nav 3 | 3,5 m | 5 m à Nav 4 |
+| 11 | `banc-de-paria` | Nav 3 | 2,5 m | 3,5 m à Nav 3 |
+| 12 | `banc-de-gracias-a-dios` | Nav 3 | 2,5 m | 3,5 m à Nav 3 |
+| 13 | `banc-de-coro` | Nav 3 | 3,5 m | 5 m à Nav 4 |
+| 16 | `banc-des-colorados` | Nav 2 | 3,5 m | 5 m à Nav 4 |
+| 17 | `banc-de-cozumel` | Nav 3 | 3,5 m | 5 m à Nav 4 |
+| 20 | `banc-de-manglares` | Nav 3 | 2,5 m | 3,5 m à Nav 3 |
+
+- **`banc-de-cajadzal`** (Cay Sal) : quatrième contour des Bahamas, détaché avec sa propre fiche (accord de Ronan). Visible au Nav 1, libre jusqu'à 5 m, interdit au-delà. Chez Jaillot, « Cajadzal » est l'îlot de l'ouest, « Auguilla » celui de l'est.
+- Limites et niveaux de visibilité proposés par Claude d'après les profondeurs GEBCO : à relire par Ronan.
+- **Effet**, 84 trajets depuis Kingston (navire des PJ, goélette à huniers, frégate, galion) : 11 changent. Manzanillo raccourcit de 1 à 9 % (le courant ne compte pas sur un banc). Le galion (plus de 5 m) n'entre plus à **Campêche** ni à **Manzanillo**, situés dans un banc sans passe pilotée. À tout niveau inférieur au Nav 4, la limite y est de 3,5 m dès que le banc est visible.
+- Neuf routes témoins changent, toutes conformes ; référence réenregistrée. Maillage inchangé, `tester-worker.js` 12 identiques, carte vérifiée dans le navigateur.
+- **À trancher par Ronan** : passes pilotées pour Campêche et Manzanillo ; suppression de Pickerling ; nouveau tracé pour Porto Rico et Pedro.
