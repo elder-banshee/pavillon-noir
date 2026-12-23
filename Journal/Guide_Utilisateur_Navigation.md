@@ -136,7 +136,8 @@ haut-fond. Un navire qui n'a pas le droit de le franchir y entre et en sort quan
 passe où le guide un pilote du port : le Pilote trace alors la route port → passe → large, ou
 l'inverse, à la vitesse habituelle en mer. Les navires autorisés sur le haut-fond n'en ont pas
 besoin et gardent leur route. Une passe ne sert qu'à rejoindre ou quitter son port, jamais à
-traverser le haut-fond. Harbour Island n'a pas de passe : il reste fermé aux catégories 4 et 5.
+traverser le haut-fond. Harbour Island n'a pas de passe : il reste fermé aux catégories 4 et 5,
+et à la catégorie 3 sous le niveau 3.
 
 ### 1.5 Les fleuves et les lacs
 
@@ -216,17 +217,13 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 > Tableau cumulatif : un niveau supérieur garde tous les avantages des niveaux inférieurs.
 
 **Niveau 0 — Aucune compétence**
-- **Pilote Automatique inaccessible.**
+- **Pilote Automatique ouvert à tous** : calcul à l'estime, en eau calme et sans vent (§1.1).
+- Aucun haut-fond n'est connu : le Pilote trace tout droit au travers, même quand le navire n'a
+  pas le droit de les franchir (§1.4). Une route trop courte peut donc mener à l'échouage.
 - Fiche navire limitée aux informations publiques : modèle, vitesse moyenne par jour,
   restrictions régionales.
 
-  > ⚑ **Incohérence relevée** : la fiche navire est techniquement un sous-module du Pilote
-  > Automatique, mais elle reste consultable au niveau 0 alors que le Pilote lui-même est
-  > verrouillé. À corriger — soit en verrouillant totalement la fiche au niveau 0, soit en
-  > assouplissant l'accès au Pilote pour cohérence.
-
 **Niveau 1 — Notions de base**
-- **Pilote Automatique débloqué** : calcul à l'estime, en eau calme et sans vent (§1.1).
 - Le **Banc des Bahamas** devient visible sur la carte, et le Pilote le fait contourner aux navires
   qui n'ont pas le droit de le franchir (§1.4).
 - Fiche navire : tonnage total et occupé, équipage maximal, Manœuvrabilité.
@@ -486,8 +483,8 @@ bord — en admettant que la destination soit effectivement atteinte.
 Hollande). Il avance à la moitié de sa vitesse moyenne sur les fleuves et compte une catégorie de
 moins pour y entrer (§1.5).
 
-**Niveau de Navigation** — Compétence individuelle d'un pilote (0 à 5), qui conditionne son accès
-au Pilote Automatique et les informations/mécaniques qu'il prend en compte dans ses calculs.
+**Niveau de Navigation** — Compétence individuelle d'un pilote (0 à 5), qui conditionne les
+informations/mécaniques qu'il prend en compte dans ses calculs.
 
 **Pilote Automatique** — Outil de calcul d'itinéraire de la carte. Ne mérite pleinement ce nom
 qu'à partir du niveau de Navigation 4 ; en dessous, c'est un simulateur de projection de route.

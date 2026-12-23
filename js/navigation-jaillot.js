@@ -922,14 +922,6 @@
     return Math.max(0, Math.min(5, Number.isFinite(nav) ? nav : 0));
   }
 
-  function accesPiloteAutomatique() {
-    // TODO PN-NAV-OUVERTURE: la navigation sera librement accessible dès Nav 0 une fois
-    // le chantier en cours stabilisé (Manœuvrabilité, toilage, restrictions de zone).
-    // En attendant, restreint au mode MJ pour ne pas exposer une fonctionnalité incomplète
-    // aux joueurs. Repasser à `return true;` quand le chantier sera prêt.
-    return typeof modeMJ !== 'undefined' && !!modeMJ;
-  }
-
   function etatNavireActif(navire = navireActif()) {
     if (etatNavire.id !== navire.id) {
       etatNavire = etatNavireParDefaut(navire);
@@ -3167,7 +3159,6 @@
 
   // ── initOutilsPilote ─────────────────────────────────────────────────────
   function initOutilsPilote() {
-    if (!accesPiloteAutomatique()) return;
     const conteneur = document.getElementById('nav-outils-pilote');
     if (!conteneur) return;
     conteneur.classList.add('visible');
@@ -3198,8 +3189,6 @@
   }
 
   function initUI() {
-    if (!accesPiloteAutomatique()) return;
-
     // Conteneur global pour les volets téléportés hors de la modale
     if (!document.getElementById('nav-jaillot-volet')) {
       const volet = document.createElement('div');

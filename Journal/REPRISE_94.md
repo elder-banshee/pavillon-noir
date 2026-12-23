@@ -94,3 +94,10 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 
 - **Décision de Ronan** : les courants comptent à partir du **Nav 2**, avec le vent (auparavant Nav 1). En Nav 1, le calcul se fait à l'estime : l'aller et le retour se valent. Guide mis à jour, dans les deux copies.
 - **Bug corrigé** : l'encombrement (72 % pour le Cúchulainn) était converti en tonneaux d'après le tonnage total sous Nav 2, puis comparé au tonnage utile au-dessus. Un premier calcul à bas niveau laissait donc un malus de surcharge (Portobelo → Granada, Nav 5 : 383 h au lieu de 368 h). L'encombrement se rapporte maintenant toujours au tonnage utile (`capaciteUtileNavire`) ; le niveau ne règle que l'affichage de la fiche.
+- **Décision de Ronan** : le Pilote Automatique est **ouvert à tous dès le Nav 0**. Le verrou réservé au mode MJ (`accesPiloteAutomatique`) est supprimé. Guide mis à jour, dans les deux copies.
+
+## 11. Bahamas : à trancher (23/12/2026)
+
+- **Prochain navire des PJ** : goélette à huniers (Cat 3, 3,5 m), au prochain scénario. Modifier la fiche `navire-pj` plutôt que pointer vers celle du catalogue.
+- **Harbour Island** : fermé aux Cat 4-5, et aux Cat 3 sous Nav 3. Sources : mouillage de 18-19 pieds à marée basse, navires de 200 tonneaux au plus (Chadwell 1707) ; deux navires de 90 tonneaux de Boston vus sur place en 1717 (Musson). Proposition : une passe `passe-harbour-island` (entrée sud, abordée par l'est), avec une limite de tirant d'eau de 5 m, champ à créer dans le moteur. Essai en mémoire concluant pour la passe seule.
+- **Chenal Nord-Est de la Providence** : profond en réalité, entre Abaco et Eleuthera, mais bouché par le Banc des Bahamas dans `ZONES_SHOAL`. Un navire interdit sur le banc ne rejoint donc Nassau que par le nord-ouest, en contournant Abaco et Grand Bahama (Harbour Island → Nassau par la passe d'essai : 502 milles, contre 80 par le banc). Contour à corriger avant de tracer la passe ; il fausse aussi les autres routes de Nassau pour ces navires.
