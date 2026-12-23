@@ -2,7 +2,7 @@
 // Journal/CONCEPTION-COURANTS-FLEUVES.md). Chaque cours d'eau reçoit la vitesse annuelle de son
 // type, modulée d'aval en amont, et le régime de crue que le pilote combine à la saison.
 // Source : tools/fleuves/types-cours.json (type et régime de chaque cours, à corriger là).
-// Ne touche ni aux directions, ni aux accès (catMax), ni aux embouchures et jonctions.
+// Ne touche ni aux directions, ni aux accès (tirantMax), ni aux embouchures et jonctions.
 // Une vitesse saisie à la main dans Zone Editor est écrasée à la prochaine écriture.
 // Usage : node tools/fleuves/generer-courants.js            (aperçu, rien n'est écrit)
 //         node tools/fleuves/generer-courants.js --detail   (aperçu, un cours par ligne)

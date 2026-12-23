@@ -131,16 +131,27 @@
       return oceanFluvialCourseIdentity(cell, courseId, grid).label;
     }
 
-    // Accès par catégorie de taille : calcul partagé avec le pilote (js/fleuves-acces.js).
-    const OCEAN_FLUVIAL_ACCESS_COLORS = { 1: '#c81e1e', 2: '#ffe14d', 3: '#d633ff', 4: '#2f7bff', 5: '#1fd35f' };
+    // Accès par tirant d'eau : calcul partagé avec le pilote (js/fleuves-acces.js).
+    // Couleur par palier : [tirant maximal du palier, couleur, légende].
+    const OCEAN_FLUVIAL_ACCESS_COLORS = [
+      [1.5, '#c81e1e', '1,5 m ou moins'],
+      [2.5, '#ffe14d', 'jusqu’à 2,5 m'],
+      [3.5, '#d633ff', 'jusqu’à 3,5 m'],
+      [FleuvesAcces.LIBRE - 1, '#2f7bff', 'plus de 3,5 m'],
+      [FleuvesAcces.LIBRE, '#1fd35f', 'Libre'],
+    ];
+
+    function oceanFluvialAccessColor(max) {
+      return OCEAN_FLUVIAL_ACCESS_COLORS.find(([palier]) => max <= palier)[1];
+    }
 
     function oceanFluvialAccess(cellKey, courseId, grid = getOceanGrid()) {
       return FleuvesAcces.calculer(grid).get(courseId)?.cellules.get(cellKey) || null;
     }
 
     function oceanFluvialAccessLegendHtml() {
-      return Object.entries(OCEAN_FLUVIAL_ACCESS_COLORS)
-        .map(([max, color]) => `<span><i style="background:${color}"></i>${FleuvesAcces.libelle(Number(max))}</span>`)
+      return OCEAN_FLUVIAL_ACCESS_COLORS
+        .map(([, color, label]) => `<span><i style="background:${color}"></i>${label}</span>`)
         .join('') + '<span><i class="regle"></i>Réglé dans la cellule</span>';
     }
 
@@ -1348,7 +1359,7 @@
               pane: 'oceanGridPane',
               className: 'ocean-grid-cell ocean-grid-cell--fluvial-access',
               stroke: false,
-              fillColor: OCEAN_FLUVIAL_ACCESS_COLORS[Math.max(...limits.map(limit => limit.max))],
+              fillColor: oceanFluvialAccessColor(Math.max(...limits.map(limit => limit.max))),
               fillOpacity: 0.95,
               interactive: false,
             }).addTo(oceanGridLayer);
@@ -1619,13 +1630,17 @@
     function formatFluvialAccessSelect(current, courseId, disabled) {
       const keys = oceanTargetKeys();
       const access = keys.length === 1 ? oceanFluvialAccess(keys[0], courseId) : null;
-      const value = current?.catMax ? String(current.catMax) : '';
+      const value = current?.tirantMax ? String(current.tirantMax) : '';
       const inherited = `Hérité de l’aval${access ? ` (${FleuvesAcces.libelle(access.herite)})` : ''}`;
-      const options = [['', inherited], ['1', 'Cat 1 maximum'], ['2', 'Cat 2 maximum'],
-        ['3', 'Cat 3 maximum'], ['4', 'Cat 4 maximum'], ['5', 'Libre (toutes catégories)']];
+      const paliers = new Set([1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7]);
+      if (value) paliers.add(Number(value));
+      paliers.delete(FleuvesAcces.LIBRE);
+      const options = [['', inherited],
+        ...[...paliers].sort((a, b) => a - b).map(m => [String(m), `${FleuvesAcces.libelle(m)} maximum`]),
+        [String(FleuvesAcces.LIBRE), 'Libre (tous navires)']];
       return [
-        '<label class="ocean-fluvial-advanced-wide">Accès, cette cellule et l’amont',
-        `<select data-fluvial-field="catMax" data-initial="${value}"${disabled}>`,
+        '<label class="ocean-fluvial-advanced-wide">Tirant d’eau maximal, cette cellule et l’amont',
+        `<select data-fluvial-field="tirantMax" data-initial="${value}"${disabled}>`,
         ...options.map(([v, label]) => `<option value="${v}"${v === value ? ' selected' : ''}>${escapeHtmlText(label)}</option>`),
         '</select>',
         '</label>',
@@ -2158,14 +2173,14 @@
         color:var(--text-light); padding:3px 5px; border-radius:2px; font-size:0.74rem;">
     </label>
     <label style="display:flex; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-dim);">
-      <span style="flex:1;">Cat. max libre</span>
-      <input type="number" min="0" max="5" step="1" value="${escapeAttr(shoal.catMax ?? 3)}" data-shoal-meta="catMax"
+      <span style="flex:1;">Tirant max libre (m)</span>
+      <input type="number" min="0" max="12" step="0.1" value="${escapeAttr(shoal.tirantMax ?? 3.5)}" data-shoal-meta="tirantMax"
         style="width:74px; background:rgba(0,0,0,0.28); border:1px solid rgba(212,175,55,0.35);
         color:var(--text-light); padding:3px 5px; border-radius:2px; font-size:0.74rem;">
     </label>
     <label style="display:flex; align-items:center; gap:6px; font-size:0.74rem; color:var(--text-dim);">
-      <span style="flex:1;">Cat. max avec Nav</span>
-      <input type="number" min="0" max="5" step="1" value="${escapeAttr(shoal.catMaxNav ?? '')}" placeholder="—" data-shoal-meta="catMaxNav"
+      <span style="flex:1;">Tirant max avec Nav (m)</span>
+      <input type="number" min="0" max="12" step="0.1" value="${escapeAttr(shoal.tirantMaxNav ?? '')}" placeholder="—" data-shoal-meta="tirantMaxNav"
         style="width:74px; background:rgba(0,0,0,0.28); border:1px solid rgba(212,175,55,0.35);
         color:var(--text-light); padding:3px 5px; border-radius:2px; font-size:0.74rem;">
     </label>
@@ -2203,10 +2218,12 @@
       // appel, pas une référence stable.
       const meta = zonesWorkingCopy.SHOAL_META?.[shoal.id];
       if (!meta) return;
-      if (key === 'catMax' || key === 'catMaxNav' || key === 'passageNav') {
+      if (key === 'tirantMax' || key === 'tirantMaxNav' || key === 'passageNav') {
         const raw = input.value.trim();
         if (raw === '' || raw === '—') { delete meta[key]; return; }
-        const value = Math.max(0, Math.min(5, Math.round(Number(raw))));
+        const value = key === 'passageNav'
+          ? Math.max(0, Math.min(5, Math.round(Number(raw))))
+          : Math.max(0, Math.min(12, Math.round(Number(raw) * 10) / 10));
         if (!Number.isFinite(value)) return;
         meta[key] = value;
       } else if (key === 'visibiliteNav') {
@@ -2490,8 +2507,8 @@
         const mouthModeField = row.querySelector('[data-fluvial-field="mouthMode"]');
         const terminalReasonField = row.querySelector('[data-fluvial-field="terminalReason"]');
         const mouthField = row.querySelector('[data-fluvial-field="mouth"]');
-        const catMaxField = row.querySelector('[data-fluvial-field="catMax"]');
-        const catMax = Number(catMaxField?.value) || null;
+        const tirantMaxField = row.querySelector('[data-fluvial-field="tirantMax"]');
+        const tirantMax = Number(tirantMaxField?.value) || null;
         const multipleMouthField = row.querySelector('[data-fluvial-field="multipleMouth"]');
         if (initiallyEnabled && !enabled) {
           fluvialOperations.push({ type: 'remove', originalCourseId });
@@ -2628,7 +2645,7 @@
             courseId: effectiveCourseId,
             speedKnot,
             dirToDeg,
-            catMax,
+            tirantMax,
             source,
             registry,
           });
@@ -2638,8 +2655,8 @@
         const speedTouched = Number(speedField.value) !== Number(speedField.dataset.initial);
         const directionTouched = Number(directionField.value) !== Number(directionField.dataset.initial);
         const sourceTouched = source !== sourceField?.dataset.initial;
-        const catMaxTouched = !!catMaxField && catMaxField.value !== catMaxField.dataset.initial;
-        if (catMaxTouched || courseReassigned || riverIdTouched || speedTouched || directionTouched || sourceTouched) {
+        const tirantMaxTouched = !!tirantMaxField && tirantMaxField.value !== tirantMaxField.dataset.initial;
+        if (tirantMaxTouched || courseReassigned || riverIdTouched || speedTouched || directionTouched || sourceTouched) {
           fluvialOperations.push({
             type: courseReassigned ? 'reassign' : 'update',
             originalCourseId,
@@ -2647,7 +2664,7 @@
             riverId: effectiveRiverId,
             speedKnot: speedTouched ? speedKnot : null,
             dirToDeg: directionTouched ? dirToDeg : null,
-            catMax: catMaxTouched ? catMax : undefined,
+            tirantMax: tirantMaxTouched ? tirantMax : undefined,
             source,
             registry,
           });
@@ -2683,7 +2700,7 @@
               courseId: operation.courseId,
               ...oceanVectorFromSpeedDir(operation.speedKnot, operation.dirToDeg),
               source: operation.source,
-              ...(operation.catMax ? { catMax: operation.catMax } : {}),
+              ...(operation.tirantMax ? { tirantMax: operation.tirantMax } : {}),
             });
             return;
           }
@@ -2701,8 +2718,8 @@
           };
           delete updated.mouthCellKey;
           delete updated.riverId;
-          if (operation.catMax) updated.catMax = operation.catMax;
-          else if (operation.catMax === null) delete updated.catMax;
+          if (operation.tirantMax) updated.tirantMax = operation.tirantMax;
+          else if (operation.tirantMax === null) delete updated.tirantMax;
           if (operation.speedKnot !== null || operation.dirToDeg !== null) {
             Object.assign(updated, oceanVectorFromSpeedDir(
               operation.speedKnot !== null ? operation.speedKnot : currentSpeed,

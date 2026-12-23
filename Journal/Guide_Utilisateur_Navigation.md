@@ -115,21 +115,24 @@ appliquent, et il ne faut pas les confondre :
 - **La visibilité** détermine si le haut-fond *apparaît sur la carte* — elle dépend du niveau de
   Navigation du pilote (un haut-fond peut rester invisible pour un pilote débutant).
 - **Le franchissement** détermine si le navire *a le droit d'y entrer* — il dépend uniquement de
-  la **catégorie de taille** du navire, et parfois d'un niveau de Navigation *spécifique à ce
-  haut-fond*, distinct du seuil de visibilité.
+  son **tirant d'eau**, et parfois d'un niveau de Navigation *spécifique à ce haut-fond*, distinct
+  du seuil de visibilité.
 
 **Un haut-fond visible n'est jamais automatiquement franchissable.** Exemple concret : au niveau
 de Navigation 1, deux hauts-fonds sont révélés sur la carte, le **Banc des Bahamas** et le **Banc de
 Caicos**. Cela ne signifie *pas* que ton navire peut les traverser au niveau 1 :
-- les catégories 1 et 2 les franchissent toujours librement (elles n'ont pas besoin de compétence
-  particulière) ;
-- la catégorie 3 ne peut franchir le premier qu'à partir du niveau de Navigation 3, et le second
-  qu'à partir du niveau 4 — bien après le niveau qui les a rendus visibles ;
-- les catégories 4 et 5 n'ont, à ce jour, aucune exception : le passage leur reste interdit.
+- jusqu'à **2,5 m** de tirant d'eau, on les franchit toujours librement, sans compétence
+  particulière ;
+- de 2,5 à **3,5 m**, on ne peut franchir le premier qu'à partir du niveau de Navigation 3, et le
+  second qu'à partir du niveau 4 — bien après le niveau qui les a rendus visibles ;
+- au-delà de 3,5 m, il n'y a aucune exception : le passage reste interdit.
 
-Chaque haut-fond a ainsi son propre couple (catégorie maximale libre / catégorie maximale avec
-expérience / niveau de Navigation requis pour cette exception). Sans indication spécifique, la
-limite par défaut de franchissement est la catégorie 3.
+Chaque haut-fond a ainsi ses propres réglages (tirant d'eau maximal libre / tirant d'eau maximal
+avec expérience / niveau de Navigation requis pour cette exception). Sans indication spécifique, la
+limite par défaut est de 3,5 m.
+
+**Dérives relevables.** Le poon de Hollande et le petit flibot relèvent leurs dérives pour passer :
+c'est leur tirant d'eau dérives relevées qui compte, sur les hauts-fonds comme sur les fleuves.
 
 **Les passes pilotées.** Kingston, San Juan et Charlotte Amalie se trouvent à l'intérieur d'un
 haut-fond. Un navire qui n'a pas le droit de le franchir y entre et en sort quand même, par une
@@ -142,22 +145,23 @@ traverser le haut-fond.
 
 Le Pilote passe librement de la mer à un fleuve ou à un lac, et inversement.
 
-**L'accès dépend de la taille du navire**, comme pour les hauts-fonds, et à tous les niveaux de
-Navigation. Par défaut, un cours d'eau est ouvert jusqu'à la **catégorie 2**. Les exceptions
-actuelles :
+**L'accès dépend du tirant d'eau du navire**, comme pour les hauts-fonds, et à tous les niveaux de
+Navigation. Par défaut, un cours d'eau est ouvert jusqu'à **2,5 m**. Les exceptions actuelles :
 
 | Accès | Cours d'eau |
 |---|---|
 | Libre | rade de Charles Town, lacs de Maracaibo et de Nicaragua, Laguna de Términos, port de Zacatula, Veracruz, Panuco jusqu'à Tampico |
-| Catégorie 4 au maximum | Mississippi |
-| Catégorie 3 au maximum | Orénoque, Madalena, Essequibo, Suriname, Corretine, Marrawini, Commewijne, Dulce |
-| Catégorie 1 seulement | petits bras de la côte de Caroline : Stono, Green Creek, Folly, Wando, Five Fathom Creek, Rat Island Creek ; les deux petits bras du delta du San Juan |
+| 5 m au maximum | Mississippi |
+| 3,5 m au maximum | Orénoque, Madalena, Essequibo, Suriname, Corretine, Marrawini, Commewijne, Dulce |
+| 1,5 m au maximum | petits bras de la côte de Caroline : Stono, Green Creek, Folly, Wando, Five Fathom Creek, Rat Island Creek ; les deux petits bras du delta du San Juan |
 
 - Le lac de Nicaragua est libre, mais on ne l'atteint depuis la mer que par le San Juan, ouvert
-  jusqu'à la catégorie 2.
+  jusqu'à 2,5 m.
 - La limite peut changer en cours de route : le Panuco est libre jusqu'à Tampico, puis limité à
-  la catégorie 2.
-- Un navire trop grand reçoit le message « Navire trop grand pour les cours d'eau à emprunter ».
+  2,5 m.
+- Un navire qui cale trop reçoit le message « Tirant d'eau trop fort pour les cours d'eau à
+  emprunter ».
+- Quelques navires (flûte, galion, grands vaisseaux) ne vont jamais en rivière (§3.7).
 
 **La vitesse n'y dépend pas du vent**, qui porte mal entre les rives. À partir du niveau de
 Navigation 2 :
@@ -194,8 +198,8 @@ Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
 En dessous du niveau de Navigation 2, le Pilote compte la vitesse moyenne pour tout le monde.
 
 **Les navires fluviaux** — barge ou chaland, petit et grand flibot, hourque, poon de Hollande —
-comptent aussi pour une **catégorie de moins** quand il s'agit d'entrer dans un cours d'eau : une
-barge (catégorie 3) passe partout où passe un sloop.
+calent peu : tous entrent dans les cours d'eau ordinaires, et la barge (0,9 m), le petit flibot
+(1 m) et le poon (1,5 m) jusque dans les petits bras.
 
 **Les lacs de Maracaibo et de Nicaragua** se naviguent comme la mer, vent compris.
 
@@ -238,13 +242,13 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 
 **Niveau 3 — Connaissance du navire et des bancs**
 - Le modificateur de **carénage** devient actif (§3.4).
-- Un navire de catégorie 3 peut franchir le **Banc des Bahamas** (§1.4).
+- Un navire calant jusqu'à 3,5 m peut franchir le **Banc des Bahamas** (§1.4).
 - Fiche navire : tirant d'eau, carénage, malus de zone (§3.7).
 
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
-- Un navire de catégorie 3 peut franchir le **Banc de Pedro**, au sud de la Jamaïque, et le
+- Un navire calant jusqu'à 3,5 m peut franchir le **Banc de Pedro**, au sud de la Jamaïque, et le
   **Banc de Caicos** (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).
 - Le catalogue de navires reconnaissables s'élargit (certains navires ne sont identifiables qu'à
@@ -269,7 +273,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
   réel de chaque PJ. Les durées y sont celles du calcul de référence, **sans** la réduction de 10 %
   du niveau 5.
 - **Test MJ** : en mode MJ, un encadré dédié permet de *simuler* temporairement un niveau de
-  Navigation et une **catégorie de taille** de navire différents, pour voir exactement ce qu'un
+  Navigation et un **tirant d'eau** différents, pour voir exactement ce qu'un
   pilote donné verrait — sans rien changer aux valeurs réelles. Au niveau 5, la case « Maître pilote »
   applique la réduction de 10 %.
 
@@ -289,9 +293,10 @@ Chaque navire a une **catégorie de taille**, de 1 à 5 :
 | 4 | Frégate |
 | 5 | Vaisseau de ligne |
 
-C'est cette catégorie qui détermine, avant tout, si le navire peut franchir un **haut-fond**
-(§1.4) ou entrer dans un **cours d'eau** (§1.5). En mode MJ, le **Test MJ** permet de simuler une catégorie différente pour vérifier
-l'accès d'un type de navire à une zone, sans changer le navire réellement actif des PJ.
+La catégorie classe les navires par gabarit et règle le **carénage** (§3.4). Elle ne décide plus de
+l'accès aux **hauts-fonds** (§1.4) ni aux **cours d'eau** (§1.5) : c'est le **tirant d'eau**, la
+hauteur de coque sous l'eau, en mètres. En mode MJ, le **Test MJ** permet de simuler un autre tirant
+d'eau, sans changer le navire réellement actif des PJ.
 
 ### 3.2 Vitesse
 
@@ -435,8 +440,8 @@ Manœuvrabilité. Il ne ralentit pas le navire dans les calculs du Pilote.
 
 ## Lexique
 
-**Accès (à un cours d'eau)** — Catégorie de taille maximale admise sur un fleuve ou une partie de
-fleuve ; 2 par défaut (§1.5).
+**Accès (à un cours d'eau)** — Tirant d'eau maximal admis sur un fleuve ou une partie de fleuve ;
+2,5 m par défaut (§1.5).
 
 **Allure** — Position du navire par rapport à la direction d'où vient le vent (bout au vent, près,
 petit largue, largue, grand largue, vent arrière), qui détermine sa vitesse possible.
@@ -445,7 +450,7 @@ petit largue, largue, grand largue, vent arrière), qui détermine sa vitesse po
 vitesse du navire à partir du niveau de Navigation 3.
 
 **Catégorie de taille** — Classe de gabarit du navire (1 à 5, de la chaloupe au vaisseau de
-ligne), qui détermine notamment l'accès aux hauts-fonds et aux cours d'eau.
+ligne).
 
 **Compensation de dérive** — Part de la vitesse du navire "consommée" pour contrer la composante
 latérale d'un courant et rester sur sa route.
@@ -454,11 +459,11 @@ latérale d'un courant et rester sur sa route.
 provisions...) ; modifie la vitesse à partir du niveau de Navigation 2.
 
 **Franchissement (d'un haut-fond)** — Droit d'un navire à entrer dans un haut-fond donné ; dépend
-de sa catégorie de taille et, parfois, d'un niveau de Navigation propre à ce haut-fond. À ne pas
+de son tirant d'eau et, parfois, d'un niveau de Navigation propre à ce haut-fond. À ne pas
 confondre avec la *visibilité* du haut-fond sur la carte (§1.4).
 
-**Haut-fond** — Zone de mer peu profonde ou dangereuse, dont le franchissement dépend de la
-catégorie de taille du navire et, parfois, du niveau de Navigation.
+**Haut-fond** — Zone de mer peu profonde ou dangereuse, dont le franchissement dépend du tirant
+d'eau du navire et, parfois, du niveau de Navigation.
 
 **Louvoyer** — Remonter au vent en zigzag, en alternant des bords de part et d'autre de la route.
 
@@ -480,8 +485,7 @@ longue et compliquée que prévu peut avoir des conséquences funestes selon l'a
 bord — en admettant que la destination soit effectivement atteinte.
 
 **Navire fluvial** — Navire conçu pour les rivières (barge ou chaland, flibots, hourque, poon de
-Hollande). Il avance à la moitié de sa vitesse moyenne sur les fleuves et compte une catégorie de
-moins pour y entrer (§1.5).
+Hollande). Il avance à la moitié de sa vitesse moyenne sur les fleuves (§1.5).
 
 **Niveau de Navigation** — Compétence individuelle d'un pilote (0 à 5), qui conditionne les
 informations/mécaniques qu'il prend en compte dans ses calculs.
@@ -490,7 +494,10 @@ informations/mécaniques qu'il prend en compte dans ses calculs.
 qu'à partir du niveau de Navigation 4 ; en dessous, c'est un simulateur de projection de route.
 
 **Test MJ** — Encadré réservé au mode MJ permettant de simuler temporairement un niveau de
-Navigation et/ou une catégorie de navire différents, sans modifier les valeurs réelles.
+Navigation et/ou un tirant d'eau différents, sans modifier les valeurs réelles.
+
+**Tirant d'eau** — Hauteur de coque sous l'eau, en mètres, inscrite sur la fiche du navire. Décide
+de l'accès aux hauts-fonds et aux cours d'eau (§1.4, §1.5).
 
 **Vent dominant** — Vent appliqué là où la grille ne renseigne aucun vent (alizé d'ENE, 15 nœuds),
 défini par une direction de provenance et une force.

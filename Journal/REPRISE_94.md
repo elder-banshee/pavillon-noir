@@ -103,3 +103,14 @@ Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archive
 - **Bug corrigé** : `getIndexHautsFonds` fondait les contours d'un haut-fond en une seule liste et prenait les suivants pour des trous. Seul le premier contour (Petit Banc) comptait pour savoir si un point est sur le banc. Une entrée par polygone maintenant ; `normaliserZoneSea` supprimé.
 - **Effet** : goélette Nassau → Kingston au Nav 1, 714 → 577 milles (483 au Nav 0) ; Nassau → Charles Town, 460 → 392 milles. Cinq trajets témoins changent (−3,4 % à +0,7 %), tous conformes. Référence réenregistrée.
 - **Harbour Island** : sa rade est maintenant juste hors du banc (8 px), donc ouverte à toutes les catégories, sans passe. Sources : mouillage de 18-19 pieds à marée basse, navires de 200 tonneaux au plus (Chadwell 1707) ; deux navires de 90 tonneaux de Boston vus sur place en 1717 (Musson). **Décision de Ronan** : port laissé ouvert à tous.
+
+## 12. Accès par tirant d'eau (23/12/2026)
+
+**Décision de Ronan** : les hauts-fonds et les cours d'eau se règlent en mètres de tirant d'eau, plus en catégorie de taille.
+
+- **Champs** : `tirantMax`, `tirantMaxNav` (avec `passageNav`) dans `ZONES_SHOAL` ; `tirantMax` sur les courants fluviaux d'`OCEAN_HEX_GRID` (hérité vers l'amont, 2,5 m par défaut, 99 = libre). `catMax` et `catMaxNav` n'existent plus.
+- **Conversion** : Cat 1 → 1,5 m ; Cat 2 → 2,5 ; Cat 3 → 3,5 ; Cat 4 → 5 ; Cat 5 → libre. Les mentions de catégorie plus haut dans ce document se lisent avec cette table.
+- **Navire** : `tirantEauPassage` prend le tirant dérives relevées quand il existe. L'exception « une catégorie de moins » des navires fluviaux est supprimée. `categorieTaille` ne sert plus qu'au carénage et au classement ; `restrictionNav` est inchangé.
+- **Test MJ** : simule un tirant d'eau (`tirantEauTest`, pas de 0,5 m, saisie libre au dixième).
+- **Contrôles** : 10 293 accès comparés avant et après ; seuls changent felouque, prao caraïbe, barge, grand flibot et goélette balaou (gagnent), hourque (petits bras), bisquine, brick et trois-mâts goélette (perdent). Aucun changement pour le Cúchulainn et la goélette à huniers. 0 route témoin différente. Carte et Zone Editor vérifiés dans le navigateur.
+- **À trancher par Ronan** : tirant d'eau du brick et du trois-mâts goélette (5 m, donc exclus de tous les bancs et de l'Orénoque ou de la Madalena) ; limite des bancs de Porto Rico et de Pickerling (3,5 m pour l'instant).

@@ -32,7 +32,7 @@ function appliquerConditions(c = {}) {
   self.modeMJ = !!c.modeMJ;
   self.niveauNavigation = Number(c.niveauNavigation) || 0;
   self.testNiveauNavActif = !!c.testNiveauNavActif;
-  self.categorieTailleTest = Number(c.categorieTailleTest) || 0;
+  self.tirantEauTest = Number(c.tirantEauTest) || 0;
   self.saisonVents = c.saisonVents || null;
   if (c.navireId && typeof CARTE_NAVIRE !== 'undefined') CARTE_NAVIRE.navireId = c.navireId;
   if (c.etatNavire) NAV.setEtatNavire(c.etatNavire);

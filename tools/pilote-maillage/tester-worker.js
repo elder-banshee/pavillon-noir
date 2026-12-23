@@ -34,7 +34,7 @@ const demander = msg => new Promise(r => { const id = ++compteur; attente.set(id
 const nav = creerPilote({ niveau: 5 });
 const V = globale('VILLES');
 const port = id => { const v = V.find(x => x.id === id); const c = v.rade || v.coords; return { x: c[0], y: c[1] }; };
-const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNiveauNavActif: niveau < 5, categorieTailleTest: 0, navireId: globale('CARTE_NAVIRE').navireId });
+const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNiveauNavActif: niveau < 5, tirantEauTest: 0, navireId: globale('CARTE_NAVIRE').navireId });
 
 (async () => {
   let ok = 0, ko = 0;

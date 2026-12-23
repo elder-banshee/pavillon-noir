@@ -2811,9 +2811,9 @@ const ZONES_DEMO = {
 // Champs :
 //   label         : nom affiché
 //   visibiliteNav : niveau de Navigation minimum pour voir ce haut-fond
-//   catMax        : catégorie de taille maximale autorisée sans restriction
-//   catMaxNav     : catégorie de taille maximale avec restriction (optionnel)
-//   passageNav    : niveau de Navigation requis pour catMaxNav (optionnel)
+//   tirantMax     : tirant d'eau maximal (m) admis à tous les niveaux
+//   tirantMaxNav  : tirant d'eau maximal (m) admis à partir de passageNav (optionnel)
+//   passageNav    : niveau de Navigation requis pour tirantMaxNav (optionnel)
 //   risque        : texte de risque affiché au MJ
 //   contexte      : description géographique
 //   note_mj       : note interne MJ
@@ -2823,19 +2823,19 @@ const ZONES_SHOAL = {
   'banc-de-cuba': {
     label: 'Banc de Pickerling / Cayman Ridge',
     visibiliteNav: 3,
-    catMax: 3,
-    risque: "Les Catégories 4 et 5 doivent contourner la zone sous peine de heurter des récifs de corail tranchants. Contrairement aux Bahamas, toucher le fond ici signifie voie d'eau majeure (roche/corail).",
+    tirantMax: 3.5,
+    risque: "Les navires de plus de 3,5 m de tirant d'eau doivent contourner la zone sous peine de heurter des récifs de corail tranchants. Contrairement aux Bahamas, toucher le fond ici signifie voie d'eau majeure (roche/corail).",
     contexte: "Relief rocheux sous-marin et récifs coralliens profonds, liés à la fosse des Caïmans — un navire trop grand ou mal piloté risque des dégâts structurels majeurs à la coque.",
-    note_mj: "Ce n'est pas un banc de sable meuble, mais une dorsale montagneuse sous-marine. Les hauts-fonds y sont très localisés (récifs coralliens entourant directement les îles). La navigation générale est possible pour les Catégories 1, 2 et 3.",
+    note_mj: "Ce n'est pas un banc de sable meuble, mais une dorsale montagneuse sous-marine. Les hauts-fonds y sont très localisés (récifs coralliens entourant directement les îles). La navigation générale est possible jusqu'à 3,5 m de tirant d'eau.",
   },
 
   'banc-de-caicos': {
     label: 'Banc de Caicos',
     visibiliteNav: 1,
-    catMax: 2,
-    catMaxNav: 3,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
     passageNav: 4,
-    risque: "Échouage sur le sable ou choc contre une tête de corail isolée, selon l'endroit. Les Catégories 1 et 2 passent librement, de jour et avec une vigie. La Catégorie 3 touche presque partout sans un pilote expérimenté. Catégories 4 et 5 interdites.\nPassage autorisé pour la catégorie 3 à partir de Navigation 4.",
+    risque: "Échouage sur le sable ou choc contre une tête de corail isolée, selon l'endroit. Jusqu'à 2,5 m de tirant d'eau, on passe librement, de jour et avec une vigie. De 2,5 à 3,5 m, on touche presque partout sans un pilote expérimenté. Interdit au-delà.\nPassage autorisé jusqu'à 3,5 m à partir de Navigation 4.",
     contexte: "Vaste plateau de sable presque circulaire, bordé de récifs et de cayes basses, au sud-est des Bahamas. On n'y trouve guère qu'une à deux brasses d'eau, semées de têtes de corail. Tout autour, le fond plonge d'un coup : la sonde n'avertit pas. À l'est, un passage profond le sépare des Turks Islands et de leurs salines.",
     note_mj: "Une vingtaine de lieues de large. Les sauniers des Bermudes fréquentent les Turks Islands voisines depuis les années 1670 ; les Espagnols les en chassent en 1710, mais ils reviennent. Leurs sloops chargés de sel sont des proies faciles, et le banc un refuge pour un petit navire poursuivi par plus gros que lui. Profondeurs tirées des guides nautiques modernes (2 à 4 m, 6 m au plus).",
   },
@@ -2843,10 +2843,10 @@ const ZONES_SHOAL = {
   'banc-de-jamaique': {
     label: 'Banc de Pedro',
     visibiliteNav: 2,
-    catMax: 2,
-    catMaxNav: 3,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
     passageNav: 4,
-    risque: "C'est la zone la plus piégeuse. Seules les catégories 1 et 2 naviguent en sécurité. La catégorie 3 (Frégates légères/Bricks) subit de lourds risques de naufrage en s'aventurant sur le Banc de Pedro. Catégories 4 et 5 strictement interdites. Un échec ici détruit le navire sur le corail.\nPassage autorisé pour catégorie 3 si Navigation > 3.",
+    risque: "C'est la zone la plus piégeuse. Seuls les navires de 2,5 m de tirant d'eau au plus naviguent en sécurité. De 2,5 à 3,5 m (goélettes, corvettes), on court de lourds risques de naufrage en s'aventurant sur le Banc de Pedro. Strictement interdit au-delà. Un échec ici détruit le navire sur le corail.\nPassage autorisé jusqu'à 3,5 m si Navigation > 3.",
     contexte: "C'est une zone de hauts-fonds massifs composés de structures coralliennes vivantes, de lagons intérieurs et de cayes sableuses (comme les Morant Cays). Les profondeurs chutent et remontent de façon totalement imprévisible.",
     note_mj: "Immense plateforme carbonatée et l'un des plus grands systèmes de récifs coralliens des Caraïbes (notamment le Pedro Bank juste au sud de la Jamaïque).",
   },
@@ -2854,8 +2854,8 @@ const ZONES_SHOAL = {
   'banc-de-porto-rico': {
     label: 'Banc de Porto Rico',
     visibiliteNav: 2,
-    catMax: 3,
-    risque: "Zone très dangereuse à cause de la houle de l'Atlantique qui se brise sur le relief. Catégories 1, 2 et 3 naviguent, mais avec des malus de maniabilité par gros temps. Catégories 4 et 5 interdites à moins de 3 milles des côtes à cause des têtes de roche invisibles juste sous la surface.",
+    tirantMax: 3.5,
+    risque: "Zone très dangereuse à cause de la houle de l'Atlantique qui se brise sur le relief. Jusqu'à 3,5 m de tirant d'eau, on navigue, mais avec des malus de maniabilité par gros temps. Au-delà, interdit à moins de 3 milles des côtes à cause des têtes de roche invisibles juste sous la surface.",
     contexte: "Montagne sous-marine volcanique et tectonique, bordée au nord par des barrières de corail.",
     note_mj: "Au nord de Porto Rico et à l'est d'Hispaniola (passage de la Mona), le fond remonte brutalement depuis la fosse océanique profonde (8 000 m+) pour former des plateaux rocheux côtiers et des récifs.",
   },
@@ -2863,12 +2863,12 @@ const ZONES_SHOAL = {
   'banc-des-bahamas': {
     label: 'Banc des Bahamas',
     visibiliteNav: 1,
-    catMax: 2,
-    catMaxNav: 3,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
     passageNav: 3,
     risque: "Échouage probable pour tout navire trop grand ou engagé sans pilote ; désarme temporairement un bâtiment pris sur le banc.",
     contexte: "Vaste plateau peu profond des Bahamas, parsemé de bancs de sable, chenaux incertains et mouillages abrités pour les petits tirants d'eau. La profondeur moyenne sur le banc n'est que d'une à trois brasses.",
-    note_mj: "Catégorie 1 et 2 passent librement. La Catégorie 3 (Bricks, Goélettes) peut tenter de passer mais nécessite un jet de navigation (risque d'enlisement dans le sable). Catégories 4 et 5 interdites, sauf dans les chenaux de Nassau. Un échouement ici immobilise le navire mais détruit rarement la coque.",
+    note_mj: "Jusqu'à 2,5 m de tirant d'eau, on passe librement. De 2,5 à 3,5 m (goélettes), on peut tenter de passer avec un jet de navigation (risque d'enlisement dans le sable). Interdit au-delà, sauf dans les chenaux de Nassau. Un échouement ici immobilise le navire mais détruit rarement la coque.",
   },
 
 };

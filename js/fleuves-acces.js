@@ -1,18 +1,18 @@
-// fleuves-acces.js — Catégorie de taille maximale admise sur les cours d'eau, d'après OCEAN.
-// Source unique : le champ catMax d'un courant fluvial (cells[...].fluvialCurrents[]), réglé
+// fleuves-acces.js — Tirant d'eau maximal (m) admis sur les cours d'eau, d'après OCEAN.
+// Source unique : le champ tirantMax d'un courant fluvial (cells[...].fluvialCurrents[]), réglé
 // dans Zone Editor. Un réglage vaut pour sa cellule et toutes celles en amont du même cours,
-// jusqu'au réglage suivant. Seules les cellules où la limite change portent donc catMax :
+// jusqu'au réglage suivant. Seules les cellules où la limite change portent donc tirantMax :
 // les autres héritent de l'aval. Sans réglage à son embouchure ou à sa jonction, un cours
-// d'eau (affluents et bras compris) est ouvert jusqu'à la catégorie 2. Quand plusieurs bras
+// d'eau (affluents et bras compris) est ouvert jusqu'à 2,5 m. Quand plusieurs bras
 // se rejoignent, la limite la plus large l'emporte.
 // Utilisé par le pilote (navigation-jaillot.js, page et worker) et par Zone Editor.
 'use strict';
 
 (function () {
-  const DEFAUT = 2;
-  const LIBRE = 5; // catégorie la plus haute : aucun navire n'est arrêté
+  const DEFAUT = 2.5;
+  const LIBRE = 99; // aucun navire n'est arrêté
 
-  const estCategorie = v => Number.isInteger(v) && v >= 1 && v <= LIBRE;
+  const estTirant = v => v > 0 && v <= LIBRE;
 
   function voisines(cle) {
     const [r, q] = cle.split('_').map(Number);
@@ -22,7 +22,7 @@
   }
 
   // Renvoie Map(courseId => { cellules: Map(cle => { max, herite, regle }), min, max }) :
-  // max est la limite effective, herite celle que donnerait l'aval, regle vrai si catMax est posé.
+  // max est la limite effective, herite celle que donnerait l'aval, regle vrai si tirantMax est posé.
   function calculer(grille) {
     const cours = new Map();
     for (const [cle, cellule] of Object.entries(grille?.cells || {})) {
@@ -66,8 +66,8 @@
       return vx * dx + vy * dy > 0.5 * Math.hypot(vx, vy) * Math.hypot(dx, dy);
     };
     const regle = cle => {
-      const v = Number(cellules.get(cle).courant.catMax);
-      return estCategorie(v) ? v : null;
+      const v = Number(cellules.get(cle).courant.tirantMax);
+      return estTirant(v) ? v : null;
     };
     // Depuis chaque embouchure, de proche en proche vers l'amont. Sur un même chemin, une
     // cellule reprend la limite la plus basse de ses voisines d'aval : régler une seule case
@@ -90,7 +90,7 @@
       }
       for (const [cle, valeur] of recu) herite.set(cle, Math.max(herite.get(cle) ?? 0, valeur));
     }
-    const sortie = { cellules: new Map(), min: LIBRE, max: 1 };
+    const sortie = { cellules: new Map(), min: LIBRE, max: 0 };
     for (const cle of cellules.keys()) {
       const h = herite.get(cle) ?? DEFAUT, max = regle(cle) ?? h;
       sortie.cellules.set(cle, { max, herite: h, regle: regle(cle) !== null });
@@ -100,7 +100,7 @@
     return sortie;
   }
 
-  const libelle = max => (max >= LIBRE ? 'Libre' : `Cat ${max}`);
+  const libelle = max => (max >= LIBRE ? 'Libre' : `${String(max).replace('.', ',')} m`);
 
   window.FleuvesAcces = { DEFAUT, LIBRE, calculer, libelle };
 })();

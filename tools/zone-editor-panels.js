@@ -183,8 +183,8 @@
 
     function summarizeSemaphoreShoal(shoal) {
       const bits = [`Nav ${shoal.visibiliteNav ?? 2}`];
-      if (shoal.catMax != null) bits.push(`cat max ${shoal.catMax}`);
-      if (shoal.catMaxNav != null && shoal.catMaxNav !== '') bits.push(`cat nav ${shoal.catMaxNav}`);
+      if (shoal.tirantMax != null) bits.push(`tirant max ${shoal.tirantMax} m`);
+      if (shoal.tirantMaxNav != null && shoal.tirantMaxNav !== '') bits.push(`avec Nav ${shoal.tirantMaxNav} m`);
       if (shoal.passageNav != null && shoal.passageNav !== '') bits.push(`passage Nav ${shoal.passageNav}`);
       return `${escapeHtmlText(shoal.label || shoal.id)} (${bits.join(', ')})`;
     }
@@ -235,7 +235,7 @@
       if (!Array.isArray(items) || !items.length) return 'aucun haut-fond calculateur';
       return formatSemaphoreList(items, item => {
         const status = item.interdit ? 'bloquant' : 'franchissable';
-        return `${escapeHtmlText(item.label || item.id || 'Haut-fond')} (${status}, cat max ${item.catMax}, passage Nav ${item.passageNav})`;
+        return `${escapeHtmlText(item.label || item.id || 'Haut-fond')} (${status}, tirant max ${item.tirantMax} m, passage Nav ${item.passageNav})`;
       }, 'aucun haut-fond calculateur');
     }
 
@@ -262,7 +262,7 @@
       ].join(', ');
       return [
         `<span>Calculateur :</span> ${inspect.navigablePoint ? 'case navigable' : 'case bloquee'}`,
-        `<span>Navire :</span> ${escapeHtmlText(navire.nom || navire.id || 'n/a')} - cat ${escapeHtmlText(navire.categorieTaille ?? 'n/a')} - encombrement ${escapeHtmlText(navire.encombrementPct ?? 'n/a')}% - carenage ${escapeHtmlText(navire.carenage || (navire.carenageApplicable ? 'applicable' : 'n/a'))}`,
+        `<span>Navire :</span> ${escapeHtmlText(navire.nom || navire.id || 'n/a')} - tirant d’eau ${escapeHtmlText(navire.tirantEau ?? 'n/a')} m - encombrement ${escapeHtmlText(navire.encombrementPct ?? 'n/a')}% - carenage ${escapeHtmlText(navire.carenage || (navire.carenageApplicable ? 'applicable' : 'n/a'))}`,
         `<span>Modificateurs :</span> ${escapeHtmlText(modLabels)} - vitesse ${escapeHtmlText(navire.modificateurVitesseNoeuds ?? 0)} nd`,
         `<span>Courant retenu :</span> ${summarizeJaillotCurrent(inspect.courant)}`,
         `<span>Vent retenu :</span> ${summarizeJaillotWind(inspect.vent)}`,

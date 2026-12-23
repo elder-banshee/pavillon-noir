@@ -28,12 +28,12 @@ const SCRIPTS = [
 // processus ; le niveau peut ensuite etre change avec definirConditions().
 let piloteCharge = null;
 
-function definirConditions({ niveau = 5, categorieTest = 0, saison = null } = {}) {
+function definirConditions({ niveau = 5, tirantTest = 0, saison = null } = {}) {
   globalThis.modeMJ = true;
   globalThis.saisonVents = saison; // 'hiver', 'ete' ou null (CARTE_SAISON)
   globalThis.niveauNavigation = niveau;
-  globalThis.categorieTailleTest = categorieTest;
-  globalThis.testNiveauNavActif = niveau < 5 || categorieTest > 0;
+  globalThis.tirantEauTest = tirantTest;
+  globalThis.testNiveauNavActif = niveau < 5 || tirantTest > 0;
   if (piloteCharge && typeof globalThis.invaliderCacheHautsFonds === 'function') {
     globalThis.invaliderCacheHautsFonds();
   }

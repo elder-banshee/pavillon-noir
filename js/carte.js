@@ -47,10 +47,10 @@ window.modeMJ = modeMJ;
 // Modifié par setNiveauNavigation() — le système de mot de passe le lira plus tard.
 let niveauNavigation = 0;
 let testNiveauNavActif = false; // true quand le MJ simule un niveau Nav reduit
-let categorieTailleTest = 0;   // 0 = non actif ; 1-5 = categorie forcee en mode test MJ
+let tirantEauTest = 0;         // 0 = non actif ; sinon tirant d'eau (m) simulé en mode test MJ
 window.niveauNavigation = niveauNavigation;
 window.testNiveauNavActif = testNiveauNavActif;
-window.categorieTailleTest = categorieTailleTest;
+window.tirantEauTest = tirantEauTest;
 const MOTS_DE_PASSE_NAVIGATION = {
   bssl: 1,
   sblr: 2,
@@ -285,7 +285,7 @@ function ouvrirPopupConfirmationMJ() {
 function confirmerModeMJ() {
   modeMJ = true;
   window.modeMJ = true; // exposé pour navigation-jaillot.js et autres modules
-  setCategorieTailleTest(categorieTailleNavirePJDefaut());
+  setTirantEauTest(tirantEauNavirePJDefaut());
   setNiveauNavigation(5); // en dernier : l'encadré Test MJ se cale sur ce changement
   fermerPopup();
 
@@ -353,10 +353,9 @@ function confirmerModeMJ() {
   window.NavigationJaillot?.init({ carte, pixelToLatLng });
 }
 
-function categorieTailleNavirePJDefaut() {
-  const navirePJ = typeof window.getShipById === 'function' ? window.getShipById('navire-pj') : null;
-  const categorie = Number(navirePJ?.categorieTaille);
-  return Number.isFinite(categorie) && categorie > 0 ? categorie : 1;
+function tirantEauNavirePJDefaut() {
+  const tirant = window.getShipById?.('navire-pj')?.tirantEau;
+  return Number(tirant?.deriveLevee ?? tirant?.standard ?? tirant) || 0;
 }
 function annulerModeMJ() {
   fermerPopup();
@@ -452,17 +451,17 @@ function planifierPrechauffageDesktop() {
 function setNiveauNavigation(niveau) {
   niveauNavigation = Math.max(0, Math.min(5, niveau));
   window.niveauNavigation = niveauNavigation;
-  testNiveauNavActif = modeMJ && (niveauNavigation < 5 || categorieTailleTest > 0);
+  testNiveauNavActif = modeMJ && (niveauNavigation < 5 || tirantEauTest > 0);
   window.testNiveauNavActif = testNiveauNavActif;
   if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
   if (overlayMode === 'maritime') renderMaritime();
   window.dispatchEvent(new CustomEvent('navigation-level-change', { detail: { niveauNavigation } }));
 }
 
-function setCategorieTailleTest(cat) {
-  categorieTailleTest = Math.max(0, Math.min(5, Math.round(cat)));
-  window.categorieTailleTest = categorieTailleTest;
-  testNiveauNavActif = modeMJ && (niveauNavigation < 5 || categorieTailleTest > 0);
+function setTirantEauTest(tirant) {
+  tirantEauTest = Math.max(0, Number(tirant) || 0);
+  window.tirantEauTest = tirantEauTest;
+  testNiveauNavActif = modeMJ && (niveauNavigation < 5 || tirantEauTest > 0);
   window.testNiveauNavActif = testNiveauNavActif;
   if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
 }
@@ -502,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
     masquerEcranChargement();
     setTimeout(planifierPrechauffageDesktop, 180);
     window.setNiveauNavigation = setNiveauNavigation;
-    window.setCategorieTailleTest = setCategorieTailleTest;
+    window.setTirantEauTest = setTirantEauTest;
   }
 
   const imgPreload = new Image();
@@ -1891,12 +1890,13 @@ function ouvrirPanneauMaritime(type, id) {
   fermerPopup();
 
   const speed = Number(feature.speedKnot ?? feature.speedKnots);
+  const metres = v => `${String(v).replace('.', ',')} m`;
   const metaItems = [
     { label: 'Type', value: type === 'current' ? (feature.type || 'haute-mer') : null },
     { label: 'Vitesse', value: type === 'current' && Number.isFinite(speed) && speed > 0 ? `${Math.round(speed * 10) / 10} nd` : null },
-    { label: 'Passage libre', value: type === 'shoal' && feature.catMax ? `categories 1-${feature.catMax}` : null },
-    { label: 'Passage Nav', value: type === 'shoal' && feature.catMaxNav ? `categorie ${feature.catMaxNav} si Nav >= ${feature.passageNav ?? '?'}` : null },
-    { label: 'Toujours interdit', value: type === 'shoal' && feature.catMax ? `categories ${feature.catMax + 1}+` : null },
+    { label: 'Passage libre', value: type === 'shoal' && feature.tirantMax ? `jusqu’à ${metres(feature.tirantMax)} de tirant d’eau` : null },
+    { label: 'Passage Nav', value: type === 'shoal' && feature.tirantMaxNav ? `jusqu’à ${metres(feature.tirantMaxNav)} si Nav ≥ ${feature.passageNav ?? '?'}` : null },
+    { label: 'Toujours interdit', value: type === 'shoal' && feature.tirantMax ? `au-delà de ${metres(feature.tirantMaxNav ?? feature.tirantMax)}` : null },
     { label: 'Trace', value: feature.zoneSource === 'svg' ? 'import SVG' : null },
   ].filter(m => m.value != null && m.value !== '');
 

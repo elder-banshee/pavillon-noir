@@ -10,7 +10,7 @@
     margeCotePx: 4,
     tailleCelluleIndexPx: 256,
     superficieMinPolygoneCotePx2: 297, // Redondo, leeward-islands contour 5/9.
-    categorieMaxHautsFonds: 3,
+    tirantMaxHautsFonds: 3.5,
     pxReferenceDistance: 840,
     millesImperiauxReference: 300,
     metresParMilleImperial: 1609,
@@ -906,12 +906,19 @@
       throw new Error('Navire \u00ab ' + id + ' \u00bb introuvable dans SHIPS_DATA — vérifier ships-data.js.');
     return ship;
   }
-  function categorieTailleNavire(navire = navireActif()) {
-    // Court-circuit test MJ : categorieTailleTest > 0 force la categorie simulee
-    if (typeof categorieTailleTest !== 'undefined' && categorieTailleTest > 0) return categorieTailleTest;
-    const categorie = Number(navire.categorieTaille);
-    if (Number.isFinite(categorie) && categorie > 0) return categorie;
-    throw new Error('Navire ' + (navire.nom || navire.id || '?') + ' : categorieTaille manquante ou invalide.');
+
+  // Tirant d'eau (m) opposé aux hauts-fonds et aux cours d'eau. Un navire à dérives
+  // relevables les relève pour passer : c'est donc le plus faible de ses tirants d'eau.
+  function tirantEauPassage(navire) {
+    const tirant = tirantEauDeriveLevee(navire) ?? Number(navire.tirantEau?.standard ?? navire.tirantEau);
+    if (Number.isFinite(tirant) && tirant > 0) return tirant;
+    throw new Error('Navire ' + (navire.nom || navire.id || '?') + ' : tirantEau manquant ou invalide.');
+  }
+
+  function tirantEauActif(navire = navireActif()) {
+    // Test MJ : tirantEauTest > 0 remplace celui du navire.
+    if (typeof tirantEauTest !== 'undefined' && tirantEauTest > 0) return tirantEauTest;
+    return tirantEauPassage(navire);
   }
 
   function niveauCatalogueNavire() {
@@ -993,20 +1000,16 @@
   }
 
   function carenageApplicableNavire(navire = navireActif()) {
-    const categorie = typeof categorieTailleNavire === 'function'
-      ? Number(categorieTailleNavire())
-      : Number(navire.categorieTaille);
+    const categorie = Number(navire.categorieTaille);
     return Number.isFinite(categorie) && categorie >= 2;
   }
 
-  function categorieOverrideActive(navire = navireActif()) {
-    const test = typeof categorieTailleTest !== 'undefined' ? Number(categorieTailleTest) : 0;
-    const standard = Number(navire.categorieTaille);
-    return Number.isFinite(test) && test > 0 && Number.isFinite(standard) && test !== standard;
+  function tirantSimuleActif(navire = navireActif()) {
+    return tirantEauActif(navire) !== tirantEauPassage(navire);
   }
 
   function libelleNavireBouton(navire = navireActif()) {
-    return `${designationNavire(navire)}${categorieOverrideActive(navire) ? '*' : ''}`;
+    return `${designationNavire(navire)}${tirantSimuleActif(navire) ? '*' : ''}`;
   }
 
   function majBoutonsNavire() {
@@ -1016,17 +1019,17 @@
     } catch (err) {
       return;
     }
-    const override = categorieOverrideActive(navire);
+    const override = tirantSimuleActif(navire);
     document.querySelectorAll('[data-navire-bouton]').forEach(btn => {
       btn.textContent = libelleNavireBouton(navire);
       btn.classList.toggle('navire-override', override);
-      btn.title = override ? 'Catégorie simulée par Test MJ' : 'Choisir le navire';
+      btn.title = override ? 'Tirant d’eau simulé par Test MJ' : 'Choisir le navire';
     });
     document
-      .querySelectorAll('#nav-jaillot-cat-val, #nav-modale-cat-val')
+      .querySelectorAll('#nav-jaillot-tirant-val, #nav-modale-tirant-val')
       .forEach(input => {
         input.classList.toggle('navire-override', override);
-        input.title = override ? 'Catégorie simulée différente du navire actif' : '';
+        input.title = override ? 'Tirant d’eau simulé, différent de celui du navire actif' : '';
       });
   }
 
@@ -1041,7 +1044,7 @@
       CARTE_NAVIRE.designation = navire.designation || navire.nom;
     }
     etatNavire = etatNavireParDefaut(navire);
-    realignerCategorieTestMJ(navire);
+    realignerTirantTestMJ(navire);
     invaliderCacheHautsFonds();
     majBoutonsNavire();
     return navire;
@@ -1050,19 +1053,17 @@
   function reinitialiserNavireActif() {
     const navire = navireActif();
     etatNavire = etatNavireParDefaut(navire);
-    realignerCategorieTestMJ(navire);
+    realignerTirantTestMJ(navire);
     invaliderCacheHautsFonds();
     majBoutonsNavire();
     rendreSelectNavire();
     rendreFicheNavire();
   }
 
-  function realignerCategorieTestMJ(navire) {
-    const categorie = Number(navire.categorieTaille);
-    if (Number.isFinite(categorie) && categorie > 0) {
-      syncEncadreMJ(null, categorie);
-      if (typeof window.setCategorieTailleTest === 'function') window.setCategorieTailleTest(categorie);
-    }
+  function realignerTirantTestMJ(navire) {
+    const tirant = tirantEauPassage(navire);
+    syncEncadreMJ(null, tirant);
+    if (typeof window.setTirantEauTest === 'function') window.setTirantEauTest(tirant);
   }
 
   function formatNombreNavire(v, suffixe = '') {
@@ -1073,8 +1074,7 @@
   }
 
   // tirantEau peut être un nombre simple, ou { standard, deriveLevee } pour les navires
-  // à dérives relevables (ex. Poon de Hollande, Flibot petit) — valeur indicative, non
-  // contrainte par une bathymétrie réelle des zones maritimes pour le moment. Affichage
+  // à dérives relevables (ex. Poon de Hollande, Flibot petit). Affichage
   // dynamique : bascule sur deriveLevee quand la case "Dérive relevée" est cochée.
   function formatTirantEauNavire(navire, deriveLeveeActive = false) {
     const t = navire?.tirantEau;
@@ -1238,7 +1238,7 @@
     const encombrementBonus = encombrementEstBonus(navire, encombrement);
     const encombrementMalus = encombrementEstMalus(navire, encombrement);
     const encombrementClasse = !accesChampNavire('encombrement', niveau) ? '' : encombrementMalus ? 'navire-alerte' : (encombrementBonus ? 'navire-bonus' : '');
-    const override = categorieOverrideActive(navire);
+    const override = tirantSimuleActif(navire);
     const restrictions = Array.isArray(navire.regionRestriction) && navire.regionRestriction.length
       ? navire.regionRestriction.join(', ')
       : 'Aucune';
@@ -1551,7 +1551,7 @@
     return `
       <section class="navire-modale-section navire-modale-section--large">
         <h3>Simulation MJ</h3>
-        <div class="navire-modale-donnee-valeur navire-override">Catégorie de taille forcée par l’encadré TEST MJ.</div>
+        <div class="navire-modale-donnee-valeur navire-override">Tirant d’eau forcé par l’encadré TEST MJ.</div>
       </section>
     `;
   }
@@ -1969,11 +1969,11 @@
 
   function segmentNavigable(a, b, options = {}) {
     const marge = options.margePx ?? CONFIG.margeCotePx;
-    const categorieTaille = categorieTailleNavire();
+    const tirantEau = tirantEauActif();
     const navNiveau = typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0;
     const cacheKey = [
       coordCle(a.x), coordCle(a.y), coordCle(b.x), coordCle(b.y), marge,
-      categorieTaille, navNiveau,
+      tirantEau, navNiveau,
       options.ignorerDepartDansTerre ? 1 : 0,
       options.ignorerArriveeDansTerre ? 1 : 0,
     ].join('|');
@@ -2183,27 +2183,26 @@
   }
 
   function navireInterditHautFond(hautFond) {
-    const cat = categorieTailleNavire();
-    const catMax = hautFond.catMax ?? CONFIG.categorieMaxHautsFonds;
-    const catMaxNav = hautFond.catMaxNav ?? catMax;
+    const tirant = tirantEauActif();
+    const tirantMax = hautFond.tirantMax ?? CONFIG.tirantMaxHautsFonds;
+    const tirantMaxNav = hautFond.tirantMaxNav ?? tirantMax;
     const passageNav = hautFond.passageNav ?? 99;
-    if (cat <= catMax) return false; // libre
-    if (cat <= catMaxNav && niveauNavigation >= passageNav) return false; // exception Nav
-    return true;                                                            // interdit
+    if (tirant <= tirantMax) return false; // libre
+    if (tirant <= tirantMaxNav && niveauNavigation >= passageNav) return false; // exception Nav
+    return true;                                                                  // interdit
   }
 
-  // Accès à un cours d'eau : catégorie de taille du navire, une de moins s'il est fluvial.
+  // Accès à un cours d'eau : tirant d'eau du navire.
   // Un tronçon sans cours identifié reste libre ; « mixte » : à vérifier cellule par cellule.
-  // Limites réglées dans Zone Editor (catMax des courants fluviaux d'OCEAN).
+  // Limites réglées dans Zone Editor (tirantMax des courants fluviaux d'OCEAN).
   function accesCours(cours) {
     limitesFleuvesCache ??= window.FleuvesAcces.calculer(sourceOceanGrid());
     const limites = limitesFleuvesCache.get(cours);
-    const navire = navireActif();
-    const categorie = categorieTailleNavire(navire) - (perimetreNaturelNavire(navire) === 'fluviale' ? 1 : 0);
+    const tirant = tirantEauActif();
     const max = limites?.max ?? window.FleuvesAcces.DEFAUT, min = limites?.min ?? max;
     return {
-      etat: !cours || categorie <= min ? 'ouvert' : categorie > max ? 'ferme' : 'mixte',
-      cellule: cle => categorie <= (limites?.cellules.get(cle)?.max ?? max),
+      etat: !cours || tirant <= min ? 'ouvert' : tirant > max ? 'ferme' : 'mixte',
+      cellule: cle => tirant <= (limites?.cellules.get(cle)?.max ?? max),
     };
   }
 
@@ -2353,7 +2352,7 @@
   const MESSAGES_MAILLAGE = {
     ancrage_hors_reseau: 'Aucun chenal navigable proche du depart ou de l arrivee.',
     bassins_distincts: 'Aucune route possible : le depart et l arrivee sont dans des bassins sans communication.',
-    acces_interdit: 'Navire trop grand pour les cours d eau a emprunter.',
+    acces_interdit: 'Tirant d eau trop fort pour les cours d eau a emprunter.',
     aucun_chemin_avec_physique: 'Aucune route praticable avec ce navire et ces conditions.',
     limite_recherche: 'Recherche interrompue : itineraire trop complexe.',
   };
@@ -2483,7 +2482,7 @@
       modeMJ: typeof modeMJ !== 'undefined' && !!modeMJ,
       niveauNavigation: typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0,
       testNiveauNavActif: typeof testNiveauNavActif !== 'undefined' && !!testNiveauNavActif,
-      categorieTailleTest: typeof categorieTailleTest !== 'undefined' ? categorieTailleTest : 0,
+      tirantEauTest: typeof tirantEauTest !== 'undefined' ? tirantEauTest : 0,
       navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
       etatNavire: { ...etatNavireActif() },
       saisonVents: saisonVentsActive(),
@@ -2991,12 +2990,12 @@
     });
   }
 
-  function syncEncadreMJ(navVal, catVal) {
+  function syncEncadreMJ(navVal, tirantVal) {
     // Synchronise tous les controles Test MJ (panneau + modale) sur les valeurs courantes
     [document.getElementById('nav-jaillot-nav-val'), document.getElementById('nav-modale-nav-val')]
       .forEach(el => { if (el && navVal !== null) el.value = navVal; });
-    [document.getElementById('nav-jaillot-cat-val'), document.getElementById('nav-modale-cat-val')]
-      .forEach(el => { if (el && catVal !== null) el.value = catVal; });
+    [document.getElementById('nav-jaillot-tirant-val'), document.getElementById('nav-modale-tirant-val')]
+      .forEach(el => { if (el && tirantVal !== null) el.value = tirantVal; });
     if (navVal !== null) syncBonusMaitreMJ(navVal);
   }
 
@@ -3011,10 +3010,10 @@
 
   // L'encadré suit le niveau réel, d'où que vienne le changement (mode MJ, mot de passe, test).
   window.addEventListener('navigation-level-change', () => {
-    syncEncadreMJ(niveauNavigation, categorieTailleTest > 0 ? categorieTailleTest : null);
+    syncEncadreMJ(niveauNavigation, tirantEauTest > 0 ? tirantEauTest : null);
   });
 
-  function bindEncadreMJ(bloc, idNavMoins, idNavPlus, idNavVal, idCatMoins, idCatPlus, idCatVal) {
+  function bindEncadreMJ(bloc, idNavMoins, idNavPlus, idNavVal, idTirantMoins, idTirantPlus, idTirantVal) {
     if (!bloc || bloc.dataset.mjBound) return;
     bloc.dataset.mjBound = '1';
 
@@ -3027,10 +3026,10 @@
         rendreFicheNavire();
       }
     }
-    function appliquerCat(val) {
-      const n = Math.max(1, Math.min(5, Math.round(val)));
+    function appliquerTirant(val) {
+      const n = Math.max(0.1, Math.min(12, Math.round(val * 10) / 10));
       syncEncadreMJ(null, n);
-      if (typeof window.setCategorieTailleTest === 'function') window.setCategorieTailleTest(n);
+      if (typeof window.setTirantEauTest === 'function') window.setTirantEauTest(n);
       majBoutonsNavire();
       if (document.getElementById('navire-modale-overlay')?.classList.contains('navire-modale-overlay--visible')) {
         rendreFicheNavire();
@@ -3040,9 +3039,9 @@
     const navMoins = document.getElementById(idNavMoins);
     const navPlus = document.getElementById(idNavPlus);
     const navInput = document.getElementById(idNavVal);
-    const catMoins = document.getElementById(idCatMoins);
-    const catPlus = document.getElementById(idCatPlus);
-    const catInput = document.getElementById(idCatVal);
+    const tirantMoins = document.getElementById(idTirantMoins);
+    const tirantPlus = document.getElementById(idTirantPlus);
+    const tirantInput = document.getElementById(idTirantVal);
 
     bloc.querySelector('[data-bonus-maitre]')?.addEventListener('change', (e) => {
       bonusMaitreTestMJ = e.target.checked;
@@ -3054,10 +3053,10 @@
     navInput?.addEventListener('change', () => appliquerNav(Number(navInput.value)));
     navInput?.addEventListener('input', () => { const v = Number(navInput.value); if (Number.isFinite(v)) appliquerNav(v); });
 
-    catMoins?.addEventListener('click', () => appliquerCat(Number(catInput.value) - 1));
-    catPlus?.addEventListener('click', () => appliquerCat(Number(catInput.value) + 1));
-    catInput?.addEventListener('change', () => appliquerCat(Number(catInput.value)));
-    catInput?.addEventListener('input', () => { const v = Number(catInput.value); if (Number.isFinite(v)) appliquerCat(v); });
+    tirantMoins?.addEventListener('click', () => appliquerTirant(Number(tirantInput.value) - 0.5));
+    tirantPlus?.addEventListener('click', () => appliquerTirant(Number(tirantInput.value) + 0.5));
+    // Pas d'écoute de « input » : la réécriture du champ empêcherait de taper une décimale.
+    tirantInput?.addEventListener('change', () => appliquerTirant(Number(tirantInput.value)));
   }
 
   function initEncadreMJPanneau(panneau) {
@@ -3068,22 +3067,22 @@
     // Synchroniser les valeurs courantes à l'affichage
     syncEncadreMJ(
       typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0,
-      typeof categorieTailleTest !== 'undefined' && categorieTailleTest > 0 ? categorieTailleTest : 1
+      tirantEauActif()
     );
     bindEncadreMJ(bloc,
       'nav-jaillot-nav-moins', 'nav-jaillot-nav-plus', 'nav-jaillot-nav-val',
-      'nav-jaillot-cat-moins', 'nav-jaillot-cat-plus', 'nav-jaillot-cat-val'
+      'nav-jaillot-tirant-moins', 'nav-jaillot-tirant-plus', 'nav-jaillot-tirant-val'
     );
   }
 
-  // Appelée quand le niveau Nav ou la catégorie de test changent (carte.js) : les
+  // Appelée quand le niveau Nav ou le tirant d'eau de test changent (carte.js) : les
   // hauts-fonds franchissables, le vent et les courants actifs en dépendent. Le
   // maillage, lui, ne dépend pas de ces conditions (la physique les lit à chaque calcul).
   function invaliderCacheHautsFonds() {
     hautsFondsIndexCache = null;
     zonesNavigationIndexCache = null;
     oceanBoundsIndexCache = null;
-    navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et de la categorie
+    navigabiliteCache.clear(); // les segments bloques/libres dependent du niveau Nav et du tirant d eau
     courantPointCache.clear(); // les courants sont conditionnes par modificateurActif(2)
   }
   window.invaliderCacheHautsFonds = invaliderCacheHautsFonds;
@@ -3241,11 +3240,11 @@
           </div>
         </div>
         <div class="nav-jaillot-test-mj-ligne">
-          <span class="nav-jaillot-test-mj-label">Cat. navire</span>
+          <span class="nav-jaillot-test-mj-label">Tirant d’eau (m)</span>
           <div class="nav-jaillot-test-mj-ctrl">
-            <button type="button" id="nav-jaillot-cat-moins" aria-label="Diminuer">&#x2212;</button>
-            <input type="number" id="nav-jaillot-cat-val" min="1" max="5" value="1">
-            <button type="button" id="nav-jaillot-cat-plus" aria-label="Augmenter">+</button>
+            <button type="button" id="nav-jaillot-tirant-moins" aria-label="Diminuer">&#x2212;</button>
+            <input type="number" id="nav-jaillot-tirant-val" min="0.1" max="12" step="0.1" value="1">
+            <button type="button" id="nav-jaillot-tirant-plus" aria-label="Augmenter">+</button>
           </div>
         </div>
         <label class="nav-jaillot-test-mj-ligne" title="Niveau 5 : durée du trajet réduite de 10 %">
@@ -3708,11 +3707,11 @@
     bloc.classList.add('visible');
     syncEncadreMJ(
       typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0,
-      typeof categorieTailleTest !== 'undefined' && categorieTailleTest > 0 ? categorieTailleTest : 1
+      tirantEauActif()
     );
     bindEncadreMJ(bloc,
       'nav-modale-nav-moins', 'nav-modale-nav-plus', 'nav-modale-nav-val',
-      'nav-modale-cat-moins', 'nav-modale-cat-plus', 'nav-modale-cat-val'
+      'nav-modale-tirant-moins', 'nav-modale-tirant-plus', 'nav-modale-tirant-val'
     );
   }
 
@@ -4018,8 +4017,8 @@
         id: hautFond.id || hautFond.label || null,
         label: hautFond.label || hautFond.id || 'Haut-fond',
         visibiliteNav: hautFond.visibiliteNav ?? 0,
-        catMax: hautFond.catMax ?? CONFIG.categorieMaxHautsFonds,
-        catMaxNav: hautFond.catMaxNav ?? hautFond.catMax ?? CONFIG.categorieMaxHautsFonds,
+        tirantMax: hautFond.tirantMax ?? CONFIG.tirantMaxHautsFonds,
+        tirantMaxNav: hautFond.tirantMaxNav ?? hautFond.tirantMax ?? CONFIG.tirantMaxHautsFonds,
         passageNav: hautFond.passageNav ?? 99,
         interdit: navireInterditHautFond(hautFond),
       }));
@@ -4036,7 +4035,7 @@
       navire: {
         id: navire.id,
         nom: navire.nom,
-        categorieTaille: categorieTailleNavire(navire),
+        tirantEau: tirantEauActif(navire),
         encombrementPct: encombrementNavirePct(navire, etat),
         carenageApplicable: carenageApplicableNavire(navire),
         carenage: etat.carenage || null,
