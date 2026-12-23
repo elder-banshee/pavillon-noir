@@ -2357,7 +2357,7 @@
   // fluviaux (FLEUVES_RAILS). Le moteur (js/pilote-maillage.js) cherche le chemin le
   // plus rapide ; OCEAN ne fournit que les conditions (courants), avec le vent, le
   // navire et le niveau Nav lus ici. L'ancien pilote sur grille OCEAN est archivé
-  // dans Archives/pilote-grille-ocean-2026-12-20.
+  // hors dépôt (Journal/REPRISE_94.md).
   const MORCEAUX_FLUVIAUX = new Set(['surface', 'rail', 'terminal_rail', 'prolongement', 'joint']);
   const MESSAGES_MAILLAGE = {
     ancrage_hors_reseau: 'Aucun chenal navigable proche du depart ou de l arrivee.',

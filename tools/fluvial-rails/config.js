@@ -17,8 +17,8 @@ module.exports = {
   PAS_APLATISSEMENT_PX: 2,
   // Cours declares inaccessibles et non navigables par Ronan (masque 60).
   EXCLUSIONS: ['barania', 'barania-b', 'barania-c', 'lac-de-mexico'],
-  // Lacs navigues comme la mer (vent, grille OCEAN) et non comme un cours d'eau
+  // Lacs navigues comme la mer (vent compris) et non comme un cours d'eau
   // (decision de Ronan du 20/12/2026) : leurs surfaces sont marquees maritimes et
-  // chaque noeud de leur bord recoit des raccords vers les noeuds macro du lac.
+  // chaque noeud de leur bord recoit aussi des amorces de trajet dans le lac.
   LACS_MARITIMES: ['lac-nicaragua', 'lac-maracaibo'],
 };

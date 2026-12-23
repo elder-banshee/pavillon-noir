@@ -99,6 +99,15 @@ def raccorder(src, masque, regions, brutes):
     polygones = STRtree(brutes)
     interieurs = [g.buffer(-1e-6) for g in brutes]
     mer = regions["mer"]
+
+    def surface_du_cours(n, p):
+        # Embouchure dessinée à l'intérieur d'une surface de son cours : elle
+        # rejoint par le maillage le portail mer de cette surface.
+        sids = n.get("surfaceIds", [])
+        surfaces = [s["id"] for s in src["surfaces"] if not s.get("maritime") and
+                    s["courseId"] in n["courseIds"] and s["id"] not in sids and regions[s["id"]].covers(p)]
+        return surfaces[0] if n["type"] == "embouchure" and len(surfaces) == 1 else None
+
     for n in src["noeuds"]:
         p = Point(position(n))
         sids = n.get("surfaceIds", [])
@@ -151,6 +160,8 @@ def raccorder(src, masque, regions, brutes):
                         prolongementPx=0, horsMasquePx=0, avantMer=coords(trait), dansMer=[list(q.coords[0])]))
                 else:
                     manquants.append({"noeud": n["id"], "region": "mer", "motif": "contact_non_navigable"})
+            elif surface_du_cours(n, p):
+                resultat.append(liaison(n, surface_du_cours(n, p), p, "joint", mode="contact_surface_meme_cours"))
             elif n["type"] in ("embouchure", "portail-mer"):
                 manquants.append({"noeud": n["id"], "region": "mer", "motif": "aucun_raccord_declare"})
             continue
@@ -227,13 +238,8 @@ def raccorder(src, masque, regions, brutes):
             if analyse:
                 trouves[tuple(q.coords[0])] = racc_mer(trace, "raccord_contact", 0, analyse)
         if not trouves:
-            # Certains anciens raccords finissaient au milieu d’une surface
-            # du cours. Un contact réel de l’embouchure avec cette surface
-            # permet de rejoindre son propre portail mer par le maillage.
-            surfaces = [s for s in src["surfaces"] if not s.get("maritime") and
-                        s["courseId"] in n["courseIds"] and s["id"] not in sids and regions[s["id"]].covers(p)]
-            if n["type"] == "embouchure" and len(surfaces) == 1:
-                sid = surfaces[0]["id"]
+            sid = surface_du_cours(n, p)
+            if sid:
                 resultat.append(liaison(n, sid, p, "joint", mode="contact_surface_meme_cours"))
             else:
                 manquants.append({"noeud": n["id"], "region": "mer", "motif": "raccord_incompatible_avec_regimes"})

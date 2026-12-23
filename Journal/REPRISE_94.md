@@ -13,13 +13,12 @@ Les journaux et reprises antérieurs citent des chemins d'avant ce rangement : c
 
 ## 2. Dépôt
 
-**Archivé** : `Archives/` sauf l'ancien pilote ; 175 fichiers à la racine de `tools/` (surtout des scripts fluviaux ponctuels) ; `tools/fluvial-research/` sauf deux fichiers ; `tools/fluvial-currents/` ; `tools/coastal-navigation/` ; `tools/bathymetrie/output/` sauf `global/` ; résultats suivis de `tools/pilote-corpus/resultats/`. Caches Python supprimés et ignorés.
+**Archivé** : `Archives/` en entier (l'ancien pilote le 23/12, § 7) ; 175 fichiers à la racine de `tools/` (surtout des scripts fluviaux ponctuels) ; `tools/fluvial-research/` sauf deux fichiers ; `tools/fluvial-currents/` ; `tools/coastal-navigation/` ; `tools/bathymetrie/output/` sauf `global/` ; résultats suivis de `tools/pilote-corpus/resultats/`. Caches Python supprimés et ignorés.
 
 **Gardé, parce qu'encore utilisé :**
 
 | Fichier | Raison |
 |---|---|
-| `Archives/pilote-grille-ocean-2026-12-20/` | Lu par `tools/fluvial-rails/generer-rails.js`. |
 | `tools/prepare-fluvial-index.py`, `tools/generate-fleuves-current.js`, `tools/fluvial-research/` (2 fichiers) | Régénération de `js/fleuves-data.js` avant publication. |
 | `tools/sync-ocean-hex-grid-ocean-bounds.js` | Synchronisation de la grille avec `oceanBounds`. |
 | `tools/bathymetrie/` et `output/global/` | Chantier non terminé ; `prioritize_gebco_global.py` lit `output/global/`. |
@@ -53,3 +52,16 @@ Non exécutés, car ils réécrivent des données : `generate-fleuves-current.js
 - `gen_zones_data.py` archivé : lancé sur `js/zones-data.js`, il n'aurait gardé que `ZONES_DATA`. 36 scripts archivés capables d'écrire dans le projet sont neutralisés en `.old` (liste dans `Archives\LISEZMOI.txt`).
 - En-tête de `js/zones-data.js` corrigé (`Édité dans Zone Editor ; ne pas régénérer`). L'empreinte du fichier étant contrôlée, le maillage a été régénéré par `generer-tout.js` : géométrie strictement identique, seul le manifeste change.
 - Branches locales supprimées : `backup/dev-before-repair-20260719` (`cfb8265`), `claude/zone-editor-nav-limits-01bhr7` (`8aecd84`), `claude/code-natural-language-question-fbc42d` (`71dd6da`, dont la REPRISE_71 est identique à celle du Journal).
+
+## 7. `generer-rails.js` indépendant de l'ancien pilote (23/12/2026)
+
+Demande de Ronan : ne plus dépendre de fichiers obsolètes. Le dossier `Archives/` n'existe plus dans le dépôt ; l'ancien pilote est dans `Archives\depot-2026-12-22\Archives\`, hors dépôt.
+
+- **Avant** : les raccords mer étaient des routes d'approche complètes, calculées par l'ancien pilote vers les nœuds de sa grille. `reseau.py` n'en lit que les 96 premiers pixels.
+- **Maintenant** : `tools/fluvial-rails/raccords-mer.js` trace localement jusqu'à 8 amorces par ouverture vers l'eau libre (et dans le lac, pour Maracaibo et Nicaragua), à partir du masque et des surfaces seulement. Le champ `cellule` des raccords a disparu ; rien ne le lisait.
+- **`reseau.py`** : une embouchure dessinée dans une surface de son propre cours (Madalena, Panuco, St Anns) y est rattachée directement. Auparavant, ce cas ne marchait que si un raccord inutilisable était fourni.
+- **`--sans-ecriture`** n'écrit plus le rapport non plus.
+
+**Comparaison ancien / nouveau générateur**, sur le même SVG et dans une copie du dépôt : mêmes nœuds, arêtes et surfaces ; mêmes ouvertures reliées ; 0 ouverture sans raccord (5 avant). Kingston ↔ 78 ports, 4 profils, 624 trajets : mêmes réussites et mêmes échecs, écart de durée médian nul, extrêmes −3,2 % et +2,0 %. Temps de calcul moyen 704 → 732 ms. Routes témoins toutes conformes, écarts de −4,3 % à +1,3 %.
+
+**Données du site non régénérées.** `js/fleuves-rails.js` date du 19/12 et le SVG principal a changé depuis. Pour l'actualiser : `generer-rails.js`, puis `generer-tout.js`, test de Ronan dans le navigateur, et `verifier-routes.js --referencer`. Quelques durées bougeront dans les limites ci-dessus.
