@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-24T12:41:07.868Z",
+ "genereLe": "2026-12-24T13:21:27.857Z",
  "sources": {
-  "svgSha256": "484dcdd8ebed6b8060d76dc100113463a77407f5d0660dd7c7692d6f77111787",
+  "svgSha256": "cdeda29b4d241afbb61aa15c401b56c8c75d6dba8ab13b70c8a794c898c9e2dc",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -86,7 +86,7 @@
    "noeud": "n8",
    "cours": [
     "serapique",
-    "colorado"
+    "nicaragua"
    ]
   },
   {
@@ -110,7 +110,7 @@
    "noeud": "n12",
    "cours": [
     "de-costaricha",
-    "colorado"
+    "nicaragua"
    ]
   },
   {
@@ -324,7 +324,7 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "colorado",
+    "fromCourseId": "nicaragua",
     "fromCellKey": "91_66",
     "toCourseId": "yayrepo",
     "toCellKey": "91_66"
@@ -337,7 +337,7 @@
     "type": "junction",
     "fromCourseId": "serapique",
     "fromCellKey": "92_66",
-    "toCourseId": "colorado",
+    "toCourseId": "nicaragua",
     "toCellKey": "92_66"
    },
    "methode": "fin-sur-bord-surface",
@@ -397,7 +397,7 @@
     "type": "junction",
     "fromCourseId": "de-costaricha",
     "fromCellKey": "93_64",
-    "toCourseId": "colorado",
+    "toCourseId": "nicaragua",
     "toCellKey": "93_64"
    },
    "methode": "fin-sur-bord-surface",
@@ -440,7 +440,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "ochio",
+    "fromCourseId": "belle-riviere",
     "fromCellKey": "8_25",
     "toCourseId": "mississippi",
     "toCellKey": "8_25"
@@ -455,7 +455,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "ochio-b",
+    "fromCourseId": "belle-riviere-b",
     "fromCellKey": "10_23",
     "toCourseId": "mississippi",
     "toCellKey": "10_23"
@@ -470,9 +470,9 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "ochio",
+    "fromCourseId": "belle-riviere",
     "fromCellKey": "11_30",
-    "toCourseId": "ochio-b",
+    "toCourseId": "belle-riviere-b",
     "toCellKey": "11_30"
    },
    "methode": "projection",
@@ -560,7 +560,7 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "colorado",
+    "fromCourseId": "nicaragua",
     "fromCellKey": "90_67",
     "toCourseId": "trigu",
     "toCellKey": "90_67"
@@ -571,7 +571,7 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "colorado",
+    "fromCourseId": "nicaragua",
     "fromCellKey": "90_67",
     "toCourseId": "boccades-b",
     "toCellKey": "90_67"
@@ -1867,7 +1867,7 @@
     "type": "junction",
     "fromCourseId": "lac-nicaragua",
     "fromCellKey": "93_61",
-    "toCourseId": "colorado",
+    "toCourseId": "nicaragua",
     "toCellKey": "93_62",
     "eventId": "connection-event-4"
    },
@@ -1879,7 +1879,7 @@
     "type": "junction",
     "fromCourseId": "lac-nicaragua",
     "fromCellKey": "92_62",
-    "toCourseId": "colorado",
+    "toCourseId": "nicaragua",
     "toCellKey": "93_62",
     "eventId": "connection-event-4"
    },
@@ -1904,7 +1904,7 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "colorado",
+    "fromCourseId": "nicaragua",
     "fromCellKey": "91_66",
     "toCourseId": "boccades",
     "toCellKey": "90_66"
@@ -1915,9 +1915,9 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "colorado",
+    "fromCourseId": "nicaragua",
     "fromCellKey": "91_67",
-    "toCourseId": "colorado-bras-1",
+    "toCourseId": "nicaragua-bras-1",
     "toCellKey": "91_68"
    },
    "methode": "sortie-surface",
@@ -1926,9 +1926,9 @@
   {
    "relation": {
     "type": "fork",
-    "fromCourseId": "colorado",
+    "fromCourseId": "nicaragua",
     "fromCellKey": "91_68",
-    "toCourseId": "colorado-bras-2",
+    "toCourseId": "nicaragua-bras-2",
     "toCellKey": "91_68"
    },
    "methode": "sortie-surface",

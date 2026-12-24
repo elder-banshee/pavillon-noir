@@ -198,7 +198,7 @@ progression sous 0,5 nœud. Sa force dépend du cours d'eau et de la saison choi
 
 - Le courant faiblit près de la mer et forcit vers l'amont.
 - Les hautes eaux tombent en **été** presque partout ; en **hiver** dans le nord de la Floride, sur
-  l'Ochio et l'Ouachita. La Madalena, le Mississippi et le San Juan gardent un courant moyen toute
+  la Belle Rivière et l'Ouachita. La Madalena, le Mississippi et le San Juan gardent un courant moyen toute
   l'année.
 
 Exemple, sur la Madalena entre Baranca de Malambo et Mopox :

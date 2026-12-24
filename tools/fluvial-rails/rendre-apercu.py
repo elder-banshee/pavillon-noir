@@ -24,11 +24,11 @@ COULEURS = {
 BASSINS = {
     'orenoque': ('orenoque', 'bariquicometo', 'caslipa', 'varacoyari', 'coyrama', 'maryowapaneko', 'europa', 'uracoa', 'zuata', 'capuri', 'caturi'),
     'madalena': ('grande-de-la-madalena', 'cesar', 'grande-de-santa-martha', 'de-carare', 'san-jorge', 'auyamas'),
-    'nicaragua': ('lac-nicaragua', 'colorado', 'yayrepo', 'boccades', 'trigu', 'serapique', 'costaricha'),
-    'mississippi': ('mississippi', 'ochio', 'sablomuere', 'ouachita'),
+    'nicaragua': ('lac-nicaragua', 'nicaragua', 'yayrepo', 'boccades', 'trigu', 'serapique', 'costaricha'),
+    'mississippi': ('mississippi', 'belle-riviere', 'sablomuere', 'ouachita'),
     'panuco': ('panuco', 'tamesi', 'san-pedro', 'sampoval'),
     'dulce': ('dulce', 'pech', 'xagua', 'granda', 'guaiapo', 'yare'),
-    'panama': ('chagre', 'indio', 'coqueto', 'chepo', 'tuira', 'chucunaque', 'balsas-darien', 'sambu', 'negro'),
+    'panama': ('chagre', 'indio', 'coqueto', 'chepo', 'tuira', 'chucunaque', 'balsas', 'sambu', 'negro'),
     'maracaibo': ('lac-maracaibo', 'chama', 'meracaybo', 'catatumbo'),
     'guyanes': ('essequebe', 'berbice', 'corretine', 'suriname', 'commewijne', 'marrawini', 'marateka', 'copanama', 'saramacca'),
 }
