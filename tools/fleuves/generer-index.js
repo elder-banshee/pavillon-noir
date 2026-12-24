@@ -67,7 +67,7 @@ function objetsDe(id) {
   const s = objets[id].filter(o => o.surface).length; const a = objets[id].length - s;
   return [a && `${a} axe${a > 1 ? 's' : ''}`, s && `${s} surface${s > 1 ? 's' : ''}`].filter(Boolean).join(' + ');
 }
-const MARQUE = { fort: '', moyen: ' (?)', faible: ' (??)', convention: '' };
+const MARQUE = { valide: ' ✓', fort: '', moyen: ' (?)', faible: ' (??)', convention: '' };
 function moderne(f) {
   if (!('moderne' in f)) return '—';
   if (f.confiance === 'convention') return 'pas un fleuve réel';
@@ -100,7 +100,8 @@ fs.writeFileSync(SORTIE, `# Index des cours d'eau de la carte
 - **Sur Jaillot** : l'étiquette relevée sur la carte de 1708. « Sans nom » : le cours y est dessiné sans
   étiquette. « — » : non relevé, le cours ayant été ajouté ou séparé d'un autre après l'inventaire.
 - **Nom moderne** : « idem » quand c'est le nom courant, aux accents près. **(?)** : identification
-  plausible ; **(??)** : simple piste ; sans marque : quasi certaine. « — » : pas encore recherché.
+  plausible ; **(??)** : simple piste ; sans marque : quasi certaine d'après les recherches de juillet
+  2026 ; **✓** : retenue par Ronan en décembre 2026, elle prime sur juillet. « — » : pas encore recherché.
   Il vaut pour le fleuve entier : un bras peut porter un autre nom.
 - **Origine** et **Fin** : coordonnées x, y en pixels de la carte (8500 × 5320), dans le sens du
   courant. L'origine est le début du tracé, pas forcément la source réelle ; la fin est l'embouchure ou
