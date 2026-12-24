@@ -130,13 +130,9 @@
 | `lac-de-caslipa` | Lac de Caslipa | Lac de Caslipa | pas un fleuve réel | plan d'eau, centre 7225, 4732 | — | Orénoque (`orenoque`) | 1 surface |
 | `lac-de-mexico` | Lac de Mexico | Lac de Mexico | Lacs de la vallée de Mexico (Texcoco, Zumpango) | plan d'eau, centre 718, 2161 | — | Rio Barania (`barania-b`) | 1 surface |
 | `lac-maracaibo` | Lac Maracaibo | Lac Maracaibo | idem | plan d'eau, centre 5992, 4136 | — | mer | 1 surface |
-| `lac-nicaragua` | Lac Nicaragua | Lac Nicaragua | idem (ou Cocibolca) | plan d'eau, centre 2832, 3932 | — | San Juan / Colorado (`colorado`) | 1 surface |
-| `lac-nicaragua-bras-1` | Affluent du lac Nicaragua | — | — | 2966, 4064 | 2975, 4021 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
-| `lac-nicaragua-bras-2` | Affluent du lac Nicaragua | — | — | 2827, 4057 | 2928, 4010 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
-| `lac-nicaragua-bras-3` | Affluent du lac Nicaragua | — | — | 2710, 4042 | 2803, 4005 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
-| `lac-nicaragua-bras-4` | Affluent du lac Nicaragua | — | — | 2812, 3781 | 2884, 3872 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
-| `lac-nicaragua-bras-5` | Affluent du lac Nicaragua | — | — | 2926, 3774 | 2969, 3860 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
+| `lac-nicaragua` | Lac Nicaragua | Lac Nicaragua | Lacs Cocibolca et Xolotlán réunis ✓ | plan d'eau, centre 2832, 3932 | — | San Juan / Colorado (`colorado`) | 1 surface |
 | `laguna-termina` | Laguna Termina | Logwood Creek | Laguna de Términos ✓ | plan d'eau, centre 2072, 2910 | — | mer | 1 surface |
+| `las-lajas` | Rio Las Lajas | sans nom | idem (??) | 2827, 4057 | 2928, 4010 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
 | `lempa` | Rio Lempa | R. Lempa | idem | 2133, 3639 | 2107, 3730 | mer | 1 axe |
 | `marateka` | Marateka | R. Marateka | Maratakka (??) | 8115, 4830 | 8057, 4601 | mer | 1 axe |
 | `marateka-b` | Marateka | R. Marateka | Maratakka (??) | 8147, 4820 | 8061, 4644 | Marateka (`marateka`) | 1 axe |
@@ -148,6 +144,7 @@
 | `maryowapaneko-b` | Maryowapaneko | R. Maryowapaneko | pas un fleuve réel | 7525, 4501 | 7478, 4450 | Maryowapaneko (`maryowapaneko`) | 1 axe |
 | `matapec` | Rio Matapec | Matapec R. | Río Verde | 1243, 2914 | 1118, 3053 | mer | 1 axe |
 | `may` | Rivière de May | May R. | St. Johns River | 3945, 909 | 4063, 893 | mer | 1 axe |
+| `mayales` | Rio Mayales | sans nom | idem (?) | 2812, 3781 | 2884, 3872 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
 | `meracaybo` | Meracaybo River | Meracaybo River | non identifié | 5910, 4407 | 6039, 4289 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
 | `michataya` | Rio Michataya | R Michataya | Río Michatoya | 1702, 3321 | 1697, 3458 | mer | 1 axe + 1 surface |
 | `mississippi` | Mississippi | Mississippi | idem | 1288, 320 | 1195, 1237 | mer | 1 axe + 2 surfaces |
@@ -159,6 +156,7 @@
 | `ochio` | Ochio River | Ochio ou Belle Rivière | Ohio River | 1960, 398 | 1254, 365 | Mississippi (`mississippi`) | 1 axe |
 | `ochio-b` | Ochio River | Ochio ou Belle Rivière | Ohio River | 1535, 489 | 1153, 473 | Mississippi (`mississippi`) | 1 axe |
 | `ochlockonee` | Ochlockonee River | sans nom | idem (?) | 2978, 490 | 3195, 809 | mer | 1 axe |
+| `ochomogo` | Rio Ochomogo | sans nom | idem (?) | 2710, 4042 | 2803, 4005 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
 | `orenoque` | Orénoque | Orénoque | idem | 7176, 5023 (sort de : Lac de Caslipa) | 7470, 4359 | mer | 2 axes + 3 surfaces |
 | `orenoque-b` | Orénoque | Orénoque | idem | 7247, 4351 | 7282, 4398 | Orénoque (`orenoque`) | 1 axe |
 | `orenoque-c` | Orénoque | Orénoque | idem | 7181, 4414 | 7234, 4455 | Orénoque (`orenoque`) | 1 axe |
@@ -166,6 +164,7 @@
 | `ostras` | Ostras | Ostras | Escambia River | 1881, 582 | 1989, 724 | mer | 1 axe |
 | `ouachita` | Rivière Ouachita | sans nom | idem | 1093, 1396 | 1055, 1194 | Mississippi (`mississippi`) | 1 axe |
 | `ovarabiche` | Rio Ovarabiche | Ovarabiche R. | Caño Guariquén ✓ | 6859, 4230 | 7183, 4153 | mer | 1 axe |
+| `oyate` | Rio Oyate | sans nom | idem (?) | 2926, 3774 | 2969, 3860 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
 | `palmas-dos-bogas` | Rio Palmas dos Bogas | Rio Palmas dos Bogas | Río Palizada | 1829, 2884 | 1828, 2868 | mer | 1 axe |
 | `panuco` | Rio Pánuco | Panuco | idem | 606, 1348 | 1191, 2014 | mer | 1 axe + 1 surface |
 | `panuco-b` | Rio Pánuco | Panuco | idem | 1165, 2103 | 1170, 2063 | Rio Pánuco (`panuco`) | 1 axe + 2 surfaces |
@@ -194,6 +193,7 @@
 | `san-pedro` | Rio San Pedro | R. St Pedro | Río Tecolutla | 752, 2210 | 1097, 2280 | mer | 1 axe + 1 surface |
 | `san-pedro-b` | Rio San Pedro | R. St Pedro | Río Tecolutla | 1052, 2331 | 1123, 2294 | Rio San Pedro (`san-pedro`) | 1 axe |
 | `san-pedro-y-san-pablo` | San Pedro y San Pablo River | — | idem ✓ | 1886, 3070 | 1958, 2995 | Rio Usumacinta (`usumacinta`) | 1 axe |
+| `sapoa` | Rio Sapoá | sans nom | idem (?) | 2966, 4064 | 2975, 4021 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
 | `saramacca` | Rio Saramacca | — | idem ✓ | 8196, 4793 | 8174, 4591 | mer | 1 axe |
 | `sarstun` | Rio Sarstún | sans nom | idem | 1995, 3099 | 2086, 3100 | mer | 1 axe |
 | `sauce` | Rio Sauce | sans nom | idem (?) | 1948, 3148 | 1989, 3219 | Rio Dulce (`dulce`) | 1 axe |
@@ -266,16 +266,22 @@
 - **Rio Europa** (`europa`) : A remplacé l’hypothèse du Caño Macareo.
 - **Five Fathom Creek** (`five-fathom-creek`) : Appelé North Edisto River avant la correction de décembre 2026.
 - **Lac de Caslipa** (`lac-de-caslipa`) : Lac Cassipa, lac légendaire de la cartographie de Guyane.
+- **Lac Nicaragua** (`lac-nicaragua`) : Jaillot prolonge le lac à l’ouest de Granada et le dessine presque à l’horizontale, alors que l’axe Granada – San Juan descend de 35° vers le sud-est (décision de Ronan, 24/12/2026).
+- **Rio Las Lajas** (`las-lajas`) : Débouche au sud-est de Rivas (« Nicaragua » chez Jaillot), vers 11.390, -85.767 ; ne pas confondre avec son homonyme voisin de l’Ochomogo. Autre candidat : le Gil González, au nord de la ville (décision de Ronan, 24/12/2026).
 - **Marateka** (`marateka`) : Nom réel, probablement mal placé par Jaillot.
 - **Maryowapaneko** (`maryowapaneko`) : Rivière imaginaire, assumée comme telle.
+- **Rio Mayales** (`mayales`) : Embouchure à 33 % de l’axe Granada – San Juan chez Jaillot, 32 % en réalité. Le Malacatoya arrive trop à l’ouest, à la hauteur de Granada (décision de Ronan, 24/12/2026).
 - **Meracaybo River** (`meracaybo`) : Tributaire sud du lac de Maracaibo : Escalante ou Motatán ?
+- **Rio Ochomogo** (`ochomogo`) : Premier cours notable au sud-est de Granada (décision de Ronan, 24/12/2026).
 - **Rio Ovarabiche** (`ovarabiche`) : Embouchure sud seulement ; le bras nord est le Caño Bariquen.
+- **Rio Oyate** (`oyate`) : Embouchure à 58 % de l’axe Granada – San Juan chez Jaillot, 59 % en réalité. Le Tepenaguasapa est trop près du San Juan (décision de Ronan, 24/12/2026).
 - **Perdido** (`perdido`) : Le nom a glissé : la Perdido actuelle est le cours escambia.
 - **Salinas** (`salinas`) : Zone salinière du Soconusco plutôt qu’un fleuve.
 - **Rio Sambú** (`sambu`) : Faute de meilleur candidat. S’appelait tucuti avant le 24/12/2026. Autre lecture : celui-ci serait le Balsas, et le cours balsas-darien le Pihuila.
 - **Rio San Juan (Monagas)** (`san-juan-monagas`) : A remplacé l’hypothèse du Caño Mánamo, attribué depuis au Rio Europa.
 - **Rio San Juan Vicente** (`san-juan-vicente`) : Nom de Google Maps ; aussi appelé Río Juan Vicente, ou San Marcos sur OpenStreetMap. Embouchure vers 15.667, -88.983 (décision de Ronan, 24/12/2026).
 - **Rio San Pedro** (`san-pedro`) : Le bras B serait le Río Chichicatzapan.
+- **Rio Sapoá** (`sapoa`) : Placé d’après sa distance à Rivas (« Nicaragua » chez Jaillot) (décision de Ronan, 24/12/2026).
 - **Rio Sauce** (`sauce`) : Le Sauce réel finit dans le lac d’Izabal, vers El Estor ; Jaillot le raccorde juste en amont (décision de Ronan, 24/12/2026).
 - **St Anns** (`st-anns`) : Petit cours ou lagune à l’est de Villahermosa.
 - **Subutla** (`subutla`) : Subutla est un village sur la carte, pas un fleuve.

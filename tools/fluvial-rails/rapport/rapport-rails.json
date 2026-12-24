@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-24T12:08:08.921Z",
+ "genereLe": "2026-12-24T12:41:07.868Z",
  "sources": {
-  "svgSha256": "fc428456283092e4e6a1b254ed3de3995ebae6310a5e5f9f00a7bbe9c844f25b",
+  "svgSha256": "484dcdd8ebed6b8060d76dc100113463a77407f5d0660dd7c7692d6f77111787",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -77,7 +77,7 @@
    "type": "noeud-absorbe-par-surface",
    "noeud": "n7",
    "cours": [
-    "lac-nicaragua-bras-5",
+    "oyate",
     "lac-nicaragua"
    ]
   },
@@ -93,7 +93,7 @@
    "type": "noeud-absorbe-par-surface",
    "noeud": "n9",
    "cours": [
-    "lac-nicaragua-bras-3",
+    "ochomogo",
     "lac-nicaragua"
    ]
   },
@@ -101,7 +101,7 @@
    "type": "noeud-absorbe-par-surface",
    "noeud": "n10",
    "cours": [
-    "lac-nicaragua-bras-2",
+    "las-lajas",
     "lac-nicaragua"
    ]
   },
@@ -181,7 +181,7 @@
    "type": "noeud-absorbe-par-surface",
    "noeud": "n102",
    "cours": [
-    "lac-nicaragua-bras-4",
+    "mayales",
     "lac-nicaragua"
    ]
   },
@@ -309,7 +309,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "lac-nicaragua-bras-5",
+    "fromCourseId": "oyate",
     "fromCellKey": "89_59",
     "toCourseId": "lac-nicaragua",
     "toCellKey": "89_59"
@@ -350,7 +350,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "lac-nicaragua-bras-3",
+    "fromCourseId": "ochomogo",
     "fromCellKey": "93_56",
     "toCourseId": "lac-nicaragua",
     "toCellKey": "93_56"
@@ -365,7 +365,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "lac-nicaragua-bras-2",
+    "fromCourseId": "las-lajas",
     "fromCellKey": "93_58",
     "toCourseId": "lac-nicaragua",
     "toCellKey": "93_58"
@@ -380,7 +380,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "lac-nicaragua-bras-1",
+    "fromCourseId": "sapoa",
     "fromCellKey": "93_59",
     "toCourseId": "lac-nicaragua",
     "toCellKey": "93_59"
@@ -1889,7 +1889,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "lac-nicaragua-bras-4",
+    "fromCourseId": "mayales",
     "fromCellKey": "89_57",
     "toCourseId": "lac-nicaragua",
     "toCellKey": "90_58"
