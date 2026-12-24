@@ -15,7 +15,7 @@
 - **Nom moderne** : « idem » quand c'est le nom courant, aux accents près. **(?)** : identification
   plausible ; **(??)** : simple piste ; sans marque : quasi certaine d'après les recherches de juillet
   2026 ; **✓** : retenue par Ronan en décembre 2026, elle prime sur juillet. « — » : pas encore recherché.
-  Il vaut pour le fleuve entier : un bras peut porter un autre nom.
+  Il vaut pour le fleuve entier, sauf pour les bras identifiés à part (`balsas-b`).
 - **Origine** et **Fin** : coordonnées x, y en pixels de la carte (8500 × 5320), dans le sens du
   courant. L'origine est le début du tracé, pas forcément la source réelle ; la fin est l'embouchure ou
   la confluence.
@@ -30,12 +30,12 @@
 | `amacuro` | Rio Amacuro | R. Amacuro | Río Barima | 7699, 4387 | 7746, 4313 | mer | 1 axe |
 | `arba-de-canaveral` | Arba de Canaveral | Arba de Canaveral | pas un fleuve réel | 3891, 1181 | 3967, 1221 | mer | 1 axe |
 | `ashley` | Ashley River | sans nom | idem | 4361, 455 | 4389, 478 | Baie de Charleston (`charleston-harbor`) | 1 axe |
-| `atoyac` | Rio Atoyac | Atoyac R. | non identifié | 760, 2505 | 568, 2681 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `atoyac` | Rio Atoyac | Atoyac R. | Río Balsas (cours inférieur) ✓ | 760, 2505 | 568, 2681 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `auyamas` | Rio Auyamas | Auyamas | Quebrada La Ahuyamala / Río Torbes | 5704, 4426 | 5430, 4505 | Rio Cesar Pompatao (`cesar-pompatao`) | 1 axe |
 | `auzuelos` | Rio Auzuelos | R. Auzuelos | Río Pacuare | 3450, 4101 | 3477, 4051 | mer | 1 axe |
 | `baie-de-san-miguel` | Golfe de San Miguel | Golfe de St Michael | idem ✓ | plan d'eau, centre 4214, 4623 | — | mer | 1 surface |
-| `balsas` | Rio Balsas | sans nom | non identifié | 560, 2309 | 560, 2677 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
-| `balsas-b` | Rio Balsas | sans nom | non identifié | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `balsas` | Rio Balsas | sans nom | Río Cupatitzio (?) | 560, 2309 | 560, 2677 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `balsas-b` | Rio Balsas | sans nom | Río Tepalcatepec (?) | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `balsas-darien` | Rio Balsas (Darién) | Gold Riv. and Mines | idem (ou Río Tucutí) ✓ | 4304, 4674 | 4232, 4640 | mer | 1 axe |
 | `barania` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 739, 1813 | 185, 1953 | hors de la carte | 1 axe |
 | `barania-b` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 702, 2133 | 616, 2103 | Rio Barania (`barania`) | 1 axe |
@@ -238,7 +238,7 @@
 | `yayrepo` | Rio Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3295, 3933 | 3438, 3750 | mer | 1 axe |
 | `yayrepo-b` | Rio Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3341, 3794 | 3418, 3835 | Rio Boccades (`boccades`) | 1 axe |
 | `yellow` | Yellow River | — | idem | 2288, 564 | 2193, 660 | mer | 1 axe |
-| `zacatula` | Rio Zacatula | — | non identifié | 636, 2663 | 574, 2678 | Rio Atoyac (`atoyac`) | 1 axe |
+| `zacatula` | Rio Zacatula | — | Arroyo Zorcua (ou Surcua) (??) | 636, 2663 | 574, 2678 | Rio Atoyac (`atoyac`) | 1 axe |
 | `zacatula-harbor` | Baie de Zacatula | — | non identifié | plan d'eau, centre 550, 2707 | — | mer | 1 surface |
 | `zuata` | Rio Zuata | sans nom | idem | 6907, 4542 | 7124, 4566 | Orénoque (`orenoque`) | 1 axe |
 
@@ -246,8 +246,9 @@
 
 - **Rio Amacuro** (`amacuro`) : Faux ami : le nom d’Amacuro est porté aujourd’hui par le cours voisin.
 - **Arba de Canaveral** (`arba-de-canaveral`) : Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve.
-- **Rio Atoyac** (`atoyac`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
-- **Rio Balsas** (`balsas`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
+- **Rio Atoyac** (`atoyac`) : Jaillot ne montre que le bas Balsas ; il ignore le cours supérieur ou le confond avec d’autres (décision de Ronan, 24/12/2026).
+- **Rio Balsas** (`balsas`) : Descend plein sud vers Zacatula, comme le Cupatitzio depuis Uruapan. En réalité il rejoint le Tepalcatepec, et non l’embouchure du Balsas. Tacámbaro écarté, trop à l’est (décision de Ronan, 24/12/2026). Le Balsas moderne est le cours atoyac.
+- **Rio Balsas** (`balsas-b`) : Grand affluent du Balsas venu du nord-ouest. En réalité le confluent est à environ 110 km de la mer. Las Juntas et Paso Ancho écartés : trop petits pour que Jaillot les dessine en omettant le Tepalcatepec (décision de Ronan, 24/12/2026).
 - **Rio Balsas (Darién)** (`balsas-darien`) : Le « Gold River » de Wafer. S’appelait tuira avant le 24/12/2026. Sans rapport avec le cours balsas de la région de Zacatula.
 - **Rio Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
 - **Caño Bariquen** (`cano-bariquen`) : Bras nord de l’Ovarabiche, séparé en décembre 2026. Aussi appelé Caño Ajíes.
@@ -278,5 +279,5 @@
 - **Tondelo** (`tondelo`) : Petit cours côtier à l’est de Villahermosa.
 - **Rio Tuira** (`tuira`) : La ville de Santa Maria (El Real) est sur sa rive sud, comme chez Wafer (1699). Remplace les anciens cours S. Maria River (aval) et Rio Chico.
 - **Rio Valladolid** (`valladolid`) : Pas de fleuve réel à cet endroit.
-- **Rio Zacatula** (`zacatula`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
-- **Baie de Zacatula** (`zacatula-harbor`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
+- **Rio Zacatula** (`zacatula`) : Petit cours proche de l’embouchure du Balsas, vers 18.033, -102.081 (décision de Ronan, 24/12/2026).
+- **Baie de Zacatula** (`zacatula-harbor`) : Plan d’eau à l’embouchure du Balsas (cours atoyac), sans équivalent moderne identifié.

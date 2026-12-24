@@ -28,7 +28,7 @@ const ecarts = [
   ...Object.keys(COURS).filter(id => !objets[id]).map(id => `absent du SVG : ${id}`),
   ...Object.keys(objets).filter(id => !COURS[id]).map(id => `absent du registre : ${id}`),
   ...[...familles].filter(id => !NOMS[id]).map(id => `absent de noms-modernes.json : ${id}`),
-  ...Object.keys(NOMS).filter(id => !familles.has(id)).map(id => `inconnu dans noms-modernes.json : ${id}`),
+  ...Object.keys(NOMS).filter(id => !familles.has(id) && !COURS[id]).map(id => `inconnu dans noms-modernes.json : ${id}`),
 ];
 if (ecarts.length) throw new Error(`Index non écrit.\n${ecarts.join('\n')}`);
 
@@ -79,10 +79,11 @@ const surCarte = f => (!('jaillot' in f) ? '—' : f.jaillot || 'sans nom');
 const ids = Object.keys(COURS).sort((a, b) => COURS[a].watercourseId.localeCompare(COURS[b].watercourseId)
   || (a === COURS[a].watercourseId ? -1 : b === COURS[b].watercourseId ? 1 : a.localeCompare(b)));
 const lignes = ids.map((id) => {
-  const f = NOMS[COURS[id].watercourseId];
+  // Un bras peut avoir sa propre entrée (balsas-b), sinon il prend celle de son fleuve.
+  const f = NOMS[id] || NOMS[COURS[id].watercourseId];
   return `| \`${id}\` | ${nom(id)} | ${surCarte(f)} | ${moderne(f)} | ${origine(id)} | ${fin(id)} | ${destination(id)} | ${objetsDe(id)} |`;
 });
-const notes = [...familles].sort().filter(k => NOMS[k].note).map(k => `- **${COURS[k].riverId}** (\`${k}\`) : ${NOMS[k].note}`);
+const notes = Object.keys(NOMS).sort().filter(k => NOMS[k].note).map(k => `- **${COURS[k].riverId}** (\`${k}\`) : ${NOMS[k].note}`);
 const nbObjets = ids.reduce((n, id) => n + objets[id].length, 0);
 
 fs.writeFileSync(SORTIE, `# Index des cours d'eau de la carte
@@ -102,7 +103,7 @@ fs.writeFileSync(SORTIE, `# Index des cours d'eau de la carte
 - **Nom moderne** : « idem » quand c'est le nom courant, aux accents près. **(?)** : identification
   plausible ; **(??)** : simple piste ; sans marque : quasi certaine d'après les recherches de juillet
   2026 ; **✓** : retenue par Ronan en décembre 2026, elle prime sur juillet. « — » : pas encore recherché.
-  Il vaut pour le fleuve entier : un bras peut porter un autre nom.
+  Il vaut pour le fleuve entier, sauf pour les bras identifiés à part (\`balsas-b\`).
 - **Origine** et **Fin** : coordonnées x, y en pixels de la carte (8500 × 5320), dans le sens du
   courant. L'origine est le début du tracé, pas forcément la source réelle ; la fin est l'embouchure ou
   la confluence.
