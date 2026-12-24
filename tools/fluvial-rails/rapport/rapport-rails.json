@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-24T11:31:15.304Z",
+ "genereLe": "2026-12-24T12:08:08.921Z",
  "sources": {
-  "svgSha256": "7eeb89bb34a5bd53d3ed740c811febb067ec781d4c922d1ea31a97f67d79d025",
+  "svgSha256": "fc428456283092e4e6a1b254ed3de3995ebae6310a5e5f9f00a7bbe9c844f25b",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -1024,7 +1024,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "dulce-3",
+    "fromCourseId": "boca-nueva",
     "fromCellKey": "74_37",
     "toCourseId": "dulce",
     "toCellKey": "74_37"
@@ -1039,7 +1039,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "dulce-2",
+    "fromCourseId": "cahabon",
     "fromCellKey": "74_39",
     "toCourseId": "dulce",
     "toCellKey": "74_39"
@@ -1054,7 +1054,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "dulce-1",
+    "fromCourseId": "sauce",
     "fromCellKey": "74_40",
     "toCourseId": "dulce",
     "toCellKey": "74_40"
@@ -1069,7 +1069,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "dulce-5",
+    "fromCourseId": "san-juan-vicente",
     "fromCellKey": "74_41",
     "toCourseId": "dulce",
     "toCellKey": "74_41"
@@ -1084,7 +1084,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "dulce-4",
+    "fromCourseId": "tinajas",
     "fromCellKey": "75_38",
     "toCourseId": "dulce",
     "toCellKey": "75_38"

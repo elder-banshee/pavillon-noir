@@ -43,11 +43,13 @@
 | `bariquicometo-c` | Rio Bariquicometo | Bariquicometo R. | Río Turbio (puis Cojedes, Portuguesa et Apure) | 6846, 5028 | 7032, 4920 | Rio Bariquicometo (`bariquicometo`) | 1 axe |
 | `belem` | Rio Belem | R. Belem | Río Calovébora (?) | 3712, 4279 | 3719, 4227 | mer | 1 axe |
 | `berbice` | Berbice | R. Berbice | idem | 7906, 4892 | 7980, 4610 | mer | 1 axe |
+| `boca-nueva` | Rio Boca Nueva | sans nom | idem (??) | 1817, 3146 | 1856, 3195 | Rio Dulce (`dulce`) | 1 axe |
 | `boccades` | Rio Boccades | Boccades R. | non identifié | 3310, 3909 | 3431, 3836 | mer | 1 axe |
 | `boccades-b` | Rio Boccades | Boccades R. | non identifié | 3336, 3905 | 3359, 3848 | Rio Boccades (`boccades`) | 1 axe |
 | `brave-north` | Brave (North) River | Brave (North) River | Río Bravo del Norte / Rio Grande | 236, 563 | 1165, 1678 | mer | 1 axe |
 | `buchia` | Rio Buchia | R. Buchia | Río Ranchería | 5565, 4039 | 5490, 3904 | mer | 1 axe |
 | `buria-o-de-san-pedro` | Buria o de San Pedro | Buria o de San Pedro | Río Buría (ou Río Nirgua) | 6335, 4386 | 6543, 4624 | Rio Bariquicometo (`bariquicometo`) | 1 axe |
+| `cahabon` | Rio Cahabón | sans nom | idem ✓ | 1887, 3125 | 1934, 3217 | Rio Dulce (`dulce`) | 1 axe |
 | `caimito` | Rio Caimito | sans nom | idem (?) | 3888, 4385 | 3994, 4390 | mer | 1 axe |
 | `candelaria` | Rio Candelaria | — | idem ✓ | 2108, 2938 | 2100, 2895 | Laguna Termina (`laguna-termina`) | 1 axe |
 | `cano-bariquen` | Caño Bariquen | — | idem ✓ | 7067, 4184 (sort de : Rio Ovarabiche) | 7182, 4108 | mer | 1 axe |
@@ -101,12 +103,7 @@
 | `de-vera-cruz` | Rio de Vera Cruz | R. de Vera Cruz | non identifié | 1057, 2716 | 1189, 2634 | mer | 1 axe |
 | `del-canaveral` | Rio del Canaveral | Rio del Canaveral | Choctawhatchee River | 2300, 433 | 2524, 769 | mer | 1 axe |
 | `del-spirito-sancto` | Rio del Spirito Sancto | Rio del Spirito Sancto | Tampa Bay (baie, prise pour un fleuve) (?) | 3584, 383 | 3498, 817 | mer | 1 axe + 1 surface |
-| `dulce` | Rio Dulce | R. Dulce | idem | 1785, 3194 | 2233, 3204 | mer | 3 axes + 2 surfaces |
-| `dulce-1` | Rio Dulce | — | — | 1948, 3148 | 1989, 3219 | Rio Dulce (`dulce`) | 1 axe |
-| `dulce-2` | Rio Dulce | — | — | 1887, 3125 | 1934, 3217 | Rio Dulce (`dulce`) | 1 axe |
-| `dulce-3` | Rio Dulce | — | — | 1817, 3146 | 1856, 3195 | Rio Dulce (`dulce`) | 1 axe |
-| `dulce-4` | Rio Dulce | — | — | 1834, 3299 | 1944, 3229 | Rio Dulce (`dulce`) | 1 axe |
-| `dulce-5` | Rio Dulce | — | — | 1970, 3300 | 2062, 3222 | Rio Dulce (`dulce`) | 1 axe |
+| `dulce` | Rio Dulce | R. Dulce | idem ; Río Polochic en amont du lac d’Izabal ✓ | 1785, 3194 | 2233, 3204 | mer | 3 axes + 2 surfaces |
 | `escambia` | Rio Escambia | Escambia R. | Perdido River | 1775, 775 | 1764, 855 | mer | 1 axe |
 | `essequebe` | Essequibo | R. Essequebe | idem | 7770, 5030 | 7827, 4626 | mer | 1 axe + 1 surface |
 | `europa` | Rio Europa | Europa River | Caño Mánamo ✓ | 7115, 4446 | 7315, 4238 | mer | 1 axe |
@@ -193,11 +190,13 @@
 | `sampoval` | Rio Sampoval | Sampoval R | Río Actopan / Chachalacas | 963, 2504 | 1186, 2447 | mer | 1 axe |
 | `san-jorge` | Rio San Jorge | sans nom | idem | 4787, 4380 | 4922, 4202 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
 | `san-juan-monagas` | Rio San Juan (Monagas) | sans nom | idem ✓ | 7129, 4237 | 7188, 4233 | mer | 1 axe |
+| `san-juan-vicente` | Rio San Juan Vicente | sans nom | idem ✓ | 1970, 3300 | 2062, 3222 | Rio Dulce (`dulce`) | 1 axe |
 | `san-pedro` | Rio San Pedro | R. St Pedro | Río Tecolutla | 752, 2210 | 1097, 2280 | mer | 1 axe + 1 surface |
 | `san-pedro-b` | Rio San Pedro | R. St Pedro | Río Tecolutla | 1052, 2331 | 1123, 2294 | Rio San Pedro (`san-pedro`) | 1 axe |
 | `san-pedro-y-san-pablo` | San Pedro y San Pablo River | — | idem ✓ | 1886, 3070 | 1958, 2995 | Rio Usumacinta (`usumacinta`) | 1 axe |
 | `saramacca` | Rio Saramacca | — | idem ✓ | 8196, 4793 | 8174, 4591 | mer | 1 axe |
 | `sarstun` | Rio Sarstún | sans nom | idem | 1995, 3099 | 2086, 3100 | mer | 1 axe |
+| `sauce` | Rio Sauce | sans nom | idem (?) | 1948, 3148 | 1989, 3219 | Rio Dulce (`dulce`) | 1 axe |
 | `sebarrima` | Rio Sebarrima | — | Río Aguirre | 7615, 4471 | 7590, 4359 | Orénoque (`orenoque`) | 1 axe |
 | `serapique` | Rio Serapique | R. Serapique | Río Sarapiquí | 3342, 4142 | 3301, 3982 | San Juan / Colorado (`colorado`) | 1 axe |
 | `sholes` | Sholes | Sholes | Río Chimán (?) | 4331, 4437 | 4189, 4451 | mer | 1 axe |
@@ -216,6 +215,7 @@
 | `tamesi` | Rio Tamesí | sans nom | idem (ou Rio Guayalejo) | 916, 1566 | 1153, 1912 | mer | 1 axe + 1 surface |
 | `tepalcatepec` | Rio Tepalcatepec | sans nom | idem (?) | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `testa` | Rio Testa | R. Testa | Río Chiquito ✓ | 2514, 3975 | 2449, 4006 | mer | 1 axe |
+| `tinajas` | Rio Tinajas | sans nom | idem (?) | 1834, 3299 | 1944, 3229 | Rio Dulce (`dulce`) | 1 axe |
 | `tispe` | Rio Tispe | R Tispe | Río Tuxpan | 1062, 2169 | 1183, 2169 | mer | 1 axe |
 | `tondelo` | Tondelo | Tondelo | non identifié | 1731, 2885 | 1731, 2859 | mer | 1 axe |
 | `trigu` | Rio Trigu | Trigu R. | Branche Taura du delta ? (??) | 3359, 3907 | 3429, 3876 | mer | 1 axe |
@@ -248,7 +248,9 @@
 - **Arba de Canaveral** (`arba-de-canaveral`) : Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve.
 - **Rio Atoyac** (`atoyac`) : Jaillot ne montre que le bas Balsas ; il ignore le cours supérieur ou le confond avec d’autres (décision de Ronan, 24/12/2026).
 - **Rio Balsas (Darién)** (`balsas-darien`) : Le « Gold River » de Wafer. S’appelait tuira avant le 24/12/2026.
+- **Rio Boca Nueva** (`boca-nueva`) : Affluent nord du Polochic, vers La Tinta. Autre lecture : le haut Cahabón mal raccordé, si le symbole Vera Pax désigne Cobán (décision de Ronan, 24/12/2026).
 - **Rio Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
+- **Rio Cahabón** (`cahabon`) : Principal affluent du Polochic, qu’il rejoint en aval de Panzós (décision de Ronan, 24/12/2026).
 - **Caño Bariquen** (`cano-bariquen`) : Bras nord de l’Ovarabiche, séparé en décembre 2026. Aussi appelé Caño Ajíes.
 - **Chequapeque** (`chequapeque`) : Petit cours côtier du secteur du delta du Grijalva.
 - **Rio Chucunaque** (`chucunaque`) : Branche nord de la S. Maria River, qui porte l’étiquette sur la carte.
@@ -259,6 +261,7 @@
 - **Rio Cupatitzio** (`cupatitzio`) : Descend plein sud vers Zacatula, comme le Cupatitzio depuis Uruapan. En réalité il rejoint le Tepalcatepec, et non l’embouchure du Balsas. Tacámbaro écarté, trop à l’est (décision de Ronan, 24/12/2026).
 - **Rio de los Yopes** (`de-los-yopes`) : Probable erreur de Jaillot, écho déformé du Balsas.
 - **Rio de Vera Cruz** (`de-vera-cruz`) : Petit cours côtier au sud de Veracruz (lagune de Mandinga).
+- **Rio Dulce** (`dulce`) : Jaillot écrit « R. Dulce » sur la partie qui est aujourd’hui le Polochic ; l’identifiant dulce est gardé d’un bout à l’autre (décision de Ronan, 24/12/2026).
 - **Rio Escambia** (`escambia`) : Le nom a glissé : l’Escambia actuelle est le cours ostras.
 - **Rio Europa** (`europa`) : A remplacé l’hypothèse du Caño Macareo.
 - **Five Fathom Creek** (`five-fathom-creek`) : Appelé North Edisto River avant la correction de décembre 2026.
@@ -271,11 +274,14 @@
 - **Salinas** (`salinas`) : Zone salinière du Soconusco plutôt qu’un fleuve.
 - **Rio Sambú** (`sambu`) : Faute de meilleur candidat. S’appelait tucuti avant le 24/12/2026. Autre lecture : celui-ci serait le Balsas, et le cours balsas-darien le Pihuila.
 - **Rio San Juan (Monagas)** (`san-juan-monagas`) : A remplacé l’hypothèse du Caño Mánamo, attribué depuis au Rio Europa.
+- **Rio San Juan Vicente** (`san-juan-vicente`) : Nom de Google Maps ; aussi appelé Río Juan Vicente, ou San Marcos sur OpenStreetMap. Embouchure vers 15.667, -88.983 (décision de Ronan, 24/12/2026).
 - **Rio San Pedro** (`san-pedro`) : Le bras B serait le Río Chichicatzapan.
+- **Rio Sauce** (`sauce`) : Le Sauce réel finit dans le lac d’Izabal, vers El Estor ; Jaillot le raccorde juste en amont (décision de Ronan, 24/12/2026).
 - **St Anns** (`st-anns`) : Petit cours ou lagune à l’est de Villahermosa.
 - **Subutla** (`subutla`) : Subutla est un village sur la carte, pas un fleuve.
 - **Suere** (`suere-ou-blewfield`) : Pas le Bluefields actuel.
 - **Rio Tepalcatepec** (`tepalcatepec`) : Grand affluent du Balsas (cours atoyac) venu du nord-ouest. En réalité le confluent est à environ 110 km de la mer. Las Juntas et Paso Ancho écartés : trop petits pour que Jaillot les dessine en omettant le Tepalcatepec (décision de Ronan, 24/12/2026).
+- **Rio Tinajas** (`tinajas`) : Affluent sud du Polochic, venu de la Sierra de las Minas. Le Matanzas, plus long, rejoint le Polochic trop en amont (décision de Ronan, 24/12/2026).
 - **Tondelo** (`tondelo`) : Petit cours côtier à l’est de Villahermosa.
 - **Rio Tuira** (`tuira`) : La ville de Santa Maria (El Real) est sur sa rive sud, comme chez Wafer (1699). Remplace les anciens cours S. Maria River (aval) et Rio Chico.
 - **Rio Valladolid** (`valladolid`) : Pas de fleuve réel à cet endroit.
