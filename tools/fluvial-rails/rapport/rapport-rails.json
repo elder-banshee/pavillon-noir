@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-24T13:50:08.437Z",
+ "genereLe": "2026-12-24T14:03:53.522Z",
  "sources": {
-  "svgSha256": "50d8b1f7cef3cb63581af51fb60f5d46a22c6b7025b090d2602e7634faa95cde",
+  "svgSha256": "572dc75f946053292aa3e8a3b7cbfde8a0939c0aef09a29b9d9d64c0a4f96e46",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -410,7 +410,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "chama",
+    "fromCourseId": "catatumbo",
     "fromCellKey": "98_120",
     "toCourseId": "lac-maracaibo",
     "toCellKey": "98_120"

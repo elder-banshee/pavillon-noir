@@ -29,7 +29,7 @@ BASSINS = {
     'panuco': ('panuco', 'tamesi', 'san-pedro', 'sampoval'),
     'dulce': ('dulce', 'pech', 'xagua', 'granda', 'guaiapo', 'yare'),
     'panama': ('chagre', 'indio', 'coqueto', 'chepo', 'tuira', 'chucunaque', 'balsas', 'sambu', 'negro'),
-    'maracaibo': ('lac-maracaibo', 'chama', 'meracaybo', 'catatumbo'),
+    'maracaibo': ('lac-maracaibo', 'meracaybo', 'catatumbo'),
     'guyanes': ('essequebe', 'berbice', 'corretine', 'suriname', 'commewijne', 'marrawini', 'marateka', 'copanama', 'saramacca'),
 }
 

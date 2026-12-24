@@ -59,6 +59,7 @@
 | `capuri` | Río Capuri | Capuri River | Río Apurito | 6907, 4914 (sort de : Río Bariquicometo) | 7131, 4649 | Orénoque (`orenoque`) | 1 axe |
 | `caranaco` | Río Caranaco | R. Caranaco | Río Sixaola (?) | 3544, 4127 | 3565, 4097 | mer | 1 axe |
 | `carrizal` | Río Carrizal | sans nom | idem | 1598, 2881 | 1622, 2838 | mer | 1 axe |
+| `catatumbo` | Río Catatumbo | sans nom | idem (ou Río Escalante) (?) | 5809, 4351 | 5947, 4233 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
 | `caturi-voari` | Río Caturi Voari | Caturi Voari River | Río Espino | 6864, 4622 | 7119, 4592 | Orénoque (`orenoque`) | 1 axe |
 | `cempel` | Río Cempel | Cempel R. | Río La Antigua (Huitzilapan) | 920, 2586 | 1176, 2572 | mer | 1 axe |
 | `cenu` | Río Cenu | Cenu | Río Sinú | 4743, 4314 | 4677, 4207 | mer | 1 axe |
@@ -67,7 +68,6 @@
 | `chagre` | Río Chagre | Chagre R. | Río Chagres | 4105, 4310 | 3882, 4250 | mer | 1 axe |
 | `chagre-b` | Río Chagre | Chagre R. | Río Chagres | 4038, 4223 | 4008, 4317 | Río Chagre (`chagre`) | 1 axe |
 | `chagre-c` | Río Chagre | Chagre R. | Río Chagres | 4060, 4271 | 4002, 4294 | Río Chagre (`chagre-b`) | 1 axe |
-| `chama` | Río Chama | sans nom | idem | 5809, 4351 | 5947, 4233 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
 | `charleston-harbor` | Baie de Charleston | — | idem ✓ | plan d'eau, centre 4410, 475 | — | mer | 1 surface |
 | `chepo` | Río Chepo | Cheapo R. | Río Bayano (ou Río Chepo) | 4292, 4346 | 4077, 4368 | mer | 1 axe |
 | `chepo-b` | Río Chepo | Cheapo R. | Río Bayano (ou Río Chepo) | 4218, 4363 | 4147, 4288 | Río Chepo (`chepo`) | 1 axe |
@@ -145,7 +145,7 @@
 | `matapec` | Río Matapec | Matapec R. | Río Verde | 1243, 2914 | 1118, 3053 | mer | 1 axe |
 | `may` | Rivière de May | May R. | St. Johns River | 3945, 909 | 4063, 893 | mer | 1 axe |
 | `mayales` | Río Mayales | sans nom | idem (?) | 2812, 3781 | 2884, 3872 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
-| `meracaybo` | Río Meracaybo | Meracaybo R. | non identifié | 5910, 4407 | 6039, 4289 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
+| `meracaybo` | Río Meracaybo | Meracaybo R. | Río Chama (?) | 5910, 4407 | 6039, 4289 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
 | `michataya` | Río Michataya | R Michataya | Río Michatoya | 1702, 3321 | 1697, 3458 | mer | 1 axe + 1 surface |
 | `mississippi` | Mississippi | Mississippi | idem | 1288, 320 | 1195, 1237 | mer | 1 axe + 2 surfaces |
 | `mississippi-b` | Mississippi | Mississippi | idem | 1236, 366 | 1132, 475 | Mississippi (`mississippi`) | 1 axe + 1 surface |
@@ -255,6 +255,7 @@
 - **Brave River** (`brave-river`) : Aussi appelé Rio Grande. « Brave » figure deux fois sur la carte, le long du cours et à l’embouchure (« Mouth ou Embouchure du Brave R. ») (décision de Ronan, 24/12/2026).
 - **Río Cahabón** (`cahabon`) : Principal affluent du Polochic, qu’il rejoint en aval de Panzós (décision de Ronan, 24/12/2026).
 - **Caño Bariquen** (`cano-bariquen`) : Bras nord de l’Ovarabiche, séparé en décembre 2026. Aussi appelé Caño Ajíes.
+- **Río Catatumbo** (`catatumbo`) : S’appelait chama avant le 24/12/2026. Les deux embouchures réelles conviennent ; le Catatumbo est le principal affluent du lac, l’Escalante correspond mieux à la faible longueur du tracé (décision de Ronan, 24/12/2026).
 - **Chequapeque** (`chequapeque`) : Petit cours côtier du secteur du delta du Grijalva.
 - **Río Chucunaque** (`chucunaque`) : Branche nord de la S. Maria River, qui porte l’étiquette sur la carte.
 - **Copanama** (`copanama`) : Nom réel, probablement mal placé par Jaillot.
@@ -273,7 +274,7 @@
 - **Marateka** (`marateka`) : Nom réel, probablement mal placé par Jaillot.
 - **Maryowapaneko** (`maryowapaneko`) : Rivière imaginaire, assumée comme telle.
 - **Río Mayales** (`mayales`) : Embouchure à 33 % de l’axe Granada – San Juan chez Jaillot, 32 % en réalité. Le Malacatoya arrive trop à l’ouest, à la hauteur de Granada (décision de Ronan, 24/12/2026).
-- **Río Meracaybo** (`meracaybo`) : Tributaire sud du lac de Maracaibo : Escalante ou Motatán ?
+- **Río Meracaybo** (`meracaybo`) : Naît près de Mérida et finit à la pointe sud du lac. Jaillot a fait pivoter toute la région, de Mérida à Barquisimeto, d’environ 48° dans le sens horaire, mais pas le lac. Le « Truxillo » de l’embouchure est Gibraltar ; la vraie Trujillo est plus au sud sur la carte, ce qui écarte le Motatán (décision de Ronan, 24/12/2026).
 - **Río Nicaragua** (`nicaragua`) : Exutoire du lac Nicaragua. Le nom de Río Colorado ne s’emploie plus que pour le bras sud de son delta, au Costa Rica. S’appelait colorado avant le 24/12/2026 (décision de Ronan, 24/12/2026).
 - **Río Ochomogo** (`ochomogo`) : Premier cours notable au sud-est de Granada (décision de Ronan, 24/12/2026).
 - **Río Ovarabiche** (`ovarabiche`) : Embouchure sud seulement ; le bras nord est le Caño Bariquen.
