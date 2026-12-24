@@ -1,0 +1,269 @@
+# Index des cours d'eau de la carte
+
+*Annexe du [Guide du Pilote Automatique](Guide_Utilisateur_Navigation.md), § 1.5. Généré par
+`tools/fleuves/generer-index.js` : ne pas corriger ici. Les noms modernes se corrigent dans
+`tools/fleuves/noms-modernes.json`, les tracés dans le SVG de référence.*
+
+**168 fleuves, 214 cours ou bras, 243 objets dessinés.** Les bras suivent leur cours principal.
+
+## Lire le tableau
+
+- **Identifiant** : le `courseId`, commun au SVG, à la grille et au Pilote.
+- **Nom courant** : celui qu'emploie le projet.
+- **Sur Jaillot** : l'étiquette relevée sur la carte de 1708. « Sans nom » : le cours y est dessiné sans
+  étiquette. « — » : non relevé, le cours ayant été ajouté ou séparé d'un autre après l'inventaire.
+- **Nom moderne** : « idem » quand c'est le nom courant, aux accents près. **(?)** : identification
+  plausible ; **(??)** : simple piste ; sans marque : quasi certaine. « — » : pas encore recherché.
+  Il vaut pour le fleuve entier : un bras peut porter un autre nom.
+- **Origine** et **Fin** : coordonnées x, y en pixels de la carte (8500 × 5320), dans le sens du
+  courant. L'origine est le début du tracé, pas forcément la source réelle ; la fin est l'embouchure ou
+  la confluence.
+- **Objets** : tracés du SVG, axes (lignes) et surfaces (lacs, baies, estuaires).
+
+## Tableau
+
+| Identifiant | Nom courant | Sur Jaillot | Nom moderne | Origine | Fin | Se jette dans | Objets |
+|---|---|---|---|---|---|---|---|
+| `almaria` | Almaria | Almaria | Système Misantla / Colipa (?) | 1099, 2373 | 1161, 2375 | mer | 1 axe |
+| `amachara` | Rio Amachara | — | Río Amacuro | 7682, 4334 | 7664, 4303 | Orénoque (`orenoque`) | 1 axe |
+| `amacuro` | Rio Amacuro | R. Amacuro | Río Barima | 7699, 4387 | 7746, 4313 | mer | 1 axe |
+| `arba-de-canaveral` | Arba de Canaveral | Arba de Canaveral | pas un fleuve réel | 3891, 1181 | 3967, 1221 | mer | 1 axe |
+| `ashley` | Ashley River | sans nom | idem | 4361, 455 | 4389, 478 | Baie de Charleston (`charleston-harbor`) | 1 axe |
+| `atoyac` | Rio Atoyac | Atoyac R. | Río Balsas | 760, 2505 | 568, 2681 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `auyamas` | Rio Auyamas | Auyamas | Quebrada La Ahuyamala / Río Torbes | 5704, 4426 | 5430, 4505 | Rio Cesar Pompatao (`cesar-pompatao`) | 1 axe |
+| `auzuelos` | Rio Auzuelos | R. Auzuelos | Río Pacuare | 3450, 4101 | 3477, 4051 | mer | 1 axe |
+| `balsas` | Rio Balsas | sans nom | idem | 560, 2309 | 560, 2677 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `balsas-b` | Rio Balsas | sans nom | idem | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `barania` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 739, 1813 | 185, 1953 | hors de la carte | 1 axe |
+| `barania-b` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 702, 2133 | 616, 2103 | Rio Barania (`barania`) | 1 axe |
+| `barania-c` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 611, 2191 | 642, 2121 | Rio Barania (`barania-b`) | 1 axe |
+| `bariquicometo` | Rio Bariquicometo | Bariquicometo R. | Río Turbio (puis Cojedes, Portuguesa et Apure) | 6198, 4444 | 7115, 4894 | Orénoque (`orenoque`) | 1 axe + 1 surface |
+| `bariquicometo-b` | Rio Bariquicometo | Bariquicometo R. | Río Turbio (puis Cojedes, Portuguesa et Apure) | 6176, 4583 | 6319, 4550 | Rio Bariquicometo (`bariquicometo`) | 1 axe |
+| `bariquicometo-c` | Rio Bariquicometo | Bariquicometo R. | Río Turbio (puis Cojedes, Portuguesa et Apure) | 6846, 5028 | 7032, 4920 | Rio Bariquicometo (`bariquicometo`) | 1 axe |
+| `belem` | Rio Belem | R. Belem | Río Calovébora (?) | 3712, 4279 | 3719, 4227 | mer | 1 axe |
+| `berbice` | Berbice | R. Berbice | idem | 7906, 4892 | 7980, 4610 | mer | 1 axe |
+| `boccades` | Rio Boccades | Boccades R. | non identifié | 3310, 3909 | 3431, 3836 | mer | 1 axe |
+| `boccades-b` | Rio Boccades | Boccades R. | non identifié | 3336, 3905 | 3359, 3848 | Rio Boccades (`boccades`) | 1 axe |
+| `brave-north` | Brave (North) River | Brave (North) River | Río Bravo del Norte / Rio Grande | 236, 563 | 1165, 1678 | mer | 1 axe |
+| `buchia` | Rio Buchia | R. Buchia | Río Ranchería | 5565, 4039 | 5490, 3904 | mer | 1 axe |
+| `buria-o-de-san-pedro` | Buria o de San Pedro | Buria o de San Pedro | Río Buría (ou Río Nirgua) | 6335, 4386 | 6543, 4624 | Rio Bariquicometo (`bariquicometo`) | 1 axe |
+| `caimito` | Rio Caimito | sans nom | idem (?) | 3888, 4385 | 3994, 4390 | mer | 1 axe |
+| `candelaria` | Rio Candelaria | — | — | 2108, 2938 | 2100, 2895 | Laguna Termina (`laguna-termina`) | 1 axe |
+| `cano-bariquen` | Caño Bariquen | — | idem (ou Caño Ajíes) (?) | 7067, 4184 (sort de : Rio Ovarabiche) | 7182, 4108 | mer | 1 axe |
+| `capuri` | Rio Capuri | Capuri River | Río Apurito | 6907, 4914 (sort de : Rio Bariquicometo) | 7131, 4649 | Orénoque (`orenoque`) | 1 axe |
+| `caranaco` | Rio Caranaco | R. Caranaco | Río Sixaola (?) | 3544, 4127 | 3565, 4097 | mer | 1 axe |
+| `carrizal` | Rio Carrizal | sans nom | idem | 1598, 2881 | 1622, 2838 | mer | 1 axe |
+| `caturi-voari` | Rio Caturi Voari | Caturi Voari River | Río Espino | 6864, 4622 | 7119, 4592 | Orénoque (`orenoque`) | 1 axe |
+| `cempel` | Rio Cempel | Cempel R. | Río La Antigua (Huitzilapan) | 920, 2586 | 1176, 2572 | mer | 1 axe |
+| `cenu` | Rio Cenu | Cenu | Río Sinú | 4743, 4314 | 4677, 4207 | mer | 1 axe |
+| `cesar-pompatao` | Rio Cesar Pompatao | Cesar Pompatao | Río Cesar | 5302, 4102 | 5067, 4560 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
+| `cesar-pompatao-b` | Rio Cesar Pompatao | Cesar Pompatao | Río Cesar | 5506, 4129 | 5381, 4197 | Rio Cesar Pompatao (`cesar-pompatao`) | 1 axe |
+| `chagre` | Rio Chagre | Chagre R. | Río Chagres | 4105, 4310 | 3882, 4250 | mer | 1 axe |
+| `chagre-b` | Rio Chagre | Chagre R. | Río Chagres | 4038, 4223 | 4008, 4317 | Rio Chagre (`chagre`) | 1 axe |
+| `chagre-c` | Rio Chagre | Chagre R. | Río Chagres | 4060, 4271 | 4002, 4294 | Rio Chagre (`chagre-b`) | 1 axe |
+| `chama` | Rio Chama | sans nom | idem | 5809, 4351 | 5947, 4233 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
+| `charleston-harbor` | Baie de Charleston | — | — | plan d'eau, centre 4410, 475 | — | mer | 1 surface |
+| `chepo` | Rio Chepo | Cheapo R. | Río Bayano (ou Río Chepo) | 4292, 4346 | 4077, 4368 | mer | 1 axe |
+| `chepo-b` | Rio Chepo | Cheapo R. | Río Bayano (ou Río Chepo) | 4218, 4363 | 4147, 4288 | Rio Chepo (`chepo`) | 1 axe |
+| `chequapeque` | Chequapeque | Chequapeque | non identifié | 1881, 2934 | 1870, 2860 | mer | 1 axe |
+| `chico` | Rio Chico | — | idem | 4399, 4608 | 4313, 4599 | S. Maria River (`santa-maria`) | 1 axe |
+| `chiriqui` | Rio Chiriquí | sans nom | idem | 3386, 4358 | 3445, 4421 | mer | 1 axe |
+| `chiriqui-viejo` | Rio Chiriquí Viejo | sans nom | idem | 3365, 4383 | 3403, 4424 | mer | 1 axe |
+| `cihuatlan` | Rio Cihuatlán | sans nom | idem (ou Rio Marabasco) | 299, 2378 | 249, 2536 | mer | 1 axe |
+| `colorado` | San Juan / Colorado | Nicaragua ou Colorado R. | Río San Juan / Río Colorado | plan d'eau, centre 3272, 3961 | — | mer | 1 surface |
+| `colorado-bras-1` | Colorado — bras 1 | Nicaragua ou Colorado R. | Río San Juan / Río Colorado | 3390, 3931 | 3428, 3913 | mer | 1 axe |
+| `colorado-bras-2` | Colorado — bras 2 | Nicaragua ou Colorado R. | Río San Juan / Río Colorado | 3404, 3946 | 3435, 3932 | mer | 1 axe |
+| `commewijne` | Commewijne | — | idem | 8361, 4641 (sort de : Marrawini) | 8239, 4600 | Suriname (`suriname`) | 1 axe + 1 surface |
+| `congo` | Rio Congo | Congo R. | idem | 4256, 4481 | 4206, 4600 | mer | 1 axe |
+| `cooper` | Cooper River | sans nom | idem | 4389, 399 | 4417, 450 | Baie de Charleston (`charleston-harbor`) | 1 axe |
+| `copanama` | Copanama | R. Copanama | Coppename (??) | 8153, 4773 | 8130, 4585 | mer | 1 axe |
+| `copanama-b` | Copanama | R. Copanama | Coppename (??) | 8151, 4745 | 8105, 4745 | Marateka (`marateka-b`) | 1 axe |
+| `coqueto` | Rio Coqueto | R. Coqueto | Río Coclé del Norte (?) | 3743, 4279 | 3870, 4247 | mer | 1 axe |
+| `coqueto-b` | Rio Coqueto | R. Coqueto | Río Coclé del Norte (?) | 3740, 4332 | 3805, 4290 | Rio Coqueto (`coqueto`) | 1 axe |
+| `corobana` | Rio Corobana | — | Río Imataca | 7557, 4488 | 7537, 4396 | Orénoque (`orenoque`) | 1 axe |
+| `corretine` | Corentyne | R. Corretine | Corantijn / Courantyne | 8026, 4964 | 7998, 4749 | mer | 1 axe + 1 surface |
+| `corretine-b` | Corentyne | R. Corretine | Corantijn / Courantyne | 7936, 4881 | 7995, 4806 | Corentyne (`corretine`) | 1 axe |
+| `corretine-c` | Corentyne | R. Corretine | Corantijn / Courantyne | 8096, 4908 | 8010, 4847 | Corentyne (`corretine`) | 1 axe |
+| `coyrama` | Rio Coyrama | Coyrama R. | pas un fleuve réel | 7412, 4599 | 7383, 4350 | Orénoque (`orenoque`) | 1 axe |
+| `coyrama-b` | Rio Coyrama | Coyrama R. | pas un fleuve réel | 7439, 4555 | 7403, 4497 | Rio Coyrama (`coyrama`) | 1 axe |
+| `coyuquilla` | Rio Coyuquilla | sans nom | idem (ou Rio Petatlán) (?) | 787, 2571 | 711, 2839 | mer | 1 axe |
+| `cuyutlan` | Rio de Cuyutlán | sans nom | Exutoire de la Laguna de Cuyutlán (?) | 317, 2512 | 302, 2562 | mer | 1 axe |
+| `david` | Rio David | sans nom | idem (?) | 3577, 4340 | 3524, 4390 | mer | 1 axe |
+| `de-aluerado` | Rio de Aluerado | Rio de Aluerado | Río Papaloapan | 1352, 2877 | 1401, 2721 | mer | 1 axe |
+| `de-carare` | Rio de Carare | Rio de Carare | idem | 5558, 5019 | 5095, 4721 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
+| `de-carare-b` | Rio de Carare | Rio de Carare | idem | 5416, 5014 | 5413, 4821 | Rio de Carare (`de-carare`) | 1 axe |
+| `de-costaricha` | Rio de Costaricha | R. de Costaricha | Río Frío | 3238, 4159 | 3238, 4012 | San Juan / Colorado (`colorado`) | 1 axe |
+| `de-los-redes` | Rio de los Redes | Rio de los Redes | Río Caimán Nuevo (?) | 4564, 4569 | 4484, 4567 | mer | 1 axe |
+| `de-los-yopes` | Rio de los Yopes | R de los Yopes | non identifié | 793, 2358 | 857, 3013 | mer | 1 axe |
+| `de-medelin` | Rio de Medelin | R. de Medelin | Río Jamapa | 1176, 2736 | 1295, 2676 | mer | 1 axe |
+| `de-vera-cruz` | Rio de Vera Cruz | R. de Vera Cruz | non identifié | 1057, 2716 | 1189, 2634 | mer | 1 axe |
+| `del-canaveral` | Rio del Canaveral | Rio del Canaveral | Choctawhatchee River | 2300, 433 | 2524, 769 | mer | 1 axe |
+| `del-spirito-sancto` | Rio del Spirito Sancto | Rio del Spirito Sancto | Tampa Bay (baie, prise pour un fleuve) (?) | 3584, 383 | 3498, 817 | mer | 1 axe + 1 surface |
+| `dulce` | Rio Dulce | R. Dulce | idem | 1785, 3194 | 2233, 3204 | mer | 3 axes + 2 surfaces |
+| `dulce-1` | Rio Dulce | — | — | 1948, 3148 | 1989, 3219 | Rio Dulce (`dulce`) | 1 axe |
+| `dulce-2` | Rio Dulce | — | — | 1887, 3125 | 1934, 3217 | Rio Dulce (`dulce`) | 1 axe |
+| `dulce-3` | Rio Dulce | — | — | 1817, 3146 | 1856, 3195 | Rio Dulce (`dulce`) | 1 axe |
+| `dulce-4` | Rio Dulce | — | — | 1834, 3299 | 1944, 3229 | Rio Dulce (`dulce`) | 1 axe |
+| `dulce-5` | Rio Dulce | — | — | 1970, 3300 | 2062, 3222 | Rio Dulce (`dulce`) | 1 axe |
+| `escambia` | Rio Escambia | Escambia R. | Perdido River | 1775, 775 | 1764, 855 | mer | 1 axe |
+| `essequebe` | Essequibo | R. Essequebe | idem | 7770, 5030 | 7827, 4626 | mer | 1 axe + 1 surface |
+| `europa` | Rio Europa | Europa River | Caño Mánamo (?) | 7115, 4446 | 7315, 4238 | mer | 1 axe |
+| `five-fathom-creek` | Five Fathom Creek | sans nom | idem | 4445, 406 | 4460, 443 | mer | 1 axe |
+| `flores` | Rio Flores | R. Flores | Econfina Creek (?) | 2463, 471 | 2616, 753 | mer | 1 axe |
+| `folly` | Folly River | — | — | 4402, 499 (sort de : Baie de Charleston) | 4367, 537 | mer | 1 axe |
+| `galer` | Rio Galer | R. Galer | Río Cozoaltepec | 1348, 3089 | 1301, 3129 | mer | 1 axe |
+| `granda` | Rio Granda | R. Granda | Río Sico / Tinto (Black River) (??) | 3089, 3428 | 3097, 3202 | mer | 1 axe |
+| `grande-de-cocle` | Rio Grande de Coclé | sans nom | idem (ou Rio Chico) | 3833, 4427 | 3868, 4502 | mer | 1 axe |
+| `grande-de-la-madalena` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 5070, 5030 | 4980, 3988 | mer | 1 axe + 2 surfaces |
+| `grande-de-la-madalena-b` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 4960, 4108 | 5144, 3952 | mer | 1 axe |
+| `grande-de-la-madalena-c` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 5214, 4855 | 5097, 4831 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
+| `grande-de-la-madalena-d` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 5153, 5028 | 5100, 4903 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
+| `grande-de-la-madalena-e` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 5204, 5022 | 5171, 4982 | Rio Grande de la Madalena (`grande-de-la-madalena-d`) | 1 axe |
+| `grande-de-santa-martha` | Rio Grande de Santa Martha | Rio Grande de Santa Martha | Río Cauca (?) | 4779, 5022 | 4935, 4277 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
+| `grande-de-santa-martha-b` | Rio Grande de Santa Martha | Rio Grande de Santa Martha | Río Cauca (?) | 4760, 4587 | 4806, 4629 | Rio Grande de Santa Martha (`grande-de-santa-martha`) | 1 axe |
+| `grande-del-darien` | Rio Grande del Darien | Rio Grande del Darién | Río Atrato | 4516, 5012 | 4484, 4653 | mer | 1 axe |
+| `green-creek` | Green Creek | — | — | 4327, 512 (sort de : Stono River) | 4359, 517 | Folly River (`folly`) | 1 axe |
+| `guaiapo` | Rio Guaiapo | R. Guaiapo | Río Paulaya | 3007, 3457 | 3082, 3353 | Rio Granda (`granda`) | 1 axe |
+| `guazacoalco-ou-guashigwalp` | Rio Guazacoalco | R. Guazacoalco - ou Guashigwalp | Río Coatzacoalcos | 1623, 3073 | 1675, 2857 | mer | 1 axe |
+| `indio` | Rio Indio | sans nom | idem (?) | 3783, 4402 | 3894, 4289 | Rio Chagre (`chagre`) | 1 axe |
+| `jiboa` | Rio Jiboa | sans nom | idem (?) | 1983, 3535 | 1946, 3617 | mer | 1 axe |
+| `lac-de-caslipa` | Lac de Caslipa | Lac de Caslipa | pas un fleuve réel | plan d'eau, centre 7225, 4732 | — | Orénoque (`orenoque`) | 1 surface |
+| `lac-de-mexico` | Lac de Mexico | Lac de Mexico | Lacs de la vallée de Mexico (Texcoco, Zumpango) | plan d'eau, centre 718, 2161 | — | Rio Barania (`barania-b`) | 1 surface |
+| `lac-maracaibo` | Lac Maracaibo | Lac Maracaibo | idem | plan d'eau, centre 5992, 4136 | — | mer | 1 surface |
+| `lac-nicaragua` | Lac Nicaragua | Lac Nicaragua | idem (ou Cocibolca) | plan d'eau, centre 2832, 3932 | — | San Juan / Colorado (`colorado`) | 1 surface |
+| `lac-nicaragua-bras-1` | Affluent du lac Nicaragua | — | — | 2966, 4064 | 2975, 4021 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
+| `lac-nicaragua-bras-2` | Affluent du lac Nicaragua | — | — | 2827, 4057 | 2928, 4010 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
+| `lac-nicaragua-bras-3` | Affluent du lac Nicaragua | — | — | 2710, 4042 | 2803, 4005 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
+| `lac-nicaragua-bras-4` | Affluent du lac Nicaragua | — | — | 2812, 3781 | 2884, 3872 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
+| `lac-nicaragua-bras-5` | Affluent du lac Nicaragua | — | — | 2926, 3774 | 2969, 3860 | Lac Nicaragua (`lac-nicaragua`) | 1 axe |
+| `laguna-termina` | Laguna Termina | Logwood Creek | Laguna de Términos | plan d'eau, centre 2072, 2910 | — | mer | 1 surface |
+| `lempa` | Rio Lempa | R. Lempa | idem | 2133, 3639 | 2107, 3730 | mer | 1 axe |
+| `marateka` | Marateka | R. Marateka | Maratakka (??) | 8115, 4830 | 8057, 4601 | mer | 1 axe |
+| `marateka-b` | Marateka | R. Marateka | Maratakka (??) | 8147, 4820 | 8061, 4644 | Marateka (`marateka`) | 1 axe |
+| `maritere` | Rio Maritere | — | Río Arature | 7646, 4415 | 7624, 4335 | Orénoque (`orenoque`) | 1 axe |
+| `marpequeue` | Marpequeue | Marpequeue | Blackwater River | 2210, 578 | 2169, 642 | mer | 1 axe |
+| `marrawini` | Marrawini | R. Marrawini | Marowijne / Maroni | 8297, 5025 | 8274, 4787 | mer | 1 axe + 1 surface |
+| `marrawini-b` | Marrawini [B] | R. Marrawini | Marowijne / Maroni | 8317, 4824 | 8292, 4769 | Marrawini (`marrawini`) | 1 axe |
+| `maryowapaneko` | Maryowapaneko | R. Maryowapaneko | pas un fleuve réel | 7495, 4525 | 7454, 4376 | Orénoque (`orenoque`) | 1 axe |
+| `maryowapaneko-b` | Maryowapaneko | R. Maryowapaneko | pas un fleuve réel | 7525, 4501 | 7478, 4450 | Maryowapaneko (`maryowapaneko`) | 1 axe |
+| `matapec` | Rio Matapec | Matapec R. | Río Verde | 1243, 2914 | 1118, 3053 | mer | 1 axe |
+| `may` | Rivière de May | May R. | St. Johns River | 3945, 909 | 4063, 893 | mer | 1 axe |
+| `meracaybo` | Meracaybo River | Meracaybo River | non identifié | 5910, 4407 | 6039, 4289 | Lac Maracaibo (`lac-maracaibo`) | 1 axe |
+| `michataya` | Rio Michataya | R Michataya | Río Michatoya | 1702, 3321 | 1697, 3458 | mer | 1 axe + 1 surface |
+| `mississippi` | Mississippi | Mississippi | idem | 1288, 320 | 1195, 1237 | mer | 1 axe + 2 surfaces |
+| `mississippi-b` | Mississippi | Mississippi | idem | 1236, 366 | 1132, 475 | Mississippi (`mississippi`) | 1 axe + 1 surface |
+| `n-segovia` | N. Segovia River | N. Segovia River | Río Coco (Río Segovia), cours supérieur | 2794, 3706 | 3279, 3614 | Rio Yare (`yare`) | 1 axe |
+| `n-segovia-b` | N. Segovia River | N. Segovia River | Río Coco (Río Segovia), cours supérieur | 2979, 3787 | 3180, 3673 | N. Segovia River (`n-segovia`) | 1 axe |
+| `negro` | Rio Negro | Rio Negro | Río Caimán Viejo (?) | 4659, 4497 | 4474, 4507 | mer | 1 axe |
+| `nieves` | Rio Nieves | Nieves R. | Apalachicola River | 2704, 391 | 2887, 786 | mer | 1 axe |
+| `ochio` | Ochio River | Ochio ou Belle Rivière | Ohio River | 1960, 398 | 1254, 365 | Mississippi (`mississippi`) | 1 axe |
+| `ochio-b` | Ochio River | Ochio ou Belle Rivière | Ohio River | 1535, 489 | 1153, 473 | Mississippi (`mississippi`) | 1 axe |
+| `ochlockonee` | Ochlockonee River | sans nom | idem (?) | 2978, 490 | 3195, 809 | mer | 1 axe |
+| `orenoque` | Orénoque | Orénoque | idem | 7176, 5023 (sort de : Lac de Caslipa) | 7470, 4359 | mer | 2 axes + 3 surfaces |
+| `orenoque-b` | Orénoque | Orénoque | idem | 7247, 4351 | 7282, 4398 | Orénoque (`orenoque`) | 1 axe |
+| `orenoque-c` | Orénoque | Orénoque | idem | 7181, 4414 | 7234, 4455 | Orénoque (`orenoque`) | 1 axe |
+| `orenoque-d` | Orénoque | Orénoque | idem | 7187, 4580 | 7124, 4541 | Orénoque (`orenoque`) | 1 axe |
+| `ostras` | Ostras | Ostras | Escambia River | 1881, 582 | 1989, 724 | mer | 1 axe |
+| `ouachita` | Rivière Ouachita | sans nom | idem | 1093, 1396 | 1055, 1194 | Mississippi (`mississippi`) | 1 axe |
+| `ovarabiche` | Rio Ovarabiche | Ovarabiche R. | Caño Guariquén (?) | 6859, 4230 | 7183, 4153 | mer | 1 axe |
+| `palmas-dos-bogas` | Rio Palmas dos Bogas | Rio Palmas dos Bogas | Río Palizada | 1829, 2884 | 1828, 2868 | mer | 1 axe |
+| `panuco` | Rio Pánuco | Panuco | idem | 606, 1348 | 1191, 2014 | mer | 1 axe + 1 surface |
+| `panuco-b` | Rio Pánuco | Panuco | idem | 1165, 2103 | 1170, 2063 | Rio Pánuco (`panuco`) | 1 axe + 2 surfaces |
+| `panuco-c` | Rio Pánuco | Panuco | idem | 1107, 1969 | 1155, 1921 | Rio Tamesí (`tamesi`) | 1 axe |
+| `pato` | Rio Pato | Pato R. | Río Pao | 6218, 4768 | 6775, 4895 | Rio Bariquicometo (`bariquicometo`) | 1 axe |
+| `pato-b` | Rio Pato | Pato R. | Río Pao | 6191, 4974 | 6418, 4938 | Rio Pato (`pato`) | 1 axe |
+| `pech` | Rio Pech | R. Pech | Río Patuca (??) | 2097, 3406 | 2283, 3229 | mer | 1 axe |
+| `pech-b` | Rio Pech | R. Pech | Río Patuca (??) | 2222, 3449 | 2199, 3364 | Rio Pech (`pech`) | 1 axe |
+| `perdido` | Perdido | Perdido | Wolf Creek / Sandy Creek | 1685, 793 | 1713, 873 | mer | 1 axe |
+| `poumaron` | Pomeroon | R. Poumaron | idem | 7766, 4567 | 7837, 4449 | mer | 1 axe |
+| `quemades` | Rio Quemades | R. Quemades | Río Changuinola (??) | 3621, 4156 | 3629, 4133 | mer | 1 axe |
+| `rat-island-creek` | Rat Island Creek | — | — | 4396, 504 (sort de : Folly River) | 4405, 522 | mer | 1 axe |
+| `riviere-aux-vaches` | Rivière aux Vaches | Rivière aux Vaches | Lavaca River | 817, 1165 | 1216, 1526 | mer | 1 axe |
+| `sabana` | Rio de la Sabana | sans nom | idem (?) | 1178, 2912 | 967, 3059 | mer | 1 axe |
+| `sablomuere` | Rivière Sablomuere | Rivière Sablomuere | Red River | 688, 768 | 1034, 1146 | Mississippi (`mississippi`) | 1 axe |
+| `sablomuere-b` | Rivière Sablomuere | Rivière Sablomuere | Red River | 964, 1153 | 1042, 1190 | Mississippi (`mississippi`) | 1 axe |
+| `sablomuere-c` | Rivière Sablomuere | Rivière Sablomuere | Red River | 992, 1172 | 1031, 1163 | Mississippi (`mississippi`) | 1 axe |
+| `sal` | Rio Sal | Sal R | Río Cangrejal (?) | 2673, 3569 | 2491, 3281 | mer | 1 axe |
+| `sal-b` | Rio Sal | Sal R | Río Cangrejal (?) | 2361, 3507 | 2506, 3450 | Rio Sal (`sal`) | 1 axe |
+| `salinas` | Salinas | Salinas | pas un fleuve réel | 1599, 3078 | 1439, 3295 | mer | 1 axe |
+| `sampoval` | Rio Sampoval | Sampoval R | Río Actopan / Chachalacas | 963, 2504 | 1186, 2447 | mer | 1 axe |
+| `san-jorge` | Rio San Jorge | sans nom | idem | 4787, 4380 | 4922, 4202 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
+| `san-juan-monagas` | Rio San Juan (Monagas) | sans nom | idem (?) | 7129, 4237 | 7188, 4233 | mer | 1 axe |
+| `san-pedro` | Rio San Pedro | R. St Pedro | Río Tecolutla | 752, 2210 | 1097, 2280 | mer | 1 axe + 1 surface |
+| `san-pedro-b` | Rio San Pedro | R. St Pedro | Río Tecolutla | 1052, 2331 | 1123, 2294 | Rio San Pedro (`san-pedro`) | 1 axe |
+| `san-pedro-y-san-pablo` | San Pedro y San Pablo River | — | idem | 1886, 3070 | 1958, 2995 | Rio Usumacinta (`usumacinta`) | 1 axe |
+| `santa-maria` | S. Maria River | S. Maria River | Système Tuira / Chucunaque (?) | 4363, 4464 | 4231, 4616 | mer | 1 axe |
+| `saramacca` | Rio Saramacca | — | — | 8196, 4793 | 8174, 4591 | mer | 1 axe |
+| `sarstun` | Rio Sarstún | sans nom | idem | 1995, 3099 | 2086, 3100 | mer | 1 axe |
+| `sebarrima` | Rio Sebarrima | — | Río Aguirre | 7615, 4471 | 7590, 4359 | Orénoque (`orenoque`) | 1 axe |
+| `serapique` | Rio Serapique | R. Serapique | Río Sarapiquí | 3342, 4142 | 3301, 3982 | San Juan / Colorado (`colorado`) | 1 axe |
+| `sholes` | Sholes | Sholes | Río Chimán (?) | 4331, 4437 | 4189, 4451 | mer | 1 axe |
+| `snelo` | Rio Snelo | R. Snelo | Bon Secour River | 1576, 828 | 1654, 968 | mer | 1 axe |
+| `spruyt` | Spruyt | — | Río Moruca | 7748, 4426 | 7793, 4352 | mer | 1 axe |
+| `st-anns` | St Anns | St Anns | non identifié | 1771, 2912 | 1774, 2875 | mer | 1 axe + 1 surface |
+| `st-marks` | St Marks River | sans nom | idem (ou Apalachee River) | 3106, 456 | 3317, 775 | mer | 1 axe |
+| `stono` | Stono River | sans nom | idem (?) | 4322, 392 | 4323, 546 | mer | 1 axe |
+| `subutla` | Subutla | Subutla | Río Armería (??) | 416, 2583 | 409, 2622 | mer | 1 axe |
+| `suere-ou-blewfield` | Suere | Suere ou Blewfield River | Río Matina | 3401, 4201 | 3521, 4077 | mer | 1 axe |
+| `suriname` | Suriname | Suriname | idem | 8215, 4756 | 8235, 4585 | mer | 1 axe + 1 surface |
+| `tabasco` | Rio Tabasco | Tabasco R. | Río Grijalva | 1695, 3095 | 1939, 2859 | mer | 1 axe |
+| `tabasco-b` | Rio Tabasco | Tabasco R. | Río Grijalva | 1797, 3008 | 1862, 3021 | Rio Tabasco (`tabasco`) | 1 axe |
+| `tabasco-c` | Rio Tabasco | Tabasco R. | Río Grijalva | 1837, 3081 | 1851, 3034 | Rio Tabasco (`tabasco`) | 1 axe |
+| `talamanca` | Rio Talamanca | R. Talamanca | Río San San (?) | 3580, 4143 | 3599, 4119 | mer | 1 axe |
+| `tamesi` | Rio Tamesí | sans nom | idem (ou Rio Guayalejo) | 916, 1566 | 1153, 1912 | mer | 1 axe + 1 surface |
+| `testa` | Rio Testa | R. Testa | Río Chiquito (?) | 2514, 3975 | 2449, 4006 | mer | 1 axe |
+| `tispe` | Rio Tispe | R Tispe | Río Tuxpan | 1062, 2169 | 1183, 2169 | mer | 1 axe |
+| `tondelo` | Tondelo | Tondelo | non identifié | 1731, 2885 | 1731, 2859 | mer | 1 axe |
+| `trigu` | Rio Trigu | Trigu R. | Branche Taura du delta ? (??) | 3359, 3907 | 3429, 3876 | mer | 1 axe |
+| `tucuti` | Río Tucutí | — | Río Balsas (Darién) (?) | 4336, 4776 | 4225, 4652 | mer | 1 axe |
+| `tuira` | Rio Tuira | — | idem | 4304, 4674 | 4232, 4640 | mer | 1 axe |
+| `tuquesa` | Rio Tuquesa | — | idem | 4388, 4531 | 4340, 4554 | S. Maria River (`santa-maria`) | 1 axe |
+| `turbo` | Rio Turbo | sans nom | idem (?) | 4602, 4728 | 4502, 4615 | mer | 1 axe |
+| `uracoa` | Rio Uracoa | — | — | 6945, 4341 | 7158, 4364 | Rio Europa (`europa`) | 1 axe |
+| `usumacinta` | Rio Usumacinta | — | idem | 1954, 3038 | 1985, 2859 | mer | 1 axe |
+| `usumacinta-b` | Rio Usumacinta | — | idem | 1974, 2948 | 1933, 2906 | Rio Tabasco (`tabasco`) | 1 axe |
+| `usumacinta-c` | Rio Usumacinta | — | idem | 1993, 2899 | 2040, 2878 | Laguna Termina (`laguna-termina`) | 1 axe |
+| `valladolid` | Rio Valladolid | sans nom | pas un fleuve réel | 2763, 2570 | 2812, 2579 | mer | 1 axe |
+| `varacoyari` | Rio Varacoyari | Varacoyari River | Río Caroní | 7411, 4732 | 7198, 4474 | Orénoque (`orenoque`) | 2 axes + 1 surface |
+| `veragua` | Rio Veragua | Veragua R. | Río Cricamola (?) | 3651, 4320 | 3671, 4242 | mer | 1 axe |
+| `vergues` | Rio Vergues | — | Río Parismina | 3402, 4063 | 3447, 4030 | mer | 1 axe |
+| `wando` | Wando River | — | — | 4442, 440 | 4423, 454 | Baie de Charleston (`charleston-harbor`) | 1 axe |
+| `waymy` | R. Waymy | R. Waymy | Waini River | 7766, 4348 | 7777, 4333 | mer | 1 axe |
+| `xagua` | Rio Xagua | Xagua R. | Río Aguán | 2852, 3529 | 2818, 3306 | mer | 1 axe |
+| `xagua-b` | Rio Xagua | Xagua R. | Río Aguán | 2725, 3514 | 2825, 3391 | Rio Xagua (`xagua`) | 1 axe |
+| `yare` | Rio Yare | Yare R. | Río Coco, cours inférieur (Cape River) | 2848, 3547 | 3457, 3685 | mer | 1 axe |
+| `yayrepo` | Rio Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3295, 3933 | 3438, 3750 | mer | 1 axe |
+| `yayrepo-b` | Rio Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3341, 3794 | 3418, 3835 | Rio Boccades (`boccades`) | 1 axe |
+| `yellow` | Yellow River | — | idem | 2288, 564 | 2193, 660 | mer | 1 axe |
+| `zacatula` | Rio Zacatula | — | — | 636, 2663 | 574, 2678 | Rio Atoyac (`atoyac`) | 1 axe |
+| `zacatula-harbor` | Baie de Zacatula | — | — | plan d'eau, centre 550, 2707 | — | mer | 1 surface |
+| `zuata` | Rio Zuata | sans nom | idem | 6907, 4542 | 7124, 4566 | Orénoque (`orenoque`) | 1 axe |
+
+## Notes sur les noms
+
+- **Rio Amacuro** (`amacuro`) : Faux ami : le nom d’Amacuro est porté aujourd’hui par le cours voisin.
+- **Arba de Canaveral** (`arba-de-canaveral`) : Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve.
+- **Rio Atoyac** (`atoyac`) : Atoyac est l’ancien nom du cours amont et moyen du Balsas ; doublon avec le cours balsas, dessiné à part.
+- **Rio Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
+- **Chequapeque** (`chequapeque`) : Petit cours côtier du secteur du delta du Grijalva.
+- **San Juan / Colorado** (`colorado`) : Exutoire du lac Nicaragua et bras méridional du delta.
+- **Copanama** (`copanama`) : Nom réel, probablement mal placé par Jaillot.
+- **Rio Coqueto** (`coqueto`) : Le bras B serait le Río Toabré.
+- **Rio Coyrama** (`coyrama`) : Rivière imaginaire, assumée comme telle.
+- **Rio de los Yopes** (`de-los-yopes`) : Probable erreur de Jaillot, écho déformé du Balsas.
+- **Rio de Vera Cruz** (`de-vera-cruz`) : Petit cours côtier au sud de Veracruz (lagune de Mandinga).
+- **Rio Escambia** (`escambia`) : Le nom a glissé : l’Escambia actuelle est le cours ostras.
+- **Five Fathom Creek** (`five-fathom-creek`) : Appelé North Edisto River avant la correction de décembre 2026.
+- **Lac de Caslipa** (`lac-de-caslipa`) : Lac Cassipa, lac légendaire de la cartographie de Guyane.
+- **Marateka** (`marateka`) : Nom réel, probablement mal placé par Jaillot.
+- **Maryowapaneko** (`maryowapaneko`) : Rivière imaginaire, assumée comme telle.
+- **Meracaybo River** (`meracaybo`) : Tributaire sud du lac de Maracaibo : Escalante ou Motatán ?
+- **Perdido** (`perdido`) : Le nom a glissé : la Perdido actuelle est le cours escambia.
+- **Salinas** (`salinas`) : Zone salinière du Soconusco plutôt qu’un fleuve.
+- **Rio San Pedro** (`san-pedro`) : Le bras B serait le Río Chichicatzapan.
+- **St Anns** (`st-anns`) : Petit cours ou lagune à l’est de Villahermosa.
+- **Subutla** (`subutla`) : Subutla est un village sur la carte, pas un fleuve.
+- **Suere** (`suere-ou-blewfield`) : Pas le Bluefields actuel.
+- **Tondelo** (`tondelo`) : Petit cours côtier à l’est de Villahermosa.
+- **Río Tucutí** (`tucuti`) : À ne pas confondre avec le Balsas du Mexique.
+- **Rio Valladolid** (`valladolid`) : Pas de fleuve réel à cet endroit.

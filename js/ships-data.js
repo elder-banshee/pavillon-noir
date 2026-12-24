@@ -57,8 +57,6 @@
  *     fourchette      {boolean}  true si max est une médiane de fourchette
  *   niveauNav         {number}   compétence Navigation minimale pour voir ce navire dans le catalogue
  *                                (Nav 0 = pas de catalogue ; navire des PJ toujours actif)
- *   regionRestriction {string[]} restrictions techniques — [] · ['cotiere'] · ['fluviale'] · ['riviere']
- *                                Les indications géographiques et rareté → champ notes
  *   etatNavigation    {object?}  état initial optionnel : encombrementPct, carenage
  *   notes             {string}   contexte géographique/historique (Nav 5) ou note technique
  *
@@ -79,7 +77,7 @@ const SHIP_CATEGORIES = {
 };
 
 const SHIP_FIELD_VISIBILITY = {
-  regionRestriction: 0,
+  restrictionNav: 0, // interdictions ; les malus suivent malus_navigation
   manoeuvrabilite: 1,
   tonnage_total: 1,
   equipage_max: 1,
@@ -118,7 +116,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 55, utile: 45, fourchette: false },
     equipage: { max: 30, min: 10, standard: 16, fourchette: false },
     niveauNav: 0,
-    regionRestriction: [],
     notes: 'Europe.',
   },
 
@@ -140,7 +137,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 2,  utile: 2,  fourchette: false },
     equipage: { max: 22, min: 2, standard: 2, fourchette: true }, // TSV : 15~30
     niveauNav: 1,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -160,7 +156,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 3,  utile: 2,  fourchette: false },
     equipage: { max: 5, min: 2, standard: 2, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: 'Europe.',
   },
 
@@ -181,7 +176,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 5,  utile: 4,  fourchette: false },
     equipage: { max: 9, min: 2, standard: 2, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     notes: 'Méditerranée.',
   },
 
@@ -202,7 +196,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 1,  utile: 1,  fourchette: false },
     equipage: { max: 4, min: 1, standard: 1, fourchette: false },
     niveauNav: 5,
-    regionRestriction: ['cotiere'],
     notes: 'Indonésie. Navigation côtière exclusivement.',
   },
 
@@ -222,7 +215,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 4,  utile: 3,  fourchette: true }, // TSV : 1~7 / 1~5
     equipage: { max: 40, min: 1, standard: 20, fourchette: true }, // TSV : 2~40 max
     niveauNav: 2,
-    regionRestriction: ['cotiere'],
     notes: 'Grande variété de formes selon l\'origine. Dimensions, tonnage et équipage très variables (fourchette). Navigation hauturière interdite.',
   },
 
@@ -244,7 +236,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 45, utile: 38, fourchette: true }, // TSV : 15~75 / 12~65
     equipage: { max: 50, min: 6, standard: 12, fourchette: false },
     niveauNav: 1,
-    regionRestriction: [],
     notes: 'Tonnage très variable selon l\'armement.',
   },
 
@@ -264,7 +255,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 85, utile: 65, fourchette: true }, // Règles : 70~100 / 50~80
     equipage: { max: 60, min: 10, standard: 16, fourchette: false },
     niveauNav: 1,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -284,7 +274,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 72, utile: 60, fourchette: true }, // 55~90 / 45~75
     equipage: { max: 60, min: 12, standard: 16, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -304,7 +293,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 55, utile: 45, fourchette: false },
     equipage: { max: 30, min: 10, standard: 16, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     notes: 'Europe.',
   },
 
@@ -325,7 +313,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 45, utile: 35, fourchette: false },
     equipage: { max: 35, min: 11, standard: 14, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     notes: 'Méditerranée et Indes orientales.',
   },
 
@@ -344,7 +331,6 @@ const SHIPS_DATA = [
     tonnage: { total: 80, utile: 70, fourchette: false },
     equipage: { max: 60, min: 8, standard: 8, fourchette: false },
     niveauNav: 1,
-    regionRestriction: [],
     restrictionNav: { hauturiere: -1 },
     perimetreNaturel: 'fluviale'
   },
@@ -364,7 +350,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 300, utile: 250, fourchette: false },
     equipage: { max: 80, min: 10, standard: 16, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -384,7 +369,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 60, utile: 50, fourchette: false },
     equipage: { max: 30, min: 14, standard: 23, fourchette: false },
     niveauNav: 2,
-    regionRestriction: [],
     perimetreNaturel: 'fluviale',
     notes: 'Prévue pour canaux et navigation fluviale. Malus de manœuvrabilité en navigation hauturière.',
   },
@@ -404,7 +388,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 70, utile: 60, fourchette: false },
     equipage: { max: 20, min: 5, standard: 11, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     restrictionNav: { hauturiere: -1 },
     perimetreNaturel: 'fluviale',
     notes: 'Europe. Double dérive latérale relevable : tirant d\'eau 3 m en configuration '
@@ -431,7 +414,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 12, utile: 9, fourchette: false },
     equipage: { max: 40, min: 4, standard: 4, fourchette: false },
     niveauNav: 2,
-    regionRestriction: ['cotiere'],
     notes: 'Navigation hauturière interdite.',
   },
 
@@ -451,7 +433,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 110, utile: 90, fourchette: false },
     equipage: { max: 60, min: 8, standard: 14, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -471,7 +452,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 30, utile: 25, fourchette: false },
     equipage: { max: 20, min: 7, standard: 7, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     notes: 'Europe.',
   },
 
@@ -491,7 +471,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 60, utile: 40, fourchette: false },
     equipage: { max: 30, min: 9, standard: 9, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: 'Europe.',
   },
 
@@ -511,7 +490,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 90, utile: 75, fourchette: false },
     equipage: { max: 50, min: 10, standard: 16, fourchette: false },
     niveauNav: 5,
-    regionRestriction: ['riviere'],
     notes: 'Europe. Rare pour la période.',
   },
 
@@ -534,7 +512,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 60, utile: 45, fourchette: false },
     equipage: { max: 30, min: 5, standard: 11, fourchette: false },
     niveauNav: 3,
-    regionRestriction: ['fluviale', 'cotiere'],
     perimetreNaturel: 'fluviale',
     notes: '',
   },
@@ -554,7 +531,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 150, utile: 120, fourchette: false },
     equipage: { max: 60, min: 20, standard: 26, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -573,7 +549,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 150, utile: 120, fourchette: false },
     equipage: { max: 60, min: 20, standard: 26, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -595,7 +570,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 300, utile: 250, fourchette: false },
     equipage: { max: 220, min: 20, standard: 97, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: 'Méditerranée et Indes orientales.',
   },
 
@@ -615,7 +589,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 300, utile: 250, fourchette: false },
     equipage: { max: 180, min: 20, standard: 26, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -635,7 +608,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 200, utile: 140, fourchette: false },
     equipage: { max: 150, min: 22, standard: 34, fourchette: false },
     niveauNav: 2,
-    regionRestriction: [],
     notes: 'Brick de commerce : de 150 à 600 tonneaux. Tirant d\'eau de 3,5 m jusqu\'à 299 tonneaux, puis 0,5 m de plus par tranche de 100 (4 m dès 300, 4,5 m dès 400, 5 m dès 500).',
   },
 
@@ -655,7 +627,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 120, utile: 90, fourchette: false },
     equipage: { max: 90, min: 18, standard: 48, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -675,7 +646,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 375, utile: 310, fourchette: false },
     equipage: { max: 150, min: 40, standard: 104, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -695,7 +665,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 250, utile: 200, fourchette: false },
     equipage: { max: 120, min: 15, standard: 24, fourchette: false },
     niveauNav: 1,
-    regionRestriction: [],
     perimetreNaturel: 'fluviale',
     notes: 'Cabotage et rivière profonde. Malus en navigation hauturière.',
   },
@@ -716,7 +685,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 125, utile: 100, fourchette: false },
     equipage: { max: 120, min: 19, standard: 28, fourchette: false },
     niveauNav: 2,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -735,7 +703,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 60, utile: 50, fourchette: false },
     equipage: { max: 50, min: 14, standard: 14, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     notes: 'Rare pour la période.',
   },
 
@@ -755,7 +722,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 125, utile: 100, fourchette: false },
     equipage: { max: 140, min: 22, standard: 78, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -775,7 +741,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 100, utile: 80, fourchette: false },
     equipage: { max: 60, min: 12, standard: 18, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -794,7 +759,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 90, utile: 60, fourchette: false },
     equipage: { max: 150, min: 60, standard: 104, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -814,7 +778,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 250, utile: 210, fourchette: false },
     equipage: { max: 90, min: 30, standard: 42, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -836,7 +799,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 1300, utile: 1075, fourchette: true }, // 600~2000 / 450~1700
     equipage: { max: 200, min: 25, standard: 51, fourchette: false },
     niveauNav: 1,
-    regionRestriction: [],
     notes: 'Tonnage très variable selon la configuration.',
   },
 
@@ -856,7 +818,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 420, utile: 370, fourchette: false },
     equipage: { max: 250, min: 50, standard: 65, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -876,7 +837,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 594, utile: 510, fourchette: false },
     equipage: { max: 350, min: 60, standard: 202, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -898,7 +858,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 125, utile: 90, fourchette: false },
     equipage: { max: 260, min: 150, standard: 193, fourchette: false },
     niveauNav: 4,
-    regionRestriction: [],
     notes: 'Méditerranée.',
   },
 
@@ -918,7 +877,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 200, utile: 170, fourchette: false },
     equipage: { max: 170, min: 21, standard: 37, fourchette: false },
     niveauNav: 2,
-    regionRestriction: [],
     notes: 'De 200 à 800 tonneaux. Le tirant d\'eau de 3,5 m vaut pour 200 tonneaux ; compter 0,5 m de plus par tranche de 100.',
   },
 
@@ -938,7 +896,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 200, utile: 170, fourchette: false },
     equipage: { max: 170, min: 21, standard: 26, fourchette: false },
     niveauNav: 2,
-    regionRestriction: [],
     notes: 'Coque surtoilée, fortement allégée sur le lest pour maximiser la vitesse. Performances remarquables au portant.',
   },
 
@@ -960,7 +917,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 755, utile: 660, fourchette: false },
     equipage: { max: 550, min: 75, standard: 351, fourchette: false },
     niveauNav: 2,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -980,7 +936,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 1130, utile: 950, fourchette: false },
     equipage: { max: 650, min: 80, standard: 488, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -1002,7 +957,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 500, utile: 300, fourchette: false },
     equipage: { max: 600, min: 250, standard: 445, fourchette: false },
     niveauNav: 5,
-    regionRestriction: [],
     notes: 'Méditerranée.',
   },
 
@@ -1022,7 +976,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 1500, utile: 1200, fourchette: false },
     equipage: { max: 700, min: 90, standard: 130, fourchette: false },
     niveauNav: 3,
-    regionRestriction: [],
     notes: 'Rare pour la période : le galion de flotte est en voie de disparition entre 1713 et 1720, remplacé par les navires de ligne.',
   },
 
@@ -1042,7 +995,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 800, utile: 700, fourchette: false },
     equipage: { max: 170, min: 21, standard: 97, fourchette: false },
     niveauNav: 1,
-    regionRestriction: [],
     notes: '',
   },
 
@@ -1062,7 +1014,6 @@ const SHIPS_DATA = [
     tonnage:  { total: 1600, utile: 1250, fourchette: false },
     equipage: { max: 1200, min: 100, standard: 785, fourchette: true }, // TSV : 635~934
     niveauNav: 5,
-    regionRestriction: [],
     notes: '',
   },
 

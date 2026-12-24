@@ -434,7 +434,6 @@ function newShip() {
     navigation: {},
     tonnage: {},
     equipage: {},
-    regionRestriction: [],
     notes: '',
     __isNew: true,
   };

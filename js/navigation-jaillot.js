@@ -977,9 +977,7 @@
     const encombrementMalus = encombrementEstMalus(navire, encombrement);
     const encombrementClasse = !accesChampNavire('encombrement', niveau) ? '' : encombrementMalus ? 'navire-alerte' : (encombrementBonus ? 'navire-bonus' : '');
     const override = tirantSimuleActif(navire);
-    const restrictions = Array.isArray(navire.regionRestriction) && navire.regionRestriction.length
-      ? navire.regionRestriction.join(', ')
-      : 'Aucune';
+    const restrictions = texteRestrictionsNavire(navire, niveau);
 
     majTitreModaleNavire(navire);
 
@@ -1104,7 +1102,7 @@
     const lignes = [];
     if (accesChampNavire('tirantEau', ctx.niveau)) lignes.push(donneeTirantEauNavire(navire, ctx.etatDeriveLevee));
     if (accesChampNavire('greement', ctx.niveau)) lignes.push(donneeNavire('Gréement', navire.greement || '—'));
-    if (accesChampNavire('regionRestriction', ctx.niveau)) lignes.push(donneeNavire('Restrictions', ctx.restrictions));
+    if (accesChampNavire('restrictionNav', ctx.niveau)) lignes.push(donneeNavire('Restrictions', ctx.restrictions));
     if (accesChampNavire('malus_navigation', ctx.niveau)) {
       lignes.push(selecteurConditionsNavire(navire, ctx.conditionsZone));
     }
@@ -1398,6 +1396,21 @@
 
   // Court texte de conséquence pour une valeur de restrictionNav, partagé entre le
   // rendu initial (selecteurConditionsNavire) et la mise à jour live au changement.
+  // Ligne « Restrictions » de la fiche : interdictions visibles dès Nav 0, malus
+  // ajoutés au niveau qui les débloque (malus_navigation).
+  function texteRestrictionsNavire(navire, niveau) {
+    const zones = {
+      fluviale: ['Fleuves', 'interdits'], cotiere: ['Côtes', 'interdites'], hauturiere: ['Haute mer', 'interdite'],
+    };
+    const malusVisibles = accesChampNavire('malus_navigation', niveau);
+    const textes = Object.entries(zones).map(([zone, [nom, interdit]]) => {
+      const valeur = restrictionNavPourZone(navire, zone);
+      if (valeur === 'interdit') return `${nom} ${interdit}`;
+      return malusVisibles && valeur < 0 ? `${nom} −${Math.abs(valeur)}` : '';
+    }).filter(Boolean);
+    return textes.join(' · ') || (malusVisibles ? 'Aucune' : 'Aucune interdiction');
+  }
+
   function texteConsequenceRestriction(valeur) {
     return valeur === 'interdit' ? 'Interdite' : (Number(valeur) < 0 ? `Malus ${valeur}` : 'Aucun malus');
   }

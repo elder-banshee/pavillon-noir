@@ -19,7 +19,6 @@ Les journaux et reprises antérieurs citent des chemins d'avant ce rangement : c
 
 | Fichier | Raison |
 |---|---|
-| `tools/prepare-fluvial-index.py`, `tools/generate-fleuves-current.js`, `tools/fluvial-research/` (2 fichiers) | Régénération de `js/fleuves-data.js` avant publication. |
 | `tools/sync-ocean-hex-grid-ocean-bounds.js` | Synchronisation de la grille avec `oceanBounds`. |
 | `tools/bathymetrie/` et `output/global/` | Chantier non terminé ; `prioritize_gebco_global.py` lit `output/global/`. |
 | `tools/zones-vent*` | À laisser tel quel (décision de Ronan). |
@@ -28,14 +27,14 @@ Les journaux et reprises antérieurs citent des chemins d'avant ce rangement : c
 ## 3. Dossier parent
 
 - `Prompts\` ne contient plus que les feuilles de route bathymétrie et océanographie.
-- `Reference-fluviale-2026-12-14\Audit-OCEAN\` ne contient plus que `Migration-index\`, lu et écrit par les générateurs de `fleuves-data.js`.
+- `Reference-fluviale-2026-12-14\Audit-OCEAN\` n'existe plus : son dernier dossier, `Migration-index\`, a été archivé le 24/12 avec `fleuves-data.js` (§ 16).
 - `Outils generation\` : les scripts et essais de courants de juin-juillet sont archivés. Reste `svg_to_zones.py`, la bathymétrie et, dans `Sources\`, le fichier Copernicus `.nc`, les vents NCEP, `courants-copernicus-quiver.svg` et `courants-marionnette.svg` (lus par la bathymétrie).
 
 ## 4. Contrôles
 
 Identiques avant et après : `verifier-routes.js` (0 route différente), `tester-worker.js` (12 identiques, 0 écart). Harnais de l'ancien pilote chargé, syntaxe des fichiers JS et liens locaux des pages vérifiés. `audit-text-integrity.js --strict-eol` : 3 erreurs antérieures (`vents-ncep*.json`), contre 4 auparavant.
 
-Non exécutés, car ils réécrivent des données : `generate-fleuves-current.js`, `generer-rails.js`. Leurs fichiers d'entrée ont été vérifiés présents.
+Non exécuté, car il réécrit des données : `generer-rails.js`. Ses fichiers d'entrée ont été vérifiés présents.
 
 ## 5. Points ouverts
 
@@ -197,8 +196,11 @@ Relecture des fichiers de `js/`, hors données. Environ 750 lignes nettes retir�
 1. **Hauts-fonds sur la carte** et **bouton « Tracer route »** d'une ville : restent réservés au mode MJ jusqu'à relecture et validation par Ronan, qui prévoit une refonte de l'interface et des icônes (notamment celles du calculateur). À ouvrir avant publication.
 2. **Légende de densité** : corrigée. `ZONES_DEMO.superficie` est en px², les seuils en habitants par px² ; × 3,03 donne des hab/km² (REPRISE_18). Les libellés de l'ordinateur étaient justes, ceux du mobile donnaient les seuils bruts.
 3. **Barre sous la carte** : l'intitulé « Esclavage & Encomienda » était coupé depuis l'ajout du bouton des hauts-fonds. Intitulé à largeur fixe (22,5 rem), date placée à sa suite, soit 43 px plus à droite. Vérifié à 1440, 1024 et 800 px.
-4. **`js/fleuves-data.js`** : index des cours d'eau (168 familles, 214 cours : noms, bras, objets du SVG, embouchures, contacts). Tous ses cours sont dans `OCEAN_HEX_GRID.fluvialCourses`, avec les mêmes embouchures. Aucun lecteur. Suppression proposée, **à confirmer par Ronan**.
-5. **`regionRestriction`** : ancien champ de juin, remplacé par `restrictionNav` (migration annoncée en REPRISE_63, jamais terminée). La fiche l'affiche encore, et indique « Restrictions : Aucune » pour huit navires qui ont une interdiction. Suppression proposée, la ligne lisant alors `restrictionNav`, **à confirmer par Ronan**.
+4. **`js/fleuves-data.js`** : retiré avec ses générateurs (`Archives\depot-2026-12-24\` et `dossier-parent-2026-12-24\`). Comparé champ par champ à la grille OCEAN : aucune information exclusive. **Il n'y a donc plus rien à régénérer avant publication** de ce côté. Remplacé par `Journal/Index_Fleuves.md`, annexe du guide : 168 fleuves, 214 cours, 243 objets, avec identifiant, nom courant, étiquette de Jaillot, nom moderne, coordonnées d'origine et de fin, destination.
+   - Généré par `node tools/fleuves/generer-index.js`, à relancer après toute retouche du SVG fluvial ou du registre des cours. Il refuse d'écrire si un cours manque dans l'une des sources.
+   - Les noms modernes sont dans `tools/fleuves/noms-modernes.json`, avec leur degré de confiance. Repris des recherches de juillet (`Archives\depot-2026-12-22\tools\fluvial-research\fluvial-identification-complete.md` et `-synthese.md`) et des corrections de décembre.
+   - À compléter : 20 fleuves ou affluents sans recherche (marqués « — »), dont les affluents du Dulce et du lac de Nicaragua. `atoyac` et `balsas` correspondent tous deux au Río Balsas actuel.
+5. **`regionRestriction`** : retiré des 47 navires. La ligne « Restrictions » de la fiche lit `restrictionNav` : interdictions dès Nav 0, malus à partir de Nav 3. À revoir par Ronan : la pastille « Navigation illimitée » s'affiche par défaut sur les navires sans `perimetreNaturel`, y compris certains qui ont une interdiction (`chaloupe`, `petit_prao`, `pirogue`, `felouque`, `prao_caraibe`, `lougre`, `flute`, `deux_ponts_trois_mats_carre`, `galion`, `marchand_compagnie_indes`, `trois_ponts` ; 40 navires sur 47 sans ce champ).
 6. **`audio.js`** : projet conservé, en attente.
 7. **`chroniques.js`** : Ronan vérifiera le fonctionnement des chapitres après le Pilote. Ancien format `chapitres` vide dans les données.
 8. **Mobile**, en pause le temps du moteur, à reprendre bientôt : volet « Filtres » sans bouton d'ouverture ; chroniques et personnages d'une ville jamais affichés (variable `PNJ` inexistante, champ `lieux` absent des données) ; bouton « Itinéraire » désactivé alors qu'environ 10 Mo de données du Pilote sont chargés.

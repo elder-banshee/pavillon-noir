@@ -218,6 +218,9 @@ poon (1,5 m) vont jusque dans les petits bras.
 
 **Les lacs de Maracaibo et de Nicaragua** se naviguent comme la mer, vent compris.
 
+Tous les cours d'eau de la carte, avec leur nom moderne et leurs coordonnées, sont en annexe :
+[Index des cours d'eau](Index_Fleuves.md).
+
 ---
 
 ## 2. Le niveau de Navigation
@@ -241,7 +244,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 - Les limites des **cours d'eau** ne le sont pas davantage : le Pilote y engage n'importe quel
   navire, même un galion (§1.5).
 - Fiche navire limitée aux informations publiques : modèle, vitesse moyenne par jour,
-  restrictions régionales.
+  zones interdites (§3.7).
 
 **Niveau 1 — Notions de base**
 - Les hauts-fonds les plus connus (Bahamas, Caicos, Martyrs, Cajadzal) deviennent visibles sur la
@@ -455,7 +458,8 @@ Deux types de restriction, à ne pas confondre :
   subit un modificateur négatif variable (**−1 à −3**) au score de Manœuvrabilité, plutôt qu'un
   blocage.
 
-Le malus est visible sur la fiche à partir du niveau de Navigation 3, où il entre dans le score de
+La ligne « Restrictions » de la fiche montre les interdictions à tous les niveaux. Le malus y est
+visible à partir du niveau de Navigation 3, où il entre dans le score de
 Manœuvrabilité. Il ne ralentit pas le navire dans les calculs du Pilote.
 
 ---
