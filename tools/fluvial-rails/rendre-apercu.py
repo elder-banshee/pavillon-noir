@@ -28,7 +28,7 @@ BASSINS = {
     'mississippi': ('mississippi', 'ochio', 'sablomuere', 'ouachita'),
     'panuco': ('panuco', 'tamesi', 'san-pedro', 'sampoval'),
     'dulce': ('dulce', 'pech', 'xagua', 'granda', 'guaiapo', 'yare'),
-    'panama': ('chagre', 'indio', 'coqueto', 'chepo', 'tuira', 'tucuti', 'negro', 'santa-maria'),
+    'panama': ('chagre', 'indio', 'coqueto', 'chepo', 'tuira', 'chucunaque', 'balsas-darien', 'sambu', 'negro'),
     'maracaibo': ('lac-maracaibo', 'chama', 'meracaybo', 'catatumbo'),
     'guyanes': ('essequebe', 'berbice', 'corretine', 'suriname', 'commewijne', 'marrawini', 'marateka', 'copanama', 'saramacca'),
 }

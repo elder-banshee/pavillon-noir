@@ -4,7 +4,7 @@
 `tools/fleuves/generer-index.js` : ne pas corriger ici. Les noms modernes se corrigent dans
 `tools/fleuves/noms-modernes.json`, les tracés dans le SVG de référence.*
 
-**168 fleuves, 214 cours ou bras, 243 objets dessinés.** Les bras suivent leur cours principal.
+**170 fleuves, 216 cours ou bras, 245 objets dessinés.** Les bras suivent leur cours principal.
 
 ## Lire le tableau
 
@@ -33,8 +33,10 @@
 | `atoyac` | Rio Atoyac | Atoyac R. | non identifié | 760, 2505 | 568, 2681 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `auyamas` | Rio Auyamas | Auyamas | Quebrada La Ahuyamala / Río Torbes | 5704, 4426 | 5430, 4505 | Rio Cesar Pompatao (`cesar-pompatao`) | 1 axe |
 | `auzuelos` | Rio Auzuelos | R. Auzuelos | Río Pacuare | 3450, 4101 | 3477, 4051 | mer | 1 axe |
+| `baie-de-san-miguel` | Golfe de San Miguel | Golfe de St Michael | idem ✓ | plan d'eau, centre 4214, 4623 | — | mer | 1 surface |
 | `balsas` | Rio Balsas | sans nom | non identifié | 560, 2309 | 560, 2677 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `balsas-b` | Rio Balsas | sans nom | non identifié | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
+| `balsas-darien` | Rio Balsas (Darién) | Gold Riv. and Mines | idem (ou Río Tucutí) ✓ | 4304, 4674 | 4232, 4640 | mer | 1 axe |
 | `barania` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 739, 1813 | 185, 1953 | hors de la carte | 1 axe |
 | `barania-b` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 702, 2133 | 616, 2103 | Rio Barania (`barania`) | 1 axe |
 | `barania-c` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 611, 2191 | 642, 2121 | Rio Barania (`barania-b`) | 1 axe |
@@ -67,9 +69,9 @@
 | `chepo` | Rio Chepo | Cheapo R. | Río Bayano (ou Río Chepo) | 4292, 4346 | 4077, 4368 | mer | 1 axe |
 | `chepo-b` | Rio Chepo | Cheapo R. | Río Bayano (ou Río Chepo) | 4218, 4363 | 4147, 4288 | Rio Chepo (`chepo`) | 1 axe |
 | `chequapeque` | Chequapeque | Chequapeque | non identifié | 1881, 2934 | 1870, 2860 | mer | 1 axe |
-| `chico` | Rio Chico | — | idem | 4399, 4608 | 4313, 4599 | S. Maria River (`santa-maria`) | 1 axe |
 | `chiriqui` | Rio Chiriquí | sans nom | idem | 3386, 4358 | 3445, 4421 | mer | 1 axe |
 | `chiriqui-viejo` | Rio Chiriquí Viejo | sans nom | idem | 3365, 4383 | 3403, 4424 | mer | 1 axe |
+| `chucunaque` | Rio Chucunaque | S. Maria River | idem ✓ | 4369, 4453 | 4313, 4599 | Rio Tuira (`tuira`) | 1 axe |
 | `cihuatlan` | Rio Cihuatlán | sans nom | idem (ou Rio Marabasco) | 299, 2378 | 249, 2536 | mer | 1 axe |
 | `colorado` | San Juan / Colorado | Nicaragua ou Colorado R. | Río San Juan / Río Colorado | plan d'eau, centre 3272, 3961 | — | mer | 1 surface |
 | `colorado-bras-1` | Colorado — bras 1 | Nicaragua ou Colorado R. | Río San Juan / Río Colorado | 3390, 3931 | 3428, 3913 | mer | 1 axe |
@@ -113,6 +115,7 @@
 | `flores` | Rio Flores | R. Flores | Econfina Creek (?) | 2463, 471 | 2616, 753 | mer | 1 axe |
 | `folly` | Folly River | — | idem ✓ | 4402, 499 (sort de : Baie de Charleston) | 4367, 537 | mer | 1 axe |
 | `galer` | Rio Galer | R. Galer | Río Cozoaltepec | 1348, 3089 | 1301, 3129 | mer | 1 axe |
+| `golfe-uraba` | Golfe d'Urabá | — | idem ✓ | plan d'eau, centre 4458, 4526 | — | mer | 1 surface |
 | `granda` | Rio Granda | R. Granda | Río Sico / Tinto (Black River) (??) | 3089, 3428 | 3097, 3202 | mer | 1 axe |
 | `grande-de-cocle` | Rio Grande de Coclé | sans nom | idem (ou Rio Chico) | 3833, 4427 | 3868, 4502 | mer | 1 axe |
 | `grande-de-la-madalena` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 5070, 5030 | 4980, 3988 | mer | 1 axe + 2 surfaces |
@@ -122,7 +125,7 @@
 | `grande-de-la-madalena-e` | Rio Grande de la Madalena | Rio Grande de la Madalena | Río Magdalena | 5204, 5022 | 5171, 4982 | Rio Grande de la Madalena (`grande-de-la-madalena-d`) | 1 axe |
 | `grande-de-santa-martha` | Rio Grande de Santa Martha | Rio Grande de Santa Martha | Río Cauca (?) | 4779, 5022 | 4935, 4277 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
 | `grande-de-santa-martha-b` | Rio Grande de Santa Martha | Rio Grande de Santa Martha | Río Cauca (?) | 4760, 4587 | 4806, 4629 | Rio Grande de Santa Martha (`grande-de-santa-martha`) | 1 axe |
-| `grande-del-darien` | Rio Grande del Darien | Rio Grande del Darién | Río Atrato | 4516, 5012 | 4484, 4653 | mer | 1 axe |
+| `grande-del-darien` | Rio Grande del Darien | Rio Grande del Darién | Río Atrato | 4516, 5012 | 4484, 4647 | mer | 1 axe |
 | `green-creek` | Green Creek | — | idem ✓ | 4327, 512 (sort de : Stono River) | 4359, 517 | Folly River (`folly`) | 1 axe |
 | `guaiapo` | Rio Guaiapo | R. Guaiapo | Río Paulaya | 3007, 3457 | 3082, 3353 | Rio Granda (`granda`) | 1 axe |
 | `guazacoalco-ou-guashigwalp` | Rio Guazacoalco | R. Guazacoalco - ou Guashigwalp | Río Coatzacoalcos | 1623, 3073 | 1675, 2857 | mer | 1 axe |
@@ -187,13 +190,13 @@
 | `sal` | Rio Sal | Sal R | Río Cangrejal (?) | 2673, 3569 | 2491, 3281 | mer | 1 axe |
 | `sal-b` | Rio Sal | Sal R | Río Cangrejal (?) | 2361, 3507 | 2506, 3450 | Rio Sal (`sal`) | 1 axe |
 | `salinas` | Salinas | Salinas | pas un fleuve réel | 1599, 3078 | 1439, 3295 | mer | 1 axe |
+| `sambu` | Rio Sambú | sans nom | idem (??) | 4336, 4776 | 4225, 4652 | mer | 1 axe |
 | `sampoval` | Rio Sampoval | Sampoval R | Río Actopan / Chachalacas | 963, 2504 | 1186, 2447 | mer | 1 axe |
 | `san-jorge` | Rio San Jorge | sans nom | idem | 4787, 4380 | 4922, 4202 | Rio Grande de la Madalena (`grande-de-la-madalena`) | 1 axe |
 | `san-juan-monagas` | Rio San Juan (Monagas) | sans nom | idem ✓ | 7129, 4237 | 7188, 4233 | mer | 1 axe |
 | `san-pedro` | Rio San Pedro | R. St Pedro | Río Tecolutla | 752, 2210 | 1097, 2280 | mer | 1 axe + 1 surface |
 | `san-pedro-b` | Rio San Pedro | R. St Pedro | Río Tecolutla | 1052, 2331 | 1123, 2294 | Rio San Pedro (`san-pedro`) | 1 axe |
 | `san-pedro-y-san-pablo` | San Pedro y San Pablo River | — | idem ✓ | 1886, 3070 | 1958, 2995 | Rio Usumacinta (`usumacinta`) | 1 axe |
-| `santa-maria` | S. Maria River | S. Maria River | Système Tuira / Chucunaque (?) | 4363, 4464 | 4231, 4616 | mer | 1 axe |
 | `saramacca` | Rio Saramacca | — | idem ✓ | 8196, 4793 | 8174, 4591 | mer | 1 axe |
 | `sarstun` | Rio Sarstún | sans nom | idem | 1995, 3099 | 2086, 3100 | mer | 1 axe |
 | `sebarrima` | Rio Sebarrima | — | Río Aguirre | 7615, 4471 | 7590, 4359 | Orénoque (`orenoque`) | 1 axe |
@@ -216,9 +219,8 @@
 | `tispe` | Rio Tispe | R Tispe | Río Tuxpan | 1062, 2169 | 1183, 2169 | mer | 1 axe |
 | `tondelo` | Tondelo | Tondelo | non identifié | 1731, 2885 | 1731, 2859 | mer | 1 axe |
 | `trigu` | Rio Trigu | Trigu R. | Branche Taura du delta ? (??) | 3359, 3907 | 3429, 3876 | mer | 1 axe |
-| `tucuti` | Río Tucutí | — | Río Balsas (Darién) | 4336, 4776 | 4225, 4652 | mer | 1 axe |
-| `tuira` | Rio Tuira | — | idem | 4304, 4674 | 4232, 4640 | mer | 1 axe |
-| `tuquesa` | Rio Tuquesa | — | idem | 4388, 4531 | 4340, 4554 | S. Maria River (`santa-maria`) | 1 axe |
+| `tuira` | Rio Tuira | S. Maria River | idem ✓ | 4399, 4608 | 4231, 4616 | mer | 1 axe |
+| `tuquesa` | Rio Tuquesa | sans nom | idem ✓ | 4394, 4522 | 4340, 4553 | Rio Chucunaque (`chucunaque`) | 1 axe |
 | `turbo` | Rio Turbo | sans nom | idem (?) | 4602, 4728 | 4502, 4615 | mer | 1 axe |
 | `uracoa` | Rio Uracoa | — | idem ✓ | 6945, 4341 | 7158, 4364 | Rio Europa (`europa`) | 1 axe |
 | `usumacinta` | Rio Usumacinta | — | idem ✓ | 1954, 3038 | 1985, 2859 | mer | 1 axe |
@@ -246,9 +248,11 @@
 - **Arba de Canaveral** (`arba-de-canaveral`) : Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve.
 - **Rio Atoyac** (`atoyac`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
 - **Rio Balsas** (`balsas`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
+- **Rio Balsas (Darién)** (`balsas-darien`) : Le « Gold River » de Wafer. S’appelait tuira avant le 24/12/2026. Sans rapport avec le cours balsas de la région de Zacatula.
 - **Rio Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
 - **Caño Bariquen** (`cano-bariquen`) : Bras nord de l’Ovarabiche, séparé en décembre 2026. Aussi appelé Caño Ajíes.
 - **Chequapeque** (`chequapeque`) : Petit cours côtier du secteur du delta du Grijalva.
+- **Rio Chucunaque** (`chucunaque`) : Branche nord de la S. Maria River, qui porte l’étiquette sur la carte.
 - **San Juan / Colorado** (`colorado`) : Exutoire du lac Nicaragua et bras méridional du delta.
 - **Copanama** (`copanama`) : Nom réel, probablement mal placé par Jaillot.
 - **Rio Coqueto** (`coqueto`) : Le bras B serait le Río Toabré.
@@ -265,13 +269,14 @@
 - **Rio Ovarabiche** (`ovarabiche`) : Embouchure sud seulement ; le bras nord est le Caño Bariquen.
 - **Perdido** (`perdido`) : Le nom a glissé : la Perdido actuelle est le cours escambia.
 - **Salinas** (`salinas`) : Zone salinière du Soconusco plutôt qu’un fleuve.
+- **Rio Sambú** (`sambu`) : Faute de meilleur candidat. S’appelait tucuti avant le 24/12/2026. Autre lecture : celui-ci serait le Balsas, et le cours balsas-darien le Pihuila.
 - **Rio San Juan (Monagas)** (`san-juan-monagas`) : A remplacé l’hypothèse du Caño Mánamo, attribué depuis au Rio Europa.
 - **Rio San Pedro** (`san-pedro`) : Le bras B serait le Río Chichicatzapan.
 - **St Anns** (`st-anns`) : Petit cours ou lagune à l’est de Villahermosa.
 - **Subutla** (`subutla`) : Subutla est un village sur la carte, pas un fleuve.
 - **Suere** (`suere-ou-blewfield`) : Pas le Bluefields actuel.
 - **Tondelo** (`tondelo`) : Petit cours côtier à l’est de Villahermosa.
-- **Río Tucutí** (`tucuti`) : Balsas du Darién, sans rapport avec le cours balsas de la région de Zacatula.
+- **Rio Tuira** (`tuira`) : La ville de Santa Maria (El Real) est sur sa rive sud, comme chez Wafer (1699). Remplace les anciens cours S. Maria River (aval) et Rio Chico.
 - **Rio Valladolid** (`valladolid`) : Pas de fleuve réel à cet endroit.
 - **Rio Zacatula** (`zacatula`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).
 - **Baie de Zacatula** (`zacatula-harbor`) : Région de Zacatula : carte manifestement très erronée, aucune correspondance moderne sérieuse (décision de Ronan, 24/12/2026).

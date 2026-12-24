@@ -196,10 +196,10 @@ Relecture des fichiers de `js/`, hors données. Environ 750 lignes nettes retir�
 1. **Hauts-fonds sur la carte** et **bouton « Tracer route »** d'une ville : restent réservés au mode MJ jusqu'à relecture et validation par Ronan, qui prévoit une refonte de l'interface et des icônes (notamment celles du calculateur). À ouvrir avant publication.
 2. **Légende de densité** : corrigée. `ZONES_DEMO.superficie` est en px², les seuils en habitants par px² ; × 3,03 donne des hab/km² (REPRISE_18). Les libellés de l'ordinateur étaient justes, ceux du mobile donnaient les seuils bruts.
 3. **Barre sous la carte** : l'intitulé « Esclavage & Encomienda » était coupé depuis l'ajout du bouton des hauts-fonds. Intitulé à largeur fixe (22,5 rem), date placée à sa suite, soit 43 px plus à droite. Vérifié à 1440, 1024 et 800 px.
-4. **`js/fleuves-data.js`** : retiré avec ses générateurs (`Archives\depot-2026-12-24\` et `dossier-parent-2026-12-24\`). Comparé champ par champ à la grille OCEAN : aucune information exclusive. **Il n'y a donc plus rien à régénérer avant publication** de ce côté. Remplacé par `Journal/Index_Fleuves.md`, annexe du guide : 168 fleuves, 214 cours, 243 objets, avec identifiant, nom courant, étiquette de Jaillot, nom moderne, coordonnées d'origine et de fin, destination.
+4. **`js/fleuves-data.js`** : retiré avec ses générateurs (`Archives\depot-2026-12-24\` et `dossier-parent-2026-12-24\`). Comparé champ par champ à la grille OCEAN : aucune information exclusive. **Il n'y a donc plus rien à régénérer avant publication** de ce côté. Remplacé par `Journal/Index_Fleuves.md`, annexe du guide : 170 fleuves, 216 cours, 245 objets, avec identifiant, nom courant, étiquette de Jaillot, nom moderne, coordonnées d'origine et de fin, destination.
    - Généré par `node tools/fleuves/generer-index.js`, à relancer après toute retouche du SVG fluvial ou du registre des cours. Il refuse d'écrire si un cours manque dans l'une des sources.
    - Les noms modernes sont dans `tools/fleuves/noms-modernes.json`, avec leur degré de confiance. Repris des recherches de juillet (`Archives\depot-2026-12-22\tools\fluvial-research\fluvial-identification-complete.md` et `-synthese.md`) et des décisions de décembre (REPRISE_87 et 88, attributs du SVG), qui priment et sont marquées ✓ (`confiance: valide`) : 18 fleuves, dont Ovarabiche → Caño Guariquén, Caño Bariquen (cours séparé), Europa → Caño Manamo, Tabasco → Grijalva, Testa → Chiquito.
-   - À compléter : les dix affluents du Dulce et du lac de Nicaragua, sans recherche (marqués « — »). **Région de Zacatula** (Atoyac, Balsas, Zacatula) : carte trop erronée, aucune correspondance moderne retenue (décision de Ronan, 24/12). **Golfe de San Miguel** (S. Maria, Tuira, Tucutí, Chico, Tuquesa) : identifications en discussion.
+   - À compléter : les dix affluents du Dulce et du lac de Nicaragua, sans recherche (marqués « — »). **Région de Zacatula** (Atoyac, Balsas, Zacatula) : carte trop erronée, aucune correspondance moderne retenue (décision de Ronan, 24/12). **Golfe de San Miguel** : voir § 18.
 5. **`regionRestriction`** : retiré des 47 navires. La ligne « Restrictions » de la fiche lit `restrictionNav` : interdictions dès Nav 0, malus à partir de Nav 3. À revoir par Ronan : la pastille « Navigation illimitée » s'affiche par défaut sur les navires sans `perimetreNaturel`, y compris certains qui ont une interdiction (`chaloupe`, `petit_prao`, `pirogue`, `felouque`, `prao_caraibe`, `lougre`, `flute`, `deux_ponts_trois_mats_carre`, `galion`, `marchand_compagnie_indes`, `trois_ponts` ; 40 navires sur 47 sans ce champ).
 6. **`audio.js`** : projet conservé, en attente.
 7. **`chroniques.js`** : Ronan vérifiera le fonctionnement des chapitres après le Pilote. Ancien format `chapitres` vide dans les données.
@@ -211,3 +211,23 @@ Non relus : `css/` (hors styles ci-dessus) et le détail des outils de `tools/`.
 
 1. Dessiner les derniers bancs (§ 15) et clore le chantier Bathymétrie. Penser à régénérer rails et maillage si le masque a été retouché.
 2. Créer un **SVG de référence unique**, un calque par sujet (hauts-fonds, réseau fluvial, passes, etc.), pour remplacer les versions éparpillées. À adapter : `CFG.SVG_PRINCIPAL` (`tools/fluvial-rails/config.js`) et les scripts de `tools/bathymetrie/`.
+
+## 18. Darién : golfe de San Miguel et El Real (24/12/2026)
+
+- **Source de Jaillot** : Wafer (*A New Voyage*, 1699). Du sud au nord : Gold River, Santa Maria (ville sur la rive sud), bourg de Scuchadero, Congo. La S. Maria River est donc le Tuira. Lecture validée par Ronan.
+- **Cours renommés ou recomposés**, d'après `pavillon-noir-reference-fluviale-corrections.svg` :
+
+| Avant | Maintenant |
+|---|---|
+| `santa-maria` (aval) + `chico` | `tuira` |
+| `santa-maria` (branche nord) | `chucunaque` |
+| `tuira` (« Gold Riv. ») | `balsas-darien` |
+| `tucuti` | `sambu` (incertain ; autre lecture : Tucutí = Balsas et `balsas-darien` = Pihuila) |
+| `tuquesa` | `tuquesa`, prolongé, affluent de `chucunaque` |
+
+- Intégré au SVG principal (copie d'avant : `Archives\dossier-parent-2026-12-24\`), à la grille (directions des courants conservées, vitesses recalculées), à `types-cours.json` et à `noms-modernes.json`. Embouchure de `grande-del-darien` prolongée de 6 px.
+- **Golfes de San Miguel et d'Urabá** : surfaces `baie-de-san-miguel--surface` et `golfe-uraba--surface`, **pour l'index seulement** (`GOLFES_MARITIMES`, `tools/fluvial-rails/config.js`). Ils se naviguent en mer, vent compris ; en surface fluviale, tout navire y serait réduit à 0,5 nœud. Cellules `103_89`, `105_89` et `107_89` passées en côtière + fluviale (idée de Ronan) : aucun effet sur les routes.
+- **Rails et maillage régénérés**, avec le masque retouché par Ronan le 24/12. 8 routes témoins changent de moins de 0,4 %, toutes conformes ; référence réenregistrée ; `tester-worker.js` 12 identiques.
+- **Fiches** : `el-real-santa-maria` créée (port, rang 2) à la place du symbole « Sta Maria ». `santa-maria-darien` (La Antigua, 1510) gardée **sans coordonnées**, donc absente de la carte et de la recherche ; à replacer sur la rive ouest du golfe d'Urabá.
+- Cúchulainn, Nav 5 : Panama → El Real 2,9 j, retour 3,6 j. La frégate est refusée (2,5 m au maximum).
+- **À compléter** : mois et auteurs de l'attaque de Cana en 1712.

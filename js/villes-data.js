@@ -2362,11 +2362,12 @@ Concepción est moins une ville qu'un relais : quelques maisons, un débarcadèr
     {
         id: 'santa-maria-darien',
         nom: 'Santa María la Antigua del Darién',
-        label: 'Santa Maria',
         type: 'site_hist',
         rang: '3',
         territoire: 'darien',
-        coords: [4282, 4618],
+        // Sans coordonnées, donc absente de la carte (24/12/2026) : le symbole « Sta Maria »
+        // de Jaillot est El Real de Santa María (voir 'el-real-santa-maria'). Celle-ci serait
+        // à placer sur la rive ouest du golfe d'Urabá.
 
         contexte: [
             {
@@ -2381,7 +2382,46 @@ En 1712, il ne reste rien de Santa María sinon la mémoire et quelques ruines e
 ✅ Première ville permanente d'Amérique continentale (avant Natá, avant Panama City) : établi.
 ✅ Traversée de l'isthme et "découverte" du Pacifique par Balboa en 1513 : établi.
 ✅ Exécution de Balboa par Pedrarias Dávila et abandon de la ville en 1524 : établi.
+⚠️ Ne pas confondre avec El Real de Santa María, côté Pacifique : c'est elle que Jaillot dessine.
 État en 1712 : ruines recouvertes par la jungle, site non habité.`,
+    },
+
+    // ── EL REAL DE SANTA MARÍA ───────────────────────────────────────────────
+
+    {
+        id: 'el-real-santa-maria',
+        nom: 'El Real de Santa María',
+        label: 'Santa Maria',
+        type: 'port',
+        rang: '2',
+        territoire: 'darien',
+        coords: [4282, 4618],
+        rade: [4282, 4603],
+        tags: ['Santa Maria', 'Real de Santa María'],
+
+        contexte: [
+            {
+                de: 1712,
+                texte: `Bourg minier et dépôt d'or espagnol, sur la rive sud du río Tuira, au fond du golfe de San Miguel. Fondé vers 1665, il reçoit l'or lavé dans les rivières du Darién et celui de la grande mine d'<strong>Espíritu Santo de Cana</strong>, plus haut dans la montagne. Des esclaves l'extraient ; deux ou trois fois par an, une barque l'emporte vers Panama.
+<br><br>
+L'endroit est bas, boisé et malsain, cerné de mangroves et de boue. Une palissade et une garnison le gardent, sans murailles. Quiconque s'en prend à l'or a deux chemins : remonter le Tuira depuis le Pacifique, ou traverser l'isthme à pied, avec l'aide des Kunas, qui n'aiment pas les Espagnols.`,
+            },
+            {
+                de: 1712,
+                texte: `<strong>Une cible connue des flibustiers :</strong><br>
+En avril 1680, environ 330 hommes menés par Coxon, Sharp et Sawkins traversent l'isthme avec des guides kunas et enlèvent la palissade en une matinée. Ils arrivent trois jours trop tard : <strong>trois cents livres d'or</strong> viennent de partir pour Panama. Ils brûlent le fort, l'église et la ville. En 1702, des Anglais atteignent la mine de Cana et l'incendient. Elle est de nouveau attaquée en 1712.`,
+            },
+        ],
+
+        garnison: `Environ 200 soldats en 1681 (Wafer), derrière une palissade. Effectif de 1712 inconnu.`,
+
+        note_mj: `✅ Identification : Wafer (<em>A New Voyage</em>, 1699) place la ville sur la rive sud de la « River of Santa Maria », au nord de la « Gold River » et au sud du Congo, comme Jaillot. Remplace l'ancienne attribution à Santa María la Antigua, qui était sur le golfe d'Urabá.
+✅ Fondation vers 1665 ; mine de Cana attaquée en 1702, 1712 et 1724 ; ville prise en 1680 et 1684 : Redwood, <em>Boletín de la Sociedad Geológica Mexicana</em> 72 (3), 2020.
+✅ Attaque de 1680 et or parti trois jours plus tôt : Ringrose et Dampier. La garnison varie selon les récits (200 à 400 hommes).
+⚠️ La ville réelle est au confluent du Tuira et du Chucunaque ; Jaillot la dessine un peu en aval.
+⚠️ Mois et auteurs de l'attaque de 1712 non trouvés, état exact du bourg en 1712 non plus.
+🎲 L'attaque de 1712 est libre : les PJ peuvent en être, la devancer ou en trouver les restes. Le départ de la barque pour Panama est le vrai secret à acheter.
+🎲 Accès par le fleuve : jusqu'à 2,5 m de tirant d'eau à partir du Nav 1.`,
     },
 
     // ── SAINT-SÉBASTIEN DE BONNE-VUE ─────────────────────────────────────────

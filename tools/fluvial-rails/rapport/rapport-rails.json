@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-23T08:06:21.569Z",
+ "genereLe": "2026-12-24T10:11:18.363Z",
  "sources": {
-  "svgSha256": "37df7caab7f2fef5561f6857575a80c201aaf3b9f881e367cd2b1e9ecd3c0448",
+  "svgSha256": "f43ccbd883f5d54191b06a4d166c291f57e300cf5938f41a361227b5235ec278",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -123,7 +123,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n78",
+   "noeud": "n77",
    "cours": [
     "candelaria",
     "laguna-termina"
@@ -131,7 +131,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n80",
+   "noeud": "n79",
    "cours": [
     "usumacinta-c",
     "laguna-termina"
@@ -139,7 +139,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n81",
+   "noeud": "n80",
    "cours": [
     "ashley",
     "charleston-harbor"
@@ -147,7 +147,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n82",
+   "noeud": "n81",
    "cours": [
     "cooper",
     "charleston-harbor"
@@ -155,7 +155,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n83",
+   "noeud": "n82",
    "cours": [
     "wando",
     "charleston-harbor"
@@ -163,7 +163,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n93",
+   "noeud": "n92",
    "cours": [
     "marrawini-b",
     "marrawini"
@@ -171,7 +171,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n95",
+   "noeud": "n94",
    "cours": [
     "corobana",
     "orenoque"
@@ -179,7 +179,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n103",
+   "noeud": "n102",
    "cours": [
     "lac-nicaragua-bras-4",
     "lac-nicaragua"
@@ -187,7 +187,7 @@
   },
   {
    "type": "noeud-absorbe-par-surface",
-   "noeud": "n105",
+   "noeud": "n103",
    "cours": [
     "san-pedro-b",
     "san-pedro"
@@ -195,21 +195,21 @@
   },
   {
    "type": "embouchure-dans-une-surface-de-son-cours",
-   "noeud": "n272",
+   "noeud": "n274",
    "cours": [
     "grande-de-la-madalena"
    ]
   },
   {
    "type": "embouchure-dans-une-surface-de-son-cours",
-   "noeud": "n347",
+   "noeud": "n349",
    "cours": [
     "panuco"
    ]
   },
   {
    "type": "embouchure-dans-une-surface-de-son-cours",
-   "noeud": "n400",
+   "noeud": "n402",
    "cours": [
     "st-anns"
    ]
@@ -1294,21 +1294,6 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "chico",
-    "fromCellKey": "107_86",
-    "toCourseId": "santa-maria",
-    "toCellKey": "107_86"
-   },
-   "methode": "projection",
-   "ecartPx": 0.034,
-   "point": [
-    4312.79,
-    4599.37
-   ]
-  },
-  {
-   "relation": {
-    "type": "junction",
     "fromCourseId": "panuco-b",
     "fromCellKey": "47_23",
     "toCourseId": "panuco",
@@ -1952,21 +1937,6 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "tuquesa",
-    "fromCellKey": "105_87",
-    "toCourseId": "santa-maria",
-    "toCellKey": "106_87"
-   },
-   "methode": "projection",
-   "ecartPx": 0.0043,
-   "point": [
-    4340.19,
-    4553.62
-   ]
-  },
-  {
-   "relation": {
-    "type": "junction",
     "fromCourseId": "san-pedro-b",
     "fromCellKey": "53_22",
     "toCourseId": "san-pedro",
@@ -1977,6 +1947,36 @@
    "point": [
     1122.5,
     2293.6
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "chucunaque",
+    "fromCellKey": "107_86",
+    "toCourseId": "tuira",
+    "toCellKey": "107_86"
+   },
+   "methode": "projection",
+   "ecartPx": 0.4288,
+   "point": [
+    4312.49,
+    4599.71
+   ]
+  },
+  {
+   "relation": {
+    "type": "junction",
+    "fromCourseId": "tuquesa",
+    "fromCellKey": "105_87",
+    "toCourseId": "chucunaque",
+    "toCellKey": "106_87"
+   },
+   "methode": "projection",
+   "ecartPx": 0.318,
+   "point": [
+    4339.89,
+    4552.67
    ]
   }
  ]

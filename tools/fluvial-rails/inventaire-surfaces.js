@@ -7,7 +7,7 @@ const CFG = require('./config');
 const els = G.elementsFluviaux(fs.readFileSync(CFG.SVG_PRINCIPAL, 'utf8'));
 const axes = []; const surfaces = [];
 for (const { balise, attrs } of els) {
-  if (CFG.EXCLUSIONS.includes(attrs['data-course-id'])) continue;
+  if ([...CFG.EXCLUSIONS, ...CFG.GOLFES_MARITIMES].includes(attrs['data-course-id'])) continue;
   const sc = balise === 'path' ? G.aplatirChemin(attrs.d) : [G.pointsPolygone(attrs.points)];
   const pts = sc.flat().length && sc.length > 1 ? sc.flatMap((p, k) => (k ? p.slice(1) : p)) : sc[0];
   const o = { id: attrs.id, courseId: attrs['data-course-id'], pts };

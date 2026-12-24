@@ -39,7 +39,7 @@ const cours = grille.fluvialCourses;
 const anomalies = [];
 const informations = [];
 const signaler = (type, detail) => anomalies.push({ type, ...detail });
-const exclu = id => CFG.EXCLUSIONS.includes(id);
+const exclu = id => CFG.EXCLUSIONS.includes(id) || CFG.GOLFES_MARITIMES.includes(id);
 
 const axes = new Map();      // id -> { id, courseId, pts, s, L }
 const surfaces = new Map();  // id -> { id, courseId, pts }
