@@ -4,7 +4,7 @@
 `tools/fleuves/generer-index.js` : ne pas corriger ici. Les noms modernes se corrigent dans
 `tools/fleuves/noms-modernes.json`, les tracés dans le SVG de référence.*
 
-**170 fleuves, 216 cours ou bras, 245 objets dessinés.** Les bras suivent leur cours principal.
+**171 fleuves, 216 cours ou bras, 245 objets dessinés.** Les bras suivent leur cours principal.
 
 ## Lire le tableau
 
@@ -15,7 +15,7 @@
 - **Nom moderne** : « idem » quand c'est le nom courant, aux accents près. **(?)** : identification
   plausible ; **(??)** : simple piste ; sans marque : quasi certaine d'après les recherches de juillet
   2026 ; **✓** : retenue par Ronan en décembre 2026, elle prime sur juillet. « — » : pas encore recherché.
-  Il vaut pour le fleuve entier, sauf pour les bras identifiés à part (`balsas-b`).
+  Il vaut pour le fleuve entier : un bras peut porter un autre nom.
 - **Origine** et **Fin** : coordonnées x, y en pixels de la carte (8500 × 5320), dans le sens du
   courant. L'origine est le début du tracé, pas forcément la source réelle ; la fin est l'embouchure ou
   la confluence.
@@ -34,8 +34,6 @@
 | `auyamas` | Rio Auyamas | Auyamas | Quebrada La Ahuyamala / Río Torbes | 5704, 4426 | 5430, 4505 | Rio Cesar Pompatao (`cesar-pompatao`) | 1 axe |
 | `auzuelos` | Rio Auzuelos | R. Auzuelos | Río Pacuare | 3450, 4101 | 3477, 4051 | mer | 1 axe |
 | `baie-de-san-miguel` | Golfe de San Miguel | Golfe de St Michael | idem ✓ | plan d'eau, centre 4214, 4623 | — | mer | 1 surface |
-| `balsas` | Rio Balsas | sans nom | Río Cupatitzio (?) | 560, 2309 | 560, 2677 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
-| `balsas-b` | Rio Balsas | sans nom | Río Tepalcatepec (?) | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `balsas-darien` | Rio Balsas (Darién) | Gold Riv. and Mines | idem (ou Río Tucutí) ✓ | 4304, 4674 | 4232, 4640 | mer | 1 axe |
 | `barania` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 739, 1813 | 185, 1953 | hors de la carte | 1 axe |
 | `barania-b` | Rio Barania | Barania R. | Cuautitlán–Tula (Desagüe de Huehuetoca) | 702, 2133 | 616, 2103 | Rio Barania (`barania`) | 1 axe |
@@ -90,6 +88,7 @@
 | `coyrama` | Rio Coyrama | Coyrama R. | pas un fleuve réel | 7412, 4599 | 7383, 4350 | Orénoque (`orenoque`) | 1 axe |
 | `coyrama-b` | Rio Coyrama | Coyrama R. | pas un fleuve réel | 7439, 4555 | 7403, 4497 | Rio Coyrama (`coyrama`) | 1 axe |
 | `coyuquilla` | Rio Coyuquilla | sans nom | idem (ou Rio Petatlán) (?) | 787, 2571 | 711, 2839 | mer | 1 axe |
+| `cupatitzio` | Rio Cupatitzio | sans nom | idem (?) | 560, 2309 | 560, 2677 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `cuyutlan` | Rio de Cuyutlán | sans nom | Exutoire de la Laguna de Cuyutlán (?) | 317, 2512 | 302, 2562 | mer | 1 axe |
 | `david` | Rio David | sans nom | idem (?) | 3577, 4340 | 3524, 4390 | mer | 1 axe |
 | `de-aluerado` | Rio de Aluerado | Rio de Aluerado | Río Papaloapan | 1352, 2877 | 1401, 2721 | mer | 1 axe |
@@ -215,6 +214,7 @@
 | `tabasco-c` | Rio Tabasco | Tabasco R. | Río Grijalva ✓ | 1837, 3081 | 1851, 3034 | Rio Tabasco (`tabasco`) | 1 axe |
 | `talamanca` | Rio Talamanca | R. Talamanca | Río San San (?) | 3580, 4143 | 3599, 4119 | mer | 1 axe |
 | `tamesi` | Rio Tamesí | sans nom | idem (ou Rio Guayalejo) | 916, 1566 | 1153, 1912 | mer | 1 axe + 1 surface |
+| `tepalcatepec` | Rio Tepalcatepec | sans nom | idem (?) | 385, 2398 | 541, 2683 | Baie de Zacatula (`zacatula-harbor`) | 1 axe |
 | `testa` | Rio Testa | R. Testa | Río Chiquito ✓ | 2514, 3975 | 2449, 4006 | mer | 1 axe |
 | `tispe` | Rio Tispe | R Tispe | Río Tuxpan | 1062, 2169 | 1183, 2169 | mer | 1 axe |
 | `tondelo` | Tondelo | Tondelo | non identifié | 1731, 2885 | 1731, 2859 | mer | 1 axe |
@@ -239,7 +239,7 @@
 | `yayrepo-b` | Rio Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3341, 3794 | 3418, 3835 | Rio Boccades (`boccades`) | 1 axe |
 | `yellow` | Yellow River | — | idem | 2288, 564 | 2193, 660 | mer | 1 axe |
 | `zacatula` | Rio Zacatula | — | Arroyo Zorcua (ou Surcua) (??) | 636, 2663 | 574, 2678 | Rio Atoyac (`atoyac`) | 1 axe |
-| `zacatula-harbor` | Baie de Zacatula | — | non identifié | plan d'eau, centre 550, 2707 | — | mer | 1 surface |
+| `zacatula-harbor` | Baie de Zacatula | — | surface technique | plan d'eau, centre 550, 2707 | — | mer | 1 surface |
 | `zuata` | Rio Zuata | sans nom | idem | 6907, 4542 | 7124, 4566 | Orénoque (`orenoque`) | 1 axe |
 
 ## Notes sur les noms
@@ -247,9 +247,7 @@
 - **Rio Amacuro** (`amacuro`) : Faux ami : le nom d’Amacuro est porté aujourd’hui par le cours voisin.
 - **Arba de Canaveral** (`arba-de-canaveral`) : Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve.
 - **Rio Atoyac** (`atoyac`) : Jaillot ne montre que le bas Balsas ; il ignore le cours supérieur ou le confond avec d’autres (décision de Ronan, 24/12/2026).
-- **Rio Balsas** (`balsas`) : Descend plein sud vers Zacatula, comme le Cupatitzio depuis Uruapan. En réalité il rejoint le Tepalcatepec, et non l’embouchure du Balsas. Tacámbaro écarté, trop à l’est (décision de Ronan, 24/12/2026). Le Balsas moderne est le cours atoyac.
-- **Rio Balsas** (`balsas-b`) : Grand affluent du Balsas venu du nord-ouest. En réalité le confluent est à environ 110 km de la mer. Las Juntas et Paso Ancho écartés : trop petits pour que Jaillot les dessine en omettant le Tepalcatepec (décision de Ronan, 24/12/2026).
-- **Rio Balsas (Darién)** (`balsas-darien`) : Le « Gold River » de Wafer. S’appelait tuira avant le 24/12/2026. Sans rapport avec le cours balsas de la région de Zacatula.
+- **Rio Balsas (Darién)** (`balsas-darien`) : Le « Gold River » de Wafer. S’appelait tuira avant le 24/12/2026.
 - **Rio Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
 - **Caño Bariquen** (`cano-bariquen`) : Bras nord de l’Ovarabiche, séparé en décembre 2026. Aussi appelé Caño Ajíes.
 - **Chequapeque** (`chequapeque`) : Petit cours côtier du secteur du delta du Grijalva.
@@ -258,6 +256,7 @@
 - **Copanama** (`copanama`) : Nom réel, probablement mal placé par Jaillot.
 - **Rio Coqueto** (`coqueto`) : Le bras B serait le Río Toabré.
 - **Rio Coyrama** (`coyrama`) : Rivière imaginaire, assumée comme telle.
+- **Rio Cupatitzio** (`cupatitzio`) : Descend plein sud vers Zacatula, comme le Cupatitzio depuis Uruapan. En réalité il rejoint le Tepalcatepec, et non l’embouchure du Balsas. Tacámbaro écarté, trop à l’est (décision de Ronan, 24/12/2026).
 - **Rio de los Yopes** (`de-los-yopes`) : Probable erreur de Jaillot, écho déformé du Balsas.
 - **Rio de Vera Cruz** (`de-vera-cruz`) : Petit cours côtier au sud de Veracruz (lagune de Mandinga).
 - **Rio Escambia** (`escambia`) : Le nom a glissé : l’Escambia actuelle est le cours ostras.
@@ -276,8 +275,9 @@
 - **St Anns** (`st-anns`) : Petit cours ou lagune à l’est de Villahermosa.
 - **Subutla** (`subutla`) : Subutla est un village sur la carte, pas un fleuve.
 - **Suere** (`suere-ou-blewfield`) : Pas le Bluefields actuel.
+- **Rio Tepalcatepec** (`tepalcatepec`) : Grand affluent du Balsas (cours atoyac) venu du nord-ouest. En réalité le confluent est à environ 110 km de la mer. Las Juntas et Paso Ancho écartés : trop petits pour que Jaillot les dessine en omettant le Tepalcatepec (décision de Ronan, 24/12/2026).
 - **Tondelo** (`tondelo`) : Petit cours côtier à l’est de Villahermosa.
 - **Rio Tuira** (`tuira`) : La ville de Santa Maria (El Real) est sur sa rive sud, comme chez Wafer (1699). Remplace les anciens cours S. Maria River (aval) et Rio Chico.
 - **Rio Valladolid** (`valladolid`) : Pas de fleuve réel à cet endroit.
 - **Rio Zacatula** (`zacatula`) : Petit cours proche de l’embouchure du Balsas, vers 18.033, -102.081 (décision de Ronan, 24/12/2026).
-- **Baie de Zacatula** (`zacatula-harbor`) : Plan d’eau à l’embouchure du Balsas (cours atoyac), sans équivalent moderne identifié.
+- **Baie de Zacatula** (`zacatula-harbor`) : Surface technique, sans nom à rechercher : elle relie les cours à la mer et justifie de passer ses cellules en côtière + fluviale.

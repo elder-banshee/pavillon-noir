@@ -192,7 +192,7 @@ progression sous 0,5 nœud. Sa force dépend du cours d'eau et de la saison choi
 | Cours d'eau | Basses eaux | Hautes eaux |
 |---|---|---|
 | Grand fleuve (Mississippi, Orénoque, Madalena…) | 2 nœuds | 3 nœuds |
-| Fleuve moyen (Panuco, Suriname, Balsas…) | 1,5 nœud | 2,2 nœuds |
+| Fleuve moyen (Panuco, Suriname, Atoyac…) | 1,5 nœud | 2,2 nœuds |
 | Rivière (San Juan, Chagres, Dulce…) | 1 nœud | 1,5 nœud |
 | Estuaire, bras de marée, lac | nul | nul |
 

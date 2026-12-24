@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-24T10:11:18.363Z",
+ "genereLe": "2026-12-24T11:31:15.304Z",
  "sources": {
-  "svgSha256": "f43ccbd883f5d54191b06a4d166c291f57e300cf5938f41a361227b5235ec278",
+  "svgSha256": "7eeb89bb34a5bd53d3ed740c811febb067ec781d4c922d1ea31a97f67d79d025",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -1655,7 +1655,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "balsas",
+    "fromCourseId": "cupatitzio",
     "fromCellKey": "62_11",
     "toCourseId": "zacatula-harbor",
     "toCellKey": "62_11"
@@ -1670,7 +1670,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "balsas-b",
+    "fromCourseId": "tepalcatepec",
     "fromCellKey": "62_10",
     "toCourseId": "zacatula-harbor",
     "toCellKey": "62_10"
