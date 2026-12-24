@@ -4,7 +4,7 @@
   "amacuro": {"jaillot":"R. Amacuro","moderne":"Río Barima","confiance":"fort","note":"Faux ami : le nom d’Amacuro est porté aujourd’hui par le cours voisin."},
   "arba-de-canaveral": {"jaillot":"Arba de Canaveral","moderne":null,"confiance":"convention","note":"Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve."},
   "ashley": {"jaillot":null,"moderne":"=","confiance":"fort"},
-  "atoyac": {"jaillot":"Atoyac R.","moderne":"Río Balsas","confiance":"moyen","note":"Hypothèse de juillet, antérieure à l’identification du cours balsas (décembre 2026) : les deux ne peuvent pas être le même fleuve. À revoir."},
+  "atoyac": {"jaillot":"Atoyac R.","moderne":"Río Balsas","confiance":"moyen","note":"Hypothèse de juillet, antérieure à l’identification du cours balsas (décembre 2026) : Jaillot a pu dessiner deux fois le même fleuve. À revoir."},
   "auyamas": {"jaillot":"Auyamas","moderne":"Quebrada La Ahuyamala / Río Torbes","confiance":"fort"},
   "auzuelos": {"jaillot":"R. Auzuelos","moderne":"Río Pacuare","confiance":"fort"},
   "balsas": {"jaillot":null,"moderne":"=","confiance":"valide"},

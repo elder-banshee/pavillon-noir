@@ -244,7 +244,7 @@
 
 - **Rio Amacuro** (`amacuro`) : Faux ami : le nom d’Amacuro est porté aujourd’hui par le cours voisin.
 - **Arba de Canaveral** (`arba-de-canaveral`) : Barra de Cañaveral : passe sableuse au droit du cap Canaveral, pas un fleuve.
-- **Rio Atoyac** (`atoyac`) : Hypothèse de juillet, antérieure à l’identification du cours balsas (décembre 2026) : les deux ne peuvent pas être le même fleuve. À revoir.
+- **Rio Atoyac** (`atoyac`) : Hypothèse de juillet, antérieure à l’identification du cours balsas (décembre 2026) : Jaillot a pu dessiner deux fois le même fleuve. À revoir.
 - **Rio Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
 - **Caño Bariquen** (`cano-bariquen`) : Bras nord de l’Ovarabiche, séparé en décembre 2026. Aussi appelé Caño Ajíes.
 - **Chequapeque** (`chequapeque`) : Petit cours côtier du secteur du delta du Grijalva.
