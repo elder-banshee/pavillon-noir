@@ -1,7 +1,7 @@
 {
- "genereLe": "2026-12-24T13:21:27.857Z",
+ "genereLe": "2026-12-24T13:50:08.437Z",
  "sources": {
-  "svgSha256": "cdeda29b4d241afbb61aa15c401b56c8c75d6dba8ab13b70c8a794c898c9e2dc",
+  "svgSha256": "50d8b1f7cef3cb63581af51fb60f5d46a22c6b7025b090d2602e7634faa95cde",
   "svg": "pavillon-noir-reference-fluviale.svg",
   "schemaFluvialOcean": 3
  },
@@ -1159,7 +1159,7 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "n-segovia",
+    "fromCourseId": "segovia",
     "fromCellKey": "84_66",
     "toCourseId": "yare",
     "toCellKey": "84_66"
@@ -1174,9 +1174,9 @@
   {
    "relation": {
     "type": "junction",
-    "fromCourseId": "n-segovia-b",
+    "fromCourseId": "bocay",
     "fromCellKey": "85_63",
-    "toCourseId": "n-segovia",
+    "toCourseId": "segovia",
     "toCellKey": "85_63"
    },
    "methode": "projection",

@@ -4,7 +4,7 @@
 `tools/fleuves/generer-index.js` : ne pas corriger ici. Les noms modernes se corrigent dans
 `tools/fleuves/noms-modernes.json`, les tracés dans le SVG de référence.*
 
-**171 fleuves, 216 cours ou bras, 245 objets dessinés.** Les bras suivent leur cours principal.
+**172 fleuves, 216 cours ou bras, 245 objets dessinés.** Les bras suivent leur cours principal.
 
 ## Lire le tableau
 
@@ -46,6 +46,7 @@
 | `belle-riviere-b` | Belle Rivière | Ochio ou Belle Rivière | Ohio River | 1535, 489 | 1153, 473 | Mississippi (`mississippi`) | 1 axe |
 | `berbice` | Berbice | R. Berbice | idem | 7906, 4892 | 7980, 4610 | mer | 1 axe |
 | `boca-nueva` | Río Boca Nueva | sans nom | idem (??) | 1817, 3146 | 1856, 3195 | Río Dulce (`dulce`) | 1 axe |
+| `bocay` | Río Bocay | sans nom | idem (?) | 2979, 3787 | 3180, 3673 | Río Segovia (`segovia`) | 1 axe |
 | `boccades` | Río Boccades | Boccades R. | non identifié | 3310, 3909 | 3431, 3836 | mer | 1 axe |
 | `boccades-b` | Río Boccades | Boccades R. | non identifié | 3336, 3905 | 3359, 3848 | Río Boccades (`boccades`) | 1 axe |
 | `brave-river` | Brave River | North ou Brave Riv. | Río Bravo ✓ | 236, 563 | 1165, 1678 | mer | 1 axe |
@@ -148,8 +149,6 @@
 | `michataya` | Río Michataya | R Michataya | Río Michatoya | 1702, 3321 | 1697, 3458 | mer | 1 axe + 1 surface |
 | `mississippi` | Mississippi | Mississippi | idem | 1288, 320 | 1195, 1237 | mer | 1 axe + 2 surfaces |
 | `mississippi-b` | Mississippi | Mississippi | idem | 1236, 366 | 1132, 475 | Mississippi (`mississippi`) | 1 axe + 1 surface |
-| `n-segovia` | N. Segovia River | sans nom | Río Coco (Río Segovia), cours supérieur (??) | 2794, 3706 | 3279, 3614 | Río Yare (`yare`) | 1 axe |
-| `n-segovia-b` | N. Segovia River | sans nom | Río Coco (Río Segovia), cours supérieur (??) | 2979, 3787 | 3180, 3673 | N. Segovia River (`n-segovia`) | 1 axe |
 | `negro` | Río Negro | Rio Negro | Río Caimán Viejo (?) | 4659, 4497 | 4474, 4507 | mer | 1 axe |
 | `nicaragua` | Río Nicaragua | Nicaragua ou Colorado R. | Río San Juan ✓ | plan d'eau, centre 3272, 3961 | — | mer | 1 surface |
 | `nicaragua-bras-1` | Río Nicaragua — bras 1 | Nicaragua ou Colorado R. | Río San Juan ✓ | 3390, 3931 | 3428, 3913 | mer | 1 axe |
@@ -198,6 +197,7 @@
 | `sarstun` | Río Sarstún | sans nom | idem | 1995, 3099 | 2086, 3100 | mer | 1 axe |
 | `sauce` | Río Sauce | sans nom | idem (?) | 1948, 3148 | 1989, 3219 | Río Dulce (`dulce`) | 1 axe |
 | `sebarrima` | Río Sebarrima | — | Río Aguirre | 7615, 4471 | 7590, 4359 | Orénoque (`orenoque`) | 1 axe |
+| `segovia` | Río Segovia | sans nom | Río Coco, cours supérieur ✓ | 2794, 3706 | 3279, 3614 | Río Yare (`yare`) | 1 axe |
 | `serapique` | Río Serapique | R. Serapique | Río Sarapiquí | 3342, 4142 | 3301, 3982 | Río Nicaragua (`nicaragua`) | 1 axe |
 | `sholes` | Sholes | Sholes | Río Chimán (?) | 4331, 4437 | 4189, 4451 | mer | 1 axe |
 | `snelo` | Río Snelo | R. Snelo | Bon Secour River | 1576, 828 | 1654, 968 | mer | 1 axe |
@@ -234,7 +234,7 @@
 | `waymy` | R. Waymy | R. Waymy | Waini River | 7766, 4348 | 7777, 4333 | mer | 1 axe |
 | `xagua` | Río Xagua | Xagua R. | Río Aguán | 2852, 3529 | 2818, 3306 | mer | 1 axe |
 | `xagua-b` | Río Xagua | Xagua R. | Río Aguán | 2725, 3514 | 2825, 3391 | Río Xagua (`xagua`) | 1 axe |
-| `yare` | Río Yare | Yare R. | Río Coco, cours inférieur (Cape River) | 2848, 3547 | 3457, 3685 | mer | 1 axe |
+| `yare` | Río Yare | Yare R. (R. Yara à l’embouchure) | Río Coco, cours inférieur ; Río Guayape (?) en amont de la jonction avec le Segovia ✓ | 2848, 3547 | 3457, 3685 | mer | 1 axe |
 | `yayrepo` | Río Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3295, 3933 | 3438, 3750 | mer | 1 axe |
 | `yayrepo-b` | Río Yayrepo | R Yayrepo | Bas Río San Juan (San Juan del Norte) | 3341, 3794 | 3418, 3835 | Río Boccades (`boccades`) | 1 axe |
 | `yellow` | Yellow River | — | idem | 2288, 564 | 2193, 660 | mer | 1 axe |
@@ -250,6 +250,7 @@
 - **Río Balsas** (`balsas`) : Au Darién ; sans rapport avec le grand Río Balsas du Mexique (cours atoyac). Le « Gold River » de Wafer. S’appelait tuira avant le 24/12/2026.
 - **Belle Rivière** (`belle-riviere`) : Nom français préféré à « Ochio », le cours étant en Louisiane (décision de Ronan, 24/12/2026).
 - **Río Boca Nueva** (`boca-nueva`) : Affluent nord du Polochic, vers La Tinta. Autre lecture : le haut Cahabón mal raccordé, si le symbole Vera Pax désigne Cobán (décision de Ronan, 24/12/2026).
+- **Río Bocay** (`bocay`) : Sur l’axe N. Segovia – embouchure du Coco, naît à 12 % et conflue à 49 % chez Jaillot, 15 % et 39 % en réalité. Autre grand affluent, moins probable : le Waspuk (décision de Ronan, 24/12/2026).
 - **Río Boccades** (`boccades`) : Une des branches secondaires du delta du Colorado, laquelle n’est pas tranché.
 - **Brave River** (`brave-river`) : Aussi appelé Rio Grande. « Brave » figure deux fois sur la carte, le long du cours et à l’embouchure (« Mouth ou Embouchure du Brave R. ») (décision de Ronan, 24/12/2026).
 - **Río Cahabón** (`cahabon`) : Principal affluent du Polochic, qu’il rejoint en aval de Panzós (décision de Ronan, 24/12/2026).
@@ -273,7 +274,6 @@
 - **Maryowapaneko** (`maryowapaneko`) : Rivière imaginaire, assumée comme telle.
 - **Río Mayales** (`mayales`) : Embouchure à 33 % de l’axe Granada – San Juan chez Jaillot, 32 % en réalité. Le Malacatoya arrive trop à l’ouest, à la hauteur de Granada (décision de Ronan, 24/12/2026).
 - **Río Meracaybo** (`meracaybo`) : Tributaire sud du lac de Maracaibo : Escalante ou Motatán ?
-- **N. Segovia River** (`n-segovia`) : Nom provisoire : Jaillot n’étiquette pas ce cours. Identification à reprendre (Ronan, 24/12/2026).
 - **Río Nicaragua** (`nicaragua`) : Exutoire du lac Nicaragua. Le nom de Río Colorado ne s’emploie plus que pour le bras sud de son delta, au Costa Rica. S’appelait colorado avant le 24/12/2026 (décision de Ronan, 24/12/2026).
 - **Río Ochomogo** (`ochomogo`) : Premier cours notable au sud-est de Granada (décision de Ronan, 24/12/2026).
 - **Río Ovarabiche** (`ovarabiche`) : Embouchure sud seulement ; le bras nord est le Caño Bariquen.
@@ -287,6 +287,7 @@
 - **Río San Pedro y San Pablo** (`san-pedro-y-san-pablo`) : Étiquette relevée à l’embouchure ; Jaillot mêle anglais, français et espagnol dans ce secteur. Nom espagnol retenu (décision de Ronan, 24/12/2026).
 - **Río Sapoá** (`sapoa`) : Placé d’après sa distance à Rivas (« Nicaragua » chez Jaillot) (décision de Ronan, 24/12/2026).
 - **Río Sauce** (`sauce`) : Le Sauce réel finit dans le lac d’Izabal, vers El Estor ; Jaillot le raccorde juste en amont (décision de Ronan, 24/12/2026).
+- **Río Segovia** (`segovia`) : Nom historique du Coco. Passe au pied de la ville de N. Segovia, fondée en 1543 au confluent du Coco et du Jícaro (décision de Ronan, 24/12/2026).
 - **St Anns** (`st-anns`) : Petit cours ou lagune à l’est de Villahermosa.
 - **Subutla** (`subutla`) : Subutla est un village sur la carte, pas un fleuve.
 - **Suere** (`suere-ou-blewfield`) : Pas le Bluefields actuel.
@@ -295,5 +296,6 @@
 - **Tondelo** (`tondelo`) : Petit cours côtier à l’est de Villahermosa.
 - **Río Tuira** (`tuira`) : La ville de Santa Maria (El Real) est sur sa rive sud, comme chez Wafer (1699). Remplace les anciens cours S. Maria River (aval) et Rio Chico.
 - **Río Valladolid** (`valladolid`) : Pas de fleuve réel à cet endroit.
+- **Río Yare** (`yare`) : Jaillot fait naître la Yare à Olancho : son cours supérieur est sans doute le Guayape, qui rejoint en réalité le Patuca. Deux fleuves y seraient soudés en un seul (décision de Ronan, 24/12/2026).
 - **Río Zacatula** (`zacatula`) : Petit cours proche de l’embouchure du Balsas, vers 18.033, -102.081 (décision de Ronan, 24/12/2026).
 - **Baie de Zacatula** (`zacatula-harbor`) : Surface technique, sans nom à rechercher : elle relie les cours à la mer et justifie de passer ses cellules en côtière + fluviale.
