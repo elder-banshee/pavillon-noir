@@ -39,6 +39,7 @@ let sheetHauteur = 'reduite'; // 'peek' | 'reduite' | 'pleine'
 // ─── Constantes overlay ───────────────────────────────────────
 
 // ─── Paliers et couleurs des overlays ────────────────────────
+// Densité : seuils en habitants par px² de la carte (ZONES_DEMO) ; × 3,03 pour des hab/km² (légende).
 const DENSITE_PALIERS = [
   { max: 0.05, couleur: 'hsla(69, 100%, 90%, 0.79)' },
   { max: 0.15, couleur: 'hsla(76, 69%, 70%, 0.67)' },
@@ -2121,7 +2122,7 @@ function majLegende() {
     sousTitre.className = 'mob-legende-soustitre';
     sousTitre.textContent = 'Habitants par km²';
     legende.appendChild(sousTitre);
-    const labels = ['< 0,05', '0,05–0,15', '0,15–0,5', '0,5–2', '2–8', '> 8'];
+    const labels = ['< 0,15', '0,15–0,45', '0,45–1,5', '1,5–6', '6–24', '> 24'];
     DENSITE_PALIERS.forEach((palier, i) => {
       const masque = paliersMasquesDensite.has(i);
       legende.appendChild(_legendeItem(palier.couleur, labels[i] || '', masque, () => {

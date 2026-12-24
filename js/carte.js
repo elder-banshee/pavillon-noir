@@ -77,6 +77,7 @@ const OVERLAY_LABELS = {
 };
 
 // ─── Paliers et couleurs des overlays ────────────────────────
+// Densité : seuils en habitants par px² de la carte (ZONES_DEMO) ; × 3,03 pour des hab/km² (légende).
 const DENSITE_PALIERS = [
   { max: 0.05, couleur: 'hsla(69, 100%, 90%, 0.79)' },
   { max: 0.15, couleur: 'hsla(76, 69%, 70%, 0.67)' },

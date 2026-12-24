@@ -675,9 +675,7 @@ path.leaflet-interactive:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  flex: 1;
-  padding-right: 94px;
-  min-width: 0;
+  flex: none;
 }
 
 /* ─── Boutons overlay ────────────────────────────────────────── */
@@ -790,14 +788,13 @@ path.leaflet-interactive:focus-visible {
 }
 
 /* ─── Intitulé du mode actif ─────────────────────────────────── */
+/* Largeur fixe, calée sur l'intitulé le plus long (Esclavage) : la date ne bouge pas d'un mode à l'autre. */
 .carte-overlay-info {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  flex: 1;
+  width: 22.5rem;
   justify-content: center;
-  min-width: 0;
-  overflow: hidden;
 }
 
 .carte-overlay-label {
@@ -814,10 +811,7 @@ path.leaflet-interactive:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
+  flex: none;
 }
 
 .carte-annee-btn {

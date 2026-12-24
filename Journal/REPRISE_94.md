@@ -192,18 +192,16 @@ Relecture des fichiers de `js/`, hors données. Environ 750 lignes nettes retir�
 
 **Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, carte (ordinateur et mobile), fiche navire et Zone Editor vérifiés dans le navigateur sans erreur.
 
-**À vérifier ou à trancher par Ronan**
+**Points relevés et décisions de Ronan (24/12/2026)**
 
-1. `js/fleuves-data.js` (7 987 lignes) : aucune page ni aucun outil ne le lit ; `generate-fleuves-current.js` l'écrit. S'il est abandonné, sa régénération avant publication n'a plus d'objet, et ses générateurs partent avec lui.
-2. Hauts-fonds sur la carte : bouton et couche réservés au mode MJ dans `carte.js`, alors que le guide les annonce visibles selon le niveau de Navigation.
-3. Bouton « Tracer route » du panneau de ville : réservé au mode MJ, alors que le Pilote est ouvert à tous.
-4. Mobile : le volet « Filtres » n'a plus de bouton d'ouverture ; ses cases cachées servent encore aux puces du haut.
-5. Mobile : « Chroniques » et « Personnages » liés à une ville ne s'affichent jamais (variable `PNJ` inexistante, champ `lieux` absent des données).
-6. Mobile : le bouton « Itinéraire » est désactivé, mais le moteur et la grille (environ 10 Mo) sont chargés quand même.
-7. `audio.js` : désactivé (`AUDIO_ENABLED = false`), chargé par les cinq pages.
-8. `regionRestriction` (5 navires) : affiché sur la fiche, ignoré du Pilote, qui lit `restrictionNav`. Doublon probable.
-9. `chroniques.js` : ancien format `chapitres`, vide dans les données depuis les rapports Markdown.
-10. Légende de densité sur ordinateur : les libellés (0,15 / 0,45 / 1,5...) ne correspondent pas aux seuils (0,05 / 0,15 / 0,5...). Ceux du mobile sont justes.
+1. **Hauts-fonds sur la carte** et **bouton « Tracer route »** d'une ville : restent réservés au mode MJ jusqu'à relecture et validation par Ronan, qui prévoit une refonte de l'interface et des icônes (notamment celles du calculateur). À ouvrir avant publication.
+2. **Légende de densité** : corrigée. `ZONES_DEMO.superficie` est en px², les seuils en habitants par px² ; × 3,03 donne des hab/km² (REPRISE_18). Les libellés de l'ordinateur étaient justes, ceux du mobile donnaient les seuils bruts.
+3. **Barre sous la carte** : l'intitulé « Esclavage & Encomienda » était coupé depuis l'ajout du bouton des hauts-fonds. Intitulé à largeur fixe (22,5 rem), date placée à sa suite, soit 43 px plus à droite. Vérifié à 1440, 1024 et 800 px.
+4. **`js/fleuves-data.js`** : index des cours d'eau (168 familles, 214 cours : noms, bras, objets du SVG, embouchures, contacts). Tous ses cours sont dans `OCEAN_HEX_GRID.fluvialCourses`, avec les mêmes embouchures. Aucun lecteur. Suppression proposée, **à confirmer par Ronan**.
+5. **`regionRestriction`** : ancien champ de juin, remplacé par `restrictionNav` (migration annoncée en REPRISE_63, jamais terminée). La fiche l'affiche encore, et indique « Restrictions : Aucune » pour huit navires qui ont une interdiction. Suppression proposée, la ligne lisant alors `restrictionNav`, **à confirmer par Ronan**.
+6. **`audio.js`** : projet conservé, en attente.
+7. **`chroniques.js`** : Ronan vérifiera le fonctionnement des chapitres après le Pilote. Ancien format `chapitres` vide dans les données.
+8. **Mobile**, en pause le temps du moteur, à reprendre bientôt : volet « Filtres » sans bouton d'ouverture ; chroniques et personnages d'une ville jamais affichés (variable `PNJ` inexistante, champ `lieux` absent des données) ; bouton « Itinéraire » désactivé alors qu'environ 10 Mo de données du Pilote sont chargés.
 
 Non relus : `css/` (hors styles ci-dessus) et le détail des outils de `tools/`.
 
