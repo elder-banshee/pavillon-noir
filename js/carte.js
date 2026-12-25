@@ -900,7 +900,6 @@ function renderMasqueNavigable() {
   const contours = Object.fromEntries(Object.entries(ZONES_OCEAN_BOUNDS)
     .map(([id, { zone }]) => [id, [zone.exterior, ...(zone.holes || [])]]));
   masqueNavigableLayer = L.imageOverlay(urlMasqueNavigable(contours, width, height), [[0, 0], [height, width]], {
-    opacity: 0.45,
     interactive: false,
   }).addTo(carte);
 }

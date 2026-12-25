@@ -78,9 +78,10 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 ## 8. Ajustements d'affichage (25/12/2026)
 
 - **Masque navigable** : `oceanbounds-mask.svg` était une copie figée, donc en retard. Zone Editor (OCÉANOGRAPHIE, ANÉMOLOGIE, SÉMAPHORE) et la carte le dessinent maintenant depuis les contours en mémoire, avec `js/masque-navigable.js`. Dans Zone Editor, c'est la copie de travail : une retouche de l'onglet Ocean Bounds se voit aussitôt.
+- **Aspect** (demande de Ronan) : `styleMasqueNavigable`, dans ce même fichier, donne le même bleu et le même contour partout. Opacité 0,16 sur la carte et la carte de travail ; 0,45 dans Zone Editor (`OCEAN_MASK_OPACITY`). L'image de l'Atelier reste opaque.
 - Le fichier `tools/assets/oceanbounds-mask.svg` ne sert plus qu'à l'image de l'Atelier. Régénéré par `tools/svg-reference/actualiser.js`, et contrôlé par `--verifier`. L'ancien contenait aussi le Bariana et une retouche du Tabasco, absents du masque.
-- **Overlay Hauts-fonds** : eaux navigables en bleu (opacité 0,45) sous les bancs, bancs en rouge (`#d1495b`, contour `#8f1d2c`) au lieu de l'ocre ; pastilles de la légende et du panneau assorties. Toujours réservé au mode MJ.
-- **ANÉMOLOGIE** : libellé du menu lisible (couleur du bouton de mode) ; plus de bordures de nature de navigation sur les cellules. OCÉANOGRAPHIE inchangée.
+- **Overlay Hauts-fonds** : eaux navigables en bleu sous les bancs, bancs en rouge (`#d1495b`, contour `#8f1d2c`) au lieu de l'ocre ; pastilles de la légende et du panneau assorties. Toujours réservé au mode MJ.
+- **ANÉMOLOGIE** : libellé du menu lisible (couleur du bouton de mode) ; plus de bordures de nature de navigation sur les cellules, ni de couleur selon la force du vent (uniforme, 15 nœuds, sans usage) ; seules les cellules sans vent restent grisées. OCÉANOGRAPHIE inchangée.
 - **Contrôles** : carte, Zone Editor et Atelier vérifiés dans le navigateur sans erreur ; 0 route témoin différente.
 
 ## 9. Points ouverts

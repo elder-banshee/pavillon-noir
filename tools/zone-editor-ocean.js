@@ -620,8 +620,7 @@
       if (oceanMaskLayer) return;
       const bounds = L.latLngBounds(pxToLatLng(0, IMG_H), pxToLatLng(IMG_W, 0));
       // Copie de travail : une retouche du masque (onglet Ocean Bounds) se voit aussitôt ici.
-      oceanMaskLayer = L.imageOverlay(urlMasqueNavigable(zonesWorkingCopy.OCEAN_BOUNDS, IMG_W, IMG_H), bounds, {
-        opacity: 0.78,
+      oceanMaskLayer = L.imageOverlay(urlMasqueNavigable(zonesWorkingCopy.OCEAN_BOUNDS, IMG_W, IMG_H, styleMasqueNavigable(OCEAN_MASK_OPACITY)), bounds, {
         interactive: false,
       }).addTo(map);
     }

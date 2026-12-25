@@ -12,7 +12,7 @@ const path = require('path');
 const vm = require('vm');
 const CFG = require('../fluvial-rails/config');
 const G = require('../fluvial-rails/geometrie');
-const { svgMasqueNavigable } = require('../../js/masque-navigable');
+const { styleMasqueNavigable, svgMasqueNavigable } = require('../../js/masque-navigable');
 
 const REFERENCE = CFG.SVG_PRINCIPAL;
 const SECOURS = REFERENCE.replace(/\.svg$/, ' - backup.svg');
@@ -94,7 +94,7 @@ function calquesDuSite() {
     .map(v => forme(`id="${prefixe}-${v.id}" inkscape:label="${xml(v.nom)}"`, ...v[champ])).join('\n');
   return {
     'masque-navigable': Object.entries(z.ZONES_OCEAN_BOUNDS).map(([id, m]) =>
-      `<path id="${id}" style="fill:#148ac7;fill-opacity:0.16;fill-rule:evenodd;stroke:#0878b3;stroke-width:1" d="${chemin([m.zone.exterior, ...(m.zone.holes || [])])}"/>`).join('\n'),
+      `<path id="${id}" style="${styleMasqueNavigable()}" d="${chemin([m.zone.exterior, ...(m.zone.holes || [])])}"/>`).join('\n'),
     'hauts-fonds': bancs.map(([id, b]) =>
       groupeZone(id, b.label, z.ZONES_DATA[id], 'fill:#df873b;fill-opacity:0.35;stroke:#9b3d19;stroke-width:3')).join('\n'),
     territoires: terres.map(([id, contours]) =>
@@ -132,7 +132,7 @@ for (const [id, contenu] of Object.entries(calquesDuSite())) {
 }
 const { ZONES_OCEAN_BOUNDS: masque } = lire('zones-data.js', 'ZONES_OCEAN_BOUNDS');
 const image = svgMasqueNavigable(Object.fromEntries(Object.entries(masque)
-  .map(([id, { zone }]) => [id, [zone.exterior, ...(zone.holes || [])]])), 8500, 5320);
+  .map(([id, { zone }]) => [id, [zone.exterior, ...(zone.holes || [])]])), 8500, 5320, 'fill:#55c3ec;fill-rule:evenodd'); // opaque : la vignette est assombrie par le CSS
 if (fs.readFileSync(IMAGE_MASQUE, 'utf8') !== image) perimes.push('image du masque (Atelier)');
 console.log(perimes.length ? `Calques périmés : ${perimes.join(', ')}.` : 'Tous les calques du site sont à jour.');
 

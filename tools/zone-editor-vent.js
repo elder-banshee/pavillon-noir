@@ -19,7 +19,6 @@
       refresh(R.OCEAN_HEX_GRID | R.SEA_PANEL);
     });
 
-    const VENT_ECHELLE_NOEUDS = 30; // haut du dégradé de couleur
     const VENT_ROSE = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
 
     function ventCellule(cell) {
@@ -52,23 +51,17 @@
       return selected.has(ventRenseigne(cell) ? 'renseigne' : 'non-renseigne');
     }
 
-    function ventCouleur(speed) {
-      return oceanSpeedColor(speed, VENT_ECHELLE_NOEUDS);
-    }
-
-    // Couleur de la force du vent ; cellule non renseignée en gris léger. Pas de bordure :
-    // celles d'OCÉANOGRAPHIE signalent la nature de navigation, sans objet pour le vent.
+    // Seule la flèche montre le vent : sa force, uniforme et sans usage dans le Pilote, n'est pas
+    // colorée. Cellule non renseignée en gris léger. Pas de bordure : celles d'OCÉANOGRAPHIE
+    // signalent la nature de navigation, sans objet pour le vent.
     function ventStyleCellule(cell) {
-      return { ...ventRemplissage(cell), color: 'transparent', weight: 0 };
-    }
-
-    function ventRemplissage(cell) {
-      const v = ventCellule(cell);
-      if (!v) return { fillColor: 'rgba(118, 126, 140, 0.22)', fill: true, fillOpacity: 1 };
-      const speed = Number(v.speedKnot);
-      const [r, g, b] = ventCouleur(speed);
-      const intensity = Math.max(0.3, Math.min(1, speed / VENT_ECHELLE_NOEUDS));
-      return { fillColor: `rgba(${r}, ${g}, ${b}, ${0.42 + intensity * 0.38})`, fill: true, fillOpacity: 1 };
+      return {
+        color: 'transparent',
+        weight: 0,
+        fill: !ventRenseigne(cell),
+        fillColor: 'rgba(118, 126, 140, 0.45)',
+        fillOpacity: 1,
+      };
     }
 
     // Flèche vers où souffle le vent (la flèche de base pointe vers le haut = Nord).
