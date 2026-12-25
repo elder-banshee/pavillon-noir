@@ -1,347 +1,150 @@
 #!/usr/bin/env node
-/*
- * Synchronise la maille OCEAN avec ZONES_OCEAN_BOUNDS, sans recalculer les
- * courants. Par défaut le script est en simulation ; --write remplace la
- * grille cible après avoir écrit un rapport JSON.
- */
+// Accorde la grille OCEAN avec le masque navigable (ZONES_OCEAN_BOUNDS).
+//   node tools/sync-ocean-hex-grid-ocean-bounds.js            (simulation)
+//   node tools/sync-ocean-hex-grid-ocean-bounds.js --write    (écrit js/ocean-hex-grid.js)
+//
+// Le critère est la part d'eau du masque dans l'hexagone, mesurée pixel par pixel :
+// - une cellule marine sans un seul pixel d'eau est retirée ;
+// - une cellule est créée si elle contient assez d'eau et touche une cellule marine
+//   (EAU_MIN, ou EAU_MIN_COTE quand toutes ses voisines sont marines et qu'elle en a au moins deux).
+//   Courant, vents et domaine viennent de ses voisines marines directes ;
+// - si la moitié au moins de ses voisines sont fluviales, son eau est sans doute celle du fleuve : elle est signalée, pas créée.
+// Les cellules des fleuves ne sont jamais touchées : elles suivent les cours d'eau, pas le masque.
+'use strict';
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const ROOT = path.resolve(__dirname, '..');
-const MAP_WIDTH = 8500;
-const MAP_HEIGHT = 5320;
-const EXPECTED_OCEAN_IDS = new Set([
-  'ocean-bounds-atlantique',
-  'ocean-bounds-pacifique',
-]);
+const RACINE = path.resolve(__dirname, '..');
+const GRILLE = path.join(RACINE, 'js', 'ocean-hex-grid.js');
+const [LARGEUR, HAUTEUR] = [8500, 5320];
+const EAU_MIN = 0.01;
+const EAU_MIN_COTE = 0.001;
+const CHAMPS_VENT = ['vent', 'ventHiver', 'ventEte'];
 
-// Exceptions topologiques vérifiées visuellement. Elles restent nécessaires
-// lorsque le chenal maritime est plus fin que les critères géométriques
-// (centre, sommets et contour de l'hexagone hors de ZONES_OCEAN_BOUNDS).
-// Elles ne recalculent jamais les courants : une cellule absente est ajoutée
-// calme et une cellule existante est conservée telle quelle.
-const FORCE_INCLUDED_CELLS = {
-  '64_123': {
-    domain: 'caribbean',
-    reason: 'Chenal maritime très fin, important pour la continuité locale.',
-  },
-  '93_101': {
-    domain: 'fluvial',
-    natureNav: 'fluviale',
-    reason: 'Cellule navigable du delta du Rio Grande de la Madalena, hors emprise océanique.',
-  },
-};
+const arrondi = (v, n) => Number(v.toFixed(n));
+const degres = rad => arrondi(((rad * 180 / Math.PI) + 360) % 360, 1);
+const lire = (fichier, nom) => vm.runInNewContext(`${fs.readFileSync(fichier, 'utf8')};${nom}`, {});
 
-function option(name, fallback = null) {
-  const index = process.argv.indexOf(name);
-  if (index < 0) return fallback;
-  if (index + 1 >= process.argv.length) throw new Error(`Valeur manquante après ${name}.`);
-  return process.argv[index + 1];
-}
-
-const write = process.argv.includes('--write');
-const preserveExisting = process.argv.includes('--preserve-existing');
-const gridPath = path.resolve(option('--grid', path.join(ROOT, 'js', 'ocean-hex-grid.js')));
-const zonesPath = path.resolve(option('--zones', path.join(ROOT, 'js', 'zones-data.js')));
-const reportPath = path.resolve(option('--report', path.join(ROOT, 'tools', 'ocean-hex-grid-ocean-bounds-report.json')));
-const outputPath = option('--output') ? path.resolve(option('--output')) : null;
-
-function loadConst(filePath, name) {
-  const source = `${fs.readFileSync(filePath, 'utf8')}\nglobalThis.__result = ${name};`;
-  const context = { globalThis: {}, window: {} };
-  vm.runInNewContext(source, context, { filename: filePath, timeout: 30000 });
-  if (!context.globalThis.__result) throw new Error(`${name} introuvable dans ${filePath}.`);
-  return context.globalThis.__result;
-}
-
-function round(value, digits = 2) {
-  const factor = 10 ** digits;
-  return Math.round(value * factor) / factor;
-}
-
-function pointOnSegment(point, a, b, epsilon = 1e-7) {
-  const cross = (point.y - a.y) * (b.x - a.x) - (point.x - a.x) * (b.y - a.y);
-  if (Math.abs(cross) > epsilon) return false;
-  const dot = (point.x - a.x) * (b.x - a.x) + (point.y - a.y) * (b.y - a.y);
-  if (dot < -epsilon) return false;
-  const lengthSq = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
-  return dot <= lengthSq + epsilon;
-}
-
-function ringBounds(ring) {
-  const xs = ring.map(point => Number(point[0]));
-  const ys = ring.map(point => Number(point[1]));
-  return { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
-}
-
-function makeRingIndex(ring, bandCount = 256) {
-  const bbox = ringBounds(ring);
-  const bands = Array.from({ length: bandCount }, () => []);
-  const height = Math.max(1, bbox.maxY - bbox.minY);
-  for (let i = 0; i < ring.length; i += 1) {
-    const a = { x: Number(ring[i][0]), y: Number(ring[i][1]) };
-    const b = { x: Number(ring[(i + 1) % ring.length][0]), y: Number(ring[(i + 1) % ring.length][1]) };
-    const first = Math.max(0, Math.floor(((Math.min(a.y, b.y) - bbox.minY) / height) * bandCount));
-    const last = Math.min(bandCount - 1, Math.floor(((Math.max(a.y, b.y) - bbox.minY) / height) * bandCount));
-    for (let band = first; band <= last; band += 1) bands[band].push([a, b]);
+// Image du masque : 1 = eau. Règle pair-impair par ligne de pixels, îles comprises.
+function imageDuMasque(zones) {
+  const eau = new Uint8Array(LARGEUR * HAUTEUR);
+  for (const { zone } of Object.values(zones)) {
+    const croisements = Array.from({ length: HAUTEUR }, () => []);
+    for (const anneau of [zone.exterior, ...(zone.holes || [])]) {
+      anneau.forEach(([x1, y1], i) => {
+        const [x2, y2] = anneau[(i + 1) % anneau.length];
+        const debut = Math.max(0, Math.ceil(Math.min(y1, y2) - 0.5));
+        const fin = Math.min(HAUTEUR - 1, Math.ceil(Math.max(y1, y2) - 0.5) - 1);
+        for (let l = debut; l <= fin; l++) croisements[l].push(x1 + (x2 - x1) * (l + 0.5 - y1) / (y2 - y1));
+      });
+    }
+    croisements.forEach((xs, l) => {
+      xs.sort((a, b) => a - b);
+      for (let i = 0; i + 1 < xs.length; i += 2) {
+        const debut = Math.max(0, Math.ceil(xs[i] - 0.5));
+        const fin = Math.min(LARGEUR, Math.ceil(xs[i + 1] - 0.5));
+        if (fin > debut) eau.fill(1, l * LARGEUR + debut, l * LARGEUR + fin);
+      }
+    });
   }
-  return { ring, bbox, bands, bandCount };
+  return eau;
 }
 
-function zonePolygons(zone) {
-  if (Array.isArray(zone)) return [{ exterior: makeRingIndex(zone), holes: [] }];
-  if (Array.isArray(zone?.polygons)) return zone.polygons.flatMap(zonePolygons);
-  if (Array.isArray(zone?.exterior)) return [{
-    exterior: makeRingIndex(zone.exterior),
-    holes: (Array.isArray(zone.holes) ? zone.holes : []).map(hole => makeRingIndex(hole)),
-  }];
-  return [];
-}
-
-function pointInIndexedRing(point, index) {
-  const { bbox } = index;
-  if (point.x < bbox.minX || point.x > bbox.maxX || point.y < bbox.minY || point.y > bbox.maxY) return false;
-  const band = Math.min(index.bandCount - 1, Math.max(0, Math.floor(((point.y - bbox.minY) / Math.max(1, bbox.maxY - bbox.minY)) * index.bandCount)));
-  let inside = false;
-  for (const [a, b] of index.bands[band]) {
-    if (pointOnSegment(point, a, b)) return true;
-    const crosses = (a.y > point.y) !== (b.y > point.y)
-      && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x;
-    if (crosses) inside = !inside;
-  }
-  return inside;
-}
-
-function pointInPolygon(point, polygon) {
-  return pointInIndexedRing(point, polygon.exterior) && !polygon.holes.some(hole => pointInIndexedRing(point, hole));
-}
-
-function orient(a, b, c) {
-  return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-}
-
-function segmentsIntersect(a, b, c, d) {
-  const abC = orient(a, b, c);
-  const abD = orient(a, b, d);
-  const cdA = orient(c, d, a);
-  const cdB = orient(c, d, b);
-  if ((abC > 0) !== (abD > 0) && (cdA > 0) !== (cdB > 0)) return true;
-  return pointOnSegment(c, a, b) || pointOnSegment(d, a, b)
-    || pointOnSegment(a, c, d) || pointOnSegment(b, c, d);
-}
-
-function pointInHex(point, hex) {
-  let sign = 0;
-  for (let i = 0; i < hex.length; i += 1) {
-    const a = hex[i];
-    const b = hex[(i + 1) % hex.length];
-    const value = orient(a, b, point);
-    if (Math.abs(value) < 1e-7) continue;
-    const current = value > 0 ? 1 : -1;
-    if (sign && sign !== current) return false;
-    sign = current;
-  }
-  return true;
-}
-
-function ringIntersectsHex(index, hex) {
-  const hexBounds = ringBounds(hex.map(point => [point.x, point.y]));
-  const { bbox, ring } = index;
-  if (bbox.maxX < hexBounds.minX || bbox.minX > hexBounds.maxX || bbox.maxY < hexBounds.minY || bbox.minY > hexBounds.maxY) return false;
-  for (let i = 0; i < ring.length; i += 1) {
-    const a = { x: Number(ring[i][0]), y: Number(ring[i][1]) };
-    const b = { x: Number(ring[(i + 1) % ring.length][0]), y: Number(ring[(i + 1) % ring.length][1]) };
-    if (pointInHex(a, hex)) return true;
-    for (let j = 0; j < hex.length; j += 1) {
-      if (segmentsIntersect(a, b, hex[j], hex[(j + 1) % hex.length])) return true;
+function partEau(eau, x, y, rayon) {
+  let total = 0;
+  let mouilles = 0;
+  const demiLargeur = rayon * Math.cos(Math.PI / 6);
+  for (let l = Math.floor(y - rayon); l <= y + rayon; l++) {
+    for (let c = Math.floor(x - demiLargeur); c <= x + demiLargeur; c++) {
+      const dx = Math.abs(c + 0.5 - x);
+      if (dx > demiLargeur || Math.abs(l + 0.5 - y) > rayon - dx * Math.tan(Math.PI / 6)) continue;
+      total++;
+      if (l >= 0 && l < HAUTEUR && c >= 0 && c < LARGEUR) mouilles += eau[l * LARGEUR + c];
     }
   }
-  return false;
+  return mouilles / total;
 }
 
-function hexIntersectsPolygon(hex, polygon) {
-  const center = hex.reduce((sum, point) => ({ x: sum.x + point.x / hex.length, y: sum.y + point.y / hex.length }), { x: 0, y: 0 });
-  if (pointInPolygon(center, polygon) || hex.some(point => pointInPolygon(point, polygon))) return true;
-  // Un contour extérieur entièrement inclus dans l'hexagone représente une
-  // poche maritime ; les trous seuls ne suffisent pas à déclarer de l'eau.
-  return ringIntersectsHex(polygon.exterior, hex);
+// Voisines directes : hexagones pointe en haut, rangées impaires décalées d'une demi-largeur.
+function clesVoisines(r, q) {
+  const d = r & 1;
+  return [[r, q - 1], [r, q + 1], [r - 1, q - 1 + d], [r - 1, q + d], [r + 1, q - 1 + d], [r + 1, q + d]]
+    .map(([a, b]) => `${a}_${b}`);
 }
 
-function oceanHexCenter(q, r, grid) {
-  const width = Number(grid.widthPx);
-  const radius = Number(grid.radiusPx);
-  const spacingY = Number(grid.centerSpacingPx?.y);
-  const offset = (r & 1) ? width / 2 : 0;
-  return { x: width / 2 + offset + q * width, y: radius + r * spacingY };
-}
+const moyenne = (liste, champ) => liste.reduce((s, v) => s + (Number(v[champ]) || 0), 0) / liste.length;
 
-function oceanHexVertices(q, r, grid) {
-  const center = oceanHexCenter(q, r, grid);
-  const radius = Number(grid.radiusPx);
-  return Array.from({ length: 6 }, (_, index) => {
-    const angle = (-90 + index * 60) * Math.PI / 180;
-    return { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
-  });
-}
-
-function oceanDomain(id) {
-  return /pacifique|pacific|bariana/i.test(id) ? 'pacific' : 'atlantic';
-}
-
-function hexOceanIntersection(q, r, grid, oceans) {
-  const hex = oceanHexVertices(q, r, grid);
-  for (const ocean of oceans) {
-    if (ocean.polygons.some(polygon => hexIntersectsPolygon(hex, polygon))) return ocean;
-  }
-  return null;
-}
-
-function createCalmCell(q, r, grid, domain) {
-  const center = oceanHexCenter(q, r, grid);
-  return {
-    q,
-    r,
-    x: round(center.x),
-    y: round(center.y),
-    xKnot: 0,
-    yKnot: 0,
-    speedKnot: 0,
-    dirToDeg: null,
-    maxSpeedKnot: 0,
-    source: 'calm',
-    calme: true,
-    domain,
+function creerCellule(q, r, x, y, voisines) {
+  const [vx, vy] = [moyenne(voisines, 'xKnot'), moyenne(voisines, 'yKnot')];
+  const vitesse = arrondi(Math.hypot(vx, vy), 3);
+  const votes = {};
+  voisines.forEach(v => { votes[v.domain] = (votes[v.domain] || 0) + 1; });
+  const cellule = {
+    q, r, x: arrondi(x, 2), y: arrondi(y, 2),
+    xKnot: arrondi(vx, 3), yKnot: arrondi(vy, 3), speedKnot: vitesse,
+    dirToDeg: vitesse ? degres(Math.atan2(vy, vx)) : null,
+    domain: Object.keys(votes).sort((a, b) => votes[b] - votes[a] || b.localeCompare(a))[0],
+    source: 'voisines', calme: vitesse === 0,
+    natureNav: 'cotiere', natureNavSource: 'voisines',
   };
+  for (const champ of CHAMPS_VENT) {
+    const vents = voisines.map(v => v[champ]).filter(Boolean);
+    if (!vents.length) continue;
+    // Direction : moyenne des vecteurs ; force : moyenne des forces.
+    const [x0, y0] = [moyenne(vents, 'xKnot'), moyenne(vents, 'yKnot')];
+    const force = arrondi(moyenne(vents, 'speedKnot'), 2);
+    const provenance = degres(Math.atan2(-x0, y0));
+    const vers = (provenance + 180) * Math.PI / 180;
+    cellule[champ] = {
+      dirFromDeg: provenance, speedKnot: force,
+      xKnot: arrondi(Math.sin(vers) * force, 3), yKnot: arrondi(-Math.cos(vers) * force, 3),
+    };
+  }
+  return cellule;
 }
 
-function candidateRange(grid) {
-  const width = Number(grid.widthPx);
-  const radius = Number(grid.radiusPx);
-  const spacingY = Number(grid.centerSpacingPx?.y);
-  const maxR = Math.ceil((MAP_HEIGHT - radius) / spacingY) + 1;
-  const maxQ = Math.ceil((MAP_WIDTH - width / 2) / width) + 1;
-  return { maxR, maxQ };
-}
+const grille = lire(GRILLE, 'OCEAN_HEX_GRID');
+const eau = imageDuMasque(lire(path.join(RACINE, 'js', 'zones-data.js'), 'ZONES_OCEAN_BOUNDS'));
+const { widthPx: largeurHex, radiusPx: rayon } = grille;
+const marine = c => c && c.domain !== 'fluvial';
 
-function serializeGrid(grid) {
-  return `// ocean-hex-grid.js — synchronisé par sync-ocean-hex-grid-ocean-bounds.js\nconst OCEAN_HEX_GRID = ${JSON.stringify(grid)};\nif (typeof window !== 'undefined') window.OCEAN_HEX_GRID = OCEAN_HEX_GRID;\n`;
-}
+const retirees = Object.entries(grille.cells)
+  .filter(([, c]) => marine(c) && partEau(eau, c.x, c.y, rayon) === 0).map(([cle]) => cle);
+retirees.forEach(cle => { delete grille.cells[cle]; });
 
-function main() {
-  const grid = loadConst(gridPath, 'OCEAN_HEX_GRID');
-  const bounds = loadConst(zonesPath, 'ZONES_OCEAN_BOUNDS');
-  if (grid.topology !== 'hex') throw new Error('La grille active n’est pas hexagonale.');
-  const oceans = Object.entries(bounds).map(([id, entry]) => ({ id, domain: oceanDomain(id), polygons: zonePolygons(entry?.zone) }))
-    .filter(ocean => ocean.polygons.length);
-  const oceanIds = new Set(oceans.map(ocean => ocean.id));
-  const missingIds = [...EXPECTED_OCEAN_IDS].filter(id => !oceanIds.has(id));
-  const unexpectedIds = [...oceanIds].filter(id => !EXPECTED_OCEAN_IDS.has(id));
-  if (missingIds.length || unexpectedIds.length) {
-    throw new Error(
-      `Emprises navigables inattendues — manquantes : ${missingIds.join(', ') || 'aucune'} ; `
-      + `inattendues : ${unexpectedIds.join(', ') || 'aucune'}.`,
-    );
-  }
-
-  const existing = grid.cells || {};
-  const nextCells = {};
-  const removed = [];
-  const preservedOutsideBounds = [];
-  for (const [key, cell] of Object.entries(existing)) {
-    const q = Number(cell.q ?? key.split('_')[1]);
-    const r = Number(cell.r ?? key.split('_')[0]);
-    if (!Number.isInteger(q) || !Number.isInteger(r)) throw new Error(`Clé de cellule OCEAN invalide : ${key}`);
-    if (FORCE_INCLUDED_CELLS[key] || hexOceanIntersection(q, r, grid, oceans)) {
-      // Une synchronisation d'emprise ne doit jamais réinterpréter les
-      // domaines de travail renseignés manuellement (dont `fluvial`).
-      nextCells[key] = { ...cell };
-    } else if (preserveExisting) {
-      nextCells[key] = { ...cell };
-      preservedOutsideBounds.push(key);
-    } else {
-      removed.push(key);
-    }
-  }
-
-  const added = [];
-  const { maxR, maxQ } = candidateRange(grid);
-  for (let r = 0; r <= maxR; r += 1) {
-    for (let q = 0; q <= maxQ; q += 1) {
-      const key = `${r}_${q}`;
-      if (nextCells[key]) continue;
-      const center = oceanHexCenter(q, r, grid);
-      if (center.x < -grid.widthPx || center.x > MAP_WIDTH + grid.widthPx || center.y < -grid.heightPx || center.y > MAP_HEIGHT + grid.heightPx) continue;
-      const ocean = hexOceanIntersection(q, r, grid, oceans);
-      if (!ocean) continue;
-      nextCells[key] = createCalmCell(q, r, grid, ocean.domain);
-      added.push(key);
-    }
-  }
-
-  const forcedIncluded = [];
-  for (const [key, override] of Object.entries(FORCE_INCLUDED_CELLS)) {
-    if (nextCells[key]) {
-      forcedIncluded.push({ key, ...override, action: Object.hasOwn(existing, key) ? 'preserved' : 'added' });
+const creees = {};
+for (let r = 0; r * grille.centerSpacingPx.y < HAUTEUR; r++) {
+  for (let q = 0; q * largeurHex < LARGEUR; q++) {
+    if (grille.cells[`${r}_${q}`]) continue;
+    const voisines = clesVoisines(r, q).map(cle => grille.cells[cle]).filter(Boolean);
+    const marines = voisines.filter(marine);
+    if (!marines.length) continue;
+    const x = largeurHex / 2 + (r & 1 ? largeurHex / 2 : 0) + q * largeurHex;
+    const y = rayon + r * grille.centerSpacingPx.y;
+    const part = partEau(eau, x, y, rayon);
+    const seuil = marines.length > 1 && marines.length === voisines.length ? EAU_MIN_COTE : EAU_MIN;
+    if (part < seuil) continue;
+    if (voisines.length >= 2 * marines.length) {
+      console.log(`? ${r}_${q} (${Math.round(x)} ; ${Math.round(y)}) voisines surtout fluviales : à renseigner à la main`);
       continue;
     }
-    const [r, q] = key.split('_').map(Number);
-    if (!Number.isInteger(q) || !Number.isInteger(r)) throw new Error(`Exception de cellule invalide : ${key}`);
-    nextCells[key] = createCalmCell(q, r, grid, override.domain);
-    if (override.natureNav) {
-      nextCells[key].natureNav = override.natureNav;
-      nextCells[key].natureNavSource = 'manual';
-    }
-    forcedIncluded.push({ key, ...override, action: 'added' });
+    creees[`${r}_${q}`] = creerCellule(q, r, x, y, marines);
+    const c = creees[`${r}_${q}`];
+    console.log(`+ ${r}_${q} (${Math.round(x)} ; ${Math.round(y)}) eau ${(part * 100).toFixed(1)} %, ${c.domain}, ${c.speedKnot} nd, vent de ${c.vent?.dirFromDeg ?? '?'}°, ${marines.length} voisine(s)`);
   }
-
-  const nextGrid = { ...grid, cells: nextCells, oceanBoundsSync: {
-    source: 'ZONES_OCEAN_BOUNDS',
-    method: 'exact hex/polygon intersection; exceptions topologiques explicites; preserved cells and domains unchanged; missing cells calm',
-    updatedAt: new Date().toISOString(),
-    preserveExisting,
-    removed: removed.length,
-    added: added.length,
-    forcedIncluded: forcedIncluded.map(entry => entry.key),
-  } };
-  const changedExistingDomains = Object.entries(existing)
-    .filter(([key]) => Object.hasOwn(nextCells, key))
-    .filter(([key, cell]) => nextCells[key].domain !== cell.domain)
-    .map(([key, cell]) => ({ key, before: cell.domain ?? null, after: nextCells[key].domain ?? null }));
-  if (changedExistingDomains.length) {
-    throw new Error(`La synchronisation a modifié ${changedExistingDomains.length} domaine(s) existant(s).`);
-  }
-  const report = {
-    grid: path.relative(ROOT, gridPath).replace(/\\/g, '/'),
-    zones: path.relative(ROOT, zonesPath).replace(/\\/g, '/'),
-    mode: write ? 'write' : 'dry-run',
-    cellsBefore: Object.keys(existing).length,
-    cellsAfter: Object.keys(nextCells).length,
-    preserved: Object.keys(existing).length - removed.length,
-    preservedOutsideBounds,
-    removed,
-    added,
-    forcedIncluded,
-    changedExistingDomains,
-    addedByDomain: Object.fromEntries(oceans.map(ocean => [ocean.domain, added.filter(key => nextCells[key].domain === ocean.domain).length])),
-  };
-  fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
-  if (outputPath) fs.writeFileSync(outputPath, serializeGrid(nextGrid), 'utf8');
-  if (write) fs.writeFileSync(gridPath, serializeGrid(nextGrid), 'utf8');
-  console.log(JSON.stringify({
-    mode: report.mode,
-    cellsBefore: report.cellsBefore,
-    cellsAfter: report.cellsAfter,
-    preserved: report.preserved,
-    removed: report.removed.length,
-    preservedOutsideBounds: report.preservedOutsideBounds.length,
-    added: report.added.length,
-    forcedIncluded: report.forcedIncluded,
-    addedByDomain: report.addedByDomain,
-    report: path.relative(ROOT, reportPath).replace(/\\/g, '/'),
-    output: outputPath ? path.relative(ROOT, outputPath).replace(/\\/g, '/') : null,
-  }, null, 2));
-  if (!write) console.log('\nSimulation uniquement : relancer avec --write après contrôle du rapport.');
 }
+Object.assign(grille.cells, creees);
+console.log(`Retirées (${retirees.length}) : ${retirees.join(' ') || 'aucune'}`);
+console.log(`Créées (${Object.keys(creees).length})`);
 
-main();
+if (process.argv.includes('--write')) {
+  delete grille.oceanBoundsSync;
+  const texte = fs.readFileSync(GRILLE, 'utf8');
+  const debut = texte.indexOf('const OCEAN_HEX_GRID = ') + 'const OCEAN_HEX_GRID = '.length;
+  const fin = texte.lastIndexOf('};') + 1;
+  fs.writeFileSync(GRILLE, texte.slice(0, debut) + JSON.stringify(grille) + texte.slice(fin));
+  console.log('Écrit : js/ocean-hex-grid.js');
+} else {
+  console.log('Simulation : relancer avec --write pour écrire.');
+}

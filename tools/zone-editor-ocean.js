@@ -58,6 +58,7 @@
       if (cell.source === 'calm' && oceanCellSpeed(cell) === 0
         && !(Number(cell.sources) > 0) && !(Number(cell.sourceCells) > 0)) return false;
       return cell.source === 'manual'
+        || cell.source === 'voisines'
         || cell.calmeRenseigne === true
         || Number(cell.sources) > 0
         || Number(cell.sourceCells) > 0
@@ -746,6 +747,7 @@
 
     function oceanCellSourceLabel(cell) {
       if (isOceanCalmCell(cell)) return 'calme';
+      if (cell?.source === 'voisines') return 'voisines';
       return isOceanManualCell(cell) ? 'manuel' : 'Copernicus';
     }
 

@@ -89,7 +89,7 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 ## 9. Points ouverts
 
 1. Relecture des fiches (§ 1).
-2. **Grille OCEAN en décalage avec le masque** : `node tools/sync-ocean-hex-grid-ocean-bounds.js` (à blanc) propose 71 cellules à ajouter et 51 à retirer. Presque tout est antérieur aux retouches du 25/12 (seules `58_99` et `89_119` sont nouvelles). Rien n'a été appliqué : l'outil ajoute des cellules calmes, sans vent, et certaines cellules à retirer ont pu être gardées exprès.
+2. Points non traités du § 11 (`107_82`, effet de seuil des courants).
 
 ## 10. Retouches de tracés et régénération (25/12/2026 au soir)
 
@@ -108,3 +108,14 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **Cellules revues et gardées** : `28_84` (2,83, bord ouest du banc des Bahamas) et les Martyrs sont dans le courant de Floride ; `64_56` (Catumal, 1,15) prolonge ses voisines du large `64_57` et `65_56`, les autres étant à 0 derrière le récif.
 - **Non traitées** : `107_82` (4111 ; 4619, îles des Perles), 1,44 nœud sans relevé, voisines de sens variés ; `36_94`, `37_94` et `38_96`, au nord-est de Nassau, 0,5 à 0,65 nœud sans relevé, cohérentes entre elles.
 - **Effet de seuil sur toute la grille** : 340 cellules marines, presque toutes entre 0,5 et 0,7 nœud, valent au moins le double de la médiane de leurs voisines. Presque aucune cellule n'est entre 0,30 et 0,40. Origine probable : l'ancienne accentuation du contraste (`speedCorrection`). À traiter globalement, pas à la main.
+
+## 12. Grille OCEAN accordée au masque (25/12/2026 au soir)
+
+- **L'ancien outil se trompait** : `sync-ocean-hex-grid-ocean-bounds.js` proposait 51 retraits et 71 ajouts. Parmi les retraits, 39 cellules portaient des fleuves, dont le carrefour `90_67` du Río Nicaragua. La plupart des ajouts ne contenaient pas d'eau, et l'eau située entre des îles lui échappait.
+- **Outil réécrit** : critère unique, la part d'eau du masque dans l'hexagone, mesurée pixel par pixel. Les cellules des fleuves ne sont jamais touchées. Une cellule créée reçoit de ses voisines marines directes le courant (moyenne des vecteurs), les trois vents et le domaine majoritaire (`source: 'voisines'`, nature côtière). Simulation par défaut, `--write` pour écrire. À relancer après toute retouche du masque.
+- **Retirées (23)**, sans eau : `14_84`, `15_40`, `48_78`, `50_83`, `53_89`, `65_91`, `73_27`, `80_69`, `82_38`, `94_144`, `95_128`, `97_62`, `109_2`, `111_2`, `117_56` à `117_64`.
+- **Créées (17, dont 13 marines)** : `51_74`, `52_86`, `55_87`, `56_97`, `58_97`, `58_99`, `58_100`, `63_123`, `63_131`, `64_115`, `89_119`, `93_149`, `101_70`. Quatre sont fluviales, les trois premières corrigées par Ronan : `94_99` (Magdalena, bras principal, calquée sur `94_100`), `27_78` (Arba de Canaveral, calquée sur `28_79`), `101_67` (Chiriquí d'après `101_68`, et Chiriquí Viejo d'après `102_68`), `101_71` (Río David, 1,25 nœud vers 135°). `101_70`, mer et fleuve, porte aussi le courant du Río David. L'outil les avait toutes créées côtières ; il signale maintenant, sans les créer, les cellules dont la moitié au moins des voisines sont fluviales.
+- **Contrôles** : 14 689 → 14 683 cellules, aucune autre modifiée, les 1 232 cellules de fleuve existantes inchangées ; 0 route témoin différente ; rails sans différence ; `tester-worker.js` 12 identiques. Un second passage ne propose plus rien.
+- **Zone Editor** : ces cellules portent l'étiquette « voisines » au lieu de « Copernicus » (`tools/zone-editor-ocean.js`).
+- **Têtes de cours ajoutées (6)**, accord de Ronan, fluviales, calquées sur la cellule d'aval du même cours : May `20_80` et `20_79` (0 nœud), bras B du Pato `115_124`, bras B du Bariquicometo `106_124`, Maryowapaneko `105_150` (bras principal seul), bras D de l'Orénoque `106_145`. Total : 14 689 cellules. Six autres cellules absentes sont traversées sur moins de 8 px, laissées telles quelles.
+- **May et Arba de Canaveral à 0 nœud** : voulu, classées « estuaire » dans `tools/fleuves/types-cours.json`.
