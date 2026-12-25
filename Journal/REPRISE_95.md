@@ -51,7 +51,23 @@ Question de Ronan : quelques km² à risque comptent en combat tactique, pas dan
 - **Effet**, navire de 5 m au Nav 3 ou de plus de 5 m dès que le banc est visible (Nav 2) : Petit-Goâve → Cartagena, 489 → 511 milles (+18 h) ; → Santo Domingo, 351 → 379 (+18 h) ; → Willemstad, 614 → 645 (+16 h). Rien de notable jusqu'à 3,5 m, ni pour 5 m à partir du Nav 4.
 - Deux routes témoins changent, HM-03 (466,3 → 465,3 h) et FL-11 (606,3 → 607,6 h), conformes ; référence réenregistrée. Mêmes contrôles qu'au § 2, carte et fiche vérifiées dans le navigateur.
 
-## 6. Points ouverts
+## 6. SVG de travail unique (25/12/2026)
+
+Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (référence, copie de secours, version éditée).
+
+- **Emplacement** : `Accessoires site pavillon noir\Sources SVG\Carte-de-travail\`. `pavillon-noir-carte.svg` (référence, lue par les outils), `pavillon-noir-carte - backup.svg`, `pavillon-noir-carte-corrections.svg` (le seul que Ronan ouvre dans Illustrator). Mode d'emploi dans `Sources SVG\README.txt`.
+- **Calques dont le SVG est la source** : `reseau-fluvial`, `passes-pilotees`, `hauts-fonds-ecartes` (Binoras, Ranas, Formiga).
+- **Calques dont le site est la source** : `masque-navigable`, `hauts-fonds`, `territoires`, `lieux` (188 positions, 80 rades), `domaines-ocean`. Recopiés par `tools/svg-reference/actualiser.js` ; `--verifier` dit s'ils sont périmés. Raison : dans l'ancien SVG fluvial, le masque avait 7 contours en retard, les hauts-fonds étaient les quatre bancs supprimés et les domaines dataient d'une ancienne grille.
+- **Fichier de corrections** : l'outil le remet à neuf seulement s'il est identique à la référence. Après intégration d'un chantier, le supprimer puis relancer l'outil.
+- **Fond de carte lié** (`jaillot-1708.jpg`) et non plus incorporé : 0,9 Mo au lieu de 10,5.
+- **Illustrator supprime les attributs `data-*`** des fleuves : toujours reporter les tracés dans la référence, ne jamais la remplacer par le fichier de corrections.
+- `CFG.SVG_PRINCIPAL` pointe vers la nouvelle référence. Contrôles : 245 objets fluviaux et 4 passes strictement identiques, `generer-rails.js --sans-ecriture` et index des fleuves sans différence ; seul l'en-tête de `passes-data.js` change. Rails et maillage non régénérés, inutile.
+- **Archivés** dans `Archives\dossier-parent-2026-12-25\` : `Reference-fluviale-2026-12-14\`, `Vents\` et `bathymetrie-09-bancs-simples\`.
+- **Non repris** : les 26 zones de vent dessinées le 22/12, obsolètes (remarque de Ronan) : la grille OCEAN porte depuis un vent par cellule, tiré des moyennes NCEP/NCAR. Dessin conservé dans l'archive ; `courants-marionnette.svg` et `courants-copernicus-quiver.svg` (données d'entrée de la bathymétrie, pas des dessins à éditer) ; `jaillot_1708-contour_global.svg` (chargé par le site).
+- **Outil « Zones de vent » supprimé** (décision de Ronan : approche abandonnée pour de bon, remplace la consigne de REPRISE_94, § 2) : `tools/zones-vent.html`, `.css`, `.js`, `tools/zones-vent-data.js` et sa carte dans l'Atelier. Le vent par cellule se consulte dans Zone Editor.
+- **À vérifier par Ronan** : ouverture et enregistrement du fichier de corrections dans Illustrator.
+
+## 7. Points ouverts
 
 1. Relecture des fiches (§ 1).
-2. Ensuite, clore le chantier Bathymétrie et passer au SVG de référence unique (REPRISE_94, § 17).
+2. Essai du fichier de corrections dans Illustrator (§ 6).

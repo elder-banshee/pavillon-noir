@@ -6,11 +6,10 @@ const RACINE = path.resolve(__dirname, '..', '..');
 
 module.exports = {
   RACINE,
-  // SVG principal de reference fluviale (hors depot). Surcharge possible par la
-  // variable d'environnement PN_SVG_FLUVIAL.
+  // Carte de travail unique, un calque par sujet (hors depot ; voir tools/svg-reference/).
+  // Surcharge possible par la variable d'environnement PN_SVG_FLUVIAL.
   SVG_PRINCIPAL: process.env.PN_SVG_FLUVIAL || path.resolve(RACINE, '..',
-    'Accessoires site pavillon noir', 'Sources SVG', 'Reference-fluviale-2026-12-14',
-    'pavillon-noir-reference-fluviale.svg'),
+    'Accessoires site pavillon noir', 'Sources SVG', 'Carte-de-travail', 'pavillon-noir-carte.svg'),
   SORTIE_JS: path.join(RACINE, 'js', 'fleuves-rails.js'),
   DOSSIER_RAPPORT: path.join(__dirname, 'rapport'),
   // Pas d'aplatissement des courbes de Bezier (px).
