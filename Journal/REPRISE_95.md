@@ -1,0 +1,57 @@
+# REPRISE 95 — Bancs de la Jamaïque, de Porto Rico, de Saona et du cap Tiburon (24 et 25/12/2026)
+
+Suite de REPRISE_94, § 15 et § 17. Ce document existe aussi dans les documents du projet, sous `claude/REPRISE_95.md`.
+
+## 1. Bancs intégrés
+
+Source : `bathymetrie-09-bancs-simples-jaillot-adaptés.svg` (dossier Bathymétrie, Générés), tracés de Ronan. Même méthode que REPRISE_94, § 14 : découpe au trait de côte (masque + 3 px), géométrie dans `ZONES_DATA`, fiche dans `ZONES_SHOAL`.
+
+| Tracé SVG | Identifiant | Visible | Libre | Avec expérience |
+|---|---|---|---|---|
+| `jamaique-1` | `banc-de-morant` | Nav 2 | 2,5 m | 3,5 m à Nav 3 |
+| `porto-rico-1` et `-2` | `banc-de-porto-rico` (2 contours) | Nav 2 | 3,5 m | 5 m à Nav 4 |
+| `Saona` | `banc-de-saona` | Nav 2 | 2,5 m | 3,5 m à Nav 3 |
+| `Tiburon-1` et `-2` | `banc-de-tiburon` (2 contours) | Nav 2 | 3,5 m | 5 m à Nav 4 |
+
+- **À relire par Ronan** : limites, niveaux de visibilité et textes des fiches, proposés par Claude d'après les fonds GEBCO de REPRISE_94, § 15.
+- L'identifiant `banc-de-porto-rico` est réutilisé, sans rapport avec l'ancien tracé supprimé.
+- Aucun port ni aucune rade ne se trouve dans ces bancs ; les passes de Kingston et de San Juan restent sans effet.
+- Guide mis à jour dans les deux copies (§ 1.4 et § 2.2).
+
+## 2. Effets et contrôles
+
+- **Trajets les plus touchés** : Santiago de Cuba → Kingston, 142 → 151 milles pour 3,5 m au Nav 2 (+7,5 % de durée), 140 → 151 milles pour 5 m au Nav 5 (+10,7 %). Aucun trajet essayé ne devient impossible.
+- **Deux routes témoins changent** : DE-03 (Santo Domingo → San Juan), 251,3 → 252,1 h, à cause de Saona, et FL-12 (Charles Town → Truxillo), 790,0 → 780,3 h, conforme. Elle traverse le banc de Porto Rico, où le courant ne compte pas : le Pilote y gagne un peu de temps. Référence réenregistrée.
+- Maillage à jour (masque non modifié), `tester-worker.js` 12 identiques, audit de texte inchangé (3 erreurs antérieures), carte et fiche de Porto Rico affichées dans le navigateur sans erreur.
+
+## 3. Saona (25/12/2026)
+
+- Contour tracé par Ronan, intégré avec la même méthode. Il ferme le détroit entre Saona et Hispaniola aux navires qui calent trop. Avec un tracé presque identique, un navire de 5 m au Nav 5 fait 280 milles au lieu de 267 de Santo Domingo à San Juan, et 489 au lieu de 465 de Cap-Français à Santo Domingo.
+- `banc-saona-proposition.svg`, proposition de Claude devenue inutile, supprimé.
+
+## 4. Petits bancs : pertinents à l'échelle du Pilote ? (25/12/2026)
+
+Question de Ronan : quelques km² à risque comptent en combat tactique, pas dans le Pilote. Essai dans le pire cas (banc interdit au navire, Nav 5), 90 trajets entre 10 ports. Sainte-Croix, Nevis et Tiburon : contours approximatifs relevés sur Jaillot par Claude.
+
+| Banc | Trajets modifiés | Effet le plus fort |
+|---|---|---|
+| Binoras | 0 | aucun |
+| Ranas | 0 | aucun |
+| Sainte-Croix (est) | 0 | aucun |
+| Nevis | 1 | Basseterre → Bridgetown, +2,9 h (+1,5 %) |
+| Formiga | 5 | Santiago de Cuba → Santo Domingo, +9,2 h (+2,3 %) |
+| Tiburon (ouest) | 10 | Petit-Goâve → Cartagena, +22 milles, +18,3 h (+7,7 %) |
+
+- **Décision de Ronan** : Binoras, Ranas et Formiga retirés (contours, fiches, guide) ; leurs tracés restent dans le SVG (`jamaique-2` à `-4`). Sainte-Croix et Nevis non dessinés. Tiburon ajouté.
+- Critère proposé par Claude : un banc entre dans le Pilote s'il borde une côte ou un passage que les routes serrent.
+
+## 5. Cap Tiburon (25/12/2026)
+
+- Tracés de Ronan. Chez Jaillot, « C. and Bay Tabran » : le cap et la baie de Tiburon (lecture de Ronan).
+- **Effet**, navire de 5 m au Nav 3 ou de plus de 5 m dès que le banc est visible (Nav 2) : Petit-Goâve → Cartagena, 489 → 511 milles (+18 h) ; → Santo Domingo, 351 → 379 (+18 h) ; → Willemstad, 614 → 645 (+16 h). Rien de notable jusqu'à 3,5 m, ni pour 5 m à partir du Nav 4.
+- Deux routes témoins changent, HM-03 (466,3 → 465,3 h) et FL-11 (606,3 → 607,6 h), conformes ; référence réenregistrée. Mêmes contrôles qu'au § 2, carte et fiche vérifiées dans le navigateur.
+
+## 6. Points ouverts
+
+1. Relecture des fiches (§ 1).
+2. Ensuite, clore le chantier Bathymétrie et passer au SVG de référence unique (REPRISE_94, § 17).

@@ -284,6 +284,16 @@ const ZONES_DATA = {
     ],
   ],
 
+  'banc-de-morant': [  // haut-fond — 1 contour, 30 pts
+    [
+      [4864, 2889], [4881, 2892], [4899, 2892], [4910, 2889], [4916, 2883], [4917, 2874],
+      [4912, 2861], [4902, 2846], [4889, 2832], [4862, 2812], [4851, 2808], [4811, 2805],
+      [4794, 2809], [4785, 2813], [4795, 2819], [4801, 2818], [4806, 2814], [4815, 2815],
+      [4820, 2818], [4825, 2819], [4833, 2827], [4838, 2830], [4852, 2840], [4858, 2850],
+      [4869, 2855], [4889, 2874], [4891, 2877], [4888, 2882], [4872, 2887], [4866, 2887],
+    ],
+  ],
+
   'banc-de-panama': [  // haut-fond — 1 contour, 34 pts
     [
       [3960, 4497], [3966, 4513], [3973, 4522], [3980, 4524], [3983, 4519], [3988, 4489],
@@ -310,6 +320,55 @@ const ZONES_DATA = {
     [
       [7388, 4038], [7381, 4052], [7394, 4057], [7406, 4050], [7407, 4032], [7411, 4020],
       [7408, 4012], [7402, 4008], [7394, 4007],
+    ],
+  ],
+
+  'banc-de-porto-rico': [  // 2 contour(s), 93 pts
+    [
+      [6371, 2710], [6366, 2712], [6362, 2715], [6361, 2727], [6376, 2786], [6386, 2845],
+      [6391, 2858], [6396, 2862], [6400, 2861], [6405, 2857], [6414, 2844], [6421, 2831],
+      [6425, 2827], [6437, 2829], [6469, 2840], [6479, 2839], [6516, 2843], [6534, 2841],
+      [6578, 2818], [6605, 2803], [6622, 2789], [6636, 2778], [6624, 2777], [6620, 2773],
+      [6615, 2778], [6610, 2780], [6604, 2779], [6599, 2776], [6587, 2776], [6578, 2784],
+      [6574, 2788], [6571, 2794], [6568, 2798], [6562, 2798], [6557, 2795], [6556, 2789],
+      [6558, 2784], [6553, 2782], [6547, 2784], [6543, 2789], [6538, 2791], [6534, 2795],
+      [6528, 2795], [6522, 2796], [6517, 2799], [6512, 2803], [6507, 2803], [6502, 2800],
+      [6498, 2796], [6493, 2798], [6491, 2804], [6486, 2807], [6480, 2807], [6476, 2810],
+      [6470, 2808], [6462, 2793], [6459, 2798], [6459, 2810], [6458, 2815], [6447, 2820],
+      [6442, 2821], [6437, 2819], [6434, 2813], [6430, 2810], [6424, 2813], [6419, 2815],
+      [6413, 2815], [6410, 2810], [6404, 2793], [6404, 2781], [6402, 2776], [6397, 2773],
+      [6394, 2768], [6393, 2762], [6397, 2752], [6387, 2745], [6383, 2740], [6381, 2735],
+      [6380, 2729], [6378, 2724], [6374, 2720], [6370, 2715],
+    ],
+    [
+      [6352, 2811], [6354, 2827], [6359, 2833], [6364, 2834], [6369, 2830], [6372, 2821],
+      [6371, 2814], [6368, 2803], [6364, 2797], [6359, 2798], [6354, 2803],
+    ],
+  ],
+
+  'banc-de-saona': [  // haut-fond — 1 contour, 47 pts
+    [
+      [6126, 2776], [6127, 2788], [6124, 2797], [6151, 2781], [6155, 2781], [6160, 2787],
+      [6167, 2809], [6161, 2816], [6150, 2820], [6140, 2828], [6129, 2829], [6119, 2833],
+      [6106, 2834], [6101, 2838], [6093, 2839], [6092, 2842], [6096, 2845], [6110, 2847],
+      [6143, 2843], [6164, 2836], [6183, 2834], [6191, 2830], [6195, 2820], [6191, 2805],
+      [6187, 2796], [6168, 2776], [6165, 2766], [6169, 2760], [6176, 2758], [6213, 2755],
+      [6217, 2753], [6218, 2747], [6208, 2732], [6187, 2715], [6189, 2722], [6190, 2737],
+      [6187, 2739], [6175, 2739], [6165, 2744], [6152, 2742], [6148, 2746], [6144, 2753],
+      [6142, 2763], [6140, 2765], [6136, 2762], [6133, 2763], [6128, 2768],
+    ],
+  ],
+
+  'banc-de-tiburon': [  // haut-fond — 2 contours, 30 pts
+    [
+      [5060, 2837], [5064, 2842], [5069, 2846], [5081, 2845], [5090, 2839], [5094, 2834],
+      [5098, 2826], [5099, 2823], [5089, 2825], [5088, 2823], [5097, 2819], [5093, 2814],
+      [5086, 2812], [5078, 2812], [5070, 2815], [5061, 2824],
+    ],
+    [
+      [5096, 2853], [5094, 2861], [5097, 2868], [5104, 2872], [5112, 2872], [5116, 2870],
+      [5123, 2863], [5127, 2855], [5128, 2849], [5121, 2847], [5119, 2844], [5121, 2838],
+      [5115, 2837], [5103, 2844],
     ],
   ],
 
@@ -423,7 +482,8 @@ const ZONES_DATA = {
 
   'boreque': [  // 1 contour(s), 6 pts
     [
-      [6687, 2780], [6675, 2780], [6667, 2791], [6692, 2804], [6697, 2795], [6687, 2780]
+      [6684, 2802], [6680, 2797], [6675, 2794], [6670, 2792], [6666, 2789], [6667, 2784],
+      [6672, 2780], [6684, 2779], [6693, 2788], [6694, 2794], [6694, 2799], [6690, 2803]
     ]
   ],
 
@@ -1956,18 +2016,30 @@ const ZONES_DATA = {
 
   'porto-rico': [  // 4 contour(s), 86 pts
     [
-      [6448, 2820], [6459, 2813], [6463, 2793], [6467, 2804], [6477, 2810], [6491, 2803],
-      [6496, 2791], [6504, 2803], [6511, 2803], [6560, 2779], [6556, 2794], [6563, 2798],
-      [6569, 2796], [6586, 2776], [6610, 2781], [6618, 2775], [6618, 2770], [6626, 2778],
-      [6643, 2776], [6650, 2760], [6667, 2752], [6675, 2741], [6687, 2739], [6690, 2731],
-      [6687, 2720], [6673, 2713], [6654, 2693], [6619, 2702], [6600, 2700], [6591, 2708],
-      [6561, 2708], [6557, 2713], [6551, 2713], [6541, 2700], [6532, 2700], [6519, 2707],
-      [6505, 2706], [6451, 2720], [6418, 2714], [6406, 2721], [6394, 2708], [6373, 2707],
-      [6370, 2716], [6381, 2726], [6385, 2743], [6397, 2753], [6393, 2770], [6404, 2778],
-      [6409, 2810], [6413, 2815], [6423, 2815], [6428, 2809], [6438, 2821], [6448, 2820],
+         [6649, 2762], [6646, 2773], [6642, 2777], [6636, 2778], [6624, 2777], [6620, 2773],
+          [6615, 2778], [6610, 2780], [6604, 2779], [6599, 2776], [6587, 2776], [6578, 2784],
+          [6574, 2788], [6571, 2794], [6568, 2798], [6562, 2798], [6557, 2795], [6556, 2789],
+          [6558, 2784], [6553, 2782], [6547, 2784], [6543, 2789], [6538, 2791], [6534, 2795],
+          [6528, 2795], [6522, 2796], [6517, 2799], [6512, 2803], [6507, 2803], [6502, 2800],
+          [6498, 2796], [6493, 2798], [6491, 2804], [6486, 2807], [6480, 2807], [6476, 2810],
+          [6470, 2808], [6462, 2793], [6459, 2798], [6459, 2810], [6458, 2815], [6447, 2820],
+          [6442, 2821], [6437, 2819], [6434, 2813], [6430, 2810], [6424, 2813], [6419, 2815],
+          [6413, 2815], [6410, 2810], [6404, 2793], [6404, 2781], [6402, 2776], [6397, 2773],
+          [6394, 2768], [6393, 2762], [6397, 2752], [6387, 2745], [6383, 2740], [6381, 2735],
+          [6380, 2729], [6378, 2724], [6374, 2720], [6370, 2715], [6371, 2710], [6376, 2707],
+          [6388, 2707], [6394, 2708], [6398, 2711], [6402, 2716], [6406, 2720], [6411, 2718],
+          [6416, 2715], [6428, 2714], [6434, 2714], [6445, 2719], [6451, 2719], [6457, 2718],
+          [6468, 2717], [6480, 2712], [6492, 2712], [6497, 2710], [6502, 2706], [6520, 2706],
+          [6525, 2705], [6530, 2701], [6535, 2700], [6541, 2700], [6550, 2708], [6551, 2713],
+          [6557, 2713], [6561, 2708], [6591, 2708], [6593, 2703], [6598, 2700], [6616, 2701],
+          [6622, 2701], [6627, 2699], [6633, 2699], [6643, 2693], [6655, 2693], [6662, 2703],
+          [6667, 2705], [6671, 2710], [6681, 2714], [6686, 2718], [6689, 2723], [6690, 2729],
+          [6690, 2735], [6686, 2739], [6674, 2741], [6670, 2746], [6667, 2751], [6663, 2755],
+          [6653, 2757],
     ],
     [
-      [6687, 2780], [6675, 2780], [6667, 2791], [6692, 2804], [6697, 2795], [6687, 2780],
+      [6684, 2802], [6680, 2797], [6675, 2794], [6670, 2792], [6666, 2789], [6667, 2784],
+      [6672, 2780], [6684, 2779], [6693, 2788], [6694, 2794], [6694, 2799], [6690, 2803],
     ],
     {
       fit: false,
@@ -3092,6 +3164,17 @@ const ZONES_SHOAL = {
     note_mj: "6 m d'eau en moyenne (GEBCO 2026). Les pêcheries de Cubagua sont épuisées depuis longtemps.",
   },
 
+  'banc-de-morant': {
+    label: "Récifs de la pointe Morant",
+    visibiliteNav: 2,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
+    passageNav: 3,
+    risque: "Récifs proches de la côte, au vent de l'île : un navire qui touche y est poussé à terre par l'alizé.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Récifs et petits fonds qui bordent la pointe orientale de la Jamaïque. Les navires venus du vent la doublent au large avant de gagner Port Royal et Kingston.",
+    note_mj: "Tracé d'après la carte Jaillot, nettement plus large que les fonds réels. Près de la moitié des fonds de 20 m ou moins n'atteint pas 6 m (GEBCO 2026).",
+  },
+
   'banc-de-panama': {
     label: "Banc des îles des Perles",
     visibiliteNav: 3,
@@ -3112,6 +3195,39 @@ const ZONES_SHOAL = {
     risque: "Échouage dans la vase. L'eau trouble de l'Orénoque cache le fond.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 3. Interdit au-delà.",
     contexte: "Bancs de vase apportés par l'Orénoque au fond du golfe de Paria. L'eau y est brune et les fonds changent d'une année à l'autre.",
     note_mj: "3 m d'eau en valeur médiane (GEBCO 2026). La vase ne casse pas une coque, mais elle la retient.",
+  },
+
+  'banc-de-porto-rico': {
+    label: "Banc de Porto Rico",
+    visibiliteNav: 2,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Récifs et cayes dispersés sur un plateau plus profond : le danger est rarement visible avant qu'on soit dessus.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Hauts-fonds qui bordent l'ouest et le sud de Porto Rico, de la pointe de l'Aguada au sud-est de l'île, avec un petit banc détaché à l'ouest. La côte nord et San Juan en sont exempts.",
+    note_mj: "Tracé d'après la carte Jaillot. À l'ouest et au sud, 240 km² à 6 m ou moins, sur 1 170 km² à 20 m ou moins (GEBCO 2026).",
+  },
+
+  'banc-de-saona': {
+    label: "Banc de Saona",
+    visibiliteNav: 2,
+    tirantMax: 2.5,
+    tirantMaxNav: 3.5,
+    passageNav: 3,
+    risque: "Récifs au large de l'île, sable et herbiers dans le détroit : on s'échoue à l'intérieur, on ouvre la coque à l'extérieur.\nPassage libre jusqu'à 2,5 m de tirant d'eau ; jusqu'à 3,5 m à partir de Navigation 3. Interdit au-delà.",
+    contexte: "Hauts-fonds qui entourent l'est et le sud de l'île de Saona, barrent le détroit entre l'île et Hispaniola, et remontent vers le cap Engaño. Les gros navires passent au large de Saona.",
+    note_mj: "Tracé d'après la carte Jaillot, confirmé par les mesures actuelles : autour de Saona et de Catalina, la moitié des fonds de 20 m ou moins n'atteint pas 6 m (GEBCO 2026).",
+  },
+
+  'banc-de-tiburon': {
+    label: "Bancs du cap Tiburon",
+    visibiliteNav: 2,
+    tirantMax: 3.5,
+    tirantMaxNav: 5,
+    passageNav: 4,
+    risque: "Petits fonds et récifs au ras d'un cap très fréquenté : on touche en voulant couper au plus court.\nPassage libre jusqu'à 3,5 m de tirant d'eau ; jusqu'à 5 m à partir de Navigation 4. Interdit au-delà.",
+    contexte: "Deux petits bancs à la pointe sud-ouest de Saint-Domingue, devant le cap et la baie de Tiburon. Les navires qui vont de Petit-Goâve à la côte sud les rencontrent en doublant la pointe.",
+    note_mj: "Tracé d'après la carte Jaillot (« C. and Bay Tabran »). 31 km² à 6 m ou moins, sur 248 km² à 20 m ou moins (GEBCO 2026).",
   },
 
   'banc-des-cavezas': {
