@@ -6,7 +6,6 @@
     const IMG_W = CARTE_IMAGE.width;   // 8500
     const IMG_H = CARTE_IMAGE.height;  // 5320
     const IMG_SRC = '../' + CARTE_IMAGE.src; // chemin relatif depuis tools/
-    const OCEAN_MASK_SRC = 'assets/oceanbounds-mask.svg';
     const SEA_CELL_SIZE = 50;
     const ZONE_TOOLS = [
       { id: 'select', label: 'Sélection', icon: '◈', title: 'Sélectionner une zone / déplacer un point' },

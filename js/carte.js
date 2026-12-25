@@ -13,6 +13,7 @@ let zoneActive = null;
 let layersZones = {};
 let maritimeActive = null;
 let layersMaritimes = {};
+let masqueNavigableLayer = null;
 let markersMap = {};
 let pinActive = null;
 let panneauGaucheOuvert = true;
@@ -146,11 +147,11 @@ function sourceMaritimeHautsFonds() {
 
 function styleMaritime(active = false) {
   return {
-    color: active ? '#f2e8d5' : '#e2b96a',
-    weight: weightPourZoom(active ? 1.8 : 0.7, carte.getZoom()),
-    opacity: active ? 0.95 : 0.72,
-    fillColor: '#c8973a',
-    fillOpacity: active ? 0.34 : 0.18,
+    color: active ? '#f2e8d5' : '#8f1d2c',
+    weight: weightPourZoom(active ? 1.8 : 0.9, carte.getZoom()),
+    opacity: 0.95,
+    fillColor: '#d1495b',
+    fillOpacity: active ? 0.75 : 0.55,
     fillRule: 'evenodd',
     className: 'carte-zone carte-zone--maritime carte-zone--shoal' + (active ? ' carte-zone--active' : ''),
     renderer: rendererZones,
@@ -887,7 +888,25 @@ function nettoyerCouchesMaritimes() {
   layersMaritimes = {};
 }
 
+// Eaux navigables, sous les hauts-fonds : même condition d'affichage qu'eux.
+function renderMasqueNavigable() {
+  const visible = overlayMode === 'maritime' && modeMJ;
+  if (!visible && masqueNavigableLayer) {
+    carte.removeLayer(masqueNavigableLayer);
+    masqueNavigableLayer = null;
+  }
+  if (!visible || masqueNavigableLayer) return;
+  const { width, height } = CARTE_IMAGE;
+  const contours = Object.fromEntries(Object.entries(ZONES_OCEAN_BOUNDS)
+    .map(([id, { zone }]) => [id, [zone.exterior, ...(zone.holes || [])]]));
+  masqueNavigableLayer = L.imageOverlay(urlMasqueNavigable(contours, width, height), [[0, 0], [height, width]], {
+    opacity: 0.45,
+    interactive: false,
+  }).addTo(carte);
+}
+
 function renderZones() {
+  renderMasqueNavigable();
   if (overlayMode !== 'maritime') nettoyerCouchesMaritimes();
   Object.values(layersZones).forEach(g => {
     g.eachLayer(poly => carte.removeLayer(poly));

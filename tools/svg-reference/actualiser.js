@@ -1,5 +1,6 @@
 // Carte de travail unique (SVG hors dépôt, CFG.SVG_PRINCIPAL) : recopie depuis les données
 // du site les calques dont le site est la source. Les autres calques ne sont jamais modifiés.
+// Régénère aussi tools/assets/oceanbounds-mask.svg, l'image du masque dans l'Atelier.
 //   node tools/svg-reference/actualiser.js              (réécrit la référence et sa copie de secours)
 //   node tools/svg-reference/actualiser.js --verifier   (dit seulement si un calque est périmé)
 //
@@ -11,10 +12,12 @@ const path = require('path');
 const vm = require('vm');
 const CFG = require('../fluvial-rails/config');
 const G = require('../fluvial-rails/geometrie');
+const { svgMasqueNavigable } = require('../../js/masque-navigable');
 
 const REFERENCE = CFG.SVG_PRINCIPAL;
 const SECOURS = REFERENCE.replace(/\.svg$/, ' - backup.svg');
 const CORRECTIONS = REFERENCE.replace(/\.svg$/, '-corrections.svg');
+const IMAGE_MASQUE = path.join(CFG.RACINE, 'tools', 'assets', 'oceanbounds-mask.svg');
 
 const DOMAINES = {
   atlantic: ['Atlantique', '#496aca'], bahamas: ['Bahamas', '#c27dcb'], caribbean: ['Caraïbes', '#54b99d'],
@@ -40,8 +43,12 @@ function groupeZone(id, nom, contours, style) {
 }
 
 // Contour d'un domaine : arêtes d'hexagones qui ne séparent pas deux cellules du même domaine.
+// Un sommet est repéré par son rang dans le réseau (pas : une demi-largeur en x, un demi-rayon
+// en y), et non par ses coordonnées arrondies : deux cellules voisines le retrouvent à coup sûr.
 function contourDomaine(cellules, rayon) {
-  const cle = p => p.map(v => Math.round(v)).join();
+  const [{ x: x0, y: y0 }] = cellules;
+  const [pasX, pasY] = [rayon * Math.cos(Math.PI / 6), rayon / 2];
+  const cle = ([x, y]) => `${Math.round((x - x0) / pasX)},${Math.round((y - y0) / pasY)}`;
   const aretes = new Map();
   for (const { x, y } of cellules) {
     const h = G.hexagone(x, y, rayon);
@@ -123,6 +130,10 @@ for (const [id, contenu] of Object.entries(calquesDuSite())) {
   perimes.push(id);
   apres = apres.slice(0, a) + nouveau + apres.slice(b);
 }
+const { ZONES_OCEAN_BOUNDS: masque } = lire('zones-data.js', 'ZONES_OCEAN_BOUNDS');
+const image = svgMasqueNavigable(Object.fromEntries(Object.entries(masque)
+  .map(([id, { zone }]) => [id, [zone.exterior, ...(zone.holes || [])]])), 8500, 5320);
+if (fs.readFileSync(IMAGE_MASQUE, 'utf8') !== image) perimes.push('image du masque (Atelier)');
 console.log(perimes.length ? `Calques périmés : ${perimes.join(', ')}.` : 'Tous les calques du site sont à jour.');
 
 if (process.argv.includes('--verifier')) {
@@ -131,6 +142,7 @@ if (process.argv.includes('--verifier')) {
   // Le fichier de corrections n'est remplacé que s'il ne contient aucun travail de Ronan.
   const libre = !fs.existsSync(CORRECTIONS) || fs.readFileSync(CORRECTIONS, 'utf8') === avant;
   for (const f of [REFERENCE, SECOURS, ...(libre ? [CORRECTIONS] : [])]) fs.writeFileSync(f, apres);
+  fs.writeFileSync(IMAGE_MASQUE, image);
   console.log(`Référence et copie de secours écrites. ${libre
     ? 'Fichier de corrections remis à neuf.'
     : 'Fichier de corrections conservé : il contient des modifications.'}`);

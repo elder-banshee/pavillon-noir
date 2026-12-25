@@ -619,7 +619,8 @@
     function renderOceanMaskLayer() {
       if (oceanMaskLayer) return;
       const bounds = L.latLngBounds(pxToLatLng(0, IMG_H), pxToLatLng(IMG_W, 0));
-      oceanMaskLayer = L.imageOverlay(OCEAN_MASK_SRC, bounds, {
+      // Copie de travail : une retouche du masque (onglet Ocean Bounds) se voit aussitôt ici.
+      oceanMaskLayer = L.imageOverlay(urlMasqueNavigable(zonesWorkingCopy.OCEAN_BOUNDS, IMG_W, IMG_H), bounds, {
         opacity: 0.78,
         interactive: false,
       }).addTo(map);
@@ -1060,7 +1061,7 @@
         fill: showCurrent,
         fillOpacity: showCurrent ? 1 : 0,
         interactive: false,
-        ...(ctx.isVent ? ventStyleRemplissage(cell) : {}),
+        ...(ctx.isVent ? ventStyleCellule(cell) : {}),
       };
     }
 

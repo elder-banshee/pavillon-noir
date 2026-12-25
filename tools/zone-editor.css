@@ -260,6 +260,10 @@
       color: #d99dea;
     }
 
+    .editor-menu button[data-editor="vent"] {
+      color: #f3d28a;
+    }
+
     .editor-menu button[data-editor="semaphore"] {
       color: #8fd8f2;
     }
@@ -272,6 +276,11 @@
     .editor-menu button[data-editor="ocean"]:hover {
       background: rgba(160, 80, 210, 0.14);
       border-color: rgba(180, 100, 220, 0.4);
+    }
+
+    .editor-menu button[data-editor="vent"]:hover {
+      background: rgba(210, 165, 60, 0.14);
+      border-color: rgba(220, 175, 80, 0.4);
     }
 
     .editor-menu button[data-editor="semaphore"]:hover {

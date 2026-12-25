@@ -65,9 +65,24 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **Archivés** dans `Archives\dossier-parent-2026-12-25\` : `Reference-fluviale-2026-12-14\`, `Vents\` et `bathymetrie-09-bancs-simples\`.
 - **Non repris** : les 26 zones de vent dessinées le 22/12, obsolètes (remarque de Ronan) : la grille OCEAN porte depuis un vent par cellule, tiré des moyennes NCEP/NCAR. Dessin conservé dans l'archive ; `courants-marionnette.svg` et `courants-copernicus-quiver.svg` (données d'entrée de la bathymétrie, pas des dessins à éditer) ; `jaillot_1708-contour_global.svg` (chargé par le site).
 - **Outil « Zones de vent » supprimé** (décision de Ronan : approche abandonnée pour de bon, remplace la consigne de REPRISE_94, § 2) : `tools/zones-vent.html`, `.css`, `.js`, `tools/zones-vent-data.js` et sa carte dans l'Atelier. Le vent par cellule se consulte dans Zone Editor.
-- **À vérifier par Ronan** : ouverture et enregistrement du fichier de corrections dans Illustrator.
+- **Essai dans Illustrator réussi** (Ronan) : échelle, neuf calques et noms conservés, aucun objet perdu. Un objet modifié peut recevoir un suffixe (`passe-campeche_1_`), à ignorer au report.
 
-## 7. Points ouverts
+## 7. Premier chantier sur le SVG unique (25/12/2026, après-midi)
+
+- **Passe de Campêche** redessinée par Ronan : l'ancienne traversait une île (30 points à terre sur 76), la nouvelle reste en mer et finit à 8 px du bord du banc. `passes-data.js` régénéré.
+- **Cellule `50_69`** corrigée par Ronan dans la grille : `gulf_mexico` au lieu d'`atlantic`, courant 0,18 nœud vers 145° au lieu de 0,51 vers 0°, comme ses voisines.
+- **Tracés parasites des domaines** : défaut de `tools/svg-reference/actualiser.js`, corrigé. Les sommets d'hexagones étaient appariés par coordonnées arrondies ; deux cellules voisines pouvaient différer d'un pixel, d'où des lignes le long de certaines rangées. Ils le sont maintenant par leur rang dans le réseau.
+- **Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, maillage à jour. Référence, copie de secours et fichier de corrections remis au même état.
+- **Cellule `48_78`** (3889 ; 2088), au nord-ouest de Cuba, rattachée à `florida` au lieu de `bahamas` (accord de Ronan), comme ses voisines. Plus aucune cellule isolée de son domaine, hors fluvial.
+
+## 8. Ajustements d'affichage (25/12/2026)
+
+- **Masque navigable** : `oceanbounds-mask.svg` était une copie figée, donc en retard. Zone Editor (OCÉANOGRAPHIE, ANÉMOLOGIE, SÉMAPHORE) et la carte le dessinent maintenant depuis les contours en mémoire, avec `js/masque-navigable.js`. Dans Zone Editor, c'est la copie de travail : une retouche de l'onglet Ocean Bounds se voit aussitôt.
+- Le fichier `tools/assets/oceanbounds-mask.svg` ne sert plus qu'à l'image de l'Atelier. Régénéré par `tools/svg-reference/actualiser.js`, et contrôlé par `--verifier`. L'ancien contenait aussi le Bariana et une retouche du Tabasco, absents du masque.
+- **Overlay Hauts-fonds** : eaux navigables en bleu (opacité 0,45) sous les bancs, bancs en rouge (`#d1495b`, contour `#8f1d2c`) au lieu de l'ocre ; pastilles de la légende et du panneau assorties. Toujours réservé au mode MJ.
+- **ANÉMOLOGIE** : libellé du menu lisible (couleur du bouton de mode) ; plus de bordures de nature de navigation sur les cellules. OCÉANOGRAPHIE inchangée.
+- **Contrôles** : carte, Zone Editor et Atelier vérifiés dans le navigateur sans erreur ; 0 route témoin différente.
+
+## 9. Points ouverts
 
 1. Relecture des fiches (§ 1).
-2. Essai du fichier de corrections dans Illustrator (§ 6).

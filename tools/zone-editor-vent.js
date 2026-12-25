@@ -56,8 +56,13 @@
       return oceanSpeedColor(speed, VENT_ECHELLE_NOEUDS);
     }
 
-    // Remplissage : couleur de la force du vent ; cellule non renseignée en gris léger.
-    function ventStyleRemplissage(cell) {
+    // Couleur de la force du vent ; cellule non renseignée en gris léger. Pas de bordure :
+    // celles d'OCÉANOGRAPHIE signalent la nature de navigation, sans objet pour le vent.
+    function ventStyleCellule(cell) {
+      return { ...ventRemplissage(cell), color: 'transparent', weight: 0 };
+    }
+
+    function ventRemplissage(cell) {
       const v = ventCellule(cell);
       if (!v) return { fillColor: 'rgba(118, 126, 140, 0.22)', fill: true, fillOpacity: 1 };
       const speed = Number(v.speedKnot);
