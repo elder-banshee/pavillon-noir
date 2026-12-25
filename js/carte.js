@@ -1060,6 +1060,24 @@ function renderZones() {
 
 // ─── Hauts-fonds ─────────────────────────────────────────────
 
+// Îles entièrement comprises dans un contour de haut-fond, d'après le masque navigable : elles
+// y sont découpées à l'affichage. Rien à saisir dans ZONES_DATA, où un haut-fond reste une
+// simple liste de contours.
+let ilesDuMasque = null;
+function ilesDansContour(contour) {
+  ilesDuMasque ??= Object.values(ZONES_OCEAN_BOUNDS).flatMap(({ zone }) => zone.holes || []);
+  const dedans = ([x, y]) => {
+    let c = false;
+    for (let i = 0, j = contour.length - 1; i < contour.length; j = i++) {
+      const [xi, yi] = contour[i];
+      const [xj, yj] = contour[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  return ilesDuMasque.filter(ile => ile.every(dedans));
+}
+
 function renderMaritime() {
   nettoyerCouchesMaritimes();
   if (overlayMode !== 'maritime' || !modeMJ) return;
@@ -1068,7 +1086,9 @@ function renderMaritime() {
     const { id } = hautFond;
     const polygones = hautFond.zone
       .filter(contour => contour.length >= 3)
-      .map(contour => L.polygon(contour.map(([x, y]) => pixelToLatLng(x, y)), styleMaritime(maritimeActive === id)));
+      .map(contour => L.polygon(
+        [contour, ...ilesDansContour(contour)].map(anneau => anneau.map(([x, y]) => pixelToLatLng(x, y))),
+        styleMaritime(maritimeActive === id)));
 
     if (!polygones.length) return;
 

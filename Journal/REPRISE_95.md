@@ -84,6 +84,27 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **ANÉMOLOGIE** : libellé du menu lisible (couleur du bouton de mode) ; plus de bordures de nature de navigation sur les cellules, ni de couleur selon la force du vent (uniforme, 15 nœuds, sans usage) ; seules les cellules sans vent restent grisées. OCÉANOGRAPHIE inchangée.
 - **Contrôles** : carte, Zone Editor et Atelier vérifiés dans le navigateur sans erreur ; 0 route témoin différente.
 
+- **Îles dans les bancs** : `ilesDansContour` (`js/carte.js`) découpe à l'affichage les îles du masque entièrement comprises dans un haut-fond (241, dont Andros). Ne pas ajouter de `holes` dans `ZONES_DATA` : un haut-fond y reste une simple liste de contours. Le Pilote n'en a pas besoin, ces îles étant déjà hors du masque.
+
 ## 9. Points ouverts
 
 1. Relecture des fiches (§ 1).
+2. **Grille OCEAN en décalage avec le masque** : `node tools/sync-ocean-hex-grid-ocean-bounds.js` (à blanc) propose 71 cellules à ajouter et 51 à retirer. Presque tout est antérieur aux retouches du 25/12 (seules `58_99` et `89_119` sont nouvelles). Rien n'a été appliqué : l'outil ajoute des cellules calmes, sans vent, et certaines cellules à retirer ont pu être gardées exprès.
+
+## 10. Retouches de tracés et régénération (25/12/2026 au soir)
+
+- **Tracés de Ronan** : banc des Bahamas, banc de Coro (maintenant en deux contours), Cuba et Venezuela ; dans le masque, côte de Cuba et quatre îlots.
+- **Régénérés** : rails, maillage, carte de travail et image de l'Atelier. Index des fleuves inchangé.
+- **Maracaibo** : deux portails mer de 4 px deviennent un seul de 14 px, les îlots de l'entrée ayant été déplacés.
+- **Routes témoins** : 12 changent, toutes conformes. La plus nette, Nassau → Harbour Island, 71,8 → 77,0 h à distance égale, vient du nouveau contour du banc des Bahamas (le courant ne compte pas sur un banc). Willemstad → Maracaibo : 72,0 → 76,0 h, à cause du masque. Référence réenregistrée, `tester-worker.js` 12 identiques.
+- **Rades** : les 80 contrôlées, aucune n'a changé de situation (en mer ou à terre, dans un banc ou non). Harbour Island reste à 8 px hors du banc.
+
+## 11. Courants sur les bancs : règle supprimée (25/12/2026 au soir)
+
+- **Avant** : le Pilote comptait un courant nul sur tout haut-fond visible. Règle héritée de REPRISE_43, quand les courants étaient de grands tracés. Elle faisait des bancs des abris contre le courant contraire, et le courant dépendait du niveau Nav auquel le banc devenait visible.
+- **Maintenant** (accord de Ronan) : le courant est celui de la cellule OCEAN, sur un banc comme ailleurs. Règle retirée de `courantEnPoint` (`navigation-jaillot.js`) et de `cout` (`pilote-maillage.js`) ; `pointDansHautFond`, devenue inutile, supprimée. Les mentions « le courant ne compte pas sur un banc » plus haut et dans REPRISE_94 ne valent plus.
+- **Grille** : courant affaibli vers l'ouest sur les vasières de Paria : `98_148` 1,66 → 1,2 ; `98_147` 1,41 → 0,8 ; `98_146` 0,72 → 0,5 nœud, sens conservé. Le reste du golfe est inchangé : il dessine une circulation continue, de l'entrée sud-est vers la sortie nord.
+- **Effet** : 16 routes témoins changent, toutes conformes. Nassau → Harbour Island 77,0 → 94,6 h ; Puerto España → Santo Tomé 548,7 → 598,2 h ; Nassau → Cartagena +3,5 % ; Nassau → Tampico +2,5 % ; les autres à moins de 2 %. Hors corpus : Kingston → Manzanillo, environ 174 → 198 h. Référence réenregistrée, `tester-worker.js` 12 identiques.
+- **Cellules revues et gardées** : `28_84` (2,83, bord ouest du banc des Bahamas) et les Martyrs sont dans le courant de Floride ; `64_56` (Catumal, 1,15) prolonge ses voisines du large `64_57` et `65_56`, les autres étant à 0 derrière le récif.
+- **Non traitées** : `107_82` (4111 ; 4619, îles des Perles), 1,44 nœud sans relevé, voisines de sens variés ; `36_94`, `37_94` et `38_96`, au nord-est de Nassau, 0,5 à 0,65 nœud sans relevé, cohérentes entre elles.
+- **Effet de seuil sur toute la grille** : 340 cellules marines, presque toutes entre 0,5 et 0,7 nœud, valent au moins le double de la médiane de leurs voisines. Presque aucune cellule n'est entre 0,30 et 0,40. Origine probable : l'ancienne accentuation du contraste (`speedCorrection`). À traiter globalement, pas à la main.

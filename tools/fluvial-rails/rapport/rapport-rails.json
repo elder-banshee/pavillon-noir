@@ -1,8 +1,8 @@
 {
- "genereLe": "2026-12-24T14:03:53.522Z",
+ "genereLe": "2026-12-25T19:05:54.409Z",
  "sources": {
-  "svgSha256": "572dc75f946053292aa3e8a3b7cbfde8a0939c0aef09a29b9d9d64c0a4f96e46",
-  "svg": "pavillon-noir-reference-fluviale.svg",
+  "svgSha256": "1916399a52e6c23b275baf9a36905d2d4ef7b392aacec2bf914e037952a2512e",
+  "svg": "pavillon-noir-carte.svg",
   "schemaFluvialOcean": 3
  },
  "noeudsParType": {
@@ -10,7 +10,7 @@
   "entree-surface": 96,
   "source": 177,
   "embouchure": 104,
-  "portail-mer": 29,
+  "portail-mer": 28,
   "interface-surfaces": 12
  },
  "anomaliesParType": {

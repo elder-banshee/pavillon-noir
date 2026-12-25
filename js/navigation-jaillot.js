@@ -595,10 +595,6 @@
     if (!modificateurActif(2)) return null; // Nav < 2 : aucun courant connu
     const cacheKey = pointCle(point);
     if (courantPointCache.has(cacheKey)) return courantPointCache.get(cacheKey);
-    if (pointDansHautFond(point)) {
-      courantPointCache.set(cacheKey, null);
-      return null;
-    }
     const grid = sourceOceanGrid();
     if (!grid) {
       courantPointCache.set(cacheKey, null);
@@ -1862,10 +1858,6 @@
     return out;
   }
 
-  function pointDansHautFond(point) {
-    return getHautsFondsSegment(point, point).some(hautFond => pointDansHautFondItem(point, hautFond));
-  }
-
   function pointDansHautFondItem(point, hautFond) {
     if (!bboxCroise(point, point, hautFond.bbox, 0)) return false;
     if (!pointDansPolygone(point, { points: hautFond.anneaux[0] })) return false;
@@ -2034,7 +2026,7 @@
     const nav = { distanceNm, navireActif };
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
-      segmentTraverseHautFond, segmentRestrictionInterdite, pointDansHautFond, accesCours, ventCelluleSaison,
+      segmentTraverseHautFond, segmentRestrictionInterdite, accesCours, ventCelluleSaison,
       facteurCrueCours,
     };
     return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });

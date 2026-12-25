@@ -236,11 +236,8 @@
           const nm = longueur * this.nmPx * (fin - debut);
           // En l’absence de cellule, pas de courant extrapolé ; la distance
           // reste signalée dans le résultat pour pouvoir discuter cette politique.
-          const t = (debut + fin) / 2;
-          const shoal = this.courantActif && cellule &&
-            this.I.pointDansHautFond({ x: a.x + dx * t, y: a.y + dy * t });
-          const cx = shoal || !this.courantActif ? 0 : (cellule?.xKnot || 0);
-          const cy = shoal || !this.courantActif ? 0 : (cellule?.yKnot || 0);
+          const cx = this.courantActif ? (cellule?.xKnot || 0) : 0;
+          const cy = this.courantActif ? (cellule?.yKnot || 0) : 0;
           const sol = this.vitesseFond(x, y, cx, cy, this.polaireCellule(cellule));
           if (sol < this.plancher || sol <= EPS) {
             if (!this.plancher) return Infinity;
