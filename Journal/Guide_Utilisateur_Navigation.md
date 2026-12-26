@@ -68,6 +68,11 @@ Un clic sur la terre est ramené à l'eau navigable la plus proche (mer, lac ou 
 est désigné par ses coordonnées sur la carte, par exemple « Point 4859, 2951 ». Cette possibilité
 est ouverte à tous, quel que soit le niveau de Navigation.
 
+**Sur téléphone.** Le bouton « Itinéraire », en bas de l'écran, ouvre le Pilote ; il fait les mêmes calculs que sur
+ordinateur. Dans la fiche d'un port, le fanion, à droite du nom, prépare une route vers lui. Une fois la route
+tracée, un bandeau donne la durée et la distance : on le touche pour modifier l'itinéraire, la croix
+efface la route. Le mot de passe de ton niveau (§2.3) se tape dans la recherche.
+
 ### 1.2 Le vent
 
 Le **vent varie selon les régions** : chaque case de la grille de navigation porte son propre vent,
@@ -125,7 +130,8 @@ appliquent, et il ne faut pas les confondre :
 
 - **La visibilité** détermine si le haut-fond *apparaît sur la carte* — elle dépend du niveau de
   Navigation du pilote (un haut-fond peut rester invisible pour un pilote débutant). À partir du
-  niveau 1, le bouton « Hauts-fonds », sous la carte, les affiche ; un clic sur l'un d'eux ouvre sa fiche.
+  niveau 1, le bouton « Hauts-fonds » les affiche (sous la carte, ou dans « Calques » sur téléphone) ;
+  un clic sur l'un d'eux ouvre sa fiche.
 - **Le franchissement** détermine si le navire *a le droit d'y entrer* — il dépend uniquement de
   son **tirant d'eau**, et parfois d'un niveau de Navigation *spécifique à ce haut-fond*, distinct
   du seuil de visibilité.
@@ -159,7 +165,9 @@ entrer à Manzanillo. Campêche a une passe pilotée : un gros navire chargé y 
 six ou sept lieues, et des allèges portent sa cargaison jusqu'au port.
 
 **Dérives relevables.** Le poon de Hollande et le petit flibot relèvent leurs dérives pour passer :
-c'est leur tirant d'eau dérives relevées qui compte, sur les hauts-fonds comme sur les fleuves.
+c'est leur tirant d'eau dérives relevées qui compte, sur les hauts-fonds comme sur les fleuves. Le Pilote
+le fait de lui-même, que la case « Dérive relevée » de la fiche soit cochée ou non. La case sert à table :
+elle montre le malus de 1 en Manœuvrabilité, dans tous les régimes de navigation.
 
 **Les passes pilotées.** Un port situé à l'intérieur d'un haut-fond peut avoir une passe. Un navire
 qui n'a pas le droit de franchir le haut-fond y entre et en sort quand même, par cette passe où le
@@ -319,7 +327,6 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 - **La durée du trajet est réduite de 10 %**, sur la même route qu'au niveau 4. Le calcul du niveau 4
   est celui d'un professionnel compétent, qui suit scrupuleusement les règles de l'art. Mais les
   cartes de l'époque sont trompeuses : le maître pilote connaît les trajets et corrige leurs erreurs.
-  Le résultat porte alors la mention « expérience −10 % ».
 - Les derniers navires du catalogue, dont plusieurs exotiques, deviennent identifiables.
 - Accès à toutes les informations, y compris les notes contextuelles/historiques sur les navires.
 
@@ -327,7 +334,8 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 
 - **Mot de passe individuel** : chaque joueur se voit révéler, à titre personnel, le mot de passe
   correspondant à son niveau actuel ; le mot de passe suivant lui est communiqué quand ce niveau
-  progresse. Ce n'est pas un mot de passe partagé pour tout le groupe.
+  progresse. Ce n'est pas un mot de passe partagé pour tout le groupe. Il se tape dans la recherche de
+  la carte, une seule fois par appareil : le niveau y reste mémorisé. Taper `nav0` l'efface.
 - **Mode public / Mode MJ** : le site distingue simplement deux modes. En **mode public**, chaque
   pilote calcule avec son propre niveau. En **mode MJ**, l'accès est total et immédiat : tout est
   toujours visible et pris en compte dans les calculs, sans restriction, indépendamment du niveau
@@ -469,8 +477,8 @@ Un équipage sous-dimensionné inflige une pénalité au score de **Manœuvre** 
 | < 50 % du minimum | **Navire impossible à manœuvrer** |
 
 La fiche navire affiche le score final de **Manœuvrabilité** : valeur du modèle, pénalité
-d'équipage, voilure (§3.5) et malus de zone (§3.7), selon ce que le niveau de Navigation permet de
-connaître. Ce score sert à table : le Pilote Automatique n'en tient pas compte dans ses calculs.
+d'équipage et voilure (§3.5), selon ce que le niveau de Navigation permet de connaître. Le malus de
+zone (§3.7) n'y est pas compté : il s'ajoute selon l'endroit où l'on navigue. Ce score sert à table : le Pilote Automatique n'en tient pas compte dans ses calculs.
 
 🛠️ **Sureffectif — conséquences non techniques pour l'instant.** Un équipage en surnombre pose
 un problème de place à bord (les vivres et l'eau nécessaires augmentent d'autant), et fait courir
@@ -495,9 +503,9 @@ Deux types de restriction, à ne pas confondre :
   subit un modificateur négatif variable (**−1 à −3**) au score de Manœuvrabilité, plutôt qu'un
   blocage.
 
-La ligne « Restrictions » de la fiche montre les interdictions à tous les niveaux. Le malus y est
-visible à partir du niveau de Navigation 3, où il entre dans le score de
-Manœuvrabilité. Il ne ralentit pas le navire dans les calculs du Pilote.
+La fiche montre les trois régimes côte à côte : fleuves, côtes, haute mer. Un régime interdit est
+grisé, à tous les niveaux. Le malus est visible à partir du niveau de Navigation 3 ; il se retranche du
+score de Manœuvrabilité affiché. Il ne ralentit pas le navire dans les calculs du Pilote.
 
 ---
 

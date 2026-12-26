@@ -19,7 +19,7 @@ const PNJ_DATA = [
       { objet: 'pavillon', credit: 'ET Fox, 2020', url: 'https://commons.wikimedia.org/wiki/File:Samuel_Bellamy_Flag.svg' }
     ],
     bio: `Sauveur d’Antonio, interceptant le navire qui le conduisait à la potence. Sauveur à nouveau d’Antonio, Fañch et Dusmãtis, alors qu’ils dérivaient en mer sur une épave non loin de Nassau. Son charisme surnaturel lui permet de discuter d’égal à égal avec les plus humbles comme les plus puissant, et lui assure la loyauté de tous.
-    
+
     A volé la Sainte-Marie à Jennings sans que cela ne l’empêche de s’associer à nouveau avec lui quelques semaines plus tard pour piller les Épaves de la Flotte au Trésor.`
   },
   {
@@ -36,9 +36,9 @@ const PNJ_DATA = [
     pavillon: "pnj/pavillons/hornigold.svg",
     source: null,
     bio: `Fondateur de la République Pirate de Nassau et du Flying Gang. Il y a chez lui quelque chose de l'ancien officier de la Royal Navy qu'il n'a jamais tout à fait quitté : la discipline, la tenue, l'autorité sans éclat. Il commande par l'exemple, sans crier. On le suit parce qu'il dégage la certitude d'être à sa place.
-    
+
     A pris la Marianne (frégate française, 32 canons) au nez et à la barbe de Jennings — épisode fondateur de leur animosité durable. Magistrat du Conseil de Nassau.
-    
+
     Portrait : allure aristocratique, larges favoris grisonnants, longue redingote sobre. Ne porte jamais de tricorne.`
   },
   {
@@ -55,16 +55,16 @@ const PNJ_DATA = [
     pavillon: "pnj/pavillons/jennings.svg",
     source: null,
     bio: `Corsaire devenu pirate, commissionné par le gouverneur de Jamaïque. Figure mafieuse plus qu'aventurière : n'intervient que lorsque le rapport de force est écrasant en sa faveur. C'est lui qui a ordonné le massacre de prisonniers sur la plage après la prise de la Marianne (décembre 1715).
-    
+
     Il ne s'adresse pratiquement jamais directement à ses hommes — Rackham sert d'interface. Les aventuriers ont existé dans sa mémoire comme le menu fretin de l'équipage de Bellamy : à peine remarqués, vite oubliés. Élu magistrat au Conseil de Nassau.
-    
+
     Portrait : taille moyenne, bloc massif, cheveux très courts, yeux bleu pâle presque translucides qui ne clignent pas. Ne hausse jamais la voix — chaque mot semble extrait d'une violence contenue.`
   },
   {
     id: "teach",
     epingle: true,
     nom: "Edward Teach",
-    accroche: "Magistrat au Conseil de Nassau<br>Second de Horniglod",
+    accroche: "Magistrat au Conseil de Nassau<br>Second de Hornigold",
     alias: "Barbe-Noire",
     statut: "actif",
     naissance: "vers 1680",
@@ -74,9 +74,9 @@ const PNJ_DATA = [
     pavillon: "pnj/pavillons/hornigold.svg",
     source: null,
     bio: `Second et Quartier-Maître d'Hornigold lors des Épaves et de la Marianne. D’une discipline et d’une loyauté exemplaires pour exécuter les ordres de son Capitaine, son courage et sa fougue au combat lui valent le respect et l’admiration de ses hommes.
-    
+
     Scandalisé par le massacre ordonné par Jennings après la Marianne. Élu magistrat au Conseil de Nassau et membre fondateur du Flying Gang, il doit néanmoins composer avec lui.
-    
+
     Portrait : la barbe noire est réelle, et son effet soigné. C'est un colosse : stature imposante, présence physique immédiate.`
   },
   {
@@ -109,7 +109,7 @@ const PNJ_DATA = [
       { objet: 'pavillon', credit: 'ET Fox, 2020', url: 'https://commons.wikimedia.org/wiki/File:Samuel_Bellamy_Flag.svg' }
     ],
     bio: `Associé de Bellamy — compagnon d'armes, pas subordonné. Devenu pirate sur le tard, avec derrière lui une vie apparemment confortable, comme si Bellamy l'avait un jour convaincu qu'une vie d'aventures était la seule digne d'être vécue, et que l'argument avait suffi.
-    
+
     En présence de Bellamy, il disparaît dans son ombre — ce qui n'est pas le propre d'un homme faible, mais d'un homme qui n'a aucune ambition de premier rôle et n'en ressent pas le besoin. Les aventuriers l'ont à peine remarqué lors de leurs interactions — ce qui est à peu près l'effet qu'il produit sur tout le monde. Toujours affable et courtois dans le peu qu'ils ont échangé.`
   },
   {

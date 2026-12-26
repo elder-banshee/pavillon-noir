@@ -459,7 +459,7 @@
   // "Navigation illimitée" reprend la mention réelle du Bureau Veritas
   // (unrestricted navigation) pour les navires sans aucune restriction de zone.
   const LABELS_PERIMETRE_NATUREL = {
-    fluviale: 'Fleuve', cotiere: 'Cabotage', hauturiere: 'Haute-mer', illimitee: 'Navigation illimitée',
+    fluviale: 'Fleuve', cotiere: 'Cabotage', hauturiere: 'Haute-mer',
   };
   // Marqueurs couleur du menu de sélection des navires : un <option> natif ne peut
   // porter ni classe CSS ni couleur de fond, un préfixe emoji est donc la seule
@@ -493,15 +493,6 @@
     return (valeur === 'fluviale' || valeur === 'cotiere' || valeur === 'hauturiere' || valeur === 'illimitee')
       ? valeur
       : 'illimitee';
-  }
-
-  // Zone de référence pour l'évaluation des malus (restrictionNavPourZone,
-  // sélecteur de conditions) : toujours l'une des trois zones réelles, jamais
-  // 'illimitee' — un navire à navigation illimitée s'évalue en Haute-mer par
-  // défaut (sans incidence, puisqu'aucune zone n'est malussée pour lui).
-  function zoneEvaluationNavire(navire) {
-    const zone = perimetreNaturelNavire(navire);
-    return zone === 'illimitee' ? 'hauturiere' : zone;
   }
 
   // Valeur de restrictionNav pour une zone donnée : 0/absent = libre, nombre négatif
@@ -693,10 +684,6 @@
       carenage: normaliserCarenage(defaults.carenage),
       toilage: normaliserToilage(defaults.toilage),
       deriveLevee: !!defaults.deriveLevee,
-      // Conditions de navigation affichées sur la fiche : par défaut le périmètre
-      // naturel du navire (aucune surprise à l'ouverture), modifiable via le
-      // sélecteur de la section Caractéristiques (voir appliquerConditionsDepuisControle).
-      conditionsZone: zoneEvaluationNavire(navire),
     };
   }
 
@@ -774,11 +761,9 @@
       ? window.getShipById(id)
       : (Array.isArray(window.SHIPS_DATA) ? window.SHIPS_DATA.find(s => s.id === id) : null);
     if (!navire) return null;
-    if (typeof CARTE_NAVIRE !== 'undefined') {
-      CARTE_NAVIRE.navireId = navire.id;
-      CARTE_NAVIRE.nom = navire.nom;
-      CARTE_NAVIRE.designation = navire.designation || navire.nom;
-    }
+    // Seul le navire du calcul change : le nom reste celui du navire des PJ, qui désigne sa
+    // position sur la carte (point de départ).
+    if (typeof CARTE_NAVIRE !== 'undefined') CARTE_NAVIRE.navireId = navire.id;
     etatNavire = etatNavireParDefaut(navire);
     realignerTirantTestMJ(navire);
     invaliderCacheHautsFonds();
@@ -877,7 +862,7 @@
       if (navire.type || navire.designation) {
         titre.innerHTML = `
           <span class="navire-modale-titre-nom">${escapeHtml(designationNavire(navire))}</span>
-          ${type ? `<span class="navire-modale-titre-type"> - ${escapeHtml(type)}</span>` : ''}
+          ${type ? `<span class="navire-modale-titre-type"><span class="navire-modale-titre-tiret"> - </span>${escapeHtml(type)}</span>` : ''}
         `;
       } else {
         titre.innerHTML = `<span class="navire-modale-titre-type">${escapeHtml(type)}</span>`;
@@ -898,10 +883,13 @@
       badge.hidden = false;
       return;
     }
+    // « illimitee » est aussi la valeur des navires au périmètre non renseigné : pas de badge,
+    // les trois colonnes de la fiche disent déjà où le navire peut aller.
     const zone = perimetreNaturelNavire(navire);
+    badge.hidden = zone === 'illimitee';
+    if (badge.hidden) return;
     badge.textContent = LABELS_PERIMETRE_NATUREL[zone];
     badge.className = `navire-modale-badge-zone navire-modale-badge-zone--${zone}`;
-    badge.hidden = false;
   }
 
   function naviresAccessiblesCatalogue() {
@@ -975,7 +963,6 @@
     const encombrementMalus = encombrementEstMalus(navire, encombrement);
     const encombrementClasse = !accesChampNavire('encombrement', niveau) ? '' : encombrementMalus ? 'navire-alerte' : (encombrementBonus ? 'navire-bonus' : '');
     const override = tirantSimuleActif(navire);
-    const restrictions = texteRestrictionsNavire(navire, niveau);
 
     majTitreModaleNavire(navire);
 
@@ -989,7 +976,7 @@
       sectionEquipageNavire(navire, { niveau, equipage, min, max, equipageAlerte }),
       sectionCarenageNavire(navire, etat, niveau),
       sectionToilageNavire(navire, etat, niveau),
-      sectionCaracteristiquesNavire(navire, { niveau, restrictions, etatDeriveLevee: !!etat.deriveLevee, conditionsZone: etat.conditionsZone }),
+      sectionCaracteristiquesNavire(navire, { niveau, etatDeriveLevee: !!etat.deriveLevee }),
     ].filter(Boolean).join('');
     const colonneDroite = [
       sectionTonnageNavire(navire, { niveau, tonnageTotal, tonnageUtile, tonnageLimite, tonnageOccupe, encombrement, encombrementClasse }),
@@ -1073,47 +1060,54 @@
     `;
   }
 
-  // Sélecteur de conditions de navigation affichées sur la fiche (Fleuve/Cabotage/
-  // Haute-mer) : par défaut le périmètre naturel du navire, modifiable pour
-  // consulter ses aptitudes dans d'autres conditions. Le texte à droite reflète
-  // immédiatement la conséquence (aucun malus / malus / interdite) sans avoir à
-  // chercher la ligne Manœuvrabilité.
-  function selecteurConditionsNavire(navire, conditionsZone) {
-    const zone = conditionsZone || zoneEvaluationNavire(navire);
-    const valeur = restrictionNavPourZone(navire, zone);
-    const consequence = texteConsequenceRestriction(valeur);
-    const options = ['fluviale', 'cotiere', 'hauturiere'].map(z => `
-      <option value="${z}" ${z === zone ? 'selected' : ''}>${escapeHtml(LABELS_PERIMETRE_NATUREL[z])}</option>
-    `).join('');
+  // Fleuves, côtes, haute mer : une colonne par régime, grisée s'il est interdit au navire.
+  // Les interdictions sont connues dès Nav 0 ; les malus, au niveau qui les débloque. Une dérive
+  // relevée coûte 1 de Manœuvrabilité dans tous les régimes.
+  function regimesNavigationNavire(navire, niveau, deriveLevee) {
+    const malusVisibles = accesChampNavire('malus_navigation', niveau);
+    const malusDerive = deriveLevee && tirantEauDeriveLevee(navire) !== null ? 1 : 0;
+    const regimes = [['fluviale', 'Fleuves', 'Interdits'], ['cotiere', 'Côtes', 'Interdites'], ['hauturiere', 'Haute mer', 'Interdite']];
     return `
-      <div class="navire-modale-donnee navire-modale-donnee--champ">
-        <label class="navire-modale-donnee-label" for="navire-conditions-zone">Conditions affichées</label>
-        <span class="navire-conditions-controle">
-          <select id="navire-conditions-zone">${options}</select>
-          <span class="navire-conditions-consequence ${valeur === 'interdit' || Number(valeur) < 0 ? 'navire-alerte' : ''}">${consequence}</span>
-        </span>
+      <div class="navire-regimes">
+        ${regimes.map(([zone, nom, interdit]) => {
+          const valeur = restrictionNavPourZone(navire, zone);
+          const ferme = valeur === 'interdit';
+          const malus = ferme ? 0 : malusDerive + (malusVisibles ? Math.abs(valeur) : 0);
+          const texte = ferme ? interdit : malus ? `Malus −${malus}` : malusVisibles ? 'Aucun malus' : 'Possible';
+          return `
+            <div class="navire-regime ${ferme ? 'navire-regime--interdit' : ''}">
+              <span class="navire-modale-donnee-label">${nom}</span>
+              <span class="navire-modale-donnee-valeur ${malus ? 'navire-alerte' : ''}">${texte}</span>
+            </div>`;
+        }).join('')}
       </div>
     `;
   }
 
+  // Codes de ships-data.js → libellés de la fiche.
+  const LABELS_GREEMENT = {
+    aurique: 'Voiles auriques',
+    latine: 'Voiles latines',
+    tierce: 'Voiles au tiers',
+    carree: 'Voiles carrées',
+    livarde: 'Voiles à livarde',
+    mixte: 'Voiles au tiers ou carrées',
+  };
+
   function sectionCaracteristiquesNavire(navire, ctx) {
     const lignes = [];
     if (accesChampNavire('tirantEau', ctx.niveau)) lignes.push(donneeTirantEauNavire(navire, ctx.etatDeriveLevee));
-    if (accesChampNavire('greement', ctx.niveau)) lignes.push(donneeNavire('Gréement', navire.greement || '—'));
-    if (accesChampNavire('restrictionNav', ctx.niveau)) lignes.push(donneeNavire('Restrictions', ctx.restrictions));
-    if (accesChampNavire('malus_navigation', ctx.niveau)) {
-      lignes.push(selecteurConditionsNavire(navire, ctx.conditionsZone));
-    }
-    if (!lignes.length && !accesChampNavire('tirantEau', ctx.niveau)) return '';
+    if (accesChampNavire('greement', ctx.niveau)) lignes.push(donneeNavire('Gréement', LABELS_GREEMENT[navire.greement] || '—'));
+    const regimes = accesChampNavire('restrictionNav', ctx.niveau) ? regimesNavigationNavire(navire, ctx.niveau, ctx.etatDeriveLevee) : '';
     const deriveLevee = accesChampNavire('tirantEau', ctx.niveau) && tirantEauDeriveLevee(navire) !== null
       ? `
         <label class="navire-modale-donnee navire-modale-donnee--champ navire-derive-option ${ctx.etatDeriveLevee ? 'navire-alerte' : ''}">
-          <span class="navire-modale-donnee-label">Dérive relevée (−1 Manœuvrabilité)</span>
+          <span class="navire-modale-donnee-label">Dérive relevée</span>
           <input id="navire-derive-levee" type="checkbox" ${ctx.etatDeriveLevee ? 'checked' : ''}>
         </label>
       `
       : '';
-    if (!lignes.length && !deriveLevee) return '';
+    if (!lignes.length && !deriveLevee && !regimes) return '';
     return `
       <section class="navire-modale-section navire-modale-section--caracteristiques">
         <h3>Caractéristiques</h3>
@@ -1121,6 +1115,7 @@
           ${lignes.join('')}
         </div>
         ${deriveLevee}
+        ${regimes}
       </section>
     `;
   }
@@ -1234,15 +1229,8 @@
       const toilage = TOILAGE_OPTIONS[etat.toilage];
       if (toilage) score += toilage.manoeuvre;
     }
-    if (accesChampNavire('malus_navigation', niveau)) {
-      // La fiche n'est pas liée à une position réelle sur la carte : on évalue les
-      // conditions choisies par l'utilisateur (etat.conditionsZone, sélecteur de la
-      // section Caractéristiques), pas typesZoneNavigationEnPoint() qui suppose un point.
-      const typeZone = etat.conditionsZone || zoneEvaluationNavire(navire);
-      const valeur = Number(restrictionNavPourZone(navire, typeZone));
-      if (Number.isFinite(valeur)) score += valeur;
-    }
-    if (etat.deriveLevee && tirantEauDeriveLevee(navire) !== null) score -= 1;
+    // Malus de zone et de dérive relevée ne sont pas comptés ici : la fiche les donne régime
+    // par régime (regimesNavigationNavire).
     return score;
   }
 
@@ -1392,41 +1380,6 @@
     invaliderCacheHautsFonds();
   }
 
-  // Court texte de conséquence pour une valeur de restrictionNav, partagé entre le
-  // rendu initial (selecteurConditionsNavire) et la mise à jour live au changement.
-  // Ligne « Restrictions » de la fiche : interdictions visibles dès Nav 0, malus
-  // ajoutés au niveau qui les débloque (malus_navigation).
-  function texteRestrictionsNavire(navire, niveau) {
-    const zones = {
-      fluviale: ['Fleuves', 'interdits'], cotiere: ['Côtes', 'interdites'], hauturiere: ['Haute mer', 'interdite'],
-    };
-    const malusVisibles = accesChampNavire('malus_navigation', niveau);
-    const textes = Object.entries(zones).map(([zone, [nom, interdit]]) => {
-      const valeur = restrictionNavPourZone(navire, zone);
-      if (valeur === 'interdit') return `${nom} ${interdit}`;
-      return malusVisibles && valeur < 0 ? `${nom} −${Math.abs(valeur)}` : '';
-    }).filter(Boolean);
-    return textes.join(' · ') || (malusVisibles ? 'Aucune' : 'Aucune interdiction');
-  }
-
-  function texteConsequenceRestriction(valeur) {
-    return valeur === 'interdit' ? 'Interdite' : (Number(valeur) < 0 ? `Malus ${valeur}` : 'Aucun malus');
-  }
-
-  function appliquerConditionsDepuisControle(target) {
-    if (!target || target.id !== 'navire-conditions-zone') return;
-    const navire = navireActif();
-    const etat = etatNavireActif(navire);
-    etat.conditionsZone = target.value;
-    const valeur = restrictionNavPourZone(navire, etat.conditionsZone);
-    const consequence = document.querySelector('.navire-conditions-consequence');
-    if (consequence) {
-      consequence.textContent = texteConsequenceRestriction(valeur);
-      consequence.classList.toggle('navire-alerte', valeur === 'interdit' || Number(valeur) < 0);
-    }
-    majAffichageManoeuvrabilite(navire, etat);
-  }
-
   // Dérive relevée : n'existe que pour les navires à double dérive (ex. Poon de Hollande).
   function appliquerDeriveLeveeDepuisControle(target) {
     if (!target || target.id !== 'navire-derive-levee') return;
@@ -1434,9 +1387,9 @@
     const etat = etatNavireActif(navire);
     etat.deriveLevee = !!target.checked;
     target.closest('.navire-derive-option')?.classList.toggle('navire-alerte', etat.deriveLevee);
-    majAffichageManoeuvrabilite(navire, etat);
+    const regimes = document.querySelector('.navire-regimes');
+    if (regimes) regimes.outerHTML = regimesNavigationNavire(navire, niveauCatalogueNavire(), etat.deriveLevee);
     majAffichageTirantEau(navire, etat);
-    invaliderCacheHautsFonds();
   }
 
   function majStyleEncombrement(input, navire, pct) {
@@ -1623,13 +1576,11 @@
       appliquerCarenageDepuisControle(e.target);
       appliquerToilageDepuisControle(e.target);
       appliquerDeriveLeveeDepuisControle(e.target);
-      appliquerConditionsDepuisControle(e.target);
     });
     overlay.addEventListener('change', e => {
       appliquerCarenageDepuisControle(e.target);
       appliquerToilageDepuisControle(e.target);
       appliquerDeriveLeveeDepuisControle(e.target);
-      appliquerConditionsDepuisControle(e.target);
     });
     overlay.addEventListener('click', e => {
       const target = e.target;
@@ -2354,7 +2305,7 @@
   // Ouvert à tous, quel que soit le niveau de Navigation. Nommé par ses coordonnées
   // (pixels de la carte) : un nom plus long ne tient pas dans le champ.
   // Icône du bouton « Choisir sur la carte » : une mire (cercle et réticule).
-  const ICONE_CHOIX_CARTE = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="4.5"/><path d="M8 1v4M8 11v4M1 8h4M11 8h4"/></svg>';
+  const ICONE_CHOIX_CARTE = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M20 12h2M2 12h2"/></svg>';
 
   function entreePointLibre(id) {
     const [x, y] = String(id).slice('_point:'.length).split(',').map(Number);
@@ -2390,7 +2341,9 @@
     const conteneur = carte.getContainer();
     const aide = document.createElement('div');
     aide.className = 'nav-choix-point-aide';
-    aide.textContent = 'Cliquez sur la carte pour placer le point (Échap pour annuler)';
+    const annuler = window._MOBILE ? 'touchez ici pour annuler' : 'Échap pour annuler';
+    aide.textContent = `${window._MOBILE ? 'Touchez' : 'Cliquez sur'} la carte pour placer le point (${annuler})`;
+    aide.addEventListener('click', () => finir(null));
     conteneur.parentNode.appendChild(aide);
     conteneur.classList.add('nav-choix-point');
     if (dansModale) overlay?.classList.add('nav-modale-overlay--choix');
@@ -2414,7 +2367,7 @@
       const y = CARTE_IMAGE.height - e.latlng.lat;
       const point = ancrerPointLibre(x, y);
       if (!point) {
-        aide.textContent = 'Aucune eau navigable à proximité : cliquez plus près de la mer ou d\'un fleuve (Échap pour annuler)';
+        aide.textContent = `Aucune eau navigable à proximité : visez plus près de la mer ou d'un fleuve (${annuler})`;
         return;
       }
       finir(point);
@@ -2485,8 +2438,7 @@
   }
 
   function resumeRoute(heures, nm) {
-    const bonus = bonusMaitreActif() ? ` · expérience −${Math.round(CONFIG.reductionMaitrePilote * 100)} %` : '';
-    return `${formatDureeHeures(heures)} · ${formatDistanceMilles(nm)}${bonus}`;
+    return `${formatDureeHeures(heures)} · ${formatDistanceMilles(nm)}`;
   }
 
   function formatDureeHeures(heures) {
@@ -2557,6 +2509,25 @@
 
     out.push(points[points.length - 1]);
     return out;
+  }
+
+  function retirerTrace() {
+    if (!routeLayer) return;
+    carte.removeLayer(routeLayer);
+    routeLayer = null;
+  }
+
+  function effacerRoute() {
+    jetonCalculRoute++; // un calcul en cours ne doit pas redessiner la route
+    retirerTrace();
+  }
+
+  // Efface la route et oublie ses étapes : le prochain itinéraire repart du navire.
+  function effacerItineraire() {
+    effacerRoute();
+    cacheEtapes = null;
+    etapesTracees = null;
+    snapshotPanneau = null;
   }
 
   function tracer(points) {
@@ -2642,7 +2613,8 @@
           suggestionsParent.appendChild(suggestions);
           volet.style.display = 'none';
         }
-        input.focus();
+        if (window._MOBILE) input.blur(); // referme le clavier
+        else input.focus();
       },
       onEchap: () => {
         input.value          = '';
@@ -2831,6 +2803,15 @@
     ouvrirModale();
   }
 
+  // Rouvre l'itinéraire en cours, ou en commence un depuis le navire des PJ.
+  function ouvrirCalculateur() {
+    if (!cacheEtapes) {
+      cacheEtapes = [etapeDepartNavire(), etapeVide()];
+      snapshotPanneau = null;
+    }
+    ouvrirModale();
+  }
+
   // ── initOutilsPilote ─────────────────────────────────────────────────────
   function initOutilsPilote() {
     const conteneur = document.getElementById('nav-outils-pilote');
@@ -2850,14 +2831,7 @@
     if (conteneur.dataset.piloteBound === '1') return;
     conteneur.dataset.piloteBound = '1';
 
-    btnCalc.addEventListener('click', () => {
-      if (!cacheEtapes) {
-        const depart = etapeDepartNavire();
-        cacheEtapes = [depart, { portId: '', valeur: '' }];
-        snapshotPanneau = null;
-      }
-      ouvrirModale();
-    });
+    btnCalc.addEventListener('click', ouvrirCalculateur);
 
     btnNavire.addEventListener('click', () => ouvrirModaleNavire());
   }
@@ -2959,10 +2933,7 @@
     });
 
     panneau.querySelector('#nav-jaillot-effacer').addEventListener('click', () => {
-      if (routeLayer) {
-        carte.removeLayer(routeLayer);
-        routeLayer = null;
-      }
+      effacerRoute();
       resultat.textContent = '';
     });
 
@@ -3003,6 +2974,7 @@
   const MAX_ETAPES = 10;
 
   // Cache persistant : survit aux fermetures accidentelles
+  let etapesTracees = null; // étapes du dernier « Tracer » : Annuler y revient
   let cacheEtapes = null; // null = pas encore initialisé (ou purgé par Annuler)
 
   // Snapshot du formulaire principal au moment de la dernière fermeture de la modale.
@@ -3361,7 +3333,8 @@
 
     // Focus sur le dernier champ si nouvelle étape ajoutée
     const dernierInput = liste.querySelector('li:last-child input');
-    if (dernierInput && document.activeElement !== dernierInput) {
+    // (sur mobile, le clavier masquerait le volet : le joueur touche le champ quand il veut)
+    if (dernierInput && document.activeElement !== dernierInput && !window._MOBILE) {
       // Focus seulement si le champ est vide (ajout d'étape)
       if (!dernierInput.value) setTimeout(() => dernierInput.focus(), 50);
     }
@@ -3406,14 +3379,7 @@
     if (!badge) {
       badge = document.createElement('span');
       badge.id = 'nav-modale-niveau-badge';
-      badge.style.cssText = `
-        display:inline-flex; align-items:center; flex:0 0 auto;
-        font-family:'Cinzel',serif; font-size:0.72rem; font-weight:600;
-        letter-spacing:0.06em; text-transform:uppercase;
-        color:var(--ink); background:var(--gold);
-        padding:0.3rem 0.7rem; border-radius:3px;
-        box-shadow:0 1px 4px rgba(0,0,0,0.35);
-      `;
+      badge.className = 'nav-modale-niveau';
       titre.insertAdjacentElement('afterend', badge);
     }
     const niveau = typeof niveauNavigation !== 'undefined' ? Number(niveauNavigation) : 0;
@@ -3461,6 +3427,7 @@
     overlay.classList.add('nav-modale-overlay--visible');
 
     // Focus sur le premier champ vide
+    if (window._MOBILE) return;
     const premierVide = overlay.querySelector('input:placeholder-shown');
     setTimeout(() => (premierVide || overlay.querySelector('input'))?.focus(), 80);
   }
@@ -3474,6 +3441,7 @@
       // Tracer : lire l'état final, mettre à jour panneau + cache, purger le snapshot
       lireEtatDepuisDOM();
       cacheEtapes = etatModale.map(e => ({ ...e }));
+      etapesTracees = cacheEtapes;
       snapshotPanneau = null;
       ecrireFormulairePrincipal(etatModale);
 
@@ -3482,10 +3450,12 @@
         .filter(Boolean);
       if (ports.length >= 2) {
         tracerMultiEtapes(ports);
+      } else {
+        annoncerItineraire({ etat: 'erreur', message: 'Il faut un départ et une arrivée.' });
       }
     } else if (annuler) {
-      // Annuler : purger le cache — la prochaine ouverture repartira du panneau principal
-      cacheEtapes = null;
+      // Annuler : revenir à l'itinéraire tracé, s'il y en a un ; sinon repartir de zéro
+      cacheEtapes = etapesTracees;
       snapshotPanneau = null;
     } else {
       // Fermeture neutre (croix, clic hors modale, Échap) :
@@ -3507,10 +3477,16 @@
     if (panneau) panneau.classList.remove('nav-jaillot--masque');
   }
 
+  // Suivi du calcul, pour les affichages extérieurs au Pilote (bandeau de route mobile).
+  function annoncerItineraire(detail) {
+    window.dispatchEvent(new CustomEvent('pilote-itineraire', { detail }));
+  }
+
   function tracerMultiEtapes(ports) {
     const resultat = document.getElementById('nav-modale-resultat');
     const resultatPrincipal = document.getElementById('nav-jaillot-resultat');
     if (resultat) resultat.textContent = 'Calcul en cours…';
+    annoncerItineraire({ etat: 'calcul' });
 
     const jeton = ++jetonCalculRoute;
     (async () => {
@@ -3551,12 +3527,20 @@
         if (resultatPrincipal) resultatPrincipal.textContent = resume;
         // Volet résultat du bandeau outils MJ
         afficherResultatOutils(dureeTotaleH, distanceTotaleNm, ports.length - 1);
+        const arrivee = ports[ports.length - 1];
+        annoncerItineraire({
+          etat: 'trace', points: routeComplete,
+          duree: formatDureeHeures(dureeTotaleH),
+          detail: `${formatDistanceMilles(distanceTotaleNm)} · ${arrivee.label || arrivee.nom}`,
+        });
 
       } catch (err) {
         if (err.annule || jeton !== jetonCalculRoute) return;
         const msg = err.message || 'Route impossible.';
+        retirerTrace(); // la route précédente ne répond plus à la demande
         if (resultat) resultat.textContent = msg;
         if (resultatPrincipal) resultatPrincipal.textContent = msg;
+        annoncerItineraire({ etat: 'erreur', message: msg });
       }
     })();
   }
@@ -3589,6 +3573,13 @@
         etatModale.push(etapeVide());
         rendreEtapes();
       }
+    });
+
+    document.getElementById('nav-modale-inverser')?.addEventListener('click', () => {
+      if (!etatModale) return;
+      lireEtatDepuisDOM();
+      etatModale.reverse();
+      rendreEtapes();
     });
 
     fermerSurClicExterieurStrict(overlay, () => fermerModale(false));
@@ -3732,5 +3723,8 @@
     dureeRouteHeures,
     coteLaPlusProchePoint,
     ouvrirModaleAvecDestination,
+    ouvrirCalculateur,
+    fermerCalculateur: () => fermerModale(false),
+    effacerItineraire,
   };
 })();

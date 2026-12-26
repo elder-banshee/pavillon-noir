@@ -27,8 +27,8 @@
  *                                abandonné : trop d'exceptions pour être fiable sans lecture humaine.
  *                                Absent (navire pas encore relu) : repli neutre sur 'illimitee' côté
  *                                affichage, voir perimetreNaturelNavire() dans navigation-jaillot.js.
- *                                Pilote l'affichage de la fiche (bandeau-titre, sélecteur de
- *                                conditions, puce de sélection).
+ *                                Pilote l'affichage de la fiche (bandeau-titre, puce de
+ *                                sélection).
  *                                'fluviale' : le pilote garde aussi au navire sa vitesse moyenne
  *                                sur les fleuves, où le vent ne porte pas.
  *   origineExotique   {boolean?} true si le navire est d'un type inhabituel pour les Caraïbes

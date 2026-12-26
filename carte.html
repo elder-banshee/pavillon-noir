@@ -242,7 +242,7 @@
               <span class="carte-overlay-btn-icon">➶</span>
             </button>
             <button class="carte-overlay-btn carte-overlay-btn--maritime" data-mode="maritime"
-              title="Hauts-fonds" id="overlay-btn-maritime" style="display:none">
+              title="Hauts-fonds" data-hauts-fonds style="display:none">
               <span class="carte-overlay-btn-icon">&#8779;</span>
             </button>
             <button class="carte-overlay-btn carte-overlay-btn--masque" data-mode="masque" title="Carte originale">
@@ -302,6 +302,7 @@
   <div class="nav-modale-overlay" id="nav-modale-overlay" aria-hidden="true" role="dialog" aria-modal="true"
     aria-labelledby="nav-modale-titre">
     <div class="nav-modale" id="nav-modale">
+      <div class="nav-modale-volet-poignee" id="nav-modale-volet-poignee"></div>
       <div class="nav-modale-header">
         <h2 class="nav-modale-titre" id="nav-modale-titre">Planifier un itinéraire</h2>
       </div>
@@ -316,7 +317,10 @@
         </label>
         <!-- Étapes injectées par navigation-jaillot.js -->
         <ol class="nav-modale-etapes" id="nav-modale-etapes"></ol>
-        <button class="nav-modale-ajouter" id="nav-modale-ajouter" type="button">+ Ajouter une étape</button>
+        <div class="nav-modale-outils">
+          <button class="nav-modale-ajouter" id="nav-modale-ajouter" type="button">+ Ajouter une étape</button>
+          <button class="nav-modale-ajouter nav-modale-inverser" id="nav-modale-inverser" type="button">⇅ Inverser</button>
+        </div>
       </div>
       <div class="nav-modale-footer">
         <div class="nav-modale-test-mj" id="nav-modale-test-mj" aria-hidden="true">

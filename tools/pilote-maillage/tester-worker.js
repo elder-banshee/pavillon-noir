@@ -58,7 +58,7 @@ const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNi
   }
   // État du navire réglé dans la fiche : le worker doit le suivre, et la durée en dépendre.
   definirConditions({ niveau: 5 });
-  const etat = { id: globale('CARTE_NAVIRE').navireId, equipage: 30, tonnageOccupe: 25, toilage: null, deriveLevee: false, conditionsZone: 'hauturiere' };
+  const etat = { id: globale('CARTE_NAVIRE').navireId, equipage: 30, tonnageOccupe: 25, toilage: null, deriveLevee: false };
   const durees = [];
   for (const carenage of ['recent', 'normal', 'ancien']) {
     const etatNavire = { ...etat, carenage };

@@ -303,3 +303,254 @@ function villeSVG(type, taille = 24, estPirate = false, estIsole = false, estAct
   </svg>`;
 }
 
+// ═══════════════════════════════════════════════════════════
+// NIVEAU DE NAVIGATION — commun desktop / mobile
+// ═══════════════════════════════════════════════════════════
+// 0 = aucune compétence ; 1–5 = niveaux progressifs du livre de règles.
+// Le mot de passe d'un joueur fixe son niveau, mémorisé sur l'appareil. Le mode MJ ne
+// touche pas au niveau mémorisé.
+let niveauNavigation = 0;
+let testNiveauNavActif = false; // true quand le MJ simule un niveau Nav réduit
+let tirantEauTest = 0;          // 0 = non actif ; sinon tirant d'eau (m) simulé en mode test MJ
+window.niveauNavigation = niveauNavigation;
+window.testNiveauNavActif = testNiveauNavActif;
+window.tirantEauTest = tirantEauTest;
+const CLE_NIVEAU_NAVIGATION = 'pn-niveau-navigation';
+const MOTS_DE_PASSE_NAVIGATION = {
+  nav0: 0, // efface le niveau mémorisé
+  bssl: 1,
+  sblr: 2,
+  sxtt: 3,
+  cmps: 4,
+  prtl: 5,
+};
+
+function setNiveauNavigation(niveau) {
+  niveauNavigation = Math.max(0, Math.min(5, niveau));
+  window.niveauNavigation = niveauNavigation;
+  testNiveauNavActif = modeMJ && (niveauNavigation < 5 || tirantEauTest > 0);
+  window.testNiveauNavActif = testNiveauNavActif;
+  if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
+  majBoutonHautsFonds();
+  if (overlayMode === 'maritime') { majLegende(); renderMaritime(); }
+  window.dispatchEvent(new CustomEvent('navigation-level-change', { detail: { niveauNavigation } }));
+}
+
+function setTirantEauTest(tirant) {
+  tirantEauTest = Math.max(0, Number(tirant) || 0);
+  window.tirantEauTest = tirantEauTest;
+  testNiveauNavActif = modeMJ && (niveauNavigation < 5 || tirantEauTest > 0);
+  window.testNiveauNavActif = testNiveauNavActif;
+  if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
+}
+
+function tirantEauNavirePJDefaut() {
+  const tirant = window.getShipById?.('navire-pj')?.tirantEau;
+  return Number(tirant?.deriveLevee ?? tirant?.standard ?? tirant) || 0;
+}
+
+function appliquerMotDePasseNavigation(q) {
+  const niveau = MOTS_DE_PASSE_NAVIGATION[String(q || '').trim().toLowerCase()];
+  if (niveau === undefined) return false;
+  setNiveauNavigation(niveau);
+  try { localStorage.setItem(CLE_NIVEAU_NAVIGATION, String(niveau)); } catch { /* stockage indisponible */ }
+  return true;
+}
+
+function restaurerNiveauNavigation() {
+  let niveau = 0;
+  try { niveau = Number(localStorage.getItem(CLE_NIVEAU_NAVIGATION)); } catch { /* stockage indisponible */ }
+  if (Number.isInteger(niveau) && niveau >= 1 && niveau <= 5) setNiveauNavigation(niveau);
+}
+
+// ═══════════════════════════════════════════════════════════
+// HAUTS-FONDS — calque commun desktop / mobile
+// ═══════════════════════════════════════════════════════════
+// Le calque s'ouvre au niveau de Navigation 1 : chacun y voit les bancs qu'il connaît.
+// ouvrirPanneauMaritime() et fermerPanneauMaritime() sont propres à chaque plateforme.
+let maritimeActive = null;
+let layersMaritimes = {};
+let masqueNavigableLayer = null;
+
+function hautsFondsOuverts() {
+  return modeMJ || niveauNavigation >= 1;
+}
+
+function majBoutonHautsFonds() {
+  document.querySelectorAll('[data-hauts-fonds]').forEach(el => {
+    el.style.display = hautsFondsOuverts() ? '' : 'none';
+  });
+}
+
+function sourceMaritimeHautsFonds() {
+  if (typeof ZONES_DATA === 'undefined' || typeof ZONES_SHOAL === 'undefined') return [];
+  const all = Object.entries(ZONES_SHOAL).map(([id, meta]) => ({
+    id,
+    ...meta,
+    zone: ZONES_DATA[id] || [],
+  }));
+  if (modeMJ && !testNiveauNavActif) return all;
+  return all.filter(s => (s.visibiliteNav ?? 2) <= niveauNavigation);
+}
+
+// Limites de tirant d'eau affichées dans la fiche d'un haut-fond.
+function donneesHautFond(feature) {
+  const metres = v => `${String(v).replace('.', ',')} m`;
+  return [
+    { label: 'Passage libre', value: feature.tirantMax ? `jusqu’à ${metres(feature.tirantMax)} de tirant d’eau` : null },
+    { label: 'Passage Nav', value: feature.tirantMaxNav ? `jusqu’à ${metres(feature.tirantMaxNav)} si Nav ≥ ${feature.passageNav ?? '?'}` : null },
+    { label: 'Toujours interdit', value: feature.tirantMax ? `au-delà de ${metres(feature.tirantMaxNav ?? feature.tirantMax)}` : null },
+  ].filter(m => m.value != null);
+}
+
+function styleMaritime(active = false) {
+  return {
+    color: active ? '#f2e8d5' : '#8f1d2c',
+    weight: weightPourZoom(active ? 1.8 : 0.9, carte.getZoom()),
+    opacity: 0.95,
+    fillColor: '#d1495b',
+    fillOpacity: active ? 0.75 : 0.55,
+    fillRule: 'evenodd',
+    className: 'carte-zone carte-zone--maritime carte-zone--shoal' + (active ? ' carte-zone--active' : ''),
+    renderer: rendererZones,
+  };
+}
+
+function majMaritime(id) {
+  layersMaritimes[id]?.eachLayer(poly => poly.setStyle(styleMaritime(maritimeActive === id)));
+}
+
+function desactiverHautFond() {
+  if (!maritimeActive) return;
+  const precedent = maritimeActive;
+  maritimeActive = null;
+  majMaritime(precedent);
+}
+
+function nettoyerCouchesMaritimes() {
+  Object.values(layersMaritimes).forEach(g => {
+    g.eachLayer(poly => carte.removeLayer(poly));
+    carte.removeLayer(g);
+  });
+  layersMaritimes = {};
+}
+
+// Eaux navigables, sous les hauts-fonds : même condition d'affichage qu'eux.
+function renderMasqueNavigable() {
+  const visible = overlayMode === 'maritime' && hautsFondsOuverts();
+  if (!visible && masqueNavigableLayer) {
+    carte.removeLayer(masqueNavigableLayer);
+    masqueNavigableLayer = null;
+  }
+  if (!visible || masqueNavigableLayer) return;
+  const { width, height } = CARTE_IMAGE;
+  const contours = Object.fromEntries(Object.entries(ZONES_OCEAN_BOUNDS)
+    .map(([id, { zone }]) => [id, [zone.exterior, ...(zone.holes || [])]]));
+  masqueNavigableLayer = L.imageOverlay(urlMasqueNavigable(contours, width, height), [[0, 0], [height, width]], {
+    interactive: false,
+  }).addTo(carte);
+}
+
+// Îles entièrement comprises dans un contour de haut-fond, d'après le masque navigable : elles
+// y sont découpées à l'affichage. Rien à saisir dans ZONES_DATA, où un haut-fond reste une
+// simple liste de contours.
+let ilesDuMasque = null;
+function ilesDansContour(contour) {
+  ilesDuMasque ??= Object.values(ZONES_OCEAN_BOUNDS).flatMap(({ zone }) => zone.holes || []);
+  const dedans = ([x, y]) => {
+    let c = false;
+    for (let i = 0, j = contour.length - 1; i < contour.length; j = i++) {
+      const [xi, yi] = contour[i];
+      const [xj, yj] = contour[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  };
+  return ilesDuMasque.filter(ile => ile.every(dedans));
+}
+
+function renderMaritime() {
+  nettoyerCouchesMaritimes();
+  if (overlayMode !== 'maritime' || !hautsFondsOuverts()) return;
+
+  sourceMaritimeHautsFonds().forEach(hautFond => {
+    const { id } = hautFond;
+    const polygones = hautFond.zone
+      .filter(contour => contour.length >= 3)
+      .map(contour => L.polygon(
+        [contour, ...ilesDansContour(contour)].map(anneau => anneau.map(([x, y]) => pixelToLatLng(x, y))),
+        styleMaritime(maritimeActive === id)));
+
+    if (!polygones.length) return;
+
+    polygones.forEach(poly => {
+      poly.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        if (maritimeActive === id) {
+          fermerPanneauMaritime();
+        } else {
+          ouvrirPanneauMaritime(id);
+        }
+      });
+      poly.on('mouseover', () => {
+        fermerTooltipsOrphelins();
+        if (maritimeActive !== id) poly.setStyle(styleMaritime(true));
+      });
+      poly.on('mouseout', () => {
+        if (maritimeActive !== id) poly.setStyle(styleMaritime(false));
+      });
+      poly.bindTooltip(hautFond.label || id, {
+        permanent: false, direction: 'top', className: 'carte-tooltip', opacity: 1,
+      });
+    });
+
+    const groupe = L.layerGroup(polygones);
+    groupe.addTo(carte);
+    layersMaritimes[id] = groupe;
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// PILOTE — accès depuis la fiche d'un lieu
+// ═══════════════════════════════════════════════════════════
+
+function coordsRadeVille(ville) {
+  if (!Array.isArray(ville?.rade) || ville.rade.length < 2) return null;
+  const [x, y] = ville.rade;
+  return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : null;
+}
+
+// Sur le calque des hauts-fonds, un lieu se place à sa rade ; sans rade ni port, il disparaît.
+function coordsMarqueurVille(ville) {
+  if (overlayMode !== 'maritime') return ville?.coords || null;
+
+  const rade = coordsRadeVille(ville);
+  if (ville?.type === 'port') return rade || ville.coords || null;
+  return rade;
+}
+
+// Un navire peut-il atteindre ce lieu ? (port, ou rade explicite)
+function estLieuNavigable(ville) {
+  return ville.type === 'port' || coordsRadeVille(ville) !== null;
+}
+
+const SVG_BARRE_ROUES = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+    <line x1="12" y1="9.5" x2="12" y2="3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="12" y1="14.5" x2="12" y2="21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="9.5" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="14.5" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="10.4" y1="10.4" x2="5.9" y2="5.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="13.6" y1="13.6" x2="18.1" y2="18.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="13.6" y1="10.4" x2="18.1" y2="5.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <line x1="10.4" y1="13.6" x2="5.9" y2="18.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="12" cy="3" r="1.4" fill="currentColor"/>
+    <circle cx="12" cy="21" r="1.4" fill="currentColor"/>
+    <circle cx="3" cy="12" r="1.4" fill="currentColor"/>
+    <circle cx="21" cy="12" r="1.4" fill="currentColor"/>
+    <circle cx="5.86" cy="5.86" r="1.4" fill="currentColor"/>
+    <circle cx="18.14" cy="18.14" r="1.4" fill="currentColor"/>
+    <circle cx="18.14" cy="5.86" r="1.4" fill="currentColor"/>
+    <circle cx="5.86" cy="18.14" r="1.4" fill="currentColor"/>
+</svg>`;

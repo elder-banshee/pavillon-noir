@@ -131,7 +131,7 @@ function injecterStructureMobile() {
   barreRecherche.id = 'mob-barre-recherche';
   barreRecherche.innerHTML = `
     <div id="mob-recherche-field" role="button" aria-label="Rechercher un lieu">
-      <span id="mob-recherche-icone">🔍</span>
+      <span id="mob-recherche-icone" class="mob-ico mob-ico--loupe"></span>
       <span id="mob-recherche-placeholder">Rechercher un lieu…</span>
     </div>
     <div id="mob-filtres-chips-scroll">
@@ -166,6 +166,17 @@ function injecterStructureMobile() {
     <div id="mob-sheet-ville-handle"></div>
     <div id="mob-sheet-ville-contenu"></div>`;
   document.querySelector('.carte-plus')?.appendChild(sheetVille);
+
+  // Injecter le bandeau de route (durée et distance, au-dessus de la barre basse)
+  const bandeauRoute = document.createElement('div');
+  bandeauRoute.id = 'mob-route';
+  bandeauRoute.innerHTML = `
+    <button id="mob-route-resume" aria-label="Modifier l'itinéraire">
+      <span id="mob-route-duree"></span>
+      <span id="mob-route-detail"></span>
+    </button>
+    <button class="mob-close-btn" id="mob-route-effacer" aria-label="Effacer la route">✕</button>`;
+  document.querySelector('.carte-plus')?.appendChild(bandeauRoute);
 
   // Injecter la sheet filtres (drawer complet)
   const sheetFiltres = document.createElement('div');
@@ -233,6 +244,10 @@ function injecterStructureMobile() {
             <button class="mob-overlay-item" data-mode="autochtones"><span class="mob-overlay-icone">➶</span></button>
             <span class="mob-overlay-label">Autochtones</span>
           </div>
+          <div class="mob-overlay-wrap" data-hauts-fonds style="display:none">
+            <button class="mob-overlay-item" data-mode="maritime"><span class="mob-overlay-icone">&#8779;</span></button>
+            <span class="mob-overlay-label">Hauts-fonds</span>
+          </div>
           <div class="mob-overlay-wrap">
             <button class="mob-overlay-item" data-mode="masque"><span class="mob-overlay-icone">✕</span></button>
             <span class="mob-overlay-label">Jaillot 1708</span>
@@ -278,7 +293,7 @@ function injecterStructureMobile() {
       <span class="mob-barre-basse-icone">⛶</span>
       <span class="mob-barre-basse-label">Plein écran</span>
     </button>
-    <button class="mob-barre-basse-btn" id="mob-btn-itineraire" disabled>
+    <button class="mob-barre-basse-btn" id="mob-btn-itineraire">
       <span class="mob-barre-basse-icone">🧭</span>
       <span class="mob-barre-basse-label">Itinéraire</span>
     </button>`;
@@ -332,6 +347,8 @@ function _initMobile() {
       initSheetAnnee();
       initSheetVille();
       initSheetFiltres();
+      initItineraire();
+      restaurerNiveauNavigation();
     }
 
     const imgPreload = new Image();
@@ -492,6 +509,7 @@ function initCarte(apresPrechauffage = () => {}) {
       villeActive = null;
       zoneActive = null;
       pinActive = null;
+      desactiverHautFond();
       Object.values(layersZones).forEach(groupe => {
         groupe.eachLayer?.(poly => poly.setStyle({
           weight: weightPourZoom(WEIGHTS.zone, carte.getZoom())
@@ -696,13 +714,15 @@ function initCarte(apresPrechauffage = () => {}) {
 // ═══════════════════════════════════════════════════════════
 
 function renderZones() {
+  renderMasqueNavigable();
+  if (overlayMode !== 'maritime') nettoyerCouchesMaritimes();
   Object.values(layersZones).forEach(g => {
     g.eachLayer(poly => carte.removeLayer(poly));
     carte.removeLayer(g);
   });
   layersZones = {};
 
-  if (overlayMode === 'masque') return;
+  if (overlayMode === 'masque' || overlayMode === 'maritime') return;
 
   function surfaceApprox(contours) {
     if (!contours || !contours.length) return 0;
@@ -827,6 +847,7 @@ function majWeightsZones() {
       groupe.setStyle({ weight: weightPourZoom(WEIGHTS.zone, zoom) });
     }
   });
+  Object.keys(layersMaritimes).forEach(majMaritime);
 }
 
 // ─── Panneaux — zones, villes, scénarios ─────────────────────
@@ -836,6 +857,7 @@ function ouvrirPanneau(juridictionId) {
   if (!j) return;
   if (j.visible_mj && !modeMJ) return;
 
+  desactiverHautFond();
   zoneActive = juridictionId;
 
   // Mettre à jour le style de la zone active
@@ -864,6 +886,7 @@ function ouvrirPanneauVille(villeId) {
   const ville = VILLES.find(v => v.id === villeId);
   if (!ville) return;
 
+  desactiverHautFond();
   villeActive = villeId;
   setIconeVilleActive(villeId, true);
 
@@ -905,6 +928,11 @@ function construireContenuPanneauJuridiction(j) {
     </div>`;
 }
 
+const SVG_TRACER_ROUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M6 21.5V3"/>
+  <path d="M6 3.5L20 9L6 14.5z" fill="currentColor" fill-opacity="0.3"/>
+</svg>`;
+
 function construireContenuPanneauVille(ville) {
   const contexte = rendreContexte(ville.contexte, anneeActive);
   const territoireNom = (() => {
@@ -936,7 +964,11 @@ function construireContenuPanneauVille(ville) {
   return `
     <div class="mob-panneau-header">
       <div class="mob-panneau-surtitle">${territoireNom}</div>
-      <div class="mob-panneau-titre">${ville.label || ville.nom}</div>
+      <div class="mob-panneau-titre-ligne">
+        <div class="mob-panneau-titre">${ville.label || ville.nom}</div>
+        ${estLieuNavigable(ville) ? `<button class="mob-tracer-route" data-ville="${ville.id}"
+          aria-label="Tracer une route vers ${ville.label || ville.nom}">${SVG_TRACER_ROUTE}</button>` : ''}
+      </div>
       <button class="mob-panneau-close" aria-label="Fermer">✕</button>
     </div>
     <div class="mob-panneau-body">
@@ -944,6 +976,36 @@ function construireContenuPanneauVille(ville) {
       ${chroniquesHtml}
       ${pnjHtml}
     </div>`;
+}
+
+function construireContenuPanneauMaritime(feature) {
+  const contexte = rendreContexte(feature.contexte, anneeActive);
+  return `
+    <div class="mob-panneau-header">
+      <div class="mob-panneau-surtitle">Banc / récif / haut-fond</div>
+      <div class="mob-panneau-titre">${feature.label || feature.id}</div>
+      <button class="mob-panneau-close" aria-label="Fermer">✕</button>
+    </div>
+    <div class="mob-panneau-body">
+      ${donneesHautFond(feature).map(d => `<div class="mob-panneau-meta"><span class="mob-panneau-meta-label">${d.label}</span> ${d.value}</div>`).join('')}
+      ${contexte ? `<div class="mob-panneau-section">${contexte}</div>` : ''}
+    </div>`;
+}
+
+function ouvrirPanneauMaritime(id) {
+  const feature = sourceMaritimeHautsFonds().find(item => item.id === id);
+  if (!feature) return;
+  desactiverHautFond();
+  if (villeActive) { setIconeVilleActive(villeActive, false); villeActive = null; }
+  pinActive = null;
+  maritimeActive = id;
+  majMaritime(id);
+  mobOuvrirSheet(construireContenuPanneauMaritime(feature));
+}
+
+function fermerPanneauMaritime() {
+  desactiverHautFond();
+  fermerSheetVille();
 }
 
 function naviguerVers(url) {
@@ -966,7 +1028,8 @@ function renderVilles() {
   const filtreRang3 = document.getElementById('mfl-rang3')?.checked ?? false;
 
   VILLES.forEach(ville => {
-    if (!ville.coords) return;
+    const coords = coordsMarqueurVille(ville);
+    if (!coords) return;
 
     const rang = ville.rang ?? '1';
     if (rang === '3' && !modeMJ) return;
@@ -984,7 +1047,7 @@ function renderVilles() {
     if (estEtab && estSecond && !filtreSecond) return;
     if (estEtab && !estSecond && !filtreEtab && rang !== '3') return;
 
-    const latlng = pixelToLatLng(ville.coords[0], ville.coords[1]);
+    const latlng = pixelToLatLng(coords[0], coords[1]);
     const statutCapitale = Array.isArray(ville.capitale)
       ? rendreChamp(ville.capitale, anneeActive)
       : ville.capitale;
@@ -1156,11 +1219,12 @@ function fermerToutesSheets() {
 
 // ─── Sheet ville (bottom sheet expandable) ───────────────────
 
+let _hauteurBandeauRoute = 0; // px occupés par le bandeau de route, sous le volet
 let _hauteurPleinePx = null; // cache — recalculé au resize/fullscreenchange
 
 function _recalculerHauteurPleine() {
   const vh = window.innerHeight;
-  const barreBottom = 52;
+  const barreBottom = 52 + _hauteurBandeauRoute;
   const cibleId = document.fullscreenElement ? 'mob-filtres-chips' : 'mob-recherche-field';
   const cible = document.getElementById(cibleId)
              ?? document.getElementById('mob-barre-recherche');
@@ -1209,11 +1273,13 @@ function _majPositionBoutonsFlottants(sheetPx, niveau) {
   } else {
     boutons.style.opacity    = '1';
     boutons.style.pointerEvents = '';
-    // Remonter au-dessus du volet : 52px (barre basse) + hauteur volet + 8px marge
-    const bottom = 52 + sheetPx + 8;
+    // Au-dessus de la barre basse (52px), du bandeau de route et du volet, plus une marge
+    const bottom = 52 + _hauteurBandeauRoute + sheetPx + (sheetPx ? 8 : 16);
     boutons.style.bottom = bottom + 'px';
   }
 }
+
+const TAP_MAX_PX = 8; // en deçà, un appui sur une poignée est un tap, pas un glissement
 
 function initSheetVille() {
   const sheet = document.getElementById('mob-sheet-ville');
@@ -1225,7 +1291,10 @@ function initSheetVille() {
 
   // Délégation — bouton ✕ injecté dynamiquement
   sheet.addEventListener('click', (e) => {
+    const tracer = e.target.closest('.mob-tracer-route');
+    if (tracer) { ouvrirItineraire(tracer.dataset.ville); return; }
     if (!e.target.closest('.mob-panneau-close')) return;
+    if (maritimeActive) { fermerPanneauMaritime(); return; }
     if (villeActive) { fermerPanneauVille(); return; }
     if (zoneActive)  { fermerPanneau();       return; }
     if (pinActive)   { fermerPopup();          return; }
@@ -1267,28 +1336,35 @@ function initSheetVille() {
     _majPositionBoutonsFlottants(h, h >= maxH * 0.85 ? 'pleine' : 'autre');
   });
 
-  handle.addEventListener('pointerup', () => {
+  handle.addEventListener('pointerup', (e) => {
     if (!dragging) return;
     dragging = false;
     sheet.style.transition = 'height 0.3s ease-out';
 
-    const VY_HAUT = 0.35;   // px/ms — swipe rapide vers le haut
-    const VY_BAS  = 0.5;  // px/ms — swipe rapide vers le bas
-
-    if (vy > VY_HAUT) {
-      // Swipe rapide vers le haut → pleine
-      setSheetHauteur('pleine');
-    } else if (vy < -VY_BAS) {
-      // Swipe rapide vers le bas → peek (pas fermeture : le tap carte suffit pour ça)
-      setSheetHauteur('peek');
-    } else {
-      // Swipe lent → snap à la position la plus proche (fermee exclue : tap carte pour ça)
-      const currentH = parseFloat(sheet.style.height);
-      const cible = ['peek', 'reduite', 'pleine']
-        .map(n => ({ niveau: n, dist: Math.abs(_hauteurPx(n) - currentH) }))
-        .sort((a, b) => a.dist - b.dist)[0].niveau;
-      setSheetHauteur(cible);
+    // Tap : replié → intermédiaire ; intermédiaire ou plein → replié.
+    if (Math.abs(e.clientY - startY) < TAP_MAX_PX) {
+      setSheetHauteur(sheetHauteur === 'peek' ? 'reduite' : 'peek');
+      return;
     }
+
+    const h = parseFloat(sheet.style.height);
+    const niveaux = ['peek', 'reduite', 'pleine'];
+    const VY_RAPIDE = 0.35; // px/ms
+    // Un doigt qui s'est arrêté avant de se lever n'a plus d'élan.
+    if (e.timeStamp - lastT > 80) vy = 0;
+
+    let cible;
+    if (vy > VY_RAPIDE) {
+      // Geste vif vers le haut : premier palier au-dessus du doigt
+      cible = niveaux.find(n => _hauteurPx(n) > h) ?? 'pleine';
+    } else if (vy < -VY_RAPIDE) {
+      // Geste vif vers le bas : premier palier au-dessous du doigt
+      cible = [...niveaux].reverse().find(n => _hauteurPx(n) < h) ?? 'peek';
+    } else {
+      // Geste lent : palier le plus proche
+      cible = niveaux.reduce((a, b) => Math.abs(_hauteurPx(b) - h) < Math.abs(_hauteurPx(a) - h) ? b : a);
+    }
+    setSheetHauteur(cible);
   });
 
   handle.addEventListener('pointercancel', () => {
@@ -1321,12 +1397,7 @@ function fermerSheetVille() {
   sheet.classList.remove('mob-sheet-ville--ouverte');
   sheet.setAttribute('aria-hidden', 'true');
   // Remettre les boutons flottants à leur position de repos
-  const boutons = document.getElementById('mob-boutons-flottants');
-  if (boutons) {
-    boutons.style.opacity = '1';
-    boutons.style.pointerEvents = '';
-    boutons.style.bottom = '68px';
-  }
+  _majPositionBoutonsFlottants(0, 'fermee');
   // ← villeActive, zoneActive, pinActive : NE PAS toucher ici
 }
 
@@ -1383,13 +1454,13 @@ function fermerSheetFiltres() {
 }
 
 // Branche un drag live sur la poignée d'une sheet fixe (calques, année).
-// La sheet suit le doigt vers le bas ; relâcher au-delà du seuil la ferme.
+// La sheet suit le doigt vers le bas ; relâcher au-delà du seuil la ferme, un tap aussi.
 function _bindPoigneeSwipe(poigneeId, sheetId, fermerFn) {
   const poignee = document.getElementById(poigneeId);
   const sheet   = document.getElementById(sheetId);
   if (!poignee || !sheet) return;
 
-  const inner = sheet.querySelector('.mob-sheet-bottom');
+  const inner = sheet.querySelector('.mob-sheet-bottom, .nav-modale');
   if (!inner) return;
 
   let startY    = 0;
@@ -1414,7 +1485,7 @@ function _bindPoigneeSwipe(poigneeId, sheetId, fermerFn) {
     dragging = false;
     const dy = Math.max(0, e.clientY - startY);
     inner.style.transition = '';
-    if (dy > SEUIL) {
+    if (dy > SEUIL || Math.abs(e.clientY - startY) < TAP_MAX_PX) {
       // Fermer d'abord (retire --ouverte), puis réinitialiser le transform
       // sans délai pour éviter le flash de retour avant masquage.
       fermerFn();
@@ -1447,8 +1518,10 @@ function initSheetCalques() {
       paliersMasquesEsclavage.clear();
       document.querySelectorAll('.mob-overlay-item').forEach(b => b.classList.remove('mob-overlay-item--actif'));
       btn.classList.add('mob-overlay-item--actif');
+      desactiverHautFond();
       majLegende();
       renderZones();
+      renderMaritime();
       renderVilles();
     });
   });
@@ -1549,6 +1622,121 @@ function initBoutonsFlottants() {
 }
 
 // ═══════════════════════════════════════════════════════════
+// ITINÉRAIRE
+// La fenêtre du Pilote (navigation-jaillot.js) est la même que sur ordinateur ;
+// carte-mobile.css en fait un volet. Ici : son ouverture et le bandeau de route.
+// ═══════════════════════════════════════════════════════════
+
+function initItineraire() {
+  document.getElementById('mob-btn-itineraire')?.addEventListener('click', () => ouvrirItineraire());
+  document.getElementById('mob-route-resume')?.addEventListener('click', () => ouvrirItineraire());
+  _bindPoigneeSwipe('nav-modale-volet-poignee', 'nav-modale-overlay', () => window.NavigationJaillot?.fermerCalculateur());
+
+  // Libellés courts et icônes du volet
+  document.getElementById('nav-modale-titre').textContent = 'Itinéraire';
+  document.getElementById('nav-modale-ajouter').innerHTML = '<span class="mob-ico mob-ico--plus"></span>Étape';
+  document.getElementById('nav-modale-inverser').innerHTML = '<span class="mob-ico mob-ico--inverser"></span>Inverser';
+  document.querySelector('#nav-modale-saison [value="hiver"]').textContent = 'Hiver';
+  document.querySelector('#nav-modale-saison [value="ete"]').textContent = 'Été';
+
+  // Tirer le bandeau vers le haut rouvre le volet, comme le toucher.
+  const bandeau = document.getElementById('mob-route-resume');
+  let departY = null;
+  bandeau?.addEventListener('pointerdown', (e) => { departY = e.clientY; bandeau.setPointerCapture(e.pointerId); });
+  bandeau?.addEventListener('pointerup', (e) => {
+    if (departY !== null && departY - e.clientY > 24) ouvrirItineraire();
+    departY = null;
+  });
+
+  document.getElementById('mob-route-effacer')?.addEventListener('click', () => {
+    window.NavigationJaillot?.effacerItineraire();
+    majBandeauRoute(null);
+  });
+
+  window.addEventListener('pilote-itineraire', ({ detail }) => {
+    if (detail.etat === 'calcul') {
+      majBandeauRoute('Calcul de la route…', '');
+    } else if (detail.etat === 'erreur') {
+      majBandeauRoute('Route impossible', detail.message);
+    } else {
+      majBandeauRoute(detail.duree, detail.detail);
+      cadrerRoute(detail.points);
+    }
+  });
+
+  // Pendant la saisie, le volet prend tout l'écran : le clavier occupe le bas.
+  // Délai : ni le champ ni le bouton touché ne doit se dérober sous le doigt.
+  const overlay = document.getElementById('nav-modale-overlay');
+  let minuterieSaisie = null;
+  const majSaisie = () => {
+    clearTimeout(minuterieSaisie);
+    minuterieSaisie = setTimeout(() => overlay.classList.toggle('nav-modale-overlay--saisie',
+      overlay.contains(document.activeElement) && document.activeElement.matches('.carte-recherche-input')), 300);
+  };
+  overlay?.addEventListener('focusin', majSaisie);
+  overlay?.addEventListener('focusout', majSaisie);
+}
+
+function ouvrirItineraire(villeId = null) {
+  fermerToutesSheets();
+  if (villeActive) fermerPanneauVille();
+  if (zoneActive) fermerPanneau();
+  desactiverHautFond();
+  pinActive = null;
+  fermerSheetVille();
+
+  const ville = villeId && VILLES.find(v => v.id === villeId);
+  if (ville) window.NavigationJaillot?.ouvrirModaleAvecDestination(ville.id, ville.nom);
+  else window.NavigationJaillot?.ouvrirCalculateur();
+}
+
+// titre null : masque le bandeau.
+function majBandeauRoute(titre, detail = '') {
+  const bandeau = document.getElementById('mob-route');
+  if (!bandeau) return;
+  document.getElementById('mob-route-duree').textContent = titre || '';
+  document.getElementById('mob-route-detail').textContent = detail;
+  bandeau.classList.toggle('mob-route--visible', titre !== null);
+  document.getElementById('mob-btn-itineraire')?.classList.toggle('mob-barre-basse-btn--actif', titre !== null);
+  _hauteurBandeauRoute = bandeau.offsetHeight;
+  document.body.style.setProperty('--mob-bandeau-route', _hauteurBandeauRoute + 'px');
+  _recalculerHauteurPleine();
+  if (sheetVilleOuverte) setSheetHauteur(sheetHauteur);
+  else _majPositionBoutonsFlottants(0, 'fermee');
+}
+
+// Montre la route entière entre la barre de recherche, les boutons de droite et le bandeau.
+function cadrerRoute(points) {
+  const bounds = L.latLngBounds(points.map(p => pixelToLatLng(p.x, p.y)));
+  const chips = document.getElementById('mob-filtres-chips');
+  const haut = (chips ? chips.getBoundingClientRect().bottom : 100) + 16;
+  const bas = window.innerHeight - 52 - _hauteurBandeauRoute - 16;
+  const gauche = 20;
+  const droite = document.getElementById('mob-boutons-flottants').getBoundingClientRect().left - 20;
+  const taille = carte.getSize();
+  const zoom = Math.max(carte.getMinZoom(), Math.min(0, carte.getBoundsZoom(bounds, false, L.point(taille.x - (droite - gauche), taille.y - (bas - haut)))));
+  // Trop large même au zoom minimum : passer sous les boutons vaut mieux que sortir de l'écran.
+  const largeur = carte.project(bounds.getSouthEast(), zoom).x - carte.project(bounds.getNorthWest(), zoom).x;
+  const milieu = largeur > droite - gauche + 1 ? taille.x / 2 : (gauche + droite) / 2;
+  _animerVueRecherche({
+    centre: _centrePourLatLngAuPoint(bounds.getCenter(), zoom, L.point(milieu, (haut + bas) / 2)),
+    zoom,
+    duree: 900,
+  });
+}
+
+// Court message en haut de la carte.
+function mobAnnoncer(texte) {
+  document.getElementById('mob-annonce')?.remove();
+  const annonce = document.createElement('div');
+  annonce.id = 'mob-annonce';
+  annonce.setAttribute('role', 'status');
+  annonce.textContent = texte;
+  document.body.appendChild(annonce);
+  setTimeout(() => annonce.remove(), 2600);
+}
+
+// ═══════════════════════════════════════════════════════════
 // BARRE DE RECHERCHE MOBILE
 // ═══════════════════════════════════════════════════════════
 
@@ -1568,7 +1756,7 @@ function ouvrirRechercheComplete() {
   sheet.innerHTML = `
     <div id="mob-recherche-header">
       <div id="mob-recherche-input-wrap">
-        <span id="mob-recherche-loupe" style="cursor:pointer;">🔍</span>
+        <span id="mob-recherche-loupe" class="mob-ico mob-ico--loupe" style="cursor:pointer;"></span>
         <div id="mob-recherche-field-wrap">
           <input type="text" id="mob-recherche-fantome" tabindex="-1" aria-hidden="true" readonly>
           <div id="mob-recherche-input" contenteditable="plaintext-only"
@@ -1643,6 +1831,13 @@ function ouvrirRechercheComplete() {
   input?.addEventListener('input', () => {
     const val = (input.textContent || '').trim();
     if (fantome) fantome.value = '';
+    if (appliquerMotDePasseNavigation(val)) {
+      input.textContent = '';
+      suggestionsEl.innerHTML = '';
+      fermerRechercheComplete();
+      mobAnnoncer(`Niveau de Navigation : ${niveauNavigation}`);
+      return;
+    }
     if (!val) { suggestionsEl.innerHTML = ''; return; }
     const norm = normaliser(val);
 
@@ -1689,13 +1884,7 @@ function ouvrirRechercheComplete() {
     });
 
     const _esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const _surligner = (texte, q) => {
-      const idx = normaliser(texte).indexOf(q);
-      if (idx === -1) return _esc(texte);
-      return _esc(texte.slice(0, idx))
-        + `<mark class="mob-suggestion-highlight">${_esc(texte.slice(idx, idx + q.length))}</mark>`
-        + _esc(texte.slice(idx + q.length));
-    };
+    const _surligner = window.RC.surlignerMatch;
 
     suggestionsEl.innerHTML = resultats.slice(0, 12).map(r => {
       const nomMatch = r.matchTag === r.nom;
@@ -1771,7 +1960,7 @@ function _assurerFiltreActif(villeId, villeObj) {
 function _pointFocusRecherche() {
   const chips = document.getElementById('mob-filtres-chips');
   const zoneHaut = chips ? chips.getBoundingClientRect().bottom : 100;
-  const zoneBas = window.innerHeight - 52 - _hauteurPx('reduite');
+  const zoneBas = window.innerHeight - 52 - _hauteurBandeauRoute - _hauteurPx('reduite');
   return L.point(window.innerWidth / 2, zoneHaut + (zoneBas - zoneHaut) / 2);
 }
 
@@ -1988,6 +2177,9 @@ function ouvrirPopupConfirmationMJ() {
 
 function confirmerModeMJ() {
   modeMJ = true;
+  window.modeMJ = true; // exposé pour navigation-jaillot.js
+  setTirantEauTest(tirantEauNavirePJDefaut());
+  setNiveauNavigation(5); // en dernier : l'encadré Test MJ se cale sur ce changement
   fermerSheetVille();
 
   // Badge MJ
@@ -2075,6 +2267,12 @@ function majLegende() {
 
   if (overlayMode === 'masque') {
     legende.innerHTML = `<p class="mob-legende-info">Teatre de la Guerre en Amerique — Jaillot, Mortier & Sanson, 1708. <a href="https://www.davidrumsey.com" target="_blank" rel="noopener">David Rumsey Map Collection</a></p>`;
+    return;
+  }
+
+  if (overlayMode === 'maritime') {
+    const nb = sourceMaritimeHautsFonds().length;
+    legende.innerHTML = `<p class="mob-legende-info"><span class="mob-legende-puce" style="background:#d1495b"></span> Bancs, récifs et hauts-fonds : ${nb} connus à ce niveau de Navigation.</p>`;
     return;
   }
 

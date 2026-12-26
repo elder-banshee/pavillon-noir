@@ -243,5 +243,30 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **Lieux masqués** : taper le nom exact d'un lieu masqué puis Entrée ouvrait sa fiche. La recherche applique maintenant une seule règle de visibilité, celle des suggestions.
 - **« Tracer route »** dans la fiche d'un port : réservé au MJ depuis l'époque où le Pilote l'était aussi ; ouvert à tous.
 - **Vérifié** : aucune note MJ dans les fiches des joueurs, encadré Test MJ absent, Pilote et fiche navire corrects aux niveaux 0 à 5, séquence secrète et mode MJ intacts.
-- **Hauts-fonds ouverts aux joueurs** (accord de Ronan) dès le Nav 1 : chacun voit les bancs de son niveau, les eaux navigables et les limites de tirant d'eau. Risque et notes restent au MJ. Sur ordinateur seulement ; à reprendre avec le mobile. Guide, § 1.4.
+- **Hauts-fonds ouverts aux joueurs** (accord de Ronan) dès le Nav 1 : chacun voit les bancs de son niveau, les eaux navigables et les limites de tirant d'eau. Risque et notes restent au MJ. Sur mobile aussi depuis le § 23. Guide, § 1.4.
 - **Registre des PNJ** : rien à changer. Les fiches à venir ont `visible: false` et ne sont publiées qu'après la séance (Ronan).
+
+## 23. Pilote sur mobile et nouvelle charte de la carte mobile (26/12/2026)
+
+- **Mesure** (`tools/mesure-pilote.html`) : téléphone de Ronan 15 à 30 % plus lent que son PC, 1,5 à 3,2 s par route. Moteur complet gardé tel quel.
+- **Un seul code** : la fenêtre du Pilote et la fiche navire de l'ordinateur servent aussi au mobile ; `carte-mobile.css` en fait un volet et une page plein écran. Niveau de Navigation, mots de passe, calque des hauts-fonds et position des marqueurs déplacés de `carte.js` vers `carte-core.js`.
+- **Fonctions** : bouton « Itinéraire », icône à droite du nom des lieux accessibles, bandeau durée et distance (événement `pilote-itineraire`), cadrage de la route, mots de passe dans la recherche, « Hauts-fonds » dans Calques dès le Nav 1.
+- **Niveau de Navigation mémorisé** sur l'appareil (`pn-niveau-navigation`), ordinateur compris. `nav0`, ajouté par Claude, l'efface. Le mode MJ ne touche pas au niveau mémorisé.
+- **Itinéraire** : « Annuler » revient au dernier itinéraire tracé ; un calcul en échec efface l'ancienne route ; pendant le choix d'un point, territoires et icônes laissent passer le clic.
+- **Charte de la carte mobile** (choix de Ronan, d'après la maquette de Claude) : une police sans empattement (Hanken Grotesk), en minuscules ; un cadre seulement autour de ce qui se remplit ou se choisit ; l'or pour les titres et l'action. Couleurs et icônes (Tabler, licence MIT) en tête de `carte-mobile.css`. L'année garde Cinzel. Icônes de la barre basse conservées. Hiver : soleil ; été : vent.
+- **Portée** : la page Carte sur mobile seulement. Les autres pages ne sont pas concernées. La charte de l'ordinateur sera traitée dans une autre session. Ronan : on gagne en lisibilité, on perd en ambiance.
+- **Surlignage de la recherche** (`recherche-commune.js`) : décalé dès qu'un nom contenait une espace ou un tiret. Corrigé, sur ordinateur aussi.
+- **Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, pages ordinateur et mobile (360 × 780) sans erreur dans le navigateur. Clavier et gestes confirmés par Ronan sur son téléphone.
+
+## 24. Retours de Ronan sur le mobile (26/12/2026)
+
+- **Volet des fiches** : un geste vif s'arrête au premier palier rencontré, un geste lent au plus proche. Un tap sur la poignée passe de replié à intermédiaire, et replie le volet s'il est intermédiaire ou plein. Un tap sur la poignée des autres volets les ferme.
+- **Mention « expérience −10 % »** retirée du résultat, partout. La réduction du niveau 5 reste appliquée.
+- **Bouton navire** : « Le Cúchulainn » quand il est choisi, le modèle pour les autres. Changer de navire ne renomme plus le point de départ : c’est toujours la position du Cúchulainn.
+- **Régimes de navigation** : trois colonnes (fleuves, côtes, haute mer) remplacent la ligne « Restrictions » et le menu « Conditions affichées ». Interdictions visibles dès le Nav 0, malus à partir du Nav 3. La Manœuvrabilité affichée ne compte donc plus le malus de zone. Fiche commune : vaut aussi sur ordinateur.
+- **Gréement** : les codes de `ships-data.js` sont traduits à l'affichage (« Voiles au tiers », « Voiles auriques »…), `LABELS_GREEMENT`.
+- **« Tracer route » sur mobile** : fanion triangulaire. Damier écarté par Ronan : peu lisible, et il évoque l'arrivée seulement.
+- **À venir** : icônes des boutons Scénarios, Villes, Secondaires et Sites à revoir, sans drapeau.
+- **Badge « Navigation illimitée » supprimé** (accord de Ronan) : 36 navires sur 47, sans `perimetreNaturel`, le portaient par défaut, même la chaloupe, interdite de haute mer. Restent « Fleuve » et « Exotique ».
+- **Dérive relevée** (poon de Hollande, petit flibot) : le −1 se lit dans les trois colonnes, ajouté au malus de zone, et n'entre plus dans la Manœuvrabilité affichée. La case ne sert qu'à la fiche : le Pilote compte toujours le tirant d'eau dérives relevées (`tirantEauPassage`), sans malus.
+- **Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, fiche des 47 navires ouverte sans erreur.

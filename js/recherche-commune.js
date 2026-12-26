@@ -37,14 +37,24 @@
       .replace(/"/g, '&quot;');
   }
 
+  // La comparaison ignore espaces, tirets et accents : on repère donc, pour chaque lettre
+  // comparée, sa place dans le texte affiché.
   function surlignerMatch(texte, qLow) {
     const str = String(texte ?? '');
-    const texteLow = normaliser(str);
-    const idx = texteLow.indexOf(qLow);
+    let texteLow = '';
+    const places = [];
+    for (let i = 0; i < str.length; i++) {
+      const lettre = normaliser(str[i]);
+      texteLow += lettre;
+      for (let k = 0; k < lettre.length; k++) places.push(i);
+    }
+    const idx = qLow ? texteLow.indexOf(qLow) : -1;
     if (idx === -1) return escapeHtml(str);
-    return escapeHtml(str.slice(0, idx))
-      + `<mark class="carte-recherche-highlight">${escapeHtml(str.slice(idx, idx + qLow.length))}</mark>`
-      + escapeHtml(str.slice(idx + qLow.length));
+    const debut = places[idx];
+    const fin = places[idx + qLow.length - 1] + 1;
+    return escapeHtml(str.slice(0, debut))
+      + `<mark class="carte-recherche-highlight">${escapeHtml(str.slice(debut, fin))}</mark>`
+      + escapeHtml(str.slice(fin));
   }
 
   // ── rechercheVilles ───────────────────────────────────────────────────────

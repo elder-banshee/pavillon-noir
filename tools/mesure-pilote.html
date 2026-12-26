@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesure du Pilote Automatique</title>
+<style>
+  body { margin: 0; padding: 1.2rem; background: #0e0c09; color: #f2e8d5; font: 1.05rem/1.5 Georgia, serif; }
+  h1 { font-size: 1.35rem; color: #e2b96a; margin: 0 0 0.6rem; }
+  button { font: inherit; padding: 0.7rem 1.2rem; background: #c8973a; color: #0e0c09; border: 0; border-radius: 4px; }
+  button:disabled { opacity: 0.5; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  td { padding: 0.45rem 0; border-bottom: 1px solid rgba(200, 151, 58, 0.3); }
+  td:last-child { text-align: right; white-space: nowrap; padding-left: 0.8rem; }
+  #etat { min-height: 1.6em; }
+</style>
+</head>
+<body>
+<!-- Durée des calculs du Pilote sur l'appareil qui ouvre la page. Mêmes scripts et même worker que la carte. -->
+<h1>Mesure du Pilote Automatique</h1>
+<p>Garde l'écran allumé et cette page au premier plan pendant la mesure.</p>
+<button id="lancer" type="button">Lancer la mesure</button>
+<p id="etat"></p>
+<table><tbody id="resultats"></tbody></table>
+<p id="appareil"></p>
+<script>
+const ROUTES = [
+  ['Nassau → Kingston', [4534, 1734], [4819, 2891]],
+  ['Nassau → Cartagena', [4534, 1734], [4799, 4090]],
+  ['Kingston → Bridgetown', [4819, 2891], [7539, 3551]],
+  ['Veracruz → La Havane', [1195, 2631], [3716, 2059]],
+  ['Charles Town → Gibraltar (lac Maracaibo)', [4426, 491], [6040, 4272]],
+];
+const CONDITIONS = { modeMJ: false, niveauNavigation: 5, saisonVents: 'hiver' };
+const $ = id => document.getElementById(id);
+const secondes = ms => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+
+function ligne(nom, valeur) {
+  const tr = document.createElement('tr');
+  for (const t of [nom, valeur]) { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); }
+  $('resultats').appendChild(tr);
+}
+
+$('lancer').addEventListener('click', async () => {
+  $('lancer').disabled = true;
+  $('resultats').textContent = '';
+  let worker = null;
+  try {
+    let id = 0;
+    const debut = performance.now();
+    worker = new Worker('../js/pilote-worker.js');
+    const demander = message => new Promise((ok, ko) => {
+      const n = ++id;
+      worker.onmessage = e => { if (e.data.id === n) e.data.ok ? ok(e.data.resultat) : ko(new Error(e.data.message)); };
+      worker.onerror = e => ko(new Error(e.message || 'Le worker ne démarre pas.'));
+      worker.postMessage({ id: n, conditions: CONDITIONS, ...message });
+    });
+    $('etat').textContent = 'Chargement des données…';
+    await demander({ type: 'prechauffer' });
+    ligne('Chargement et préparation', secondes(performance.now() - debut));
+    for (const [nom, a, b] of ROUTES) {
+      $('etat').textContent = nom + '…';
+      const t = performance.now();
+      await demander({ type: 'route', depart: { x: a[0], y: a[1] }, arrivee: { x: b[0], y: b[1] } });
+      ligne(nom, secondes(performance.now() - t));
+    }
+    $('etat').textContent = 'Terminé. Envoie-moi une capture de cette page.';
+  } catch (err) {
+    $('etat').textContent = 'Échec : ' + err.message;
+  } finally {
+    worker?.terminate();
+    $('lancer').disabled = false;
+    $('appareil').textContent = `Écran ${screen.width} × ${screen.height} · ${navigator.hardwareConcurrency || '?'} cœurs · ${navigator.deviceMemory || '?'} Go · ${navigator.userAgent}`;
+  }
+});
+</script>
+</body>
+</html>

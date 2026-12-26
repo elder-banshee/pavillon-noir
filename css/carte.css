@@ -1528,6 +1528,23 @@ path.leaflet-interactive:focus-visible {
   margin: 0;
 }
 
+.nav-modale-niveau {
+  flex: 0 0 auto;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 0.3rem 0.7rem;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Poignée du volet : mobile seulement */
+.nav-modale-volet-poignee { display: none; }
+
 /* Corps scrollable */
 .nav-modale-corps {
   flex: 1;
@@ -1667,6 +1684,9 @@ path.leaflet-interactive:focus-visible {
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+/* Inverser : mobile seulement, l'ordinateur réordonne les étapes à la souris */
+.nav-modale-inverser { display: none; }
 
 /* Pied de modale */
 .nav-modale-footer {
@@ -2086,12 +2106,6 @@ path.leaflet-interactive:focus-visible {
   background: rgba(224, 163, 78, 0.12);
 }
 
-.navire-modale-badge-zone--illimitee {
-  color: var(--parchment);
-  border-color: var(--border);
-  background: rgba(255, 255, 255, 0.06);
-}
-
 .navire-modale-corps {
   flex: 1;
   overflow-y: auto;
@@ -2247,29 +2261,19 @@ path.leaflet-interactive:focus-visible {
   text-align: center;
 }
 
-.navire-conditions-controle {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+.navire-regimes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.6rem;
 }
 
-.navire-conditions-controle select {
-  background: var(--ink);
-  color: var(--parchment);
-  border: 1px solid var(--border);
-  border-radius: 0.3rem;
-  padding: 0.1rem 0.35rem;
-  font-family: 'Crimson Text', serif;
-  font-size: 0.86rem;
+.navire-regime {
+  text-align: center;
 }
 
-.navire-conditions-consequence {
-  font-size: 0.8rem;
-  color: var(--mist-light);
-}
-
-.navire-conditions-consequence.navire-alerte {
-  color: #f08a78;
+.navire-regime--interdit {
+  opacity: 0.4;
 }
 
 .navire-modale-donnee-valeur.navire-override {
@@ -2396,9 +2400,13 @@ path.leaflet-interactive:focus-visible {
   pointer-events: none;
 }
 
-.leaflet-container.nav-choix-point,
-.leaflet-container.nav-choix-point .leaflet-interactive {
+/* Pendant le choix d'un point, territoires et icônes laissent passer le clic vers la carte */
+.leaflet-container.nav-choix-point {
   cursor: crosshair !important;
+}
+
+.leaflet-container.nav-choix-point .leaflet-interactive {
+  pointer-events: none !important;
 }
 
 .nav-choix-point-aide {
