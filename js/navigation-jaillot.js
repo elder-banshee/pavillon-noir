@@ -16,12 +16,12 @@
     metresParMilleImperial: 1609,
     metresParMilleNautique: 1852,
     vitesseMinSegmentNoeuds: 0.25,
-    pilotePresMoyenne: 0.20, // près = 20 % de la vitesse moyenne + 25 % du près de la fiche
-    pilotePresFiche: 0.25,
+    pilotePresMoyenne: 0.15, // près = 15 % de la vitesse moyenne + 19 % du près de la fiche
+    pilotePresFiche: 0.19,
     piloteLargue: 0.60,      // part de la vitesse moyenne
     piloteAnglePetitLargue: 67, // règles : le près va de 45 à 67°, puis vient le petit largue (près bon plein)
     pilotePetitLargue: 0.5,  // petit largue : à mi-chemin entre la vitesse du près et celle du largue
-    pilotePortant: 0.90,     // grand largue et vent arrière, part de la vitesse moyenne
+    pilotePortant: 0.85,     // grand largue et vent arrière, part de la vitesse moyenne
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
     piloteFluvialFleuve: 1 / 2, // navires fluviaux en rivière, sur la vitesse moyenne : navigation de jour (Ulloa, Chagres, 1735)
@@ -591,9 +591,10 @@
     };
   }
 
-  function courantEnPoint(point) {
+  // cotier : le courant côtier de la cellule (cell.coastal) au lieu du principal.
+  function courantEnPoint(point, cotier = false) {
     if (!modificateurActif(2)) return null; // Nav < 2 : aucun courant connu
-    const cacheKey = pointCle(point);
+    const cacheKey = pointCle(point) + (cotier ? '|cotier' : '');
     if (courantPointCache.has(cacheKey)) return courantPointCache.get(cacheKey);
     const grid = sourceOceanGrid();
     if (!grid) {
@@ -601,7 +602,8 @@
       return null;
     }
     const cellKey = oceanCellKey(point);
-    const cell = cellKey ? grid.cells[cellKey] : null;
+    const cellule = cellKey ? grid.cells[cellKey] : null;
+    const cell = cotier ? cellule?.coastal : cellule;
     if (!cell) {
       courantPointCache.set(cacheKey, null);
       return null;
@@ -3672,6 +3674,7 @@
       },
       dansOceanBounds: pointDansOceanBounds(p),
       courant: courantEnPoint(p),
+      courantCotier: courantEnPoint(p, true),
       vent: ventEnPoint(p),
       hautsFonds,
       distanceCoteNm: distanceCotePointPreciseNm(p),

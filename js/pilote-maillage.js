@@ -44,6 +44,15 @@
         this.restrictions = Object.values(nav.navireActif()?.restrictionNav || {}).includes('interdit');
       }
 
+      // Courants marins d'une cellule : le principal et, s'il existe, le côtier (cell.coastal).
+      // Les deux coulent en même temps, à des distances différentes de la côte : le navire
+      // suit celui qui l'avantage le plus dans sa direction.
+      courantsCellule(cellule) {
+        if (!this.courantActif || !cellule) return [[0, 0]];
+        const vecteur = c => [c.xKnot || 0, c.yKnot || 0];
+        return cellule.coastal ? [vecteur(cellule), vecteur(cellule.coastal)] : [vecteur(cellule)];
+      }
+
       // Vitesse sur le fond maximale dans 24 directions : navire (toutes allures), plus le
       // courant le plus favorable de la carte dans cette direction. Couvre aussi les fleuves,
       // les approches assistées et la progression minimale.
@@ -51,7 +60,7 @@
         const courants = [], fluviaux = [0];
         if (this.courantActif) {
           for (const c of Object.values(this.ocean.cells)) {
-            if (c.xKnot || c.yKnot) courants.push([c.xKnot || 0, c.yKnot || 0]);
+            courants.push(...this.courantsCellule(c));
             for (const f of c.fluvialCurrents || []) fluviaux.push(this.crueCours(f.courseId) * Math.hypot(f.xKnot || 0, f.yKnot || 0));
           }
         }
@@ -161,11 +170,12 @@
           return h;
         };
         const contour = [...chaine(sommets), ...chaine([...sommets].reverse())];
-        const cotes = contour.map((p, i) => {
+        // Côtés à la suite (nx, ny, k) dans un tableau plat : vitesseFond le parcourt sans arrêt.
+        const cotes = Float64Array.from(contour.flatMap((p, i) => {
           const q = contour[(i + 1) % contour.length];
           const nx = q[1] - p[1], ny = p[0] - q[0], l = Math.hypot(nx, ny);
           return [nx / l, ny / l, (nx * p[0] + ny * p[1]) / l];
-        });
+        }));
         return { cotes, sommets: sommetsBruts };
       }
 
@@ -184,10 +194,12 @@
             : Math.sqrt(Math.max(0, v ** 2 - lateral ** 2)) + x * cx + y * cy;
         }
         let max = Infinity, min = 0;
-        for (const [nx, ny, k] of polaire.cotes) {
+        const cotes = polaire.cotes;
+        for (let i = 0; i < cotes.length; i += 3) {
+          const nx = cotes[i], ny = cotes[i + 1], k = cotes[i + 2];
           const pente = nx * x + ny * y, reste = k + nx * cx + ny * cy;
-          if (pente > EPS) max = Math.min(max, reste / pente);
-          else if (pente < -EPS) min = Math.max(min, reste / pente);
+          if (pente > EPS) { if (reste / pente < max) max = reste / pente; }
+          else if (pente < -EPS) { if (reste / pente > min) min = reste / pente; }
           else if (reste < 0) return 0;
         }
         return max >= min ? max : 0;
@@ -236,9 +248,9 @@
           const nm = longueur * this.nmPx * (fin - debut);
           // En l’absence de cellule, pas de courant extrapolé ; la distance
           // reste signalée dans le résultat pour pouvoir discuter cette politique.
-          const cx = this.courantActif ? (cellule?.xKnot || 0) : 0;
-          const cy = this.courantActif ? (cellule?.yKnot || 0) : 0;
-          const sol = this.vitesseFond(x, y, cx, cy, this.polaireCellule(cellule));
+          const polaire = this.polaireCellule(cellule);
+          let sol = 0;
+          for (const [cx, cy] of this.courantsCellule(cellule)) sol = Math.max(sol, this.vitesseFond(x, y, cx, cy, polaire));
           if (sol < this.plancher || sol <= EPS) {
             if (!this.plancher) return Infinity;
             if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + nm;
@@ -549,8 +561,8 @@
       for (const { debut, fin, cellule } of physique.intervalles(a, b)) {
         const nm = (fin - debut) * dist * physique.nmPx;
         const fluvial = cellule?.fluvialCurrents?.find(x => x.courseId === cours);
-        const c = fluvial || cellule, crue = fluvial ? physique.crueCours(cours) : 1;
-        const long = physique.courantActif ? crue * (dx * (c?.xKnot || 0) + dy * (c?.yKnot || 0)) : 0;
+        const crue = fluvial ? physique.crueCours(cours) : 1;
+        const long = crue * Math.max(...physique.courantsCellule(fluvial || cellule).map(([x, y]) => dx * x + dy * y));
         duree += nm / Math.max(physique.plancher, physique.fluviale + long);
         if (detail && physique.courantActif && !cellule) detail.distanceSansCelluleNm += nm;
       }
@@ -802,6 +814,153 @@
       return res;
     }
 
+    const COULOIR = 100;               // demi-largeur explorée autour d'une route, en px
+    const ECART_CANDIDATE = 60;        // px : en deçà, une seconde route est tenue pour la même
+    const SURCOUT_CANDIDATE = 1.08;    // pousse la seconde recherche ailleurs
+    const VISITES_CANDIDATE = 30000;   // au-delà, la seconde recherche serait trop longue
+    function ecartSegment(q, a, b) {
+      const x = b.x - a.x, y = b.y - a.y, l = x * x + y * y;
+      const s = l ? Math.max(0, Math.min(1, ((q.x - a.x) * x + (q.y - a.y) * y) / l)) : 0;
+      return Math.hypot(q.x - a.x - s * x, q.y - a.y - s * y);
+    }
+
+    // Affine un parcours dans une même eau : nouvelle recherche, limitée à un couloir autour
+    // de lui, où chaque point peut être atteint tout droit depuis le point précédent. Elle
+    // compare ainsi de vraies routes, pas des zigzags du maillage. Rend null sans gain.
+    function affiner(pts, reg, physique, coutSegment) {
+      const r = reg.r, a = pts[0], b = pts.at(-1);
+      const fa = r.chercherFaces(a), fb = new Set(r.chercherFaces(b));
+      if (!fa.length || !fb.size) return null;
+      let borne = 0;
+      for (let i = 1; i < pts.length; i++) borne += coutSegment(pts[i - 1], pts[i]);
+      if (!Number.isFinite(borne)) return null;
+      const depart = r.points.length, fin = depart + 1;
+      const point = id => id === depart ? { ...a, faces: fa } : id === fin ? { ...b, faces: [...fb] } : r.points[id];
+      const proche = new Map();
+      const dansCouloir = id => {
+        if (id >= depart) return true;
+        if (!proche.has(id)) {
+          const q = r.points[id];
+          proche.set(id, pts.some((p, i) => i > 0 && ecartSegment(q, pts[i - 1], p) <= COULOIR));
+        }
+        return proche.get(id);
+      };
+      const g = new Map([[depart, 0]]), avant = new Map(), faits = new Set(), tas = new Tas();
+      const versFin = new Set(r.approches(b)), depuisDepart = r.approches(a);
+      tas.ajouter({ id: depart, g: 0, priorite: physique.dureeMinimale(a, b) });
+      while (tas.a.length) {
+        const cur = tas.retirer();
+        if (cur.g !== g.get(cur.id) || faits.has(cur.id)) continue;
+        if (cur.id === fin) {
+          const res = [];
+          for (let k = fin; k !== undefined; k = avant.get(k)) { const q = point(k); res.push({ x: q.x, y: q.y }); }
+          return res.reverse();
+        }
+        faits.add(cur.id);
+        const p = point(cur.id), am = avant.get(cur.id), pa = am === undefined ? null : point(am);
+        const relier = j => {
+          if (faits.has(j) || !dansCouloir(j)) return;
+          const q = point(j);
+          let total = Math.min(g.get(j) ?? Infinity, borne - EPS), origine;
+          const essayer = (depuis, o) => {
+            const base = g.get(depuis);
+            if (base + physique.dureeMinimale(o, q) >= total) return;
+            const h = base + coutSegment(o, q);
+            if (h < total && (depuis === cur.id && j !== fin && depuis !== depart || r.navigable(o, q))) { total = h; origine = depuis; }
+          };
+          if (pa) essayer(am, pa);
+          essayer(cur.id, p);
+          if (origine === undefined) return;
+          g.set(j, total); avant.set(j, origine);
+          tas.ajouter({ id: j, g: total, priorite: total + physique.dureeMinimale(q, b) });
+        };
+        for (const f of p.faces) {
+          for (const j of r.parFace[f]) relier(j);
+          if (fb.has(f)) relier(fin);
+        }
+        if (cur.id === depart) depuisDepart.forEach(relier);
+        if (versFin.has(cur.id)) relier(fin);
+      }
+      return null;
+    }
+
+    // Déplace, ajoute ou retire les points de passage tant que la durée baisse : ils ne sont
+    // plus tenus de rester sur les points du maillage.
+    function assouplir(pts, reg, coutSegment) {
+      const r = reg.r, h = coutSegment;
+      const res = pts.slice(), durees = res.slice(1).map((q, i) => h(res[i], q));
+      const eau = q => r.chercherFaces(q).length > 0;
+      const placer = (i, q) => {
+        const avant = durees[i - 1] + durees[i];
+        if (!eau(q)) return false;
+        const x = h(res[i - 1], q); if (x >= avant) return false;
+        const y = h(q, res[i + 1]); if (x + y >= avant - 1e-4) return false;
+        if (!r.navigable(res[i - 1], q) || !r.navigable(q, res[i + 1])) return false;
+        res[i] = q; durees[i - 1] = x; durees[i] = y; return true;
+      };
+      for (const pas of [32, 16, 8, 4]) for (let tour = 0; tour < 6; tour++) {
+        let bouge = false;
+        for (let i = res.length - 1; i > 0; i--) if (pas >= 16 && d(res[i - 1], res[i]) > 4 * pas) {
+          const o = res[i - 1], q = res[i], mi = { x: (o.x + q.x) / 2, y: (o.y + q.y) / 2 }, l = d(o, q), u = -(q.y - o.y) / l, v = (q.x - o.x) / l;
+          for (const s of [pas, -pas]) {
+            const n = { x: mi.x + s * u, y: mi.y + s * v };
+            if (!eau(n)) continue;
+            const x = h(o, n); if (x >= durees[i - 1]) continue;
+            const y = h(n, q); if (x + y >= durees[i - 1] - 1e-3 || !r.navigable(o, n) || !r.navigable(n, q)) continue;
+            res.splice(i, 0, n); durees.splice(i - 1, 1, x, y); bouge = true; break;
+          }
+        }
+        for (let i = res.length - 2; i > 0; i--) {
+          const x = h(res[i - 1], res[i + 1]);
+          if (x <= durees[i - 1] + durees[i] + EPS && r.navigable(res[i - 1], res[i + 1])) { res.splice(i, 1); durees.splice(i - 1, 2, x); bouge = true; continue; }
+          for (let k = 0; k < 8; k++) {
+            const q = { x: res[i].x + pas * Math.cos(k * Math.PI / 4), y: res[i].y + pas * Math.sin(k * Math.PI / 4) };
+            if (placer(i, q)) { bouge = true; k--; }
+          }
+        }
+        if (!bouge) break;
+      }
+      return res;
+    }
+
+    // Affine chaque traversée de mer, de lac ou de fleuve large d'une route trouvée.
+    function affinerRoute(res, reseau, physique) {
+      if (res.statut !== 'route') return res;
+      const eaux = ['mer', 'lac', 'surface'], morceaux = [];
+      for (const m of res.morceaux) {
+        const n = { ...m, pts: m.pts.map(p) }, dernier = morceaux.at(-1);
+        if (dernier && eaux.includes(n.type) && dernier.type === n.type && dernier.region === n.region) {
+          dernier.pts = concatener([dernier, n]);
+        } else morceaux.push(n);
+      }
+      for (const m of morceaux) {
+        if (!eaux.includes(m.type)) continue;
+        const reg = reseau.regions.get(m.region), h = (o, q) => coutMorceau(physique, { ...m, pts: [o, q] });
+        for (let tour = 0; tour < 2; tour++) {
+          const mieux = affiner(m.pts, reg, physique, h);
+          if (!mieux && tour) break;
+          m.pts = assouplir(mieux || m.pts, reg, h);
+        }
+      }
+      return { ...res, ...synthetiser(morceaux, physique, res.visites) };
+    }
+
+    // La meilleure route du maillage n'est pas toujours la meilleure une fois affinée : quand
+    // la recherche est courte, une seconde, écartée de la première, est affinée elle aussi.
+    function meilleureRoute(reseau, physique, ...args) {
+      const premiere = affinerRoute(routeIntegree(reseau, physique, ...args), reseau, physique);
+      if (premiere.statut !== 'route' || premiere.visites > VISITES_CANDIDATE) return premiere;
+      const trace = premiere.parcours.map(([x, y]) => ({ x, y }));
+      const ailleurs = Object.create(physique);
+      ailleurs.cout = (a, b, ...suite) => {
+        const milieu = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const deja = trace.some((q, i) => i > 0 && ecartSegment(milieu, trace[i - 1], q) < ECART_CANDIDATE);
+        return physique.cout(a, b, ...suite) * (deja ? SURCOUT_CANDIDATE : 1);
+      };
+      const seconde = affinerRoute(routeIntegree(reseau, ailleurs, ...args), reseau, physique);
+      return seconde.statut === 'route' && seconde.heures < premiere.heures ? seconde : premiere;
+    }
+
     function synthetiser(morceaux, physique, visites) {
       const detail = { distanceAssisteeNm: 0, distanceSansCelluleNm: 0 };
       let heures = 0, distanceNm = 0, distanceFluvialeNm = 0;
@@ -982,7 +1141,7 @@
     function routeAvecPasses(reseau, physique, a, b, passes = [], vraisPorts = true, poids = 1.65) {
       const passeDe = q => (physique.enHautFondInterdit(q) && passes.find(s => d(q, s.port) < 1)) || null;
       const pa = passeDe(a), pb = passeDe(b);
-      if ((!pa && !pb) || pa === pb) return routeIntegree(reseau, physique, a, b, vraisPorts, poids);
+      if ((!pa && !pb) || pa === pb) return meilleureRoute(reseau, physique, a, b, vraisPorts, poids);
       const passe = (s, sortie) => {
         const pts = [s.port, ...s.pts];
         return morceau('passe', sortie ? pts : pts.reverse(), { passe: s.id });
@@ -992,7 +1151,7 @@
       const milieu = d(x, y) < EPS
         ? { statut: 'route', heures: 0, distanceNm: 0, distanceFluvialeNm: 0, distanceAssisteeNm: 0,
           distanceSansCelluleNm: 0, heuresAvantSimplification: 0, morceaux: [], visites: 0 }
-        : routeIntegree(reseau, physique, x, y, vraisPorts, poids);
+        : meilleureRoute(reseau, physique, x, y, vraisPorts, poids);
       if (milieu.statut !== 'route') return milieu;
       const detail = { distanceSansCelluleNm: milieu.distanceSansCelluleNm || 0 };
       let heures = 0, distanceNm = 0;

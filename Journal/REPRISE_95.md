@@ -119,3 +119,62 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **Zone Editor** : ces cellules portent l'étiquette « voisines » au lieu de « Copernicus » (`tools/zone-editor-ocean.js`).
 - **Têtes de cours ajoutées (6)**, accord de Ronan, fluviales, calquées sur la cellule d'aval du même cours : May `20_80` et `20_79` (0 nœud), bras B du Pato `115_124`, bras B du Bariquicometo `106_124`, Maryowapaneko `105_150` (bras principal seul), bras D de l'Orénoque `106_145`. Total : 14 689 cellules. Six autres cellules absentes sont traversées sur moins de 8 px, laissées telles quelles.
 - **May et Arba de Canaveral à 0 nœud** : voulu, classées « estuaire » dans `tools/fleuves/types-cours.json`.
+
+## 13. Contre-courants côtiers actifs dans le Pilote (26/12/2026)
+
+- **Constat** : 285 cellules portent un courant côtier (`coastal`), que le moteur ne lisait pas. Le choix du plus favorable était prévu dans REPRISE_67.
+- **Correction** (`js/pilote-maillage.js`, `courantsCellule`) : dans chaque cellule traversée, la vitesse est calculée avec chacun des deux courants, dérive comprise, et la meilleure est gardée. Les majorants de la recherche en tiennent compte.
+- **Affichage** : Zone Editor, SÉMAPHORE, donne le courant principal et le courant côtier. Guide, § 1.3.
+- **Effet** : 12 routes témoins sur 34 changent, toutes conformes et toutes plus rapides ; profil Nav 0 inchangé. Référence réenregistrée, `tester-worker.js` 12 identiques.
+
+| Route | Avant | Après | Écart |
+|---|---|---|---|
+| CO-01 Willemstad → Maracaibo | 75,0 h | 55,8 h | −25,6 % |
+| FL-02 Cartagena → Mompox | 389,1 h | 350,6 h | −9,9 % |
+| DE-04 Cap-Français → Nassau | 161,9 h | 152,3 h | −6,0 % (sans lien avec les contre-courants, voir plus bas) |
+| CO-02 Campeche → Salamanca de Bacalar | 487,5 h | 478,6 h | −1,8 % |
+| FL-12 Charles Town → Truxillo | 795,4 h | 771,4 h | −3,0 % |
+| FL-11 (sens inverse) | 597,6 h | 590,0 h | −1,3 % |
+| HM-02, HM-03, HM-05, DE-07, FL-03, FL-06 | | | moins de 0,5 % |
+
+- **Ce qui compte** : moins la force du contre-courant que l'abri qu'il donne. En `92_119`, le courant principal (1,37 nœud vers l'ouest-sud-ouest) clouait le navire à 0,5 nœud ; avec un contre-courant de 0,15 nœud, il en fait 1,7. Cette seule cellule explique presque tout l'écart de CO-01 et de FL-12.
+- **Belize et Yucatan** : les 14 contre-courants de `55_57` à `65_52` (1,2 à 2,7 nœuds) divisés par 10 (accord de Ronan), soit 0,12 à 0,27 nœud. Sans cela, CO-02 tombait à 461,6 h.
+- **`92_119`** : ce courant principal était faux (voir § 14). Sans contre-courant, le navire n'y tenait pas sa route (vitesse réelle nulle, progression minimale de 0,5 nœud) : 27,9 h pour 18 milles. L'écart de CO-01 dans le tableau vient surtout de là, pas des contre-courants.
+- **Défaut de recherche mis au jour, corrigé au § 15** : la nouvelle route de DE-04 ne profite d'aucun contre-courant et était déjà possible avant, en 152,3 h. La recherche est exacte sur le maillage, donc en zigzag, et la route n'est redressée qu'ensuite. Deux zigzags à égalité (178,4 et 178,0 h) donnent 161,9 et 152,3 h une fois redressés.
+- **Ensuite** : effet de marée dans les estuaires et bras de marée.
+
+## 14. Golfe du Venezuela recalé sur Copernicus (26/12/2026)
+
+- **Constat de Ronan** : zone incohérente. Paragoana doit abriter le golfe du fort courant d'est ; `92_120` à `92_122` coulaient vers l'est, là où Copernicus donne l'ouest.
+- **Source** : `cmems_mod_glo_phy_my_0.083deg-climatology_P1M-m_….nc` (Accessoires, `Outils generation\Sources`), moyenne des 12 mois, en nœuds, sans accentuation du contraste.
+- **Méthode** : 18 repères reliant Jaillot aux vraies coordonnées (cap San Roman, pointes Macolla, Cardón, Gallinas et Espada, Castilletes, Adícora, La Vela, fond du golfe de Coro, barre de Maracaibo, Curaçao, Aruba, Monjes, La Guaira…), interpolation en plaque mince, puis moyenne des relevés proches sur la seule partie en eau de chaque cellule. `90_119` et `91_119` : relevés de la rive ouest de Paragoana seulement.
+- **21 cellules corrigées** : `88_116` à `88_118`, `89_115` à `89_118`, `90_116` à `90_119`, `91_116` à `91_119`, `92_117` à `92_122`. Dans le golfe, 0,05 à 0,45 nœud ; `92_119` passe de 1,37 à 0,20 nœud vers l'ouest. Contre-courants côtiers inchangés.
+- **`92_121`**, à cheval sur la presqu'île : valeur de la côte est (0,48 nœud vers l'ouest-nord-ouest). Le côté ouest, fond du golfe de Coro, est un cul-de-sac sans port.
+- **Effet** : CO-01 55,8 → 55,5 h, FL-11 590,0 → 590,6 h, FL-12 771,4 → 770,7 h. Référence réenregistrée, `tester-worker.js` 12 identiques.
+- **Ensuite corrigées** : `90_121` et `91_120`, à l'est de Paragoana (0,69 nœud vers l'ouest-nord-ouest), `93_119` et `93_120`, au goulet de Maracaibo (0,12 nœud vers l'ouest, relevés les plus proches).
+
+## 15. Affinage des routes (26/12/2026)
+
+- **Défaut** (§ 13) : la meilleure route du maillage, en zigzag, n'était pas toujours la meilleure une fois redressée.
+- **Redresser pendant toute la recherche** : efficace, mais 2 à 4 fois plus lent (12 s pour Nassau → Tampico). Abandonné.
+- **Retenu** (`js/pilote-maillage.js`), après la recherche rapide habituelle :
+  1. `affiner` : nouvelle recherche dans un couloir de 100 px autour de la route, où chaque point peut être atteint tout droit depuis le précédent ;
+  2. `assouplir` : les points de passage sont déplacés, ajoutés ou retirés tant que la durée baisse ;
+  3. `meilleureRoute` (idée de Ronan) : une seconde route, écartée de la première, est affinée aussi, et la plus rapide est gardée. Seulement si la première recherche a visité moins de 30 000 points. Une troisième n'apportait presque rien.
+- **Résultat** à coefficients égaux, sur 19 routes maritimes : 2,5 % plus rapide en moyenne que la recherche complète ; DE-01 119,8 → 97,2 h. Calcul : 1 à 4,5 s par route sous Node.
+- `vitesseFond` parcourt un tableau plat : même résultat, environ un quart de temps en moins.
+
+## 16. Vitesses de voyage recalées (26/12/2026)
+
+- **Mesure** : 13 traversées historiques du corpus, brigantin, Nav 4, moyenne des vents d'hiver et d'été. Le nouveau moteur ne raccourcit ces trajets que de 3 à 6 %. Le réglage précédent allait déjà trop vite : biais de −14 % avec le nouveau moteur.
+- **41 réglages essayés**. Retenu : grand largue et vent arrière 0,90 → **0,85** ; largue 0,60 inchangé ; près 0,20 → **0,15** de la moyenne et 0,25 → **0,19** du près de la fiche. Écart moyen 1,23 → 1,14, biais −3 %. Plusieurs réglages voisins se valent.
+- **Mal rendus** : Charles Town → Nassau, 5 j l'hiver et 13 à 14 l'été pour 10 ; Jamaïque → La Havane, environ 10 j pour 7.
+- **Remontée** Kingston → Bridgetown, vents d'hiver : brigantin 32,9 j, Cúchulainn 37,7 j, flûte 47,6 j (histoire : 30 à 60 j).
+- Guide, § 3.2, mis à jour dans les deux copies. Référence réenregistrée, `tester-worker.js` 12 identiques.
+
+## 17. Références du calage revues (26/12/2026)
+
+- **Jamaïque → La Havane, 7 j** : un seul passage de paquebot, parti le 4 juillet 1762, pendant le siège de La Havane ; port de départ non précisé. Calcul : 9,0 à 9,4 j depuis Kingston, 7,4 à 8,0 j depuis la pointe ouest. Poids ramené à un quart (demande de Ronan).
+- **Nassau ↔ Charles Town** : la carte fait 390 milles pour 476 réels (−18 %), et la source, généraliste, ne donne pas la saison. Durées corrigées de cet écart : 6,1 j pour 7 à l'aller, 10,7 j pour 10 au retour. Le Pilote n'est pas en cause.
+- **Distances** : Jaillot est juste vers le golfe du Mexique et trop court de 15 à 24 % dans l'est et le sud des Caraïbes. Tableau en annexe du guide. Le calage porte sur les durées, pas sur les vitesses : choix conservé.
+- **`tools/pilote-corpus/calibrer-polaire.js`** réécrit : poids par trajet, moyenne hiver/été, réglages à comparer avec `--essai`. Réglage du site : écart moyen 13 %, biais −5 % ; coefficients inchangés.

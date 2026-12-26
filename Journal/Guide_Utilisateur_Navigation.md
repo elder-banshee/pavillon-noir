@@ -82,6 +82,7 @@ utilise sa **vitesse moyenne** (§3.2), constante quel que soit le cap.
 **Remonter au vent.** Aucun voilier ne peut faire route droit face au vent : il **louvoie**, en
 tirant des bords de part et d'autre. Le Pilote tient compte du temps perdu, mais il trace la
 route **en ligne droite** : la distance affichée est celle de la route, pas celle des bords.
+Elle est mesurée sur la carte de Jaillot, qui n'est pas toujours juste (voir l'annexe).
 
 **Progression minimale.** Si le vent ou le courant arrêtent presque le navire, le Pilote compte
 au moins **0,5 nœud**, soit 12 milles par jour : on attend une saute de vent, on profite de la
@@ -96,6 +97,10 @@ courant en deux composantes par rapport au cap suivi :
 - une composante de **dérive latérale**, que le navire doit "compenser" en sacrifiant une partie
   de sa vitesse propre. Si la dérive dépasse ce que le navire peut compenser, il n'avance plus
   qu'à la progression minimale (§1.2).
+
+Près de certaines côtes, un **contre-courant** longe le rivage pendant que le courant principal
+passe plus au large. Le Pilote suit alors celui des deux qui avantage le plus le navire. Même
+faible, un contre-courant compte : il abrite d'un courant principal contraire.
 
 Les courants n'entrent dans le calcul qu'à partir du **niveau de Navigation 2**, comme le vent. En dessous, le
 Pilote calcule "à l'estime" : il ignore purement et simplement tout courant marin, comme s'il
@@ -344,11 +349,11 @@ Deux régimes, selon le niveau de Navigation actif :
 | Allure | Angle par rapport au vent | Vitesse de voyage |
 |---|---|---|
 | Bout au vent | 0–44° | nulle en ligne droite : il faut louvoyer |
-| Près | 45–66° | 20 % de la vitesse moyenne + 25 % du près de la fiche |
+| Près | 45–66° | 15 % de la vitesse moyenne + 19 % du près de la fiche |
 | Petit largue (près bon plein) | 67–89° | à mi-chemin entre le près et le largue |
 | Largue | 90–134° | 60 % de la vitesse moyenne |
-| Grand largue | 135–179° | 90 % de la vitesse moyenne |
-| Vent arrière | 180° | 90 % de la vitesse moyenne |
+| Grand largue | 135–179° | 85 % de la vitesse moyenne |
+| Vent arrière | 180° | 85 % de la vitesse moyenne |
 
 Au près, la vitesse ne dépasse jamais celle du largue. Le près de la fiche y compte pour garder
 l'écart entre bons et mauvais remonteurs.
@@ -358,11 +363,11 @@ l'écart entre bons et mauvais remonteurs.
 | Allure | Fiche (tactique) | Pilote (voyage) |
 |---|---|---|
 | Vitesse moyenne | 3,54 nd | — |
-| Près | 3,5 nd | 1,6 nd |
-| Petit largue | — | 1,9 nd |
+| Près | 3,5 nd | 1,2 nd |
+| Petit largue | — | 1,7 nd |
 | Largue | 9,5 nd | 2,1 nd |
-| Grand largue | 7 nd | 3,2 nd |
-| Vent arrière | 4 nd | 3,2 nd |
+| Grand largue | 7 nd | 3,0 nd |
+| Vent arrière | 4 nd | 3,0 nd |
 
 **Les avirons.** Un navire qui en possède n'avance jamais, par ses propres moyens, à moins d'**un
 tiers** de sa vitesse à l'aviron, même face au vent : on compte environ huit heures de nage par
@@ -536,6 +541,36 @@ une manœuvre ; la seconde, calculée par le Pilote, vaut pour des jours de mer 
 
 **Voilure** — Quantité de toile portée par rapport à la normale ; réglable à partir du niveau de
 Navigation 4 (§3.5).
+
+---
+
+## Annexe — Distances sur la carte
+
+La carte de Jaillot date de 1708, et ses distances ne sont pas toujours les vraies. Le tableau compare
+le plus court chemin en mer sur la carte à une estimation de la distance réelle, en milles nautiques.
+
+| Trajet | Sur la carte | En réalité | Rapport |
+|---|---|---|---|
+| Cartagena → Kingston | 372 | 488 | 76 % |
+| Martinique → Barbade | 97 | 123 | 79 % |
+| Barbade → Antigua | 228 | 278 | 82 % |
+| Nassau ↔ Charles Town | 390 | 476 | 82 % |
+| Kingston → Barbade | 868 | 1 036 | 84 % |
+| Saint-Christophe → Kingston | 690 | 811 | 85 % |
+| Martinique → Kingston | 793 | 931 | 85 % |
+| Kingston → La Havane | 628 | 705 | 89 % |
+| Nassau → La Havane | 280 | 298 | 94 % |
+| Grenade → Martinique | 147 | 157 | 94 % |
+| Kingston → Veracruz | 1 184 | 1 207 | 98 % |
+| Veracruz → La Havane | 812 | 827 | 98 % |
+| Santo Domingo → Saint-Thomas | 305 | 291 | 105 % |
+
+La carte est donc fidèle vers le golfe du Mexique, et trop courte dans l'est et le sud des Caraïbes.
+
+**Ce sont les durées qui font foi.** Les vitesses de voyage ont été réglées pour retrouver, en moyenne,
+le nombre de jours des traversées de l'époque, malgré ces distances. Entre Nassau et Charles Town, le
+Pilote reste optimiste à l'aller. Le retour dépend beaucoup de la saison : en été, il se fait contre le
+vent et le Gulf Stream.
 
 ---
 
