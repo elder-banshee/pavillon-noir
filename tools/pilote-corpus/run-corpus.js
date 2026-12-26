@@ -40,7 +40,9 @@ function controleSegments(route) {
 // Point de route d'un lieu, meme s'il n'est pas propose comme port dans le calculateur
 // (meme regle que pointRoutePort : la rade si elle existe, sinon les coordonnees).
 const VILLES = globale('VILLES');
+// Lieu de VILLES, ou point [x, y] de la carte.
 function pointLieu(id) {
+  if (Array.isArray(id)) return { x: id[0], y: id[1] };
   const v = VILLES.find(l => l.id === id);
   if (!v) throw new Error(`Lieu inconnu dans VILLES : ${id}`);
   const c = Array.isArray(v.rade) && v.rade.length >= 2 ? v.rade : v.coords;

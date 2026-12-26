@@ -27,7 +27,7 @@ const VILLES = [
             // ── Situation permanente ───────────────────────────────
             {
                 de: 1712,
-                texte: `Principal port des colonies britanniques du Sud. Charles Town exporte riz, indigo et esclaves africains vers l'Angleterre ; elle importe manufactures et rhum des Antilles. Son port est le seul débouché maritime de la Caroline du Sud et le point de passage de tout le commerce régional.`,
+                texte: `Principal port des colonies britanniques du Sud. Charles Town exporte riz, peaux de cerf et goudron vers l'Angleterre ; elle importe manufactures, rhum des Antilles et esclaves africains. Son port est le seul débouché maritime de la Caroline du Sud et le point de passage de tout le commerce régional.`,
             },
             // ── Commerce interlope ─────────────────────────────────
             {
@@ -53,17 +53,18 @@ const VILLES = [
             // ── Blocus de Barbe-Noire ──────────────────────────────
             {
                 de: 1719, a: 1721,
-                texte: `<strong>Le blocus de Barbe-Noire (juin 1718) :</strong><br>
-                    En juin 1718, Barbe-Noire bloque le port avec quatre navires, prend des otages parmi les notables et impose ses conditions sans rencontrer la moindre résistance navale — épisode révélateur de l'impuissance militaire de la colonie au sortir de la guerre yamasee.`,
+                texte: `<strong>Le blocus de Barbe-Noire (mai 1718) :</strong><br>
+                    À la fin de mai 1718, Barbe-Noire bloque le port avec quatre navires, prend des otages parmi les notables et impose ses conditions sans rencontrer la moindre résistance navale — épisode révélateur de l'impuissance militaire de la colonie au sortir de la guerre yamasee.`,
             },
         ],
 
         population: `~4 000 habitants intra-muros (dont ~1 500 esclaves) ; ~18 000 dans toute la province`,
 
         note_mj: `✅ Guerre Yamasee: Verner Crane, <em>The Southern Frontier</em> ; Alan Gallay, <em>The Indian Slave Trade</em>.<br>
-✅ Blocus de Barbe-Noire juin 1718 : établi (Johnson, <em>General History</em> ; Woodard, <em>Republic of Pirates</em>).<br>
+✅ Blocus de Barbe-Noire, fin mai 1718 : établi (Johnson, <em>General History</em> ; Woodard, <em>Republic of Pirates</em>).<br>
 ✅ Commerce interlope avec Nassau : <em>Calendar of State Papers Colonial</em>.<br>
-Pas de fort notable à Charles Town en 1712–1718 — la ville est défendue par des palissades et deux batteries côtières modestes, insuffisantes face à une escadre.`,
+La ville est ceinte de murs et de bastions depuis 1704, et Fort Johnson (1708) garde l'entrée du port. En 1718, aucun navire de guerre ne la protège. (à sourcer)<br>
+L'indigo n'est cultivé en grand qu'à partir des années 1740 (à sourcer).`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -153,7 +154,7 @@ Absent de la carte Jaillot 1708 — l'établissement existait mais n'a pas été
         contexte: [
             {
                 de: 1718,
-                texte: `Mobile est un comptoir plus qu'une ville — quelques centaines d'habitants autour d'un fort en bois sur la rive de la baie du même nom. Son rôle est d'ancrer l'alliance avec les Choctaws et d'affirmer la présence française entre la Floride espagnole et les colonies caroliniennes. Le commerce des peaux est la seule ressource notable. En 1718, Bienville fonde La Nouvelle-Orléans sur le Mississippi et Mobile perd définitivement sa primauté.`
+                texte: `Mobile est un comptoir plus qu'une ville — quelques centaines d'habitants autour d'un fort en bois sur la rive de la baie du même nom. Son rôle est d'ancrer l'alliance avec les Choctaws et d'affirmer la présence française entre la Floride espagnole et les colonies caroliniennes. Le commerce des peaux est la seule ressource notable. En 1718, Bienville fonde La Nouvelle-Orléans sur le Mississippi : la primauté de Mobile est comptée. Le siège de la colonie passe à Biloxi en 1720, puis à La Nouvelle-Orléans.`
             },
             {
                 de: 1712, a: 1718,
@@ -166,7 +167,7 @@ Absent de la carte Jaillot 1708 — l'établissement existait mais n'a pas été
         garnison: `~150 soldats au Fort Louis de la Mobile — estimation : la garnison louisianaise totale ne dépasse pas 300 hommes sur toute la période (Giraud, Histoire de la Louisiane française, 1953), dont la moitié environ stationnée à Mobile.`,
 
         note_mj: `⚠️ Effectif précis de la garnison de Mobile : non établi par source directe. Estimation par extrapolation depuis l'effectif total louisianais (Giraud).
-✅ Mobile capitale jusqu'en 1718 : établi.`,
+⚠️ Mobile capitale jusqu'en 1720, puis Biloxi, puis La Nouvelle-Orléans vers 1722-1723 (à sourcer).`,
     },
 
     // ── NOUVELLE-ORLÉANS ─────────────────────────────────────────────────────────────
@@ -238,7 +239,7 @@ Pour la campagne : La Nouvelle-Orléans n'existe pas avant 1718 — tout événe
                 de: 1712,
                 texte: `Capitale de la vice-royauté de Nouvelle-Espagne et première ville du continent américain — son seul rival en population est Lima, sur le Pacifique. Mexico est bâtie sur les ruines de Tenochtitlán, l'ancienne capitale aztèque détruite par Cortés en 1521, au centre d'un système de lacs aujourd'hui partiellement asséché par deux siècles de travaux. Le Palais des vice-rois occupe l'emplacement du palais de Moctezuma ; la cathédrale métropolitaine, en construction depuis 1573, domine la Plaza Mayor.
 <br><br>
-C'est ici que convergent toutes les décisions administratives, judiciaires et fiscales de la Nouvelle-Espagne : la <strong>Real Audiencia</strong> y siège, le vice-roi y réside, les grandes familles créoles y font valoir leurs intérêts. L'argent extrait des mines de Zacatecas et Guanajuato transite par Mexico avant de descendre vers Veracruz et les flottes du roi. La ville est aussi un centre intellectuel : l'université — fondée en 1551, la première du continent — forme les lettrés et les clercs de tout le vice-royauté.
+C'est ici que convergent toutes les décisions administratives, judiciaires et fiscales de la Nouvelle-Espagne : la <strong>Real Audiencia</strong> y siège, le vice-roi y réside, les grandes familles créoles y font valoir leurs intérêts. L'argent extrait des mines de Zacatecas et Guanajuato transite par Mexico avant de descendre vers Veracruz et les flottes du roi. La ville est aussi un centre intellectuel : l'université — fondée en 1551, la même année que celle de Lima — forme les lettrés et les clercs de tout le vice-royauté.
 <br><br>
 Loin des côtes, Mexico n'est pas une cible pirate directe. Mais tout ce qui arrive ou repart des Caraïbes passe par ses douanes, ses négociants, ses caisses royales.`,
             },
@@ -263,7 +264,6 @@ Loin des côtes, Mexico n'est pas une cible pirate directe. Mais tout ce qui arr
         rang: '2',
         territoire: 'nouvelle-espagne',
         coords: [790, 2342],
-        rade : [793, 2358], // repère fluvial (étape 3d, 20/12/2026)
 
         contexte: [
             {
@@ -276,7 +276,8 @@ Loin des côtes, Mexico n'est pas une cible pirate directe. Mais tout ce qui arr
 
         note_mj: `✅ Fondation 1531, position sur la route Mexico–Veracruz : établi.
 ✅ Talavera poblana et manufactures textiles : établi.
-⚠️ Population : estimation courante pour le début du XVIIIe siècle.`,
+⚠️ Population : estimation courante pour le début du XVIIIe siècle.
+✅ Pas d'accès par bateau : l'Atoyac, qui passe près de Puebla, fait tourner des moulins, et le Balsas qu'il devient est coupé de rapides. Le « Río de los Yopes » de la Jaillot est un tracé erroné. D'où une ville, et non un port (vérifié le 26/12/2026).`,
     },
 
     // ── XALAPA ────────────────────────────────────────────────────────────────
@@ -297,15 +298,16 @@ Loin des côtes, Mexico n'est pas une cible pirate directe. Mais tout ce qui arr
         contexte: [
             {
                 de: 1712,
-                texte: `Ville de montagne sur les contreforts de la Sierra Madre orientale, à mi-chemin entre Veracruz et Puebla. Xalapa doit sa notoriété commerciale à la <strong>Feria de Xalapa</strong> : lorsqu'une flotte espagnole arrive à Veracruz, les marchands de l'intérieur descendent à Xalapa pour y traiter avec les agents des négociants de Cadix, à l'abri de la fièvre jaune qui décime les Européens dans la chaleur côtière. La foire ne dure que quelques semaines mais brasse des millions de pesos — c'est ici que se fixent les prix de gros pour l'ensemble du marché intérieur. Entre les flottes, Xalapa retrouve sa tranquillité provinciale.`,
+                texte: `Bourg de montagne sur les contreforts de la Sierra Madre orientale, à mi-chemin entre Veracruz et Puebla. On y monte pour fuir la fièvre qui décime les Européens sur la côte ; muletiers et voyageurs s'y arrêtent sur la route de Mexico. Quand une flotte arrive d'Espagne, ses marchands ne font que passer : ils vont vendre à Mexico.`,
             },
         ],
 
         population: `~8 000 habitants`,
 
-        note_mj: `✅ Feria de Xalapa, mécanisme de distribution des marchandises des flottes : établi (Walker, <em>Spanish Politics and Imperial Trade</em>, 1979).
-✅ Choix de Xalapa pour éviter la fièvre jaune de Veracruz : attesté dans les sources marchandes de l'époque.
-⚠️ Population : estimation.`,
+        note_mj: `✅ La foire de Xalapa n'existe pas en 1712 : décidée en 1718, tenue pour la première fois en 1720 (Carrera Stampa et Real Díaz, <em>Las ferias comerciales de Nueva España</em>).
+✅ Avant cela, les marchands de la flotte montent vendre à Mexico : représentation du Consulado de Mexico, qui cite la flotte de 1706.
+🎲 À partir de 1720, la foire attire en quelques semaines les marchands de toute la vice-royauté et des millions de pesos.
+⚠️ Population : estimation, sans doute trop forte pour 1712.`,
     },
 
     // ── OAXACA / ANTEQUERA ──────────────────────────────────────────────────── !!!
@@ -350,7 +352,7 @@ La province est administrée par des <em>alcaldes mayores</em> qui contrôlent l
         contexte: [
             {
                 de: 1712,
-                texte: `Le seul grand port pacifique de la Nouvelle-Espagne — et la tête de l'une des routes commerciales les plus extraordinaires du monde. Chaque année, le <strong>Galion de Manille</strong> (la <em>Nao de China</em>) relie Acapulco aux Philippines en une traversée de deux à trois mois : il emporte l'argent mexicain vers Manille, et revient chargé de soie de Chine, d'épices des Moluques, de porcelaines, de coton indien. Ces marchandises remontent ensuite vers Mexico avant de rejoindre, pour certaines, Veracruz et l'Atlantique.
+                texte: `Le seul grand port pacifique de la Nouvelle-Espagne — et la tête de l'une des routes commerciales les plus extraordinaires du monde. Chaque année, le <strong>Galion de Manille</strong> (la <em>Nao de China</em>) relie Acapulco aux Philippines : trois mois à l'aller, quatre à six au retour : il emporte l'argent mexicain vers Manille, et revient chargé de soie de Chine, d'épices des Moluques, de porcelaines, de coton indien. Ces marchandises remontent ensuite vers Mexico avant de rejoindre, pour certaines, Veracruz et l'Atlantique.
 <br><br>
 La ville elle-même est modeste — une rade exceptionnelle dans un climat meurtrier. La fièvre décime régulièrement les équipages et les résidents fraîchement arrivés. En dehors des semaines d'arrivée et de départ du galion, Acapulco retourne à sa torpeur tropicale. Le <strong>Fort San Diego</strong>, présent sous une forme antérieure dès 1617, commande la baie depuis un promontoire.`,
             },
@@ -363,7 +365,7 @@ La ville elle-même est modeste — une rade exceptionnelle dans un climat meurt
         note_mj: `✅ Galion de Manille (Nao de China), route annuelle Acapulco–Philippines : établi.
 ✅ Fort San Diego : présent dès 1617 sous une forme initiale — la structure actuelle date de 1776 (reconstruction après séisme). Caractéristiques précises en 1712 incertaines.
 ⚠️ Population et garnison : estimations.
-Le Galion de Manille est hors de portée des pirates des Caraïbes — mais son calendrier structure les flux commerciaux qui transitent ensuite par Veracruz.`,
+En décembre 1709, le corsaire anglais Woodes Rogers, futur gouverneur des Bahamas, a pris l'un des galions de Manille au large de la Basse-Californie (à sourcer). Le galion reste hors de portée des pirates des Caraïbes — mais son calendrier structure les flux commerciaux qui transitent ensuite par Veracruz.`,
     },
 
     // ── VILLA RICA ───────────────────────────────────────────────────────────
@@ -434,20 +436,46 @@ Le Galion de Manille est hors de portée des pirates des Caraïbes — mais son 
     // ── VILLAHERMOSA ──────────────────────────────────────────────────────────
 
     {
-        id: 'villahermosa',
-        nom: 'Villahermosa (Villa del Espíritu Santo)',
-        label: 'Espíritu Santo',
+        id: 'espiritu-santo',
+        nom: 'Espíritu Santo (Coatzacoalcos)',
+        label: 'Spirito Santo',
         type: 'port',
-        rade : [1678, 2846],
-        rang: '2',
+        rang: '3',
         territoire: 'nouvelle-espagne',
         coords: [1660, 2858],
-        // ⚠️ Apparaît sur la Jaillot sous le nom "Spirito Sancto" dans la province de Tabasco.
+        rade: [1675, 2840],
+        tags: ['Coatzacoalcos', 'Guazacoalco'],
+        // "Spirito Santo" sur la Jaillot, à l'embouchure du R. Guazacoalco. Confondu avec
+        // Villahermosa jusqu'au 26/12/2026.
 
         contexte: [
             {
                 de: 1712,
-                texte: `Capitale de la province de Tabasco, accessible depuis le Golfe du Mexique via le río Grijalva — une navigation fluviale d'une centaine de kilomètres depuis la côte, ce qui lui confère une protection naturelle tout en la gardant ouverte au commerce. Le Tabasco exporte cacao, bois de teinture et roucou (<em>achiote</em>). Ces richesses en ont fait une cible des flibustiers du XVIIe siècle : la ville a été saccagée à plusieurs reprises par des corsaires anglais et hollandais depuis la Jamaïque. La mémoire de ces raids est vive — et la méfiance envers tout navire étranger remontant le Grijalva, structurelle.`,
+                texte: `Embouchure du río Guazacoalco, au fond du golfe du Mexique. Gonzalo de Sandoval, lieutenant de Cortés, y fonda en 1522 la Villa del Espíritu Santo. Les raids venus de la mer et le climat l'ont vidée au profit de l'intérieur ; il reste un nom sur les cartes, un beau fleuve et des forêts où l'on coupe du bois.`,
+            },
+        ],
+
+        population: `Inconnue, très faible`,
+
+        note_mj: `✅ Identification : la Jaillot place « Spirito Santo » à l'embouchure du Guazacoalco, comme la Villa del Espíritu Santo.
+⚠️ Fondation de 1522 et abandon au XVIIe siècle : à sourcer. État en 1712 inconnu.`,
+    },
+    {
+        id: 'villahermosa',
+        nom: 'Villahermosa (Villa de Mose)',
+        label: 'Villa de Mose',
+        type: 'port',
+        rade: [1866, 3008],
+        rang: '2',
+        territoire: 'nouvelle-espagne',
+        coords: [1856, 3001],
+        tags: ['Villa de Mose', 'San Juan de Villahermosa'],
+        // « Villa de Mose » sur la Jaillot, au bord du R. Tabasco.
+
+        contexte: [
+            {
+                de: 1712,
+                texte: `Port et marché de la province de Tabasco, accessible depuis le Golfe du Mexique via le río Grijalva — une navigation fluviale d'une centaine de kilomètres depuis la côte, ce qui lui confère une protection naturelle tout en la gardant ouverte au commerce. Le Tabasco exporte cacao, bois de teinture et roucou (<em>achiote</em>). Ces richesses en ont fait une cible des flibustiers du XVIIe siècle : la ville a été saccagée à plusieurs reprises. Après le raid de 1677, le gouvernement de la province s'est réfugié à Tacotalpa, dans la sierra. La mémoire de ces raids est vive — et la méfiance envers tout navire étranger remontant le Grijalva, structurelle.`,
             },
         ],
 
@@ -457,7 +485,9 @@ Le Galion de Manille est hors de portée des pirates des Caraïbes — mais son 
 ✅ Raids flibustiers sur le Tabasco au XVIIe siècle : établis (sources locales concordantes).
 ✅ Productions : cacao, bois de teinture, achiote : établi.
 ⚠️ Population en 1712 : estimation.
-⚠️ Gouverneur précis du Tabasco en 1712 : non identifié depuis les sources accessibles.`,
+⚠️ Gouverneur précis du Tabasco en 1712 : non identifié depuis les sources accessibles.
+✅ Capitale jusqu'en 1677, puis de nouveau à partir de 1795 : entre les deux, le gouvernement est à Tacotalpa (INAH ; Gobierno de Tabasco).
+⚠️ « Villa de Mose » sur la Jaillot, au bord du R. Tabasco : très probablement Villahermosa. La fiche était placée par erreur sur « Spirito Santo ».`,
     },
 
     // ── TEHUACÁN ─────────────────────────────────────────────────────────
@@ -542,13 +572,13 @@ En 1683, les flibustiers Lorencillo (Laurent de Graff) et Grammont s'emparent de
         contexte: [
             {
                 de: 1712,
-                texte: `Capitale de la province de Michoacán, fondée en 1541 dans une vallée tempérée à l'ouest de Mexico. Siège épiscopal depuis 1536 — l'évêché de Michoacán est l'un des plus anciens et des plus étendus de la Nouvelle-Espagne, couvrant un territoire qui s'étire jusqu'aux côtes du Pacifique. Valladolid est une ville d'Église et de propriétaires terriens créoles : ses grandes familles tirent leur richesse de l'élevage extensif et des haciendas céréalières du Bajío, le grenier de la Nouvelle-Espagne. Les mines d'argent de Guanajuato, à l'est, font partie de sa sphère d'influence économique.`,
+                texte: `Capitale de la province de Michoacán, fondée en 1541 dans une vallée tempérée à l'ouest de Mexico. Siège épiscopal depuis 1580 — l'évêché, créé en 1536 et d'abord installé à Pátzcuaro, de Michoacán est l'un des plus anciens et des plus étendus de la Nouvelle-Espagne, couvrant un territoire qui s'étire jusqu'aux côtes du Pacifique. Valladolid est une ville d'Église et de propriétaires terriens créoles : ses grandes familles tirent leur richesse de l'élevage extensif et des haciendas céréalières du Bajío, le grenier de la Nouvelle-Espagne. Les mines d'argent de Guanajuato, au nord, font partie de sa sphère d'influence économique.`,
             },
         ],
 
         population: `~15 000 habitants`,
 
-        note_mj: `✅ Fondation 1541, siège épiscopal depuis 1536 : établi.
+        note_mj: `⚠️ Fondation 1541 ; évêché créé en 1536, transféré de Pátzcuaro en 1580 (à sourcer).
 ✅ Bajío comme grenier de la Nouvelle-Espagne, haciendas et élevage : établi.
 ⚠️ Population en 1712 : estimation.
 La ville prendra le nom de Morelia en 1828, en hommage à José María Morelos, héros de l'indépendance mexicaine natif de la ville.`,
@@ -574,7 +604,7 @@ La ville prendra le nom de Morelia en 1828, en hommage à José María Morelos, 
         contexte: [
             {
                 de: 1712,
-                texte: `Ville lacustre sur les rives du lac Pátzcuaro, dans les hautes terres du Michoacán. Ancienne capitale de l'empire purépecha (tarasque) — la seule grande civilisation mésoaméricaine que les Aztèques n'ont jamais réussi à soumettre — Pátzcuaro a été choisie comme première capitale espagnole du Michoacán avant d'être supplantée par Valladolid. Elle doit sa singularité à <strong>Vasco de Quiroga</strong>, dit "Tata Vasco" — évêque juriste qui, inspiré par l'<em>Utopie</em> de Thomas More, a organisé au XVIe siècle les villages indiens des rives du lac en communautés artisanales spécialisées : chaque village produit un seul artisanat (cuivre de Santa Clara, bois laqué de Uruapan, poterie de Tzintzuntzan...), assurant à chacun une spécialité et une interdépendance pacifique.
+                texte: `Ville lacustre sur les rives du lac Pátzcuaro, dans les hautes terres du Michoacán. Grand centre religieux de l'empire purépecha (tarasque), dont la capitale était Tzintzuntzan, sur le même lac — la seule grande civilisation mésoaméricaine que les Aztèques n'ont jamais réussi à soumettre — Pátzcuaro a été choisie comme première capitale espagnole du Michoacán avant d'être supplantée par Valladolid. Elle doit sa singularité à <strong>Vasco de Quiroga</strong>, dit "Tata Vasco" — évêque juriste qui, inspiré par l'<em>Utopie</em> de Thomas More, a organisé au XVIe siècle les villages indiens des rives du lac en communautés artisanales spécialisées : chaque village produit un seul artisanat (cuivre de Santa Clara, bois laqué de Uruapan, poterie de Tzintzuntzan...), assurant à chacun une spécialité et une interdépendance pacifique.
 <br><br>
 En 1712, ce système survit dans ses grandes lignes — les villages du lac Pátzcuaro maintiennent leurs spécialités artisanales, et la basilique de la Vierge de la Salud, fondée par Quiroga, reste le principal lieu de pèlerinage du Michoacán. Le lac lui-même, à 2 000 mètres d'altitude dans un paysage de volcans et de forêts de pins, est l'un des plus beaux sites de la Nouvelle-Espagne.`,
             },
@@ -582,7 +612,7 @@ En 1712, ce système survit dans ses grandes lignes — les villages du lac Pát
 
         population: `~10 000 habitants dans la ville et les villages du lac`,
 
-        note_mj: `✅ Pátzcuaro comme ancienne capitale purépecha : établi.
+        note_mj: `⚠️ Capitale purépecha à la conquête : Tzintzuntzan ; Pátzcuaro en était un centre religieux et l'ancien siège (à sourcer).
 ✅ Vasco de Quiroga ("Tata Vasco"), organisation des villages artisanaux du lac : établi (Warren, <em>Vasco de Quiroga and his Pueblo-Hospitals</em>, 1963).
 ✅ Résistance purépecha aux Aztèques : établi.
 ✅ Basilique de la Vierge de la Salud, fondée par Quiroga : établi.
@@ -596,7 +626,7 @@ La spécialisation artisanale des villages du lac Pátzcuaro est encore vivante 
         id: 'xiopa',
         nom: 'Manzanillo (Xiopa)',
         type: 'port',
-        rade : [248, 2546],
+        rade: [248, 2549],
         rang: '2',
         territoire: 'nouvelle-espagne',
         coords: [268, 2524],
@@ -665,14 +695,15 @@ En 1712, Zacatula est retombée dans une modestie provinciale — le grand port 
         contexte: [
             {
                 de: 1712,
-                texte: `"Port caché" — son nom dit tout. Puerto Escondido est une crique naturelle encaissée dans les falaises de la côte oaxacane, invisible depuis le large jusqu'à ce qu'on en soit à quelques encablures. Ce type de mouillage discret est précieux sur la côte Pacifique mexicaine, peu pourvue en abris naturels entre Acapulco et l'isthme de Tehuantepec. Les navires de cabotage qui longent la côte s'y arrêtent pour faire de l'eau et réparer loin des regards des autorités d'Acapulco. Un mouillage de contrebande autant que de nécessité.`,
+                texte: `"Port caché" — son nom dit tout. Puerto Escondido est une crique naturelle encaissée dans les falaises de la côte oaxacane, invisible depuis le large jusqu'à ce qu'on en soit à quelques encablures. Ce type de mouillage discret est précieux sur la côte Pacifique mexicaine, peu pourvue en abris naturels entre Acapulco et l'isthme de Tehuantepec. Les rares navires qui longent la côte peuvent s'y arrêter pour faire de l'eau et réparer loin des regards des autorités d'Acapulco. Un mouillage de contrebande autant que de nécessité.`,
             },
         ],
 
-        population: `Quelques dizaines d'habitants permanents`,
+        population: `Aucune population attestée`,
 
         note_mj: `✅ Puerto Escondido sur la côte oaxacane, mouillage naturel encaissé : établi géographiquement.
-🎲 Le nom "port caché" est lui-même un indice narratif — un lieu que les autorités ne surveillent pas, sur une côte que personne ne contrôle vraiment entre Acapulco et Tehuantepec.`,
+🎲 Le nom "port caché" est lui-même un indice narratif — un lieu que les autorités ne surveillent pas, sur une côte que personne ne contrôle vraiment entre Acapulco et Tehuantepec.
+⚠️ Aucun établissement connu en 1712 : le port moderne date du XXe siècle (à sourcer).`,
     },
 
     // ── TEHUANTEPEC ──────────────────────────────────────────────────────────────
@@ -694,7 +725,7 @@ En 1712, Zacatula est retombée dans une modestie provinciale — le grand port 
                 de: 1712,
                 texte: `Ville zapotèque et coloniale au cœur de l'isthme de Tehuantepec — le point le plus étroit du continent nord-américain, où les deux océans ne sont séparés que de deux cents kilomètres. Ancienne capitale d'un puissant royaume zapotèque qui avait résisté aux Aztèques, Tehuantepec a été conquise par les Espagnols en 1521 et attribuée en encomienda à Hernán Cortés lui-même, qui y possédait l'une de ses plus grandes propriétés. Les Dominicains y ont fondé un couvent dès 1544, dont la bibliothèque est l'une des plus riches de la région.
 <br><br>
-L'isthme de Tehuantepec est une route de transit entre le Pacifique et le golfe du Mexique depuis des siècles — les marchandises venant d'Acapulco ou des Philippines peuvent traverser ici pour rejoindre Veracruz sans passer par Mexico. Cette route est moins utilisée que le Camino Real mais reste une alternative précieuse en cas de besoin discret. Les salines côtières ("Salinas" sur la Jaillot), à l'embouchure du río Tehuantepec, produisent le sel qui approvisionne toute la région.
+L'isthme de Tehuantepec est une route de transit entre le Pacifique et le golfe du Mexique depuis des siècles — les marchandises venant d'Acapulco ou des Philippines peuvent traverser ici pour rejoindre Veracruz sans passer par Mexico. Cette route, active au XVIe siècle, est tombée en décadence au XVIIe : raison de plus pour qui veut passer discrètement. Les salines côtières ("Salinas" sur la Jaillot), à l'embouchure du río Tehuantepec, produisent le sel qui approvisionne toute la région.
 <br><br>
 La société téhuantepecaine est dominée par les femmes zapotèques — les <em>tehuana</em> — qui contrôlent les marchés locaux et le commerce de détail, une particularité sociale qui frappe tous les voyageurs européens qui traversent l'isthme.`,
             },
@@ -709,7 +740,10 @@ La société téhuantepecaine est dominée par les femmes zapotèques — les <e
 ✅ Route de transit Pacifique–Golfe via l'isthme comme alternative au Camino Real : établi.
 ✅ Rôle commercial dominant des femmes zapotèques (tehuana) dans les marchés : établi — observé par tous les voyageurs depuis la conquête.
 ⚠️ "Salinas" sur la Jaillot = salines côtières de Salina Cruz, port maritime de Tehuantepec : établi géographiquement.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+✅ Route de l'isthme en décadence dès le XVIIe siècle : Machuca, CIESAS.
+✅ Pas de port : en 1685, les flibustiers de Townley débarquent sur une plage battue par le ressac et ne trouvent ni rivière ni passage (Burney).
+⚠️ En 1660, les Zapotèques se soulèvent et tuent l'alcalde mayor ; la révolte gagne toute la région (à sourcer).`,
     },
 
     // ── POPOCATÉPETL ────────────────────────────────────────────────────────
@@ -737,7 +771,8 @@ Le Popocatépetl est actif en 1712 — il fume quasi en permanence, et ses érup
         note_mj: `✅ Popocatépetl (5 426 m) et Iztaccíhuatl (5 230 m) : établi.
 ✅ Col de Cortés entre les deux volcans, marche vers Tenochtitlán en 1519 : établi.
 ✅ Extraction de soufre par les Espagnols dès 1519 : établi.
-✅ Activité volcanique continue en 1712 : établi — le Popocatépetl est en éruption fréquente tout au long de la période coloniale.`,
+✅ Activité volcanique continue en 1712 : établi — le Popocatépetl est en éruption fréquente tout au long de la période coloniale.
+⚠️ La Jaillot le dessine au sud d'Antequera, loin de sa vraie place entre Mexico et Puebla. L'icône suit la carte.`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -759,18 +794,18 @@ Le Popocatépetl est actif en 1712 — il fume quasi en permanence, et ses érup
         contexte: [
             {
                 de: 1712, a: 1717,
-                texte: `Vaste lagon côtier à la frontière du Yucatán et du Tabasco, accessible depuis le Golfe par plusieurs passes. La Laguna de Términos est l'un des points chauds de la confrontation entre l'Espagne et les Anglais sur la côte du Golfe : depuis des décennies, des <em>Baymen</em> — colons britanniques de la baie du Belize — remontent vers le nord pour y couper le bois de campêche (<em>palo de tinte</em>). L'île de Tris (aujourd'hui Ciudad del Carmen), au centre du lagon, est leur base principale : les Anglais y ont établi un petit établissement semi-permanent que les Espagnols ont tenté d'expulser à plusieurs reprises sans succès durable. La lagune est un espace de friction permanente, fréquenté par des navires qui préfèrent ne pas être vus.`,
+                texte: `Vaste lagon côtier à la frontière du Yucatán et du Tabasco, accessible depuis le Golfe par plusieurs passes. La Laguna de Términos est l'un des points chauds de la confrontation entre l'Espagne et les Anglais sur la côte du Golfe : depuis les années 1650, des <em>Baymen</em> — coupeurs de bois anglais, souvent d'anciens flibustiers — y vivent pour couper le bois de campêche (<em>palo de tinte</em>). L'île de Tris (aujourd'hui Ciudad del Carmen), qui ferme le lagon du côté de la mer, est leur base principale : les Anglais y ont établi un petit établissement semi-permanent que les Espagnols ont tenté d'expulser à plusieurs reprises sans succès durable. La lagune est un espace de friction permanente, fréquenté par des navires qui préfèrent ne pas être vus.`,
             },
             {
                 de: 1717,
-                texte: `En 1717, le vice-roi Valero ordonne une expédition qui détruit l'établissement anglais de l'île de Tris et expulse les Baymen. La pression espagnole s'intensifie sur toute la côte du Golfe — mais les Baymen reviennent dès que la surveillance se relâche. La lagune reste une zone grise, ni vraiment espagnole ni vraiment britannique.`,
+                texte: `En décembre 1716, une expédition armée à Veracruz sur ordre du vice-roi Valero détruit l'établissement anglais de l'île de Tris et expulse les Baymen. Un fort de pieux, San Felipe, est planté sur l'île, rebaptisée du nom de la Vierge du Carmen. Le 16 juillet 1717, jour de sa fête, environ deux cents Anglais attaquent le fort ; ils sont repoussés, mais Alonso Felipe de Andrade, qui commandait, est tué. La lagune est désormais espagnole ; les coupeurs de bois chassés se regroupent au Belize.`,
             },
         ],
 
         population: `Aucune population permanente espagnole — présence anglaise flottante de quelques dizaines à quelques centaines de Baymen selon la saison`,
 
         note_mj: `✅ Présence des Baymen à la Laguna de Términos depuis le XVIIe siècle : établi.
-✅ Expulsion par Valero en 1717 : établi (Bolland, <em>Colonialism and Resistance in Belize</em>, 1988 ; Wikipedia EN, Laguna de Términos).
+✅ Expédition d'Alonso Felipe de Andrade, armée à Veracruz, en route le 7 décembre 1716 ; contre-attaque anglaise du 16 juillet 1717 et fort de l'île (INAH, <em>Glifos</em>) ; repli des Anglais au Belize (UNAM). Expulsion : établi (Bolland, <em>Colonialism and Resistance in Belize</em>, 1988 ; Wikipedia EN, Laguna de Términos).
 ✅ Bois de campêche comme enjeu : établi — voir aussi entrée Campeche.
 🎲 Terrain de jeu idéal : eaux peu profondes, passes connues des seuls locaux, Baymen armés, patrouilles espagnoles irrégulières.`,
     },
@@ -810,13 +845,13 @@ Le Popocatépetl est actif en 1712 — il fume quasi en permanence, et ses érup
         contexte: [
             {
                 de: 1712,
-                texte: `Village côtier sur la côte nord du Yucatán, connu des cartographes depuis les premières explorations espagnoles du XVIe siècle. Conil était une importante ville maya préhispanique — c'est ici que Francisco Hernández de Córdoba débarqua lors de son exploration de 1517, premier contact documenté entre Européens et Mayas du Yucatán. En 1712, c'est un village de pêcheurs, réduit à une fraction de son importance ancienne après un siècle et demi de colonisation et d'épidémies.`,
+                texte: `Village côtier sur la côte nord du Yucatán, connu des cartographes depuis les premières explorations espagnoles du XVIe siècle. Conil était une importante ville maya, où Francisco de Montejo s'arrêta au début de la conquête, vers 1528. En 1712, c'est un village de pêcheurs, réduit à une fraction de son importance ancienne après un siècle et demi de colonisation et d'épidémies.`,
             },
         ],
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `✅ Conil comme site du premier débarquement de Hernández de Córdoba en 1517 : établi (Díaz del Castillo, <em>Historia Verdadera</em>).
+        note_mj: `⚠️ Le débarquement de Hernández de Córdoba en 1517 eut lieu au cap Catoche, plus à l'est, et non à Conil ; passage de Montejo vers 1528 (à sourcer).
 ✅ Ville maya importante avant la conquête : établi.
 ⚠️ État en 1712 : déclin certain, détails peu documentés.`,
     },
@@ -835,13 +870,13 @@ Le Popocatépetl est actif en 1712 — il fume quasi en permanence, et ses érup
         contexte: [
             {
                 de: 1712,
-                texte: `Ville fondée en 1543 sur le site de la cité maya de Zaci, dans l'est du Yucatán. Valladolid est le chef-lieu de la région orientale de la péninsule — point de passage obligé entre Mérida et la côte Caraïbe, sur la route des échanges avec le Honduras britannique et les Antilles. La ville est entourée de <em>cenotes</em> — puits naturels dans le calcaire karstique — dont dépend tout l'approvisionnement en eau de la région. Les couvents franciscains encadrent les communautés mayas des environs, spécialisées dans le coton et la cire d'abeille.`,
+                texte: `Ville fondée en 1543, puis déplacée en 1545 sur le site de la cité maya de Zaci, dans l'est du Yucatán. Valladolid est le chef-lieu de la région orientale de la péninsule — point de passage obligé entre Mérida et la côte Caraïbe, à la limite des terres tenues par les Espagnols. La ville est entourée de <em>cenotes</em> — puits naturels dans le calcaire karstique — dont dépend tout l'approvisionnement en eau de la région. Les couvents franciscains encadrent les communautés mayas des environs, spécialisées dans le coton et la cire d'abeille.`,
             },
         ],
 
         population: `~5 000 habitants (dont une forte majorité de Mayas)`,
 
-        note_mj: `✅ Fondation 1543 sur le site de Zaci : établi.
+        note_mj: `⚠️ Fondation 1543, transfert à Zaci en 1545 (à sourcer).
 ✅ Rôle de chef-lieu de la région orientale, route vers la côte Caraïbe : établi.
 ✅ Cenotes comme source d'eau unique : établi — caractéristique géologique fondamentale du Yucatán.
 ⚠️ Population en 1712 : estimation.`,
@@ -852,7 +887,7 @@ Le Popocatépetl est actif en 1712 — il fume quasi en permanence, et ses érup
     {
         id: 'salamanca',
         nom: 'Salamanca de Bacalar',
-        type: 'fort',
+        type: 'site_hist',
         rade: [2293, 3002],
         rang: '2',
         territoire: 'yucatan',
@@ -863,23 +898,19 @@ Le Popocatépetl est actif en 1712 — il fume quasi en permanence, et ses érup
         contexte: [
             {
                 de: 1712,
-                texte: `Poste espagnol avancé sur le lac Bacalar, à quelques kilomètres de la côte Caraïbe du Belize actuel — la frontière la plus exposée de toute la capitainerie du Yucatán. Salamanca de Bacalar existe depuis 1544, mais elle a été détruite et abandonnée à plusieurs reprises sous la pression des raids des Baymen anglais et des pirates. En 1712, c'est un poste squelettique — quelques soldats dans un fort mal entretenu, censé affirmer la souveraineté espagnole sur une côte que les Anglais fréquentent librement pour couper le bois de campêche.
-<br><br>
-Face à Turneffe et aux atolls du Belize, Salamanca est le dernier verrou espagnol avant le vide. Sa faiblesse est connue de tous — Baymen, pirates, et autorités de Mérida qui manquent de moyens pour la renforcer.`,
+                texte: `Une lagune aux sept bleus, des murs mangés par la forêt : Salamanca de Bacalar, fondée en 1544, n'est plus qu'une ruine. Pillée en 1652, elle a été évacuée ; ses habitants vivent depuis dans l'intérieur, à Pachá puis à Chunhuhub. Plus aucun soldat espagnol ne garde cette côte. Les coupeurs de bois anglais y passent à leur guise.`,
             },
             {
                 de: 1722,
-                texte: `Le marquis de Casafuerte, vice-roi de Nouvelle-Espagne, commande le premier projet sérieux de fortification de Bacalar — signal que la pression anglaise sur cette frontière est devenue intenable. Les travaux tardent, mais l'intention politique est claire.`,
+                texte: `On reparle à Mexico et à Mérida de reprendre Bacalar pour tenir tête aux Anglais. Rien ne se fera avant 1727 : le gouverneur Figueroa y ramènera alors des colons et bâtira le fort San Felipe.`,
             },
         ],
 
-        garnison: `Quelques dizaines de soldats au mieux — effectif réel souvent inférieur à l'effectif théorique faute de situado régulier.`,
 
-        note_mj: `✅ Salamanca de Bacalar, fondée 1544, détruite et rebâtie plusieurs fois : établi.
-✅ Projet de fortification de Casafuerte (1722) : carte-data.js (yucatan).
-✅ Pression des Baymen anglais sur cette frontière : établi — voir aussi entrée laguna-de-terminos.
-⚠️ Garnison en 1712 : estimation basse, aucune source primaire directe.
-🎲 Entrée et sortie naturelle entre le Yucatán espagnol et le territoire de facto des Baymen — zone de transit pour quiconque veut passer sans se faire remarquer.`,
+        note_mj: `✅ Pillage du 29 mai 1652, évacuation vers Pachá puis Chunhuhub : Wikipedia EN (1638 Tipu rebellion). Villa « abandonnée au XVIIe siècle » : Redalyc 15264516006.
+✅ Repeuplement et fort San Felipe, 1727-1733 : <em>Vegueta</em> 16, 2016. Pas de garnison en 1712.
+⚠️ Projet de Casafuerte en 1722 : carte-data.js (yucatan).
+🎲 Un mouillage abrité, de l'eau douce, des ruines, personne : une cachette parfaite.`,
     },
 
     // ── CAMPECHE ───────────────────────────────────────────────────────────
@@ -892,34 +923,36 @@ Face à Turneffe et aux atolls du Belize, Salamanca est le dernier verrou espagn
         territoire: 'yucatan',
         coords: [2314, 2607],
 
-        contexte: `Port d'exportation du bois de teinture — le <em>palo de tinte</em> (bois de campêche, *Haematoxylum campechianum*) dont la sève rouge-violet teint les draps de laine des manufactures européennes. Cette richesse en fait depuis le XVIIe siècle une cible récurrente des flibustiers : Myngs en 1663, L'Olonnais en 1666, Laurent de Graff en 1685 et 1686. La ville porte les cicatrices de ces raids — et les murailles construites en réponse.
+        contexte: `Port d'exportation du bois de teinture — le <em>palo de tinte</em> (bois de campêche, *Haematoxylum campechianum*) dont la sève rouge-violet teint les draps de laine des manufactures européennes. Cette richesse en fait depuis le XVIIe siècle une cible récurrente des flibustiers : Myngs en 1663, Laurent de Graff et Grammont en 1685. La ville porte les cicatrices de ces raids — et les murailles construites en réponse.
 
-L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les raids répétés, est en 1712 l'une des rares villes entièrement ceintes de murailles dans toute l'Amérique espagnole. Huit bastions hexagonaux complètent le système. Les Anglais de la baie du Belize coupent du bois de campêche à quelques dizaines de kilomètres au sud — tension permanente que les autorités du Yucatán n'ont pas les moyens de résoudre.`,
+L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les raids répétés, est en 1712 l'une des rares villes entièrement ceintes de murailles dans toute l'Amérique espagnole. Huit bastions ponctuent l'enceinte, en forme d'hexagone irrégulier. Les Anglais de la Laguna de Términos coupent du bois de campêche au sud — tension permanente que les autorités du Yucatán n'ont pas les moyens de résoudre.`,
 
         population: `~6 000 habitants`,
 
-        garnison: `Garnison de l'enceinte : ~300 soldats répartis sur les huit bastions. Fort San Miguel (position avancée en hauteur) : ~80 hommes.`,
+        garnison: `Garnison de l'enceinte : ~300 soldats répartis sur les huit bastions. `,
 
-        note_mj: `✅ Raids flibustiers (L'Olonnais 1666, Lorencillo 1685–1686, Myngs 1663) : établis. Morgan n'est pas encore commandant en 1663 — le raid sur Campeche est conduit par Christopher Myngs.
+        note_mj: `⚠️ Raids flibustiers (Myngs 1663, Lorencillo et Grammont 1685) : établis. L'Olonnais fit seulement naufrage près de la ville (à sourcer). Morgan n'est pas encore commandant en 1663 — le raid sur Campeche est conduit par Christopher Myngs.
 ✅ Enceinte fortifiée commencée en 1686, huit bastions : établi — aujourd'hui classée à l'UNESCO.
 ✅ Bois de campêche comme richesse principale : établi.
 ✅ Accès au port (Juan de Dios González, 1766) : les grands navires chargés mouillent à 6 ou 7 lieues ; déchargés, ils approchent à une lieue ou trois quarts de lieue. Deux chenaux mènent au port, avec un pilote. On décharge par 2 brasses et demie à 4 brasses d'eau, soit 4 à 7 m (derrotero de Valderrama, fin XVIIIe siècle). Un navire de 1 270 tonneaux y a déchargé en 1755 : le port reçoit tout le monde, mais les gros restent au large.
 ✅ Passe pilotée du Pilote Automatique : de la rade vers l'ouest, jusqu'au bord du banc, à une vingtaine de milles de la ville, soit le mouillage des grands navires chargés (6 à 7 lieues). Elle sert aux navires de plus de 5 m de tirant d'eau (3,5 m sous Navigation 4).
 ⚠️ En jeu, le trajet s'affiche jusqu'au port ; un gros navire chargé s'arrête en fait au bout de la passe, et sa cargaison finit la route sur des allèges. Compter le transbordement en plus.
-⚠️ Garnison : estimation d'après Calderón Quijano, <em>Historia de las Fortificaciones en Nueva España (1984)</em> → couvre l'ensemble de la période coloniale — extrapolation pour 1712.`,
+⚠️ Garnison : estimation d'après Calderón Quijano, <em>Historia de las Fortificaciones en Nueva España (1984)</em> → couvre l'ensemble de la période coloniale — extrapolation pour 1712.
+⚠️ Le fort San Miguel, sur la hauteur, date de la fin du XVIIIe siècle : il n'existe pas en 1712 (à sourcer).`,
     },
 
     {
         id: 'merida',
         nom: 'Mérida',
         capitale: true,
+        type: 'ville',
         territoire: 'yucatan',
         coords: [2613, 2435],
 
         contexte: [
             {
                 de: 1712, texte: `Capitale de la capitainerie générale du Yucatán, à l'intérieur de la péninsule, loin de la côte Caraïbe. Ville administrative et épiscopale fondée en 1542 sur les ruines de la cité maya de T'ho.<br>
-                Mérida n'est pas un port — son accès à la mer passe par Campeche, à une centaine de kilomètres à l'ouest. C'est depuis Mérida que le gouverneur-capitaine général administre le Yucatán, une capitainerie distincte de la vice-royauté de Mexico.` },
+                Mérida n'est pas un port — son accès à la mer passe par Campeche, à plus de cent cinquante kilomètres au sud-ouest, et par la plage de Sisal, plus proche. C'est depuis Mérida que le gouverneur-capitaine général administre le Yucatán, une capitainerie distincte de la vice-royauté de Mexico.` },
         ],
 
         population: `~8 000 habitants<br>(dont ~6 000 Mayas)`,
@@ -935,24 +968,27 @@ L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les r
 
     {
         id: 'tocotalp-de-ciera',
-        nom: 'Tocotalpa de la Sierra',
-        label: 'Tocotalpa',
+        nom: 'Tacotalpa de la Sierra',
+        label: 'Tacotalpa',
         type: 'ville',
-        rang: '3',
-        territoire: 'guatemala',
+        rang: '2',
+        territoire: 'nouvelle-espagne',
         coords: [1811, 3061],
         // ⚠️ Apparaît sur la Jaillot comme "Tocatalp de Cieria" dans la province de Chiapa.
 
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg de la sierra chiapanèque, dans la vallée du río Grijalva supérieur. Fondé comme poste de passage entre les hautes terres du Chiapas et la côte du Tabasco, Tocotalpa est un relais sur la route muletière qui descend vers Villahermosa et le Golfe. Peu documenté pour la période — un bourg de quelques centaines d'habitants vivant d'élevage et de petits commerces de transit.`,
+                texte: `Capitale de la province de Tabasco depuis 1677. Cette année-là, les pirates ont pillé Villahermosa ; l'alcalde mayor et les notables sont venus s'abriter ici, au pied de la sierra, hors de portée des navires. L'église neuve de l'Assomption vient d'être achevée, en 1710. Le cacao des plantations voisines fait vivre la province, mais il descend toujours vers Villahermosa pour embarquer.`,
             },
         ],
 
-        population: `Quelques centaines d'habitants`,
+        population: `Inconnue`,
 
-        note_mj: `⚠️ Tocotalpa de la Sierra : peu documentée pour 1712. Identifiée comme bourg de la sierra chiapanèque sur la route Chiapas–Tabasco — existence attestée, détails incertains.`,
+        note_mj: `✅ Capitale du Tabasco de 1677 à 1795, à cause des pirates : INAH ; Wikipedia EN (Tacotalpa).
+✅ Église de l'Assomption achevée en 1710 (Wikipedia EN).
+✅ Le Tabasco relève de la Nouvelle-Espagne, non du Guatemala (FAMSI, dossiers de la révolte de 1712).
+🎲 À la fin de 1712, la révolte tzeltale fait rage juste au sud, dans les montagnes du Chiapas.`,
     },
 
     // ── SOCONUSCO (VILLE) ────────────────────────────────────────────────────
@@ -980,7 +1016,7 @@ L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les r
 
         note_mj: `✅ Cacao du Soconusco comme production d'excellence : établi (MacLeod, <em>Spanish Central America</em>, 1973).
 ⚠️ Population en 1712 : estimation.
-⚠️ Statut administratif ambigu : la province de Soconusco est rattachée à la Nouvelle-Espagne mais sa position géographique et son apparition sur la Jaillot dans la juridiction Guatemala justifient territoire: 'guatemala' pour la ville.`,
+⚠️ La province dépend de l'Audiencia de Guatemala (à sourcer), comme la dessine la Jaillot.`,
     },
 
     // ── SANTIAGO DE GUATEMALA ────────────────────────────────────────────────
@@ -1000,9 +1036,10 @@ L'enceinte fortifiée de Campeche, commencée en 1686 précisément après les r
         contexte: [
             {
                 de: 1712,
-                texte: `Capitale de la capitainerie générale de Guatemala — l'une des plus belles villes coloniales des Amériques, et l'une des plus dangereuses à habiter. Santiago de Guatemala s'étend dans la vallée de Panchoy, dominée par trois volcans : le <strong>Volcán de Agua</strong> à l'est, dont une coulée de boue a détruit la première capitale en 1541, et les volcans de Fuego et d'Acatenango à l'ouest, dont les éruptions périodiques couvrent la ville de cendres. Les tremblements de terre sont constants — la ville a été reconstruite plusieurs fois.
+                texte: `Capitale de la capitainerie générale de Guatemala — l'une des plus belles villes coloniales des Amériques, et l'une des plus dangereuses à habiter. Santiago de Guatemala s'étend dans la vallée de Panchoy, dominée par trois volcans : le <strong>Volcán de Agua</strong> au sud, dont une coulée de boue a détruit la première capitale en 1541, et les volcans de Fuego et d'Acatenango à l'ouest, dont les éruptions périodiques couvrent la ville de cendres. Les tremblements de terre sont constants — la ville a été reconstruite plusieurs fois.
 <br><br>
-Siège de la Real Audiencia de Guatemala, de l'archevêché et du capitaine général, Santiago administre un territoire immense : du Chiapas au Nicaragua. Ses rues sont bordées de couvents, d'églises baroques et de palais créoles bâtis en tuf volcanique. La ville exporte indigo, cacao et cochenille vers Veracruz ; elle importe via le port de Santo Tomás de Castilla sur la côte Caraïbe.`,
+Siège de la Real Audiencia de Guatemala, de l'évêché et du capitaine général, Santiago administre un territoire immense : du Chiapas au Nicaragua. Ses rues sont bordées de couvents, d'églises baroques et de palais créoles bâtis en tuf volcanique. La ville exporte indigo, cacao et cochenille vers Veracruz ; elle importe par le Golfo Dulce (le lac Izabal), sur la côte Caraïbe.<br><br>
+Toribio de Cosío préside l'Audiencia. À la fin de l'été 1712, il doit quitter la ville pour aller mater la révolte tzeltale du Chiapas.`,
             },
         ],
 
@@ -1013,7 +1050,9 @@ Siège de la Real Audiencia de Guatemala, de l'archevêché et du capitaine gén
 ✅ Volcans de Agua, Fuego et Acatenango dominant la vallée : établi.
 ✅ Séismes de 1773 → abandon et transfert à Guatemala City : établi — horizon postérieur à la campagne mais connu des joueurs.
 ⚠️ Population en 1712 : estimation.
-⚠️ Gouverneur-capitaine général précis pour 1712 : à vérifier dans les sources guatémaltèques (AGI Guatemala).`,
+✅ Président en 1712 : Toribio de Cosío (FAMSI, dossiers de la révolte de Cancuc).
+⚠️ Évêché seulement : l'archevêché date de 1743 (à sourcer).
+🎲 Horizon : le grand séisme de septembre 1717 ruine la ville, et l'on parle déjà de la déplacer (à sourcer).`,
     },
 
     // ── VOLCÁN DE AGUA (GUATEMALA) ──────────────────────────────────────────
@@ -1033,15 +1072,15 @@ Siège de la Real Audiencia de Guatemala, de l'archevêché et du capitaine gén
         contexte: [
             {
                 de: 1712,
-                texte: `Stratovolcan de 3 760 mètres dominant la vallée de Panchoy au sud-est de Santiago de Guatemala — visible depuis la capitale et depuis toute la plaine environnante. Le Volcán de Agua doit son nom à la catastrophe de 1541 : un séisme a fissuré le cratère, libérant le lac d'eau accumulé au sommet et déclenchant une coulée de boue et de débris qui a englouti la première capitale du Guatemala (Ciudad Vieja) en quelques minutes, tuant plusieurs centaines de personnes dont Beatriz de la Cueva, gouverneure depuis deux jours seulement.
+                texte: `Stratovolcan de 3 760 mètres dominant la vallée de Panchoy au sud de Santiago de Guatemala — visible depuis la capitale et depuis toute la plaine environnante. Le Volcán de Agua doit son nom à la catastrophe de 1541 : après des jours de pluies diluviennes, une coulée de boue et de débris dévale ses pentes et engloutit la première capitale du Guatemala (Ciudad Vieja) en quelques minutes, tuant plusieurs centaines de personnes dont Beatriz de la Cueva, gouverneure depuis deux jours seulement.
 <br><br>
-En 1712, le Volcán de Agua est inactif depuis la catastrophe de 1541 — mais ses voisins, le Fuego et l'Acatenango, fument régulièrement. La population de Santiago vit sous le regard de ces trois volcans, habituée aux tremblements de terre qui secouent la vallée plusieurs fois par an.`,
+En 1712, le Volcán de Agua dort : aucune éruption n'est connue — mais ses voisins, le Fuego et l'Acatenango, fument régulièrement. La population de Santiago vit sous le regard de ces trois volcans, habituée aux tremblements de terre qui secouent la vallée plusieurs fois par an.`,
             },
         ],
 
         note_mj: `✅ Catastrophe de 1541, destruction de Ciudad Vieja par coulée de débris : établi.
 ✅ Beatriz de la Cueva, gouverneure tuée dans la catastrophe : établi.
-✅ Volcán de Agua inactif depuis 1541 ; Fuego actif : établi.
+⚠️ 1541 fut une coulée de boue, non une éruption ; le Volcán de Agua n'a pas d'éruption historique connue. Fuego actif (à sourcer).
 ✅ Volcán de Fuego et Acatenango visibles depuis Santiago : établi.`,
     },
 
@@ -1073,11 +1112,14 @@ En 1712, le Volcán de Agua est inactif depuis la catastrophe de 1541 — mais s
 
     {
         id: 'la-trinidad-guatemala',
-        nom: 'La Trinidad',
-        type: 'fort',
-        rang: '3',
+        nom: 'Sonsonate (La Trinidad)',
+        type: 'port',
+        rang: '2',
         territoire: 'guatemala',
         coords: [1936, 3613],
+        rade: [1938, 3640],
+        population: `Inconnue`,
+        tags: ['Acajutla', 'Santísima Trinidad de Sonsonate'],
         // ⚠️ Identification incertaine. Apparaît sur la Jaillot juste en aval de San Salvador,
         // à l'embouchure du fleuve non nommé qui traverse la province — probablement le río Lempa
         // ou un cours d'eau côtier proche. Pourrait correspondre à l'emplacement actuel
@@ -1086,12 +1128,14 @@ En 1712, le Volcán de Agua est inactif depuis la catastrophe de 1541 — mais s
         contexte: [
             {
                 de: 1712,
-                texte: `Position côtière à l'embouchure du fleuve descendant de San Salvador vers le Pacifique — probablement un petit fort ou poste de surveillance commandant l'accès fluvial à la capitale provinciale. La côte Pacifique du Salvador est peu fréquentée par les navires de commerce ; le débouché maritime de San Salvador et de sa production d'indigo passe surtout par la route terrestre vers les ports du Golfe du Honduras ou via Santiago de Guatemala.`,
+                texte: `Villa de la Santísima Trinidad de Sonsonate, fondée vers 1552 au milieu des cacaoyers. Son alcalde mayor tient aussi <strong>Acajutla</strong>, la plage où mouillent les navires de la mer du Sud : c'est le grand port de la région sur le Pacifique. Le cacao, l'indigo et le baume y embarquent ; le vin du Pérou y débarque, souvent sans que le roi en sache rien.`,
             },
         ],
 
-        note_mj: `⚠️ Identification très incertaine : "La Trinidad" sur la Jaillot à l'embouchure du fleuve au sud de San Salvador. Pourrait désigner un fort, un poste, ou simplement un nom de lieu sans établissement notable. Aucune source primaire directe identifiée.
-⚠️ Correspondance géographique possible : La Libertad (actuelle), Sonsonate, ou tout autre point côtier entre ces deux localités.`,
+        note_mj: `✅ « La Trinidad » = Santísima Trinidad de Sonsonate, fondée en 1552-1553, alcaldía mayor dont dépend Acajutla, principal port de la région sur le Pacifique : Universitat de Barcelona (diposit.ub.edu, 566794) ; Wikipedia.
+✅ La Jaillot écrit d'ailleurs « Acaxutla » juste à l'ouest. L'ancienne fiche y voyait un fort inconnu.
+⚠️ La ville réelle est à quelques lieues de la mer ; la Jaillot la pose sur la côte. La rade tient lieu d'Acajutla.
+⚠️ Nature exacte des marchandises et de la fraude en 1712 : à sourcer.`,
     },
 
     // ── SAN MIGUEL ───────────────────────────────────────────────────────────
@@ -1134,14 +1178,16 @@ En 1712, le Volcán de Agua est inactif depuis la catastrophe de 1541 — mais s
         contexte: [
             {
                 de: 1712,
-                texte: `Port naturel sur l'île volcanique del Tigre, dans le golfe de Fonseca — la seule baie Pacifique partagée entre le Honduras, le Nicaragua et le Salvador actuel. Amapala est l'escale incontournable de la navigation côtière Pacifique entre le golfe de Tehuantepec et les ports péruviens : les navires qui transportent l'argent depuis Lima jusqu'aux côtes d'Amérique centrale y font relâche. Île volcanique aux pentes abruptes, elle offre un mouillage protégé et de l'eau douce.`,
+                texte: `Port naturel sur l'île volcanique del Tigre, dans le golfe de Fonseca — la seule baie Pacifique partagée entre le Honduras, le Nicaragua et le Salvador actuel. Aucune ville espagnole : quelques hameaux indiens, et des souvenirs de flibustiers. De 1684 à 1688, les Anglais puis les Français ont fait de cette baie leur repaire, à l'abri des vents et des Espagnols. Les derniers y ont brûlé leurs navires en janvier 1688, avant de rejoindre la mer des Caraïbes à pied. Île volcanique aux pentes abruptes, elle offre un mouillage protégé et de l'eau douce.`,
             },
         ],
 
-        population: `Quelques centaines d'habitants permanents, population maritime variable`,
+        population: `Quelques hameaux indiens ; aucune ville`,
 
-        note_mj: `✅ Île del Tigre dans le golfe de Fonseca, rôle de relâche sur la route Pacifique : établi.
-⚠️ Population et installations en 1712 : peu documentées — estimation.`,
+        note_mj: `✅ Île del Tigre dans le golfe de Fonseca, repaire de flibustiers de 1684 à 1688, navires brûlés en janvier 1688 : établi (Burney, <em>History of the Buccaneers of America</em>).
+⚠️ La ville d'Amapala ne date que de 1833 (à sourcer).
+⚠️ Population en 1712 : non documentée.
+🎲 Une baie immense, vide et abritée : le repaire est à reprendre.`,
     },
 
     // ── CHOLUTECA (XERES) ────────────────────────────────────────────────────
@@ -1190,7 +1236,8 @@ En 1712, le Volcán de Agua est inactif depuis la catastrophe de 1541 — mais s
         contexte: [
             {
                 de: 1712,
-                texte: `Capitale de la province de Chiapas dans les hautes terres mayas, à plus de 2 000 mètres d'altitude. Fondée en 1528 par Diego de Mazariegos — connue aujourd'hui sous le nom de San Cristóbal de las Casas, qu'elle prendra en 1848 en hommage à l'évêque dominicain Bartolomé de las Casas, qui en fit sa base pour défendre les droits des Indiens au XVIe siècle. Le diocèse de Chiapas, créé en 1539, est l'un des plus anciens du continent — et l'un des plus pauvres. L'économie repose sur le travail forcé des communautés mayas tzotziles et tzeltales dans les <em>obrajes</em> textiles et les haciendas d'élevage.`,
+                texte: `Capitale de la province de Chiapas dans les hautes terres mayas, à plus de 2 000 mètres d'altitude. Fondée en 1528 par Diego de Mazariegos — connue aujourd'hui sous le nom de San Cristóbal de las Casas, qu'elle prendra en 1848 en hommage à l'évêque dominicain Bartolomé de las Casas, qui en fit sa base pour défendre les droits des Indiens au XVIe siècle. Le diocèse de Chiapas, créé en 1539, est l'un des plus anciens du continent — et l'un des plus pauvres. L'économie repose sur le travail forcé des communautés mayas tzotziles et tzeltales dans les <em>obrajes</em> textiles et les haciendas d'élevage.<br><br>
+<strong>La révolte de 1712 :</strong> à l'été, une jeune Indienne de Cancuc dit avoir vu la Vierge. Les villages tzeltals se soulèvent, chassent les prêtres et marchent contre les Espagnols. Ciudad Real tremble jusqu'à ce que le président du Guatemala reprenne Cancuc, le 21 novembre.`,
             },
         ],
 
@@ -1199,7 +1246,8 @@ En 1712, le Volcán de Agua est inactif depuis la catastrophe de 1541 — mais s
         note_mj: `✅ Fondation 1528, nom Ciudad Real : établi.
 ✅ Las Casas et création du diocèse de Chiapas en 1539 : établi.
 ✅ Population maya tzotzile et tzeltale, obrajes textiles : établi.
-⚠️ Population précise en 1712 : estimation.`,
+⚠️ Population précise en 1712 : estimation.
+✅ Révolte tzeltale de Cancuc, été-automne 1712, brisée le 21 novembre par Toribio de Cosío : FAMSI ; Wikipedia EN.`,
     },
 
     // ── COBÁN (VERA PAZ) ─────────────────────────────────────────────────────
@@ -1252,18 +1300,18 @@ En 1712, l'idéal fondateur est lointain : les Dominicains gèrent leurs mission
         contexte: [
             {
                 de: 1712,
-                texte: `Port de la baie d'Amatique, à l'embouchure du río Dulce — unique débouché maritime de la capitainerie générale de Guatemala sur la Caraïbe. Fondé en 1605 par le gouverneur Alonso Criado de Castilla, dont il porte le nom, Santo Tomás est la porte d'entrée de toutes les marchandises à destination de Santiago de Guatemala : depuis la rade, les navires déchargent dans des pirogues qui remontent le río Dulce, traversent El Golfete, puis le lac Izabal, avant que les marchandises ne soient chargées sur des mules pour la route terrestre vers la capitale.
+                texte: `Port de la baie d'Amatique, près de l'embouchure du río Dulce. Le président Alonso Criado de Castilla, dont il porte le nom, le fonde en 1604 pour remplacer Puerto Caballos. L'espoir dure peu : le terrain est pauvre, et les navires préfèrent entrer dans le Golfo Dulce, où les entrepôts des Bodegas sont gardés par le château de San Felipe.
 <br><br>
-En sens inverse, l'indigo, le cacao et la cochenille de la capitainerie descendent cette même route fluviale avant d'embarquer ici pour Cadix. Le port est modeste — quelques entrepôts, un quai sommaire, une garnison légère — mais son rôle est irremplaçable. Les pirates et les flibustiers qui connaissent la route du río Dulce peuvent théoriquement atteindre Santiago de Guatemala depuis ce mouillage.`,
+En 1712, il reste une belle rade profonde, quelques cases et des entrepôts en ruine. Les navires qui attendent d'entrer dans le río Dulce y mouillent parfois.`,
             },
         ],
 
-        population: `Quelques centaines d'habitants`,
+        population: `Quelques dizaines d'habitants au plus`,
 
-        note_mj: `✅ Fondation de Santo Tomás de Castilla en 1605 par le gouverneur Alonso Criado de Castilla : établi (Thompson, 1958 ; cité dans CEMCA).
-✅ Unique port Caraïbe légal de la capitainerie de Guatemala, route fluviale vers Santiago via río Dulce et lac Izabal : établi.
+        note_mj: `✅ Fondation de Santo Tomás de Castilla en 1604 par le gouverneur Alonso Criado de Castilla : établi (Thompson, 1958 ; cité dans CEMCA).
+✅ Port vite éclipsé par le Golfo Dulce et ses Bodegas (<em>Yaxkin</em>). ⚠️ État exact en 1712 : non documenté.
 ⚠️ Territoire corrigé en 'guatemala' — le port est géographiquement en territoire guatémaltèque bien que la Jaillot le place dans la zone Honduras.
-⚠️ "Amaligua" sur la Jaillot : nom indigène (probablement maya ou misumalpan) d'un village ou d'une baie locale — non identifié dans les sources coloniales.
+✅ « Amaligua » sur la Jaillot = Amatique, le nom de la baie.
 ⚠️ "P. de Higneras" sur la Jaillot : désignation cartographique du même mouillage — étymologie et origine du nom "Higüeras" pour cette côte non confirmées par source primaire.`,
     },
 
@@ -1287,13 +1335,13 @@ En sens inverse, l'indigo, le cacao et la cochenille de la capitainerie descende
         contexte: [
             {
                 de: 1712,
-                texte: `Principal port de la côte Caraïbe hondurienne, débouché maritime de la vallée de la Sula et de San Pedro Sula. Connu sous le nom colonial de Puerto Caballos — "port des chevaux", en référence aux premiers débarquements de montures espagnoles sur cette côte — c'est par ici que transitent l'indigo et le cacao de l'arrière-pays guatémaltèque et hondurien avant d'embarquer vers l'Espagne via La Havane. Le port est protégé par le cap Tres Puntas au nord-est, qui lui offre un abri naturel contre les houles caraïbes.`,
+                texte: `Ancien grand port de la côte Caraïbe hondurienne, débouché maritime de la vallée de la Sula et de San Pedro Sula. Connu sous le nom colonial de Puerto Caballos — "port des chevaux", en référence aux premiers débarquements de montures espagnoles sur cette côte — c'est par ici que passait au XVIe siècle le commerce du Guatemala. Trop exposé aux corsaires, il a été délaissé à partir de 1604 pour Santo Tomás, puis pour le Golfo Dulce. Il n'y vient plus que des caboteurs et des contrebandiers. Le port est protégé par le cap Tres Puntas au nord-est, qui lui offre un abri naturel contre les houles caraïbes.`,
             },
         ],
 
-        population: `~1 000 habitants`,
+        population: `Quelques dizaines d'habitants (estimation)`,
 
-        note_mj: `✅ Puerto Caballos (Puerto Cortés) comme principal port Caraïbe du Honduras : établi.
+        note_mj: `✅ Puerto Caballos (Puerto Cortés) comme principal port Caraïbe du Honduras au XVIe siècle, délaissé après 1604 : établi.
 ✅ Identification confirmée par la position sur la Jaillot (en amont du cap Tres Puntas) et par la présence de San Pedro Sula dans les terres comme ville de l'arrière-pays.
 ⚠️ Phonétique "Porta Domos" → "Puerto Caballos" : non expliquée — déformation cartographique importante.`,
     },
@@ -1305,7 +1353,7 @@ En sens inverse, l'indigo, le cacao et la cochenille de la capitainerie descende
         nom: 'La Ceiba (Porta de Sal)',
         label: 'Porta de Sal',
         type: 'port',
-        rade : [2490, 3276],
+        rade: [2484, 3270],
         rang: '3',
         territoire: 'honduras',
         coords: [2478, 3296],
@@ -1344,7 +1392,7 @@ En sens inverse, l'indigo, le cacao et la cochenille de la capitainerie descende
                 de: 1712,
                 texte: `Capitale de la province du Honduras, fondée en 1537 dans une vallée de l'intérieur à mi-chemin entre les deux côtes. Rebaptisée rapidement Comayagua après sa fondation sous le nom de Valladolid, elle est le siège de l'évêché du Honduras depuis 1561 et le centre administratif de la province. La ville vit de l'élevage extensif, de quelques mines d'argent en activité décroissante, et du commerce avec les ports des deux côtes.
 <br><br>
-Comayagua est éloignée de la mer — une journée de route vers Trujillo au nord, plusieurs jours vers le golfe de Fonseca au sud. Cette position centrale en fait un nœud administratif, mais lui confère une provincialité tranquille, loin des turbulences de la côte Caraïbe et de la piraterie qui l'anime.`,
+Comayagua est éloignée de la mer — de longues journées de mule, vers la côte Caraïbe au nord comme vers le golfe de Fonseca au sud. Cette position centrale en fait un nœud administratif, mais lui confère une provincialité tranquille, loin des turbulences de la côte Caraïbe et de la piraterie qui l'anime.`,
             },
         ],
 
@@ -1359,7 +1407,7 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
 
     {
         id: 'st-georges-honduras',
-        nom: "Saint-George's",
+        nom: 'Olanchito (San Jorge)',
         label: "St Georges",
         type: 'ville',
         rang: '3',
@@ -1374,21 +1422,23 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
         contexte: [
             {
                 de: 1712,
-                texte: `Établissement sur le río Aguán (Xagua River), sur la côte Caraïbe hondurienne. Le nom anglais de "Saint-George's" suggère un poste de commerce ou un mouillage fréquenté par des navires jamaïcains — une de ces présences britanniques informelles qui parsèment la côte hondurienne, tolérées par défaut faute de garnison espagnole suffisante pour les expulser. Les commerçants jamaïcains et les Baymen de la baie du Belize utilisent les embouchures des fleuves honduriens pour faire du commerce avec l'arrière-pays et couper du bois.`,
+                texte: `San Jorge de Olanchito, petit bourg d'éleveurs dans la vallée de l'Aguán, sur la route de Trujillo. Il a été peuplé par les survivants de San Jorge de Olancho, la ville de l'or engloutie en 1611 au pied du mont Boquerón. On raconte que ses habitants avaient préféré mettre leur or sur leurs mules que sur la couronne de la Vierge.`,
             },
         ],
 
-        population: `Quelques dizaines à quelques centaines d'habitants — population mixte, probablement des Anglais, des Miskitos et des Indiens locaux`,
+        population: `Quelques centaines d'habitants (estimation)`,
 
-        note_mj: `⚠️ Identification du "Xagua River" avec le río Aguán : probable géographiquement.
-⚠️ Nature de l'établissement : incertaine — le nom anglais suggère une présence britannique informelle, mais aucune source primaire directe ne documente "Saint-George's" sur le río Aguán pour cette période.`,
+        note_mj: `✅ « St Georges » sur la Jaillot = San Jorge de Olanchito, bourg de l'intérieur à une vingtaine de lieues de Trujillo : Wikipedia EN (Olanchito) ; EcuRed. L'ancienne fiche y voyait un mouillage anglais, sans source.
+✅ Repeuplement après la destruction de San Jorge de Olancho en 1611 : mêmes sources.
+⚠️ Pas de rade : la ville est dans les terres, et rien n'atteste qu'on y montait par le fleuve.
+⚠️ L'histoire de la couronne est une légende locale (à sourcer).`,
     },
 
     // ── SAN JORGE DE OLANCHO ─────────────────────────────────────────────────
 
     {
         id: 'comajagua-st-iago-de-olancho',
-        nom: 'San Jorge de Olancho',
+        nom: 'Olancho (Juticalpa)',
         type: 'ville',
         rang: '2',
         territoire: 'honduras',
@@ -1400,15 +1450,16 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
         contexte: [
             {
                 de: 1712,
-                texte: `Chef-lieu de la vallée d'Olancho, dans les terres hautes de l'intérieur hondurien à l'est de Comayagua. San Jorge de Olancho est réputée pour ses mines d'or — les plus riches du Honduras colonial au XVIe siècle, aujourd'hui en déclin mais encore exploitées. La vallée est enclavée, accessible seulement par des sentiers de montagne difficiles, ce qui lui confère une autonomie de fait considérable. Les Indiens jicaques et pech des forêts environnantes résistent sporadiquement à l'autorité coloniale.`,
+                texte: `La vallée d'Olancho, dans les hautes terres à l'est de Comayagua. Sa capitale, San Jorge de Olancho, vivait de l'or des rivières jusqu'à ce que la montagne la détruise, en 1611. Une partie des survivants s'est regroupée à Juticalpa, bourg d'éleveurs. On lave encore un peu d'or. La vallée est enclavée, et personne à Comayagua ne sait bien ce qui s'y passe. Les Indiens jicaques et pech des forêts voisines n'obéissent à personne.`,
             },
         ],
 
-        population: `~3 000 habitants`,
+        population: `Inconnue`,
 
         note_mj: `✅ Mines d'or d'Olancho : établi — exploitées depuis le XVIe siècle, en déclin au XVIIIe.
 ⚠️ La Jaillot amalgame Comayagua et Olancho sous un même nom — deux villes distinctes dans la réalité.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+✅ San Jorge de Olancho détruite en 1611 (mont Boquerón) ; survivants à Olanchito et Juticalpa : Wikipedia EN (Olanchito) ; EcuRed. La ville n'existe donc plus en 1712.`,
     },
 
     // ── NUEVA SEGOVIA ────────────────────────────────────────────────────────
@@ -1429,7 +1480,8 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg minier fondé en 1543 dans les hautes terres de la frontière Honduras-Nicaragua. Nueva Segovia a été fondée pour exploiter les mines d'or et d'argent de la région — une richesse qui a décliné depuis le XVIe siècle mais qui justifie encore la présence d'un poste administratif. Enclavée dans la sierra, loin des côtes et des routes commerciales principales, elle est une des villes les plus isolées de toute l'Amérique centrale espagnole.`,
+                texte: `Bourg minier fondé en 1543 dans les hautes terres de la frontière Honduras-Nicaragua. Nueva Segovia a été fondée pour exploiter les mines d'or et d'argent de la région — une richesse qui a décliné depuis le XVIe siècle mais qui justifie encore la présence d'un poste administratif. Enclavée dans la sierra, loin des côtes et des routes commerciales principales, elle est une des villes les plus isolées de toute l'Amérique centrale espagnole.<br><br>
+Le río Coco naît tout près et descend jusqu'au cap Gracias a Dios. En janvier 1688, des flibustiers français et anglais venus du Pacifique passent par ici, puis rejoignent la mer des Caraïbes en radeau par ce fleuve.`,
             },
         ],
 
@@ -1437,7 +1489,9 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
 
         note_mj: `✅ Fondation 1543, vocation minière : établi.
 ⚠️ La Jaillot la place dans la zone Honduras bien qu'elle relève du Nicaragua administrativement — territoire: 'honduras' retenu pour la cohérence cartographique.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+✅ Passage des flibustiers le 11 janvier 1688, puis descente du fleuve : Burney, <em>History of the Buccaneers of America</em>.
+🎲 C'est la route de fuite idéale entre les deux mers.`,
     },
 
     // ── SAN PEDRO SULA ───────────────────────────────────────────────────────────
@@ -1454,15 +1508,16 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
         contexte: [
             {
                 de: 1712,
-                texte: `Ville fondée en 1536 dans la fertile vallée de la Sula, entre les montagnes honduriennes et la côte Caraïbe. San Pedro Sula est le centre commercial de la région nord du Honduras — ses marchés redistribuent l'indigo, le cacao et le bois précieux de l'arrière-pays vers Puerto Cortés (Puerto Caballos), à quelques lieues au nord. La vallée de la Sula est l'une des plus productives du Honduras colonial : ses rivières irriguent des cultures de maïs, de cacao et de cannes à sucre, et ses forêts fournissent le bois de construction et de teinture exporté vers l'Espagne.`,
+                texte: `Ville fondée en 1536 dans la fertile vallée de la Sula, entre les montagnes honduriennes et la côte Caraïbe. Pillée et brûlée par L'Olonnais dans les années 1660, San Pedro Sula n'est plus qu'un petit bourg. Ses marchés redistribuent encore l'indigo, le cacao et le bois précieux de l'arrière-pays vers Puerto Cortés (Puerto Caballos), à quelques lieues au nord. La vallée de la Sula est l'une des plus productives du Honduras colonial : ses rivières irriguent des cultures de maïs, de cacao et de cannes à sucre, et ses forêts fournissent le bois de construction et de teinture exporté vers l'Espagne.`,
             },
         ],
 
-        population: `~4 000 habitants`,
+        population: `Quelques centaines d'habitants (estimation)`,
 
         note_mj: `✅ Fondation 1536 dans la vallée de la Sula : établi.
 ✅ Rôle de centre commercial de l'arrière-pays hondurien, débouché sur Puerto Cortés : établi géographiquement.
-⚠️ Population en 1712 : estimation.`,
+✅ Sac par L'Olonnais dans les années 1660 : Exquemelin.
+⚠️ Population en 1712 : inconnue.`,
     },
 
     // ── LAC IZABAL / EL GOLFETE ──────────────────────────────────────────────────
@@ -1482,14 +1537,15 @@ Comayagua est éloignée de la mer — une journée de route vers Trujillo au no
         contexte: [
             {
                 de: 1712,
-                texte: `Le plus grand lac du Guatemala, relié à la mer des Caraïbes par une succession de plans d'eau — El Golfete d'abord, puis le canyon du río Dulce, avant d'atteindre la côte à Puerto de Higüeras. Ce système lacustre est la principale voie d'accès maritime à l'intérieur de la capitainerie générale de Guatemala depuis la Caraïbe : les marchandises débarquées à la côte remontent par pirogue le río Dulce, traversent El Golfete, puis le lac Izabal, avant d'être chargées sur des mules pour la route terrestre vers Santiago de Guatemala.
+                texte: `Le plus grand lac du Guatemala, relié à la mer des Caraïbes par une succession de plans d'eau — El Golfete d'abord, puis le canyon du río Dulce, avant d'atteindre la côte dans la baie d'Amatique. Ce système lacustre est la principale voie d'accès maritime à l'intérieur de la capitainerie générale de Guatemala depuis la Caraïbe : les marchandises débarquées à la côte remontent par pirogue le río Dulce, traversent El Golfete, puis le lac Izabal, avant d'être chargées sur des mules pour la route terrestre vers Santiago de Guatemala.
 <br><br>
-Les rives du lac sont peu peuplées par les Espagnols — quelques haciendas d'élevage et des missions parmi les Mayas q'eqchi' de l'arrière-pays. Le canyon du río Dulce, aux parois calcaires de trente mètres de hauteur couvertes de végétation tropicale, est l'un des paysages les plus spectaculaires de toute l'Amérique centrale. Les pirates et les flibustiers qui connaissent cette route y trouvent un refuge presque impénétrable.`,
+À l'entrée du lac, là où le chenal se resserre, le petit <strong>Castillo de San Felipe</strong> barre la route aux pirates. Les rives sont peu peuplées par les Espagnols — quelques haciendas d'élevage et des missions parmi les Mayas q'eqchi' de l'arrière-pays. Le canyon du río Dulce, aux parois calcaires de trente mètres de hauteur couvertes de végétation tropicale, est l'un des paysages les plus spectaculaires de toute l'Amérique centrale. Les pirates et les flibustiers qui connaissent cette route y trouvent un refuge presque impénétrable, tant qu'ils restent en aval du château.`,
             },
         ],
 
         note_mj: `✅ Lac Izabal comme plus grand lac du Guatemala, relié à la Caraïbe par le río Dulce et El Golfete : établi géographiquement.
 ✅ Route fluviale vers l'intérieur du Guatemala via le río Dulce : établi.
+⚠️ Castillo de San Felipe, au resserrement du lac, bâti vers 1651 (à sourcer). Garnison de 1712 inconnue.
 🎲 Le canyon du río Dulce est un terrain de jeu narratif exceptionnel — étroit, impossible à surveiller, bordé de falaises, fréquenté par des pirogues indiennes et des navires qui cherchent à ne pas être vus.`,
     },
 
@@ -1535,12 +1591,14 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
         coords: [2949, 3278],
 
         contexte: [
-            { de: 1712, texte: `Seul port espagnol de la côte Caraïbe hondurienne. Trujillo marque la frontière orientale de l'autorité de Madrid — au-delà, c'est la côte Miskito. La ville est modeste, mal défendue, chroniquement menacée par les raids miskitos et les incursions anglaises depuis la Jamaïque. Son utilité principale : point de départ des routes vers l'intérieur du Honduras et Comayagua.` },
+            { de: 1712, texte: `Un beau port, un fort en ruine, une ville presque vide. Trujillo fut l'un des premiers ports du Honduras. Les corsaires hollandais et anglais l'ont ravagée entre 1633 et 1643, et ses habitants sont partis dans les terres. En 1712, on n'y croise guère que des Indiens, des pêcheurs de tortues, des coupeurs de bois et des sloops de la Jamaïque. Au-delà vers l'est, c'est la côte Miskito.` },
         ],
 
-        population: `~1 000 habitants`,
+        population: `Presque déserte`,
 
-        note_mj: `⚠️ Trujillo est peu documentée pour cette période. Toutes les données sont des estimations par analogie avec les postes espagnols comparables de la côte Caraïbe.`,
+        note_mj: `✅ Ville abandonnée après les attaques de 1633-1643, réoccupée par l'Espagne seulement en 1780 : Library of Congress (countrystudies.us).
+⚠️ Présences exactes en 1712 : non documentées.
+🎲 De l'eau, un mouillage excellent et aucune autorité : un lieu de rendez-vous évident.`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -1566,7 +1624,8 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
 
         note_mj: `✅ Cap Gracias a Dios comme siège du roi Miskito : établi (Wikipedia EN, Miskito people).
 ✅ Investiture du roi à Spanish Town, Jamaïque : établi.
-⚠️ Nom précis du roi en 1712 : non identifié. Jeremy I est documenté dans les années 1720.`,
+⚠️ Roi en 1712 : sans doute Jeremy Ier, donné comme régnant d'environ 1687 à 1718 (à sourcer).
+✅ Le río Coco, qui débouche ici, a servi de sortie aux flibustiers venus du Pacifique en 1688 (Burney).`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -1577,29 +1636,31 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
 
     {
         id: 'la-possession',
-        nom: 'Chinandega (La Possession)',
+        nom: 'El Realejo (La Possession)',
         label: 'La Possession',
-        type: 'ville',
-        rang: '3',
+        type: 'port',
+        rang: '2',
         territoire: 'nicaragua',
         coords: [2392, 3887],
-        // ⚠️ "La Possession" sur la Jaillot — nom cartographique français ou
-        // désignation de possession territoriale sans correspondance directe
-        // avec un nom colonial espagnol connu. Identification avec Chinandega
-        // (plaine du Nicaragua nord-occidental, entre León et le golfe de Fonseca)
-        // d'après la position sur la carte.
+        rade: [2377, 3881],
+        tags: ['Realejo', 'Ria Lexa', 'Puerto de la Posesión', 'Chinandega'],
+        // "La Possession" sur la Jaillot = Puerto de la Posesión, premier nom d'El Realejo.
+        // La carte écrit d'ailleurs « …alejo » dans l'eau, devant la ville.
 
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg de la plaine du Nicaragua nord-occidental, dans une région fertile entre León et le golfe de Fonseca. La plaine de Chinandega est l'une des zones agricoles les plus productives du Nicaragua colonial — cacao, maïs, élevage — irriguée par les cours d'eau descendant du volcan San Cristóbal et du massif des Maribios. La ville est modeste, sans accès maritime direct, sur la route terrestre entre León et les ports du golfe de Fonseca.`,
+                texte: `Principal port du Nicaragua sur la mer du Sud, au fond d'un dédale de criques et de marécages réputé malsain. Andrés Niño en prend possession pour la Couronne en 1522, d'où son premier nom, <em>Puerto de la Posesión</em> ; la ville est fondée peu après, en 1534. On y construit et on y répare des navires.
+<br><br>
+El Realejo est aussi la porte de León, à une vingtaine de milles dans les terres. Les flibustiers le savent : en août 1685, Edward Davis y laisse ses canots pour aller brûler León, puis des flibustiers incendient la ville contre son avis. Les Anglais l'appellent <em>Ria Lexa</em>.`,
             },
         ],
 
-        population: `~2 000 habitants`,
-
-        note_mj: `⚠️ "La Possession" : nom cartographique non retrouvé dans les sources coloniales espagnoles du Nicaragua. Identification avec Chinandega d'après la position géographique sur la Jaillot — plausible mais non confirmée par source primaire.
-⚠️ Population en 1712 : estimation.`,
+        note_mj: `✅ Puerto de la Posesión = El Realejo, nommé par Andrés Niño en 1522, villa fondée en 1534 : établi (UNAN Managua ; Noguera, <em>Archivalia</em>, 2009).
+✅ Principal port et chantier naval du Nicaragua sur le Pacifique : établi (INAH, <em>Boletín de Monumentos</em>).
+✅ Raid de 1685 sur León par Ria Lexa, puis incendie des deux villes : établi (Burney, <em>History of the Buccaneers of America</em>).
+⚠️ État du port vers 1712 : non documenté. L'envasement et les raids le font décliner, sans date précise.
+⚠️ Population : inconnue. L'ancienne fiche identifiait La Possession à Chinandega, bourg voisin.`,
     },
 
     // ── LEÓN ─────────────────────────────────────────────────────────────────
@@ -1619,7 +1680,7 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
         contexte: [
             {
                 de: 1712,
-                texte: `Capitale du Nicaragua espagnol, siège de l'évêché et de l'administration provinciale. La première León, fondée en 1524 au pied du Momotombo, a été abandonnée en 1610 après les éruptions et les tremblements de terre qui l'ont rendue inhabitable — un déplacement traumatique dont la mémoire reste vive. La ville reconstruite s'organise autour de sa cathédrale et de ses couvents dans une plaine proche du lac Managua. León vit de l'élevage et de la production d'indigo et de cacao, expédiés vers le golfe de Fonseca puis vers Lima ou Veracruz.`,
+                texte: `Capitale du Nicaragua espagnol, siège de l'évêché et de l'administration provinciale. La première León, fondée en 1524 au pied du Momotombo, a été abandonnée en 1610 après les éruptions et les tremblements de terre qui l'ont rendue inhabitable — un déplacement traumatique dont la mémoire reste vive. La ville reconstruite s'organise autour de sa cathédrale et de ses couvents dans une plaine ouverte, à une vingtaine de milles du Pacifique. León vit de l'élevage et de la production d'indigo et de cacao, embarqués à El Realejo. En août 1685, les flibustiers d'Edward Davis ont remonté cette même route et incendié la ville.`,
             },
         ],
 
@@ -1627,7 +1688,8 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
 
         note_mj: `✅ Fondation de León Viejo en 1524, abandon en 1610 suite aux éruptions du Momotombo : établi.
 ✅ Siège épiscopal : établi.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+✅ Incendie d'août 1685 : Burney, <em>History of the Buccaneers of America</em>.`,
     },
 
     // ── GRANADA (NICARAGUA) ─────────────────────────────────────────────────────
@@ -1641,21 +1703,22 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
         coords: [2772, 4009],
 
         contexte: [
-            { de: 1712, texte: `Ville la plus riche du Nicaragua espagnol, sur la rive occidentale du lac Nicaragua. Sa vulnérabilité structurelle est géographique : le río San Juan relie le lac à la mer des Caraïbes — une voie navigable depuis la côte atlantique jusqu'au cœur de la ville. Morgan l'a remontée en 1665 pour saccager Granada. Le <strong>Castillo de la Inmaculada Concepción</strong>, établi sur les rapides à mi-parcours du río San Juan (à ~80 km de la côte), est censé barrer cette route — mais la garnison est insuffisante et le fort en mauvais état permanent.` },
+            { de: 1712, texte: `Ville la plus riche du Nicaragua espagnol, sur la rive occidentale du lac Nicaragua. Sa vulnérabilité structurelle est géographique : le río San Juan relie le lac à la mer des Caraïbes — une voie navigable depuis la côte atlantique jusqu'au cœur de la ville. Morgan l'a remontée en 1665 pour saccager Granada. D'autres flibustiers sont revenus en 1670 ; en avril 1686, c'est du Pacifique que Français et Anglais sont arrivés. Le <strong>Castillo de la Inmaculada Concepción</strong>, établi sur les rapides à mi-parcours du río San Juan (à ~80 km de la côte), est censé barrer cette route — mais la garnison est insuffisante et le fort en mauvais état permanent.` },
         ],
 
         population: `~4 000 habitants`,
 
         note_mj: `✅ Saccage de Granada par Morgan via le río San Juan, 1665 : établi.
 ✅ Castillo de la Inmaculada Concepción sur les rapides du San Juan, à mi-parcours — distinct de l'embouchure maritime : établi (voir entrée dédiée 'castillo-san-juan').
-⚠️ La description initiale plaçait le fort "à l'embouchure" — corrigé : El Castillo est à ~80 km de la côte, sur les rapides qui bloquent la navigation. L'embouchure maritime elle-même n'est pas fortifiée de façon permanente en 1712.`,
+⚠️ La description initiale plaçait le fort "à l'embouchure" — corrigé : El Castillo est à ~80 km de la côte, sur les rapides qui bloquent la navigation. L'embouchure maritime elle-même n'est pas fortifiée de façon permanente en 1712.
+✅ Prise d'avril 1686, depuis le Pacifique : Burney. ⚠️ Raid de 1670 : à sourcer.`,
     },
 
     // ── NICARAGUA (VILLE) ─────────────────────────────────────────────────────
 
     {
         id: 'nicaragua-ville',
-        nom: 'Nicaragua',
+        nom: 'Nicaragua (Rivas)',
         type: 'ville',
         rang: '2',
         territoire: 'nicaragua',
@@ -1675,7 +1738,8 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
         population: `~2 000 habitants`,
 
         note_mj: `⚠️ Identification incertaine : la Jaillot place "Nicaragua" comme ville distincte de Granada, à l'est de celle-ci entre le lac et la frontière Costa Rica. Correspond probablement à Rivas ou à un bourg de l'isthme portant ce nom générique.
-⚠️ Population : estimation très approximative.`,
+⚠️ Population : estimation très approximative.
+⚠️ Rivas n'obtient le titre de villa, et son nom, que vers 1720 (à sourcer) : en 1712, on dit encore « Nicaragua ».`,
     },
 
     // ── MOMBACHO ─────────────────────────────────────────────────────────────
@@ -1697,7 +1761,7 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
         contexte: [
             {
                 de: 1712,
-                texte: `Volcan dominant la rive sud du lac Nicaragua, face à Granada. Le Mombacho culmine à environ 1 300 mètres — visible depuis Granada et depuis le lac sur une grande distance, il sert de repère de navigation aux pirogues et aux brigantins qui sillonnent le lac. Ses flancs sont couverts d'une forêt dense entrecoupée de fumerolles ; la dernière éruption majeure remonte à 1570. En 1712, le volcan est en activité fumerolienne modérée — assez pour inquiéter les habitants de Granada à chaque tremblement de terre.`,
+                texte: `Volcan dominant la rive ouest du lac Nicaragua, juste au sud de Granada. Le Mombacho culmine à environ 1 300 mètres — visible depuis Granada et depuis le lac sur une grande distance, il sert de repère de navigation aux pirogues et aux brigantins qui sillonnent le lac. Ses flancs sont couverts d'une forêt dense entrecoupée de fumerolles ; la dernière éruption majeure remonte à 1570. En 1712, le volcan est en activité fumerolienne modérée — assez pour inquiéter les habitants de Granada à chaque tremblement de terre.`,
             },
         ],
 
@@ -1774,7 +1838,7 @@ En 1712, Gracias est une ville de second rang — chef-lieu d'une province monta
                 de: 1712,
                 texte: `Fort bâti en 1673 sur un promontoire rocheux dominant les rapides du río San Juan, à mi-parcours entre le lac Nicaragua et la mer des Caraïbes. C'est la clé de toute la route fluviale : les rapides rendent la navigation impossible sans débarquement et portage — ce point de rupture de charge est le seul endroit où le trafic entre l'Atlantique et le lac peut être stoppé. Le fort commande ce passage depuis un éperon rocheux de 40 mètres de hauteur.
 <br><br>
-En 1712, El Castillo est mal entretenu et sous-doté en hommes — le lot commun des postes isolés de la frontière nicaraguayenne. Sa valeur symbolique dépasse sa valeur réelle : il suffit à dissuader les raids improvisés, mais ne résisterait pas à une attaque sérieuse. Nelson tentera de le prendre en 1780 — il y sera blessé, et l'expédition britannique échouera faute de renforts.`,
+En 1712, El Castillo est mal entretenu et sous-doté en hommes — le lot commun des postes isolés de la frontière nicaraguayenne. Sa valeur symbolique dépasse sa valeur réelle : il suffit à dissuader les raids improvisés, mais ne résisterait pas à une attaque sérieuse. Trop de ses soldats meurent de fièvre avant d'avoir vu un ennemi.`,
             },
         ],
 
@@ -1782,7 +1846,7 @@ En 1712, El Castillo est mal entretenu et sous-doté en hommes — le lot commun
 
         note_mj: `✅ Fondation du Castillo de la Inmaculada Concepción en 1673 : établi.
 ✅ Position sur les rapides à mi-parcours du río San Juan, ~80 km de la côte : établi — c'est précisément ce qui en fait le verrou de la route fluviale.
-✅ Expédition Nelson 1780, blessure de Nelson : établi — hors période de campagne mais connu des joueurs.
+⚠️ Hors période : en 1780, les Anglais, dont le jeune Nelson, prennent le fort, puis l'abandonnent, décimés par la maladie. Nelson y tombe malade ; il n'y est pas blessé (à sourcer).
 ⚠️ Garnison en 1712 : estimation.
 Correction connexe : l'entrée granada-nicaragua plaçait incorrectement le fort "à l'embouchure" — corrigé dans villes-data.js.`,
     },
@@ -1854,7 +1918,7 @@ Correction connexe : l'entrée granada-nicaragua plaçait incorrectement le fort
         contexte: [
             {
                 de: 1712,
-                texte: `Volcan conique de 1 297 mètres dominant la rive nord-ouest du lac Managua, au nord de León. Le Momotombo est l'un des volcans les plus actifs d'Amérique centrale — et l'un des plus meurtriers pour les Espagnols : son éruption de 1610, combinée à des séismes violents, a contraint les habitants de León Viejo à abandonner la première capitale du Nicaragua et à la refonder à son emplacement actuel, à une trentaine de kilomètres. Le volcan fume en permanence, visible depuis León et depuis le lac à grande distance. Pour les marins qui remontent le río San Juan depuis la Caraïbe, c'est le premier volcan visible à l'horizon lorsqu'ils approchent du lac Nicaragua — un repère et un avertissement.`,
+                texte: `Volcan conique de 1 297 mètres dominant la rive nord-ouest du lac Managua, à l'est de León. Le Momotombo est l'un des volcans les plus actifs d'Amérique centrale — et l'un des plus meurtriers pour les Espagnols : son éruption de 1610, combinée à des séismes violents, a contraint les habitants de León Viejo à abandonner la première capitale du Nicaragua et à la refonder à son emplacement actuel, à une trentaine de kilomètres. Le volcan fume en permanence, visible depuis León et depuis le lac à grande distance. Du Pacifique aussi, les marins qui cherchent El Realejo se guident sur la file de volcans dont il est le dernier.`,
             },
         ],
 
@@ -1900,22 +1964,24 @@ Morgan l'a remontée en 1665 pour saccager Granada. La Royal Navy y enverra des 
         nom: 'Nicoya (San Lucas de Nicoya)',
         label: 'St Lucar Nicoya',
         capitale: true,
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'costa-rica',
         coords: [2952, 4133],
+        rade: [2944, 4149],
 
         contexte: [
             {
                 de: 1712,
-                texte: `Chef-lieu de la province de Nicoya, sur la péninsule du même nom baignée par le golfe de Nicoya. Fondée en 1522 — l'une des premières villes espagnoles permanentes d'Amérique centrale — Nicoya est le centre administratif d'une région d'élevage extensif sur les savanes de la péninsule. La ville a donné son nom à la province et, plus largement, à toute la région côtière Pacifique du Costa Rica septentrional. Sa population est majoritairement indigène chorotega, convertie et encadrée par les Mercédaires.`,
+                texte: `Chef-lieu de la province de Nicoya, sur la péninsule du même nom baignée par le golfe de Nicoya. Visitée par Gil González Dávila dès 1522, Nicoya est le centre administratif d'une région d'élevage extensif sur les savanes de la péninsule. La ville a donné son nom à la province et, plus largement, à toute la région côtière Pacifique du Costa Rica septentrional. Sa population est majoritairement indigène chorotega, convertie et encadrée par des religieux. En février 1687, des flibustiers ont brûlé la ville.`,
             },
         ],
 
         population: `~3 000 habitants (dont une forte majorité d'Indiens chorotegas)`,
 
-        note_mj: `✅ Fondation 1522, l'une des premières villes d'Amérique centrale : établi.
-✅ Population chorotega, présence mercédaire : établi.
+        note_mj: `⚠️ Passage de Gil González Dávila en 1522 : c'est un bourg indien christianisé, non une fondation espagnole (à sourcer).
+✅ Incendie de février 1687 : Burney.
+✅ Population chorotega, établi. ⚠️ Ordre religieux en charge (mercédaires ou franciscains) : à vérifier.
 ⚠️ Population en 1712 : estimation.`,
     },
 
@@ -1924,7 +1990,7 @@ Morgan l'a remontée en 1665 pour saccager Granada. La Royal Navy y enverra des 
     {
         id: 'chateau-de-austria',
         nom: 'Castillo de Austria',
-        type: 'fort',
+        type: 'site_hist',
         rang: '2',
         territoire: 'costa-rica',
         coords: [3385, 4203],
@@ -1935,18 +2001,16 @@ Morgan l'a remontée en 1665 pour saccager Granada. La Royal Navy y enverra des 
         contexte: [
             {
                 de: 1712,
-                texte: `Fort espagnol sur la côte Caraïbe du Costa Rica, commandant l'accès à la vallée de Matina — la principale zone de production cacaoyère du Costa Rica colonial. La côte Caraïbe costaricaine est en 1712 l'une des frontières les plus exposées de tout l'empire espagnol en Amérique centrale : les Miskitos, alliés des Anglais de la Jamaïque, y conduisent des raids réguliers pour capturer des esclaves et piller les plantations de cacao. Le Castillo de Austria est censé barrer l'accès fluvial vers l'intérieur — mais ses effectifs sont chroniquement insuffisants et ses murs mal entretenus.
+                texte: `Il n'y a plus de château, et il n'y en a peut-être jamais eu. Le prêtre Juan de Estrada Rávago fonde ici une petite colonie vers 1560, puis la déplace ; on la relève en 1574 comme port, à l'embouchure du Suerre, et on l'abandonne encore. Les cartes ont gardé le nom.
 <br><br>
-La vallée de Matina représente la richesse principale de la province : son cacao est exporté vers Portobelo et de là vers l'Espagne, mais aussi, par contrebande, vers les navires jamaïcains qui mouillent au large. Les raids miskitos et le commerce interlope sont les deux faces d'une même réalité : la côte Caraïbe du Costa Rica échappe en pratique au contrôle effectif de Cartago.`,
+La vraie richesse est à côté : les cacaoyères de <strong>Matina</strong>, que personne ne protège. Chaque récolte attire les pirogues des Miskitos et les sloops de la Jamaïque, les uns pour piller, les autres pour acheter en fraude. Cartago, la capitale, est à plusieurs jours de mule, de l'autre côté des montagnes.`,
             },
         ],
 
-        garnison: `~40 à 60 soldats — effectif chroniquement insuffisant face aux raids miskitos. Estimation d'après Fernández Guardia, <em>Historia de Costa Rica</em> (1905).`,
 
-        note_mj: `✅ Raids miskitos sur la côte Caraïbe du Costa Rica, cacao de Matina comme enjeu : établi (Fernández Guardia, 1905 ; MacLeod, <em>Spanish Central America</em>, 1973).
-✅ Commerce interlope du cacao de Matina avec les Jamaïcains : établi.
-⚠️ Localisation précise du Castillo de Austria : probablement à l'embouchure du río Matina — position confirmée par les sources costariciennes mais coordonnées sur la Jaillot à vérifier.
-⚠️ Garnison : estimation basse, sources fragmentaires pour 1712.`,
+        note_mj: `✅ Fondation vers 1560-1561 par Juan de Estrada Rávago, refondation en 1574 par Anguciana de Gamboa comme port du Suerre, puis abandon : Dialnet 5075845. Ni fort ni garnison en 1712.
+✅ Le premier fort de la côte, San Fernando de Matina, date de 1742.
+✅ Raids miskitos et commerce interlope du cacao de Matina : Fernández Guardia, 1905 ; MacLeod, <em>Spanish Central America</em>, 1973.`,
     },
 
     // ── ARRANGUES ────────────────────────────────────────────────────────────
@@ -1964,24 +2028,26 @@ La vallée de Matina représente la richesse principale de la province : son cac
         contexte: [
             {
                 de: 1712,
-                texte: `Village côtier du golfe de Nicoya ou de ses environs, dont le nom sur la Jaillot est une translittération approximative d'un nom local non identifié avec certitude. La région du golfe de Nicoya est parcourue par des pêcheurs, des commerçants locaux et quelques navires de cabotage qui relient les petits ports Pacifiques de l'Amérique centrale. Peu documenté pour 1712.`,
+                texte: `Village côtier du golfe de Nicoya ou de ses environs, sans doute l'ancienne Aranjuez, fondée en 1568 puis abandonnée. La région du golfe de Nicoya est parcourue par des pêcheurs, des commerçants locaux et quelques navires de cabotage qui relient les petits ports Pacifiques de l'Amérique centrale. Peu documenté pour 1712.`,
             },
         ],
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `⚠️ Identification incertaine — "Arrangues" non retrouvé avec certitude. Pourrait correspondre à Aranjuez (bourg de la péninsule de Nicoya), à un village du golfe de Nicoya, ou à une translittération déformée d'un nom local.`,
+        note_mj: `⚠️ Identification probable avec Aranjuez, fondée en 1568 sur la rive continentale du golfe de Nicoya (à sourcer). La Jaillot la dessine bien trop à l'est.`,
     },
 
     // ── CHIRIQUÍ ─────────────────────────────────────────────────────────────
 
     {
         id: 'chiriqui',
-        nom: 'Chiriquí',
-        type: 'ville',
+        nom: 'Alanje (Chiriquí)',
+        type: 'port',
         rang: '2',
         territoire: 'costa-rica',
         coords: [3461, 4403],
+        tags: ['Santiago de Alanje'],
+        rade: [3467, 4415],
         // ⚠️ La province de Chiriquí relève du Costa Rica colonial à cette période —
         // elle sera intégrée au Panama lors de la réorganisation administrative
         // du XIXe siècle.
@@ -1989,7 +2055,7 @@ La vallée de Matina représente la richesse principale de la province : son cac
         contexte: [
             {
                 de: 1712,
-                texte: `Chef-lieu de la région de Chiriquí, sur la côte Pacifique à la frontière de la province de Veragua. La plaine de Chiriquí est l'une des zones d'élevage les plus productives de l'Amérique centrale — ses troupeaux approvisionnent Panama City en viande et en cuir. La région est aussi un point de passage sur la route côtière Pacifique entre le Costa Rica et l'isthme de Panama. Le volcan Barú (4 000 m), visible depuis la côte et depuis le versant Caraïbe, domine toute la région.`,
+                texte: `Santiago de Alanje, chef-lieu de la région de Chiriquí, sur la côte Pacifique à la frontière de la province de Veragua. La plaine de Chiriquí est l'une des zones d'élevage les plus productives de l'Amérique centrale — ses troupeaux approvisionnent Panama City en viande et en cuir. La région est aussi un point de passage sur la route côtière Pacifique entre le Costa Rica et l'isthme de Panama. En janvier 1686, les flibustiers l'ont pillée. Le volcan Barú (près de 3 500 m), visible depuis la côte et depuis le versant Caraïbe, domine toute la région.`,
             },
         ],
 
@@ -1998,19 +2064,22 @@ La vallée de Matina représente la richesse principale de la province : son cac
         note_mj: `✅ Plaine de Chiriquí comme zone d'élevage productive, approvisionnant Panama City : établi.
 ✅ Volcan Barú dominant la région : établi.
 ⚠️ Population en 1712 : estimation.
-⚠️ Appartenance administrative à cette période : Chiriquí dépend du gouvernement de Costa Rica ou de Veragua selon les sources — frontière administrative floue en pratique.`,
+✅ Chiriquí relève du gouvernement de Veragua et de l'Audiencia de Panama ; chef-lieu Santiago de Alanje (Alcedo).
+✅ Raid de janvier 1686 : Burney.`,
     },
 
     // ── PUEBLA (ALANJE) ──────────────────────────────────────────────────────
 
     {
         id: 'puebla-costa-rica',
-        nom: 'Puebla (Alanje)',
+        nom: 'Pueblo Nuevo (Los Remedios)',
         label: 'Puebla',
-        type: 'ville',
+        type: 'port',
         rang: '3',
         territoire: 'costa-rica',
         coords: [3524, 4365],
+        tags: ['Pueblo Nuevo', 'Nuestra Señora de los Remedios'],
+        rade: [3532, 4375],
         // ⚠️ Côte Pacifique à l'est de Chiriquí, à la frontière avec Veragua.
         // Identification probable avec Alanje ou David, deux bourgs de la plaine
         // de Chiriquí fondés au XVIIe siècle. "Puebla" est peut-être un nom
@@ -2019,14 +2088,17 @@ La vallée de Matina représente la richesse principale de la province : son cac
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg de la plaine de Chiriquí, à la frontière entre la province de Costa Rica et celle de Veragua. Poste de passage sur la route côtière Pacifique, vivant de l'élevage et du commerce local. La position frontalière lui confère un rôle de relais administratif entre les deux provinces — un bourg modeste sans importance particulière, mais mentionné par les cartographes comme repère sur une côte peu balisée.`,
+                texte: `Pueblo Nuevo, ou Nuestra Señora de los Remedios : un bourg de la province de Veragua, à quelques lieues de la mer par la rivière. On y élève du bétail et on y a longtemps construit des navires.
+<br><br>
+Les flibustiers s'en souviennent. En mai 1680, Richard Sawkins y est tué en menant l'assaut contre les palissades ; les siens repartent sans la ville. D'autres reviennent la prendre en 1685.`,
             },
         ],
 
-        population: `~1 000 habitants`,
+        population: `Quelques centaines d'habitants (estimation)`,
 
-        note_mj: `⚠️ Identification incertaine : "Puebla" sur la Jaillot à la frontière Chiriquí/Veragua correspond probablement à Alanje ou David (fondé sous ce nom au XVIIe siècle). "Puebla" est peut-être un nom descriptif générique plutôt qu'un nom propre de ville.
-⚠️ Population : estimation.`,
+        note_mj: `✅ « Puebla » = Pueblo Nuevo / Remedios : attaque de 1680 et mort de Sawkins, nouvelle attaque en 1685, chantier naval au XVIIe siècle (Wikipedia ; Firelock Games).
+⚠️ Identification par la position et le nom, à la frontière de Veragua. L'ancienne fiche la donnait pour Alanje, qui est en fait « Chiriquí ».
+⚠️ État du bourg en 1712 : non documenté.`,
     },
 
 
@@ -2049,7 +2121,7 @@ La vallée de Matina représente la richesse principale de la province : son cac
         contexte: [
             {
                 de: 1712,
-                texte: `Position isolée à l'embouchure du río Chagres sur la côte Caraïbe de l'isthme, à quelques dizaines de kilomètres à l'ouest de Portobelo. San Lorenzo est le verrou de la traversée de l'isthme : le Chagres remonte vers l'intérieur sur plus de cent kilomètres, permettant d'approcher Panama City à une journée de marche. Qui tient San Lorenzo tient la seule route rapide à travers la jungle — c'est ce qu'avait compris Morgan en le prenant d'assaut en décembre 1670, avec pertes sévères, avant de remonter le fleuve et de traverser l'isthme jusqu'à Panama City.
+                texte: `Position isolée à l'embouchure du río Chagres sur la côte Caraïbe de l'isthme, à quelques dizaines de kilomètres à l'ouest de Portobelo. San Lorenzo est le verrou de la traversée de l'isthme : le Chagres remonte vers l'intérieur sur plus de cent kilomètres, permettant d'approcher Panama City à une journée de marche. Qui tient San Lorenzo tient la seule route rapide à travers la jungle — c'est ce qu'avait compris Morgan en envoyant son lieutenant Joseph Bradley l'enlever, fin 1670, avec pertes sévères, avant de remonter lui-même le fleuve et de traverser l'isthme jusqu'à Panama City.
         <br><br>
 Reconstruit et renforcé après ce raid, le fort occupe un promontoire de 60 mètres au-dessus du fleuve, offrant une vue dégagée sur la mer et sur l'embouchure. En 1712, c'est un poste isolé en forêt tropicale, tenu par une garnison clairsemée dans un climat meurtrier — les maladies déciment régulièrement les soldats fraîchement arrivés d'Espagne avant même qu'ils aient vu l'ennemi.`,
             },
@@ -2059,7 +2131,7 @@ Reconstruit et renforcé après ce raid, le fort occupe un promontoire de 60 mè
 
         garnison: `~100 à 150 soldats. Le fort est réputé difficile à tenir : les maladies tropicales déciment régulièrement les garnisons fraîchement arrivées d'Espagne. Effectif réel souvent inférieur à l'effectif théorique. Estimation d'après la taille et l'importance stratégique du fort, comparable aux sources sur Portobelo (AGI Panama).`,
 
-        note_mj: `✅ Prise par Morgan, décembre 1670, combat violent : établi (Exquemelin ; Earle, The Sack of Panama, 1981).<br>
+        note_mj: `✅ Prise par Bradley, lieutenant de Morgan, fin décembre 1670 (début janvier 1671 en calendrier grégorien), combat violent : établi (Exquemelin ; Earle, The Sack of Panama, 1981).<br>
 ✅ Position sur promontoire à 60 m, vue sur mer et fleuve : établi.<br>
 ✅ Reconstruction post-Morgan, plan en étoile : établi.<br>
 ⚠️ Garnison 1712 : estimation — les sources primaires (AGI Panama) donnent des effectifs théoriques peu fiables pour cette période.<br>
@@ -2081,7 +2153,7 @@ Reconstruit et renforcé après ce raid, le fort occupe un promontoire de 60 mè
                 de: 1712,
                 texte: `Portobelo est une contradiction permanente : l'un des ports les plus importants de l'empire espagnol sur le papier, une ville à moitié vide en pratique, dans une baie réputée mortelle pour les Européens non acclimatés. Depuis 1708, les foires sont interrompues — aucun galion espagnol n'est attendu, aucun ne vient. Portobelo est un fort et un poste douanier, pas un marché.
 <br><br>
-Trois forts commandent la baie : le <strong>Fort San Felipe de Todo Fierro</strong> sur la rive sud à l'entrée, le <strong>Fort Santiago de la Gloria</strong> sur la rive nord face au premier, et le <strong>Fort San Fernando</strong> à l'intérieur de la baie côté ville. Aucun des trois n'est redoutable isolément — Morgan les prend tous en 1668 en quelques heures en débarquant à l'est et les attaquant à revers par voie terrestre. Le souvenir de ce raid hante les garnisons.`,
+Trois forts commandent la baie : le <strong>Fort San Felipe de Todo Fierro</strong> sur la rive nord à l'entrée, le <strong>Fort Santiago de la Gloria</strong> sur la rive sud, avant la ville, et le petit <strong>San Jerónimo</strong>, au ras de l'eau devant les quais. Aucun des trois n'est redoutable isolément — Morgan les prend tous en 1668 en quelques heures en débarquant à l'est et les attaquant à revers par voie terrestre. Le souvenir de ce raid hante les garnisons.`,
             },
             {
                 de: 1722, a: 1724,
@@ -2093,11 +2165,11 @@ Trois forts commandent la baie : le <strong>Fort San Felipe de Todo Fierro</stro
 
         garnison: `Fort San Felipe : ~80 soldats<br>
 Fort Santiago : ~60 soldats.<br>
-Fort San Fernando : ~80 soldats.<br>
+San Jerónimo : ~80 soldats.<br>
 Total en temps ordinaire : ~220 hommes, renforcés depuis Panama City et Carthagène lors des foires.`,
 
         note_mj: `✅ Prise par Morgan en 1668 — attaque terrestre de nuit, forts pris à revers : établi (Exquemelin ; Earle, <em>The Sack of Panama</em>).<br>
-✅ Trois forts distincts (San Felipe, Santiago, San Fernando) : établi.<br>
+⚠️ Forts de 1712 : San Felipe, Santiago, San Jerónimo. Le Fort San Fernando est bâti après la destruction de 1739 (à sourcer).<br>
 ✅ Interruption des foires 1708–1722 : établi — voir sources dans le bloc Panama (Tierra Firme).<br>
 ✅ Foire de 1722 : fiasco documenté — voir bloc Panama (Tierra Firme).<br>
 ✅ Vernon 1739 : établi — hors période, mais connu des joueurs comme horizon.<br>
@@ -2120,7 +2192,7 @@ Total en temps ordinaire : ~220 hommes, renforcés depuis Panama City et Carthag
             {
                 de: 1712,
                 texte: `Capitale de l'isthme, sur la côte pacifique.
-Panama City est la tête des deux routes qui font de l'isthme sa valeur : vers l'est, le Camino Real qui traverse la jungle jusqu'à Portobelo sur la côte Caraïbe ; vers le sud, la liaison maritime avec Callao, le port de Lima, d'où arrive l'argent péruvien. C'est ici que les lingots et les pièces de huit déchargés du Pacifique sont reconditionnés avant de traverser l'isthme. La ville reconstruite après le sac de Morgan (1671) est mieux fortifiée, mais sa vulnérabilité structurelle demeure : accessible depuis les deux côtes, elle ne peut être défendue que si les deux routes sont tenues simultanément. En 1712, c'est une ville de transit et d'administration — tout ce qui vaut quelque chose y passe, rien n'y reste.`,
+Panama City est la tête des deux routes qui font de l'isthme sa valeur : vers le nord, le Camino Real qui traverse la jungle jusqu'à Portobelo sur la côte Caraïbe ; vers le sud, la liaison maritime avec Callao, le port de Lima, d'où arrive l'argent péruvien. C'est ici que les lingots et les pièces de huit déchargés du Pacifique sont reconditionnés avant de traverser l'isthme. La ville reconstruite après le sac de Morgan (1671) est mieux fortifiée, mais sa vulnérabilité structurelle demeure : accessible depuis les deux côtes, elle ne peut être défendue que si les deux routes sont tenues simultanément. En 1712, c'est une ville de transit et d'administration — tout ce qui vaut quelque chose y passe, rien n'y reste.`,
             },
         ],
 
@@ -2192,26 +2264,29 @@ Santa Fe est une ville de l'intérieur, enclavée entre deux versants — Caraï
 
     {
         id: 'lavelia',
-        nom: 'Lavelia',
-        type: 'ville',
-        rang: '3',
+        nom: 'La Villa de Los Santos (Lavelia)',
+        label: 'Lavelia',
+        type: 'port',
+        rang: '2',
         territoire: 'panama',
         coords: [3834, 4513],
-        // ⚠️ Face à Natá, côté Veragua (ouest). Identification incertaine —
-        // pourrait correspondre à un bourg de la côte nord de la péninsule d'Azuero
-        // ou de la province de Veragua. "Lavelia" non retrouvé avec certitude
-        // dans les sources coloniales.
+        rade: [3848, 4507],
+        tags: ['La Villa', 'Los Santos'],
+        // "Lavelia" = La Villa de Los Santos, rive ouest du golfe de Panama (Burney, 1686).
 
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg côtier ou rural de la province de Veragua, face à Natá sur la côte Pacifique de l'isthme central. La région entre Veragua et Panama City est une zone d'élevage et de petite agriculture, traversée par la route terrestre qui relie les deux provinces. Peu documenté pour 1712.`,
+                texte: `Bourg de la rive ouest du golfe de Panama, face à Natá, dans un pays d'élevage. Ses barques portent à Panama du maïs, du bœuf salé et des volailles.
+<br><br>
+On y monte par une rivière large mais peu profonde : une barque de quarante tonneaux la remonte sur une lieue et demie, et il reste autant à faire jusqu'au débarcadère, à deux pas de la ville. En juin 1686, les flibustiers de Townley la surprennent de nuit, attirés par le trésor de la flotte de Lima qu'on y avait débarqué l'année précédente.`,
             },
         ],
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `⚠️ "Lavelia" non identifié avec certitude dans les sources coloniales. Position sur la Jaillot (face à Natá, côté Veragua) suggère un bourg de la côte Pacifique de l'isthme central. Entrée conservée pour la cohérence cartographique.`,
+        note_mj: `✅ Lavelia = La Villa (de Los Santos), sa rivière, ses barques et la prise de juin 1686 : établi (Burney, <em>History of the Buccaneers of America</em>).
+⚠️ La Jaillot la place sur la côte ; la rade est donc devant la ville, pas dans la rivière.`,
     },
 
     // ── VENTA DE CRUCES ───────────────────────────────────────────────────────
@@ -2222,7 +2297,7 @@ Santa Fe est une ville de l'intérieur, enclavée entre deux versants — Caraï
     {
         id: 'venta-de-cruzes',
         nom: 'Venta de Cruces',
-        type: 'ville',
+        type: 'port',
         rang: '3',
         territoire: 'panama',
         coords: [4011, 4330],
@@ -2257,15 +2332,14 @@ C'est par Venta de Cruces que transitait l'argent péruvien lors du sac de Morga
         contexte: [
             {
                 de: 1712,
-                texte: `Étape sur le <em>Camino Real</em> entre Panama City et Portobelo, dans les collines de l'isthme central. Capira est un bourg de transit — ses habitants vivent de la location de mules, de l'hébergement des voyageurs et du ravitaillement des convois. La route du Camino Real est la colonne vertébrale de l'isthme : tout l'argent péruvien et toutes les marchandises traversant l'isthme depuis le Pacifique vers la côte Caraïbe passent par ici, sous escorte militaire lors des grandes foires. Entre les foires, le bourg retombe dans sa somnolence habituelle.`,
+                texte: `Bourg des collines à l'ouest de Panama City, sur le chemin qui mène à Natá et à la Veragua. Les troupeaux des savanes de l'ouest y passent avant d'aller nourrir la capitale. L'argent du Pérou n'y passe pas : le <em>Camino Real</em> part dans l'autre direction, vers Portobelo.`,
             },
         ],
 
-        population: `~1 000 habitants`,
+        population: `Inconnue`,
 
-        note_mj: `✅ Capira sur le Camino Real Panama–Portobelo : établi.
-✅ Rôle de relais pour les convois d'argent : établi (Lane, <em>Pillaging the Empire</em>, 1998).
-⚠️ Population : estimation.`,
+        note_mj: `✅ Capira est à l'ouest de Panama City, donc hors du Camino Real de Portobelo, contrairement à l'ancienne fiche.
+⚠️ Activité et population en 1712 : non documentées.`,
     },
 
     // ── NATÁ DE LOS CABALLEROS ───────────────────────────────────────────────
@@ -2274,15 +2348,16 @@ C'est par Venta de Cruces que transitait l'argent péruvien lors du sac de Morga
         id: 'nata',
         nom: 'Natá de los Caballeros',
         label: 'Nata',
-        type: 'ville',
+        type: 'port',
         rang: '3',
         territoire: 'panama',
         coords: [3899, 4503],
+        rade: [3899, 4519],
 
         contexte: [
             {
                 de: 1712,
-                texte: `L'une des plus anciennes villes d'Amérique continentale, fondée en 1522 sur la côte Pacifique de l'isthme central — dix ans avant Mexico, un an avant Cartago. Natá de los Caballeros doit son surnom à la cavalerie espagnole qui a participé à sa fondation. En 1712, c'est une ville de propriétaires terriens créoles, vivant de l'élevage extensif dans les savanes de Coclé. Éloignée des grandes routes commerciales de l'isthme (le Camino Real passe plus au nord), Natá mène une existence provinciale et tranquille.`,
+                texte: `L'une des plus anciennes villes d'Amérique continentale, fondée en 1522 sur la côte Pacifique de l'isthme central — un an après la chute de Mexico, quarante ans avant Cartago. Natá de los Caballeros doit son surnom à la cavalerie espagnole qui a participé à sa fondation. En 1712, c'est une ville de propriétaires terriens créoles, vivant de l'élevage extensif dans les savanes de Coclé. Éloignée des grandes routes commerciales de l'isthme (le Camino Real passe plus au nord), Natá mène une existence provinciale et tranquille.`,
             },
         ],
 
@@ -2306,7 +2381,7 @@ C'est par Venta de Cruces que transitait l'argent péruvien lors du sac de Morga
         contexte: [
             {
                 de: 1712,
-                texte: `Site de l'ancien premier port de l'isthme, fondé en 1510 par Diego de Nicuesa — le premier établissement européen permanent sur le continent américain, avant même Panama City. Pendant près d'un siècle, Nombre de Dios a été le terminus caraïbe du Camino Real et le point de départ des flottes vers Carthagène et Cadix. Sir Francis Drake l'a attaqué en 1572 et en 1596 — lors de cette dernière expédition, il y est mort de dysenterie et a été immergé dans le lagon en cercueil de plomb.
+                texte: `Site de l'ancien premier port de l'isthme, fondé en 1510 par Diego de Nicuesa — l'un des premiers établissements européens du continent. Pendant près d'un siècle, Nombre de Dios a été le terminus caraïbe du Camino Real et le point de départ des flottes vers Carthagène et Cadix. Sir Francis Drake l'a attaqué en 1572 et en 1596 — lors de cette dernière expédition, il est mort de dysenterie au large de Portobelo, où on l'a immergé dans un cercueil de plomb.
 <br><br>
 En 1597, Madrid a déplacé le port vers Portobelo, mieux défendable. En 1712, Nombre de Dios est quasi-abandonnée — quelques cases de pêcheurs sur les ruines d'un empire. La jungle a repris ses droits sur les entrepôts et les fortifications. Les cartographes continuent de la marquer par tradition, mais il n'y a plus rien à voir.`,
             },
@@ -2340,7 +2415,7 @@ En 1597, Madrid a déplacé le port vers Portobelo, mieux défendable. En 1712, 
         contexte: [
             {
                 de: 1712,
-                texte: `Poste espagnol au fond de la baie de Bocas del Toro, sur la côte Caraïbe de la province de Veragua. La baie est fermée à l'est par l'archipel de l'Escudo de Veraguas — un chapelet d'îlots et de récifs que les cartographes représentent comme un atoll. Ces eaux peu profondes et labyrinthiques sont difficiles pour les grands navires mais parfaitement adaptées aux pirogues et aux sloops légers.
+                texte: `Poste espagnol au fond de la baie de Bocas del Toro, sur la côte Caraïbe de la province de Veragua. La baie est fermée par un labyrinthe d'îles. Plus à l'est, isolé au large, l'Escudo de Veraguas. Ces eaux peu profondes et labyrinthiques sont difficiles pour les grands navires mais parfaitement adaptées aux pirogues et aux sloops légers.
 <br><br>
 Concepción est moins une ville qu'un relais : quelques maisons, un débarcadère, et la présence nominale de l'autorité espagnole sur une côte que personne ne contrôle vraiment. Les Indiens ngäbe et les Miskitos circulent librement dans ces eaux ; les navires jamaïcains y font escale pour le cacao et les écailles de tortue. L'Escudo de Veraguas, visible depuis la côte, sert de repère de navigation pour tous les marins de la côte Caraïbe occidentale.`,
             },
@@ -2372,7 +2447,7 @@ Concepción est moins une ville qu'un relais : quelques maisons, un débarcadèr
         contexte: [
             {
                 de: 1712,
-                texte: `Site de la première ville européenne permanente fondée sur le continent américain — Santa María la Antigua del Darién, établie en 1510 par Vasco Núñez de Balboa sur la rive occidentale du golfe d'Urabá. C'est depuis ici que Balboa a traversé l'isthme et "découvert" le Pacifique en 1513. La ville a été abandonnée en 1524 lorsque le gouverneur Pedrarias Dávila a transféré l'administration à Panama City — et lorsqu'il a fait exécuter Balboa pour trahison.
+                texte: `Site de la première ville européenne permanente fondée sur le continent américain — Santa María la Antigua del Darién, établie en 1510 par Enciso et Vasco Núñez de Balboa sur la rive occidentale du golfe d'Urabá. C'est depuis ici que Balboa a traversé l'isthme et "découvert" le Pacifique en 1513. En janvier 1519, le gouverneur Pedrarias Dávila fait décapiter Balboa à Acla, plus au nord, puis fonde Panama City. Santa María se vide et disparaît en 1524.
 <br><br>
 En 1712, il ne reste rien de Santa María sinon la mémoire et quelques ruines englouties par la jungle darienite. Les cartographes continuent de la marquer par tradition historique. Pour un navigateur ou un aventurier qui connaît son histoire, le site est chargé : premier évêché du continent, premier tribunal, premier cimetière européen en Amérique — et lieu de naissance de la conquête du Pacifique.`,
             },
@@ -2381,7 +2456,7 @@ En 1712, il ne reste rien de Santa María sinon la mémoire et quelques ruines e
         note_mj: `✅ Fondation de Santa María la Antigua del Darién en 1510 par Balboa : établi.
 ✅ Première ville permanente d'Amérique continentale (avant Natá, avant Panama City) : établi.
 ✅ Traversée de l'isthme et "découverte" du Pacifique par Balboa en 1513 : établi.
-✅ Exécution de Balboa par Pedrarias Dávila et abandon de la ville en 1524 : établi.
+⚠️ Exécution de Balboa à Acla en janvier 1519 ; abandon de la ville en 1524 (à sourcer).
 ⚠️ Ne pas confondre avec El Real de Santa María, côté Pacifique : c'est elle que Jaillot dessine.
 État en 1712 : ruines recouvertes par la jungle, site non habité.`,
     },
@@ -2429,7 +2504,7 @@ En avril 1680, environ 330 hommes menés par Coxon, Sharp et Sawkins traversent 
     {
         id: 'saint-sebastien-darien',
         nom: 'San Sebastián de Buena Vista',
-        type: 'fort',
+        type: 'site_hist',
         rang: '2',
         territoire: 'darien',
         coords: [4465, 4424],
@@ -2437,14 +2512,14 @@ En avril 1680, environ 330 hommes menés par Coxon, Sharp et Sawkins traversent 
         contexte: [
             {
                 de: 1712,
-                texte: `Poste espagnol sur la côte Caraïbe du Darién, entre Portobelo et le golfe d'Urabá — l'un des rares points d'ancrage de l'autorité coloniale dans une région que l'Espagne revendique mais ne contrôle pas. La garnison est maigre, le ravitaillement irrégulier, et les Kunas de l'intérieur maintiennent une pression constante sur tout établissement espagnol qui prétend s'implanter dans leur territoire. San Sebastián surveille la côte davantage qu'il ne la défend : un poste de signalement plutôt qu'un vrai fort.`,
+                texte: `Un nom sur la carte, et rien dessous. Des Espagnols ont tenté plusieurs fois de s'installer sur ces rives au XVIe siècle : Ojeda d'abord, en 1510, chassé par les flèches empoisonnées, puis Alonso de Heredia, frère du fondateur de Carthagène. Tout a été abandonné. En 1712, la côte appartient aux Kunas.`,
             },
         ],
 
-        garnison: `Quelques dizaines de soldats — effectif réel souvent inférieur à l'effectif théorique, ravitaillement depuis Portobelo.`,
 
-        note_mj: `⚠️ "San Sebastián de Buena Vista" : poste espagnol probable dans la région, identification précise incertaine — plusieurs postes espagnols ont existé dans cette zone au cours du XVIIe–XVIIIe siècle sans laisser de traces documentaires précises.
-✅ Résistance des Kunas dans le Darién, pression permanente sur les postes espagnols : établi — voir territoire 'darien' dans carte-data.js.`,
+        note_mj: `⚠️ Sans doute San Sebastián de Buena Vista, fondée vers 1535 par Heredia dans le golfe d'Urabá et abandonnée vers 1552 (à sourcer). Ni fort ni garnison en 1712.
+⚠️ La Jaillot la dessine sur la côte ouest du golfe ; la vraie était à l'est.
+✅ Résistance des Kunas dans le Darién : voir territoire 'darien' dans carte-data.js.`,
     },
 
     // ── NEW EDINBURG (NOUVELLE CALEDONIE) ────────────────────────────────────────
@@ -2497,13 +2572,13 @@ L'échec financier de la Compagnie d'Écosse a précipité l'<strong>Acte d'Unio
                 de: 1712,
                 texte: `Vaste golfe s'enfonçant profondément dans les terres du Darién — accessible depuis la mer des Caraïbes mais si encaissé qu'il constitue une route maritime intérieure vers le cœur de l'isthme. Le golfe d'Urabá est connu des pirates et des flibustiers comme voie d'accès discrète vers le Darién, loin des garnisons de Portobelo et de Carthagène.
 <br><br>
-C'est sur ces rives que Balboa a fondé Santa María la Antigua del Darién en 1510 — premier établissement permanent du continent. C'est aussi ici que la Compagnie d'Écosse a tenté d'établir sa colonie de Caledonia en 1698–1700, sur la côte orientale du golfe — catastrophe humaine dont le souvenir est encore vif en 1712. Les Kunas de l'intérieur connaissent chaque crique de ces rives et se méfient de tout navire étranger qui s'aventure dans le golfe.`,
+C'est sur ces rives que Balboa a fondé Santa María la Antigua del Darién en 1510 — premier établissement permanent du continent. Plus au nord-ouest, hors du golfe, la Compagnie d'Écosse a tenté d'établir sa colonie de Caledonia en 1698–1700 — catastrophe humaine dont le souvenir est encore vif en 1712. Les Kunas de l'intérieur connaissent chaque crique de ces rives et se méfient de tout navire étranger qui s'aventure dans le golfe.`,
             },
         ],
 
         note_mj: `✅ Golfe d'Urabá comme route maritime intérieure vers le Darién : établi géographiquement.
 ✅ Fondation de Santa María la Antigua del Darién en 1510 sur ces rives : établi — voir entrée 'santa-maria-darien'.
-✅ Colonie écossaise de Caledonia en 1698–1700 sur la côte du golfe : établi.
+✅ Colonie écossaise de Caledonia en 1698–1700 sur la côte au nord-ouest du golfe : établi.
 ✅ Résistance des Kunas dans le Darién : établi.
 🎲 Un navire qui entre dans Caret Bay s'engage dans un cul-de-sac entouré de jungle et de Kunas — entrée facile, sortie beaucoup moins.`,
     },
@@ -2556,11 +2631,11 @@ C'est sur ces rives que Balboa a fondé Santa María la Antigua del Darién en 1
 
         population: `Garnison uniquement`,
 
-        garnison: `~80 à 120 soldats. La position est complétée par le Fort San Fernando sur la rive opposée du chenal — ensemble ils forment le double verrou de la baie.`,
+        garnison: `~80 à 120 soldats. De petites batteries le complètent sur l'autre rive du chenal.`,
 
         note_mj: `✅ Bocachica comme verrou de la baie de Carthagène : établi — rôle confirmé lors du siège de Vernon en 1741.<br>
 ✅ Emprisonnement de Meneses à Bocachica après 1715 : carte-data.js (nouvelle-grenade).<br>
-⚠️ Fort San Fernando (rive opposée) : reconstruction principale postérieure à 1741 — statut précis en 1712 incertain.<br>
+⚠️ Le Fort San Fernando n'existe pas encore : il remplace San Luis, détruit en 1741 (à sourcer).<br>
 ⚠️ Garnison : estimation d'après McFarlane, <em>Colombia before Independence (1993)</em>.`,
     },
 
@@ -2591,11 +2666,12 @@ Le <strong>Château de Bocachica</strong>, renforcé après 1697, contrôle dés
 
         population: `~20 000 habitants(dont une forte proportion d'esclaves africains et d'affranchis)`,
 
-        garnison: `Fort Bocachica + Fort San Fernando(rive opposée du chenal) : ~200 soldats.Garnison de la ville intra - muros : ~300 soldats supplémentaires.Total estimé : ~500 hommes.Estimation d'après McFarlane, Colombia before Independence (1993).`,
+        garnison: `Fort San Luis de Bocachica : ~100 soldats. Castillo San Felipe de Barajas (1657), sur la hauteur qui domine la ville : ~100 soldats. Garnison de la ville intra - muros : ~300 soldats supplémentaires.Total estimé : ~500 hommes.Estimation d'après McFarlane, Colombia before Independence (1993).`,
 
         note_mj: `✅ Sac de Pointis 1697 — dernier grand assaut réussi contre Carthagène avant Vernon en 1741 : établi.<br>
         ✅ Asiento anglais (South Sea Company) depuis Utrecht 1713 : établi.<br>
-        ⚠️ Gouverneur militaire 1712 : non identifié depuis les sources accessibles. AGI (Audiencia de Santa Fe) : source primaire.\nCarthagène est une alcaldía mayor et place militaire distincte de la Présidence de Santafé — son gouverneur militaire propre n'est pas subordonné au gouverneur civil de la Nouvelle-Grenade pour les affaires militaires.`,
+        ⚠️ Gouverneur militaire 1712 : non identifié depuis les sources accessibles. AGI (Audiencia de Santa Fe) : source primaire.\nCarthagène est une alcaldía mayor et place militaire distincte de la Présidence de Santafé — son gouverneur militaire propre n'est pas subordonné au gouverneur civil de la Nouvelle-Grenade pour les affaires militaires.
+⚠️ San Felipe de Barajas, bâti en 1657, est pris par Pointis en 1697 ; le Fort San Fernando de Bocachica est postérieur à 1741 (à sourcer).`,
     },
 
     // ── ANTIOQUIA ────────────────────────────────────────────────────────────
@@ -2612,7 +2688,7 @@ Le <strong>Château de Bocachica</strong>, renforcé après 1697, contrôle dés
         contexte: [
             {
                 de: 1712,
-                texte: `Ancienne capitale de la province d'Antioquia, dans les vallées du río Cauca et de ses affluents. Fondée en 1541, Santa Fe de Antioquia est le centre d'une des régions aurifères les plus riches de la Nouvelle-Grenade — l'or d'Antioquia est extrait par des esclaves africains dans les <em>placers</em> des rivières (gisements alluvionnaires), puis acheminé vers Carthagène avant d'embarquer pour Cadix. La ville est une cité de mineurs créoles et de négociants, dominée par ses couvents et par les maisons des grandes familles qui contrôlent les concessions minières.`,
+                texte: `Capitale de la province d'Antioquia, dans les vallées du río Cauca et de ses affluents. Fondée en 1541, Santa Fe de Antioquia est le centre d'une des régions aurifères les plus riches de la Nouvelle-Grenade — l'or d'Antioquia est extrait par des esclaves africains dans les <em>placers</em> des rivières (gisements alluvionnaires), puis acheminé vers Carthagène avant d'embarquer pour Cadix. La ville est une cité de mineurs créoles et de négociants, dominée par ses couvents et par les maisons des grandes familles qui contrôlent les concessions minières.`,
             },
         ],
 
@@ -2635,10 +2711,11 @@ Le <strong>Château de Bocachica</strong>, renforcé après 1697, contrôle dés
         id: 'cenu',
         nom: 'Sinú',
         label: 'Cenu / St Maria',
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [4760, 4305],
+        rade: [4744, 4313], // sur le río Sinú
         // ⚠️ "Cenu" désigne la région du río Sinú et la nation zenú (sinú) ;
         // "St Maria" sur un affluent du Magdalena à mi-chemin Tolú–Tamalameque
         // correspond à un bourg fluvial du Sinú moyen, probablement Ayapel
@@ -2687,10 +2764,11 @@ Le <strong>Château de Bocachica</strong>, renforcé après 1697, contrôle dés
     {
         id: 'tenerifa-magdalena',
         nom: 'Tenerife',
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [4943, 4254],
+        rade: [4931, 4260],
 
         contexte: [
             {
@@ -2740,15 +2818,16 @@ Tous les convois d'or descendant d'Antioquia vers Carthagène passent par Mompox
     {
         id: 'tamalameque',
         nom: 'Tamalameque',
-        type: 'ville',
-        rang: '3',
+        type: 'port',
+        rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [5006, 4370],
+        rade: [4988, 4366],
 
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg sur le río Magdalena, en amont de Mompox, à la jonction des routes fluviales vers l'intérieur du continent. Tamalameque est une étape sur la voie d'eau qui remonte vers Bogotá et vers les provinces andines — un poste de relais où les pirogues chargent vivres et eau douce avant d'affronter les rapides de la partie supérieure du fleuve. La région est connue pour la pêche et pour le tabac des rives du Magdalena.`,
+                texte: `Bourg sur le río Magdalena, en amont de Mompox, à la jonction des routes fluviales vers l'intérieur du continent. Tamalameque est une étape sur la voie d'eau qui remonte vers Bogotá et vers les provinces andines — un poste de relais où les pirogues chargent vivres et eau douce avant de longs jours de remontée contre le courant, jusqu'aux rapides de Honda. La région est connue pour la pêche et pour le tabac des rives du Magdalena.`,
             },
         ],
 
@@ -2770,10 +2849,11 @@ Tous les convois d'or descendant d'Antioquia vers Carthagène passent par Mompox
     {
         id: 'mariquita',
         nom: 'Mariquita',
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [5113, 5021],
+        rade: [5087, 5001], // embarquement sur le Magdalena, par Honda
         // ⚠️ "Mariguetta" sur la Jaillot — identification avec Mariquita
         // confirmée par la position sur la carte moderne par rapport à Bogotá.
         // Plus importante que les relais fluviaux en aval (Trinidad, Plasencia,
@@ -2782,7 +2862,7 @@ Tous les convois d'or descendant d'Antioquia vers Carthagène passent par Mompox
         contexte: [
             {
                 de: 1712,
-                texte: `Ville du Magdalena supérieur, fondée en 1551 au pied de la cordillère centrale, sur la route fluviale entre Bogotá et Carthagène. Mariquita est l'étape clé de la navigation entre la capitale du Nuevo Reino et la côte Caraïbe : c'est ici que les voyageurs et les marchandises descendant depuis Bogotá rejoignent le Magdalena navigable, avant de s'embarquer sur les pirogues qui les porteront vers Mompox et Carthagène. La ville est aussi un centre d'exploitation minière — ses mines d'or et d'argent ont été parmi les plus actives du XVIe siècle, aujourd'hui en déclin mais encore en activité partielle.
+                texte: `Ville du Magdalena supérieur, fondée en 1551 au pied de la cordillère centrale, sur la route fluviale entre Bogotá et Carthagène. Mariquita est l'étape clé de la navigation entre la capitale du Nuevo Reino et la côte Caraïbe : son port, Honda, est tout près. Voyageurs et marchandises venus de Bogotá y rejoignent le fleuve, sous les rapides, avant de s'embarquer sur les pirogues qui les porteront vers Mompox et Carthagène. La ville est aussi un centre d'exploitation minière — ses mines d'or et d'argent ont été parmi les plus actives du XVIe siècle, aujourd'hui en déclin mais encore en activité partielle.
 <br><br>
 Mariquita est entourée de forêts tropicales d'altitude où pousse le quinquina (<em>Cinchona</em>) — l'écorce dont on tire la quinine, remède contre la fièvre paludéenne. La plante est encore peu exploitée systématiquement en 1712, mais les Jésuites en ont compris la valeur médicale depuis le siècle précédent et la "poudre des Jésuites" commence à circuler en Europe.`,
             },
@@ -2802,7 +2882,7 @@ Mariquita est entourée de forêts tropicales d'altitude où pousse le quinquina
         id: 'santa-marthe',
         nom: 'Santa Marta',
         type: 'port',
-        rade : [5145, 3948],
+        rade: [5145, 3939],
         rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [5163, 3960],
@@ -2810,7 +2890,7 @@ Mariquita est entourée de forêts tropicales d'altitude où pousse le quinquina
         contexte: [
             {
                 de: 1712,
-                texte: `Premier établissement permanent espagnol sur le continent sud-américain, fondé en 1525 — avant Carthagène, avant Lima, avant Bogotá. Santa Marta n'a jamais dépassé Carthagène dans la hiérarchie commerciale de la côte Caraïbe : son port est moins bien abrité, son arrière-pays moins accessible, et les autorités de Madrid ont systématiquement favorisé Carthagène pour les grands convois. En 1712, Santa Marta est une ville de second rang — chef-lieu d'une province côtière vivant d'un commerce de bois, de coton et de tabac, et d'une contrebande structurelle avec les navires anglais et hollandais.
+                texte: `La plus ancienne ville de Nouvelle-Grenade encore debout, fondée en 1525 — avant Carthagène, avant Lima, avant Bogotá. Santa Marta n'a jamais dépassé Carthagène dans la hiérarchie commerciale de la côte Caraïbe : son port est moins bien abrité, son arrière-pays moins accessible, et les autorités de Madrid ont systématiquement favorisé Carthagène pour les grands convois. En 1712, Santa Marta est une ville de second rang — chef-lieu d'une province côtière vivant d'un commerce de bois, de coton et de tabac, et d'une contrebande structurelle avec les navires anglais et hollandais.
 <br><br>
 La Sierra Nevada de Santa Marta, visible depuis la mer à grande distance, est le plus haut massif côtier du monde — ses sommets enneigés à 5 700 mètres dominent une côte tropicale. Les Arhuacos et les Kogis qui habitent ses versants ont résisté à toute colonisation durable.`,
             },
@@ -2915,7 +2995,7 @@ La Sierra abrite les Kogi, les Arhuaco et les Wiwa — nations indiennes qui ont
         contexte: [
             {
                 de: 1712,
-                texte: `Ville coloniale de la province de Santander, fondée en 1539 dans un paysage de collines tempérées entre le Magdalena et les Andes orientales. Vélez est l'une des plus anciennes villes de la Nouvelle-Grenade — elle précède Bogotá d'un an. Sa situation sur la route entre Mompox et Bogotá en fait une étape commerciale modeste mais régulière. La région produit du tabac, du coton et de la cire — des marchandises qui descendent vers Mompox et Carthagène.`,
+                texte: `Ville coloniale de la province de Santander, fondée en 1539 dans un paysage de collines tempérées entre le Magdalena et les Andes orientales. Vélez est l'une des plus anciennes villes de la Nouvelle-Grenade — elle suit Bogotá d'un an. Sa situation sur la route entre Mompox et Bogotá en fait une étape commerciale modeste mais régulière. La région produit du tabac, du coton et de la cire — des marchandises qui descendent vers Mompox et Carthagène.`,
             },
         ],
 
@@ -2963,7 +3043,7 @@ En 1717–1723, Santafé devient brièvement la capitale d'une vice-royauté pro
         nom: 'Riohacha (Río de la Hacha)',
         label: 'Río de la Hacha',
         type: 'port',
-        rade : [5487, 3897],
+        rade: [5483, 3893],
         rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [5482, 3926],
@@ -2971,9 +3051,9 @@ En 1717–1723, Santafé devient brièvement la capitale d'une vice-royauté pro
         contexte: [
             {
                 de: 1712,
-                texte: `Port sur la côte de la Guajira, à l'embouchure du río Ranchería. Riohacha est le centre du commerce des perles de la côte — les bancs d'huîtres perlières du golfe de Venezuela alimentent depuis le XVIe siècle un trafic que les autorités espagnoles tentent de réguler sans grand succès. La ville est aussi un nœud de la contrebande : les Wayuus de la Guajira vendent leurs perles directement aux navires hollandais et anglais sans passer par les douanes espagnoles.
+                texte: `Port sur la côte de la Guajira, à l'embouchure du río Ranchería. Riohacha est le centre du commerce des perles de la côte — les bancs d'huîtres perlières de la côte alimentent depuis le XVIe siècle un trafic que les autorités espagnoles tentent de réguler sans grand succès. La ville est aussi un nœud de la contrebande : les Wayuus de la Guajira vendent leurs perles directement aux navires hollandais et anglais sans passer par les douanes espagnoles.
 <br><br>
-Drake a attaqué Riohacha en 1568 et 1572 pour ses perles. En 1712, la ville reste exposée — peu fortifiée, gouvernée par une garnison insuffisante, à la merci de tout navire de guerre qui se présenterait devant la rade.`,
+Drake est venu devant Riohacha en 1568, puis l'a prise et brûlée en décembre 1595, pour ses perles. En 1712, la ville reste exposée — peu fortifiée, gouvernée par une garnison insuffisante, à la merci de tout navire de guerre qui se présenterait devant la rade.`,
             },
         ],
 
@@ -2981,7 +3061,7 @@ Drake a attaqué Riohacha en 1568 et 1572 pour ses perles. En 1712, la ville res
 
         note_mj: `✅ Commerce des perles, bancs d'huîtres perlières : établi.
 ✅ Contrebande des Wayuus avec navires hollandais et anglais : établi (Klooster, <em>Illicit Riches</em>, 1998).
-✅ Raids de Drake en 1568 et 1572 : établis.
+⚠️ Drake à Riohacha en 1568 et en 1595 (à sourcer).
 ⚠️ Population en 1712 : estimation.
 La Ranchería (colonne 5) désigne la zone de pêche aux perles au large — pas un établissement séparé. Regroupé avec Riohacha.`,
     },
@@ -2991,10 +3071,11 @@ La Ranchería (colonne 5) désigne la zone de pêche aux perles au large — pas
     {
         id: 'la-ramada',
         nom: 'La Ramada',
-        type: 'ville',
+        type: 'port',
         rang: '3',
         territoire: 'nouvelle-grenade',
         coords: [5452, 3958],
+        rade: [5442, 3940],
 
         contexte: [
             {
@@ -3005,14 +3086,14 @@ La Ranchería (colonne 5) désigne la zone de pêche aux perles au large — pas
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `⚠️ La Ramada : peu documenté pour 1712. Existence attestée sur les cartes, détails incertains.`,
+        note_mj: `⚠️ Sans doute Nueva Salamanca de la Ramada, fondée au XVIe siècle et déjà déchue (à sourcer). Peu documenté pour 1712. Existence attestée sur les cartes, détails incertains.`,
     },
 
     // ── GUATAPORI ────────────────────────────────────────────────────────────
 
     {
         id: 'guatapori',
-        nom: 'Guatapori',
+        nom: 'Guatapurí',
         type: 'ville',
         rang: '3',
         territoire: 'nouvelle-grenade',
@@ -3024,13 +3105,13 @@ La Ranchería (colonne 5) désigne la zone de pêche aux perles au large — pas
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg de l'intérieur de la Guajira ou de la dépression du César, dont le nom sur la Jaillot est une translittération approximative d'un nom wayuu ou local. La région est une zone de contact entre l'autorité espagnole de Riohacha et l'espace autonome des Wayuus — des missions sporadiques ont tenté de s'implanter ici sans succès durable.`,
+                texte: `Bourg de l'intérieur de la Guajira ou de la dépression du César, qui porte le nom du río Guatapurí, la rivière de Valledupar. La région est une zone de contact entre l'autorité espagnole de Riohacha et l'espace autonome des Wayuus — des missions sporadiques ont tenté de s'implanter ici sans succès durable.`,
             },
         ],
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `⚠️ Identification incertaine — "Guatapori" non retrouvé avec certitude dans les sources coloniales néogrenadines. Pourrait correspondre à un bourg wayuu ou à une mission éphémère.`,
+        note_mj: `⚠️ Le nom est celui du río Guatapurí, qui descend de la Sierra Nevada à Valledupar (à sourcer). Aucun bourg de ce nom n'est attesté : la Jaillot a sans doute pris la rivière pour un village.`,
     },
 
     // ── SAN CRISTÓBAL ────────────────────────────────────────────────────────
@@ -3110,7 +3191,7 @@ Appartenance à la Nouvelle-Grenade pour cette période : établi — la provinc
 
     {
         id: 'portete',
-        nom: 'Portete (Conquibacoa)',
+        nom: 'Portete (Coquibacoa)',
         label: 'Portete',
         type: 'site_geo',
         rang: '1',
@@ -3175,15 +3256,15 @@ Appartenance à la Nouvelle-Grenade pour cette période : établi — la provinc
         territoire: 'nouvelle-grenade',
         coords: [5932, 4020],
 
-        contexte: `Maracaibo s'étend sur la rive occidentale du lac du même nom, accessible depuis la mer par un chenal étroit gardé par le <strong>Fort San Carlos de la Barra</strong>. Cette géographie en fait une position structurellement difficile à attaquer et facile à bloquer — Morgan l'a pourtant pillée deux fois (1666 et 1669), la seconde fois en brûlant la flotte espagnole qui lui barrait la retraite.
+        contexte: `Maracaibo s'étend sur la rive occidentale du lac du même nom, accessible depuis la mer par un chenal étroit gardé par le <strong>Fort San Carlos de la Barra</strong>. Cette géographie en fait une position structurellement difficile à attaquer et facile à bloquer — elle a pourtant été pillée trois fois : par L'Olonnais en 1666, par Morgan en 1669, qui brûla la flotte espagnole barrant sa retraite, et par Grammont en 1678.
 
-La ville vit du cacao de la région — l'un des meilleurs des Caraïbes — exporté en contrebande vers Curaçao et les Antilles hollandaises autant que légalement. Le gouverneur de Venezuela exerce une autorité nominale sur Maracaibo, mais l'éloignement lui confère une autonomie de fait considérable.`,
+La ville vit du cacao de la région — l'un des meilleurs des Caraïbes — exporté en contrebande vers Curaçao et les Antilles hollandaises autant que légalement. La province a son propre gouverneur et relève de Santa Fe, non de Caracas ; l'éloignement lui laisse une autonomie considérable.`,
 
         population: `~5 000 habitants`,
 
         garnison: `Fort San Carlos de la Barra (entrée du lac) : ~80 soldats.`,
 
-        note_mj: `✅ Deux raids de Morgan (1666, 1669) — second raid avec destruction de la flotte espagnole : établi (Exquemelin).<br>
+        note_mj: `✅ L'Olonnais (1666), Morgan (1669, flotte espagnole détruite), Grammont (1678) : établi (Exquemelin pour les deux premiers).<br>
 ✅ Fort San Carlos de la Barra : établi.<br>
 ✅ Commerce interlope cacao → Curaçao : établi (carte-data.js, venezuela).<br>
 ⚠️ Garnison : estimation par analogie avec les places secondaires vénézuéliennes.`,
@@ -3195,10 +3276,11 @@ La ville vit du cacao de la région — l'un des meilleurs des Caraïbes — exp
         id: 'relais-magdalena',
         nom: 'Relais du Magdalena',
         tags: ['Apuerto', 'El Desembarcadero', 'Plasencia', 'Trinidad'],
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'nouvelle-grenade',
         coords: [5112, 4850],
+        rade: [5102, 4850],
         // ⚠️ Quatre toponymes de la colonne 3 (Jaillot) sur le Magdalena
         // moyen-supérieur, entre Tamalameque et l'intérieur du Nuevo Reino.
         // Aucun n'est identifié avec certitude comme ville majeure dans les
@@ -3236,11 +3318,11 @@ Si la carte les place à des positions clairement espacées et distinctes, des e
                 de: 1712,
                 texte: `Vaste étendue d'eau saumâtre reliée à la mer des Caraïbes par un détroit resserré gardé par le Fort San Carlos de la Barra — en réalité moins un lac qu'un golfe intérieur de 13 000 km², accessible depuis la mer par un chenal de quelques kilomètres de large. Ses rives portent les cacaoyers et les élevages qui font la richesse des provinces de Mérida, Trujillo et Maracaibo. La navigation sur le lac est assurée par des pirogues indiennes et des barques à fond plat qui relient les bourgades côtières.
 <br><br>
-Morgan a pillé Maracaibo à deux reprises — en 1666 et en 1669. Lors de la seconde expédition, il a brûlé la flotte espagnole qui lui barrait la retraite, forçant le passage sous les canons du fort en une manœuvre audacieuse. Le souvenir de ces raids est vif en 1712 — et le Fort San Carlos, renforcé depuis, est la seule défense du lac contre toute attaque venue de la mer.`,
+L'Olonnais a pillé Maracaibo en 1666, Morgan en 1669, Grammont en 1678. Morgan a brûlé la flotte espagnole qui lui barrait la retraite, forçant le passage sous les canons du fort en une manœuvre audacieuse. Le souvenir de ces raids est vif en 1712 — et le Fort San Carlos, renforcé depuis, est la seule défense du lac contre toute attaque venue de la mer.`,
             },
         ],
 
-        note_mj: `✅ Raids de Morgan en 1666 et 1669, destruction de la flotte espagnole : établi (Exquemelin).
+        note_mj: `✅ L'Olonnais 1666, Morgan 1669 et destruction de la flotte espagnole : établi (Exquemelin). Grammont 1678 : Wikipedia EN (Gibraltar, Venezuela).
 ✅ Fort San Carlos de la Barra comme unique accès depuis la mer : établi — voir entrée 'maracaibo'.
 ✅ Nature saumâtre du lac (golfe intérieur) : établi géographiquement.`,
     },
@@ -3251,10 +3333,11 @@ Morgan a pillé Maracaibo à deux reprises — en 1666 et en 1669. Lors de la se
         id: 'coro',
         nom: 'Coro (Santa Ana de Coro)',
         label: 'Coro o Venezuela',
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'venezuela',
         coords: [6025, 3997],
+        rade: [6037, 3979], // par La Vela, son port
         // ⚠️ La Jaillot indique "Coro o Venezuela (aux Hollandois)" —
         // mention remarquable de l'influence hollandaise de facto sur la ville.
 
@@ -3293,7 +3376,7 @@ Morgan a pillé Maracaibo à deux reprises — en 1666 et en 1669. Lors de la se
         contexte: [
             {
                 de: 1712,
-                texte: `Capitale de la province du Venezuela, fondée en 1567 dans une vallée à 900 mètres d'altitude, séparée de la côte Caraïbe par une muraille de montagnes que seul un chemin de montagne raide relie à La Guaira. Cette géographie isole Caracas des attaques maritimes — Drake et les flibustiers ont toujours préféré rançonner les ports côtiers plutôt que d'escalader la sierra. La ville est le siège du gouverneur de la province du Venezuela et de la Compagnie de Caracas (Real Compañía Guipuzcoana, fondée en 1728 — mais dont la création est déjà discutée à Madrid pour contrer la contrebande hollandaise).
+                texte: `Capitale de la province du Venezuela, fondée en 1567 dans une vallée à 900 mètres d'altitude, séparée de la côte Caraïbe par une muraille de montagnes que seul un chemin de montagne raide relie à La Guaira. Cette géographie isole Caracas des attaques maritimes — mais pas toutes : en 1595, l'Anglais Amyas Preston a franchi la sierra par un sentier oublié et brûlé la ville. Caracas est le siège du gouverneur de la province du Venezuela.
 <br><br>
 L'économie de Caracas repose sur le cacao des vallées côtières, acheminé vers La Guaira puis vers Veracruz ou directement vers l'Espagne. Le commerce interlope avec Curaçao est structurel — les autorités le tolèrent faute de moyens pour l'interdire.`,
             },
@@ -3306,7 +3389,9 @@ L'économie de Caracas repose sur le cacao des vallées côtières, acheminé ve
 ✅ Commerce du cacao, contrebande avec Curaçao : établi (Klooster, 1998).
 ✅ Real Compañía Guipuzcoana : fondée en 1728 — hors période mais dans l'horizon du jeu.
 ⚠️ Population en 1712 : estimation.
-La Guaira (port de Caracas) est documentée séparément dans villes-data.js (entrée 'la-guaira').`,
+La Guaira (port de Caracas) est documentée séparément dans villes-data.js (entrée 'la-guaira').
+⚠️ Raid d'Amyas Preston en 1595 (à sourcer).
+🎲 Le sentier de Preston existe toujours, pour qui sait à qui le demander.`,
     },
 
     // ── CARABALLEDA ──────────────────────────────────────────────────────────
@@ -3324,13 +3409,13 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
         contexte: [
             {
                 de: 1712,
-                texte: `Ancien port de Caracas sur la côte Caraïbe, fondé en 1548 — le premier débarcadère espagnol de la région avant que La Guaira ne le supplante définitivement. En 1712, Caraballeda n'est plus qu'un village de pêcheurs sur une plage exposée, sans défense ni commerce notable. Son intérêt est historique : c'est ici que débarquaient les colons et les marchandises à destination de Caracas avant la construction du chemin muletier vers La Guaira. La ville a été saccagée par des pirates plusieurs fois au XVIIe siècle — sa vulnérabilité structurelle (rade ouverte, pas de fort) explique son déclin.`,
+                texte: `Ancien port de Caracas sur la côte Caraïbe, fondé vers 1567 — le premier débarcadère espagnol de la région avant que La Guaira ne le supplante définitivement. En 1712, Caraballeda n'est plus qu'un village de pêcheurs sur une plage exposée, sans défense ni commerce notable. Son intérêt est historique : c'est ici que débarquaient les colons et les marchandises à destination de Caracas avant la construction du chemin muletier vers La Guaira. Ses habitants l'ont quittée dès les années 1580, et La Guaira a pris sa place.`,
             },
         ],
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `✅ Fondation 1548, ancien port de Caracas supplantépar La Guaira : établi.
+        note_mj: `⚠️ Ancien port de Caracas, supplanté par La Guaira. Fondation par Losada vers 1567-1568, abandon vers 1586 (à sourcer).
 ⚠️ État précis en 1712 : déclin confirmé, détails peu documentés.`,
     },
 
@@ -3338,7 +3423,7 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
 
     {
         id: 'otchierado',
-        nom: 'Ocumare de la Costa',
+        nom: 'Higuerote (Otchierado)',
         label: 'Otchierado',
         type: 'port',
         rade : [6643, 4057],
@@ -3351,13 +3436,13 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
         contexte: [
             {
                 de: 1712,
-                texte: `Village côtier sur la côte centrale du Venezuela, entre La Guaira et Cumaná. La côte vénézuélienne entre Caracas et Cumaná est une succession de baies et de caps peu peuplés, fréquentés par les pêcheurs locaux et les navires de contrebande qui évitent La Guaira. Cacao et écailles de tortue sortent par ces anses discrètes vers Curaçao et les Antilles françaises.`,
+                texte: `Village côtier sur la côte centrale du Venezuela, entre La Guaira et Cumaná, près du cap Codera. La côte vénézuélienne entre Caracas et Cumaná est une succession de baies et de caps peu peuplés, fréquentés par les pêcheurs locaux et les navires de contrebande qui évitent La Guaira. Cacao et écailles de tortue sortent par ces anses discrètes vers Curaçao et les Antilles françaises.`,
             },
         ],
 
         population: `Quelques centaines d'habitants`,
 
-        note_mj: `⚠️ "Otchierado" : identification avec Ocumare de la Costa probable mais non certaine. La déformation phonétique est importante — pourrait désigner un village différent sur la côte centrale vénézuélienne.`,
+        note_mj: `⚠️ « Otchierado » : sans doute Higuerote. La Jaillot le place à l'est de La Guaira ; Ocumare de la Costa, ancienne identification, est à l'ouest. À confirmer.`,
     },
 
     // ── BARCELONA (COMANAGOTTA) ───────────────────────────────────────────────
@@ -3383,7 +3468,7 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
 
         population: `~2 000 habitants`,
 
-        note_mj: `⚠️ Identification de "Comanagotta" avec Barcelona de Anzoátegui : probable d'après la position géographique. Barcelona est fondée en 1671 — la phonétique ne correspond pas au nom colonial, "Comanagotta" pourrait désigner un nom local ou une déformation d'un village antérieur.
+        note_mj: `⚠️ « Comanagotta » = Cumanagoto, du nom des Indiens cumanagotos et de l'ancienne ville voisine, dont Barcelona prit la suite (à sourcer).
 ✅ Fondation de Barcelona en 1671 : établi.`,
     },
 
@@ -3405,7 +3490,7 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
         contexte: [
             {
                 de: 1712,
-                texte: `Ville andine fondée en 1557 dans les hauteurs de la cordillère vénézuélienne, sous le nom complet de Trujillo de Nuestra Señora de la Paz. La ville a été déplacée et refondée plusieurs fois avant de trouver son emplacement définitif — une instabilité due aux tremblements de terre et aux raids des nations indiennes non soumises. Trujillo est le centre administratif d'une région de montagne productrice de blé et d'élevage, sur la route entre San Cristóbal au sud-ouest et El Tocuyo au nord-est. Son altitude lui vaut un climat tempéré apprécié dans cette Amérique tropicale.`,
+                texte: `Ville andine fondée en 1557 dans les hauteurs de la cordillère vénézuélienne, sous le nom complet de Trujillo de Nuestra Señora de la Paz. La ville a été déplacée et refondée plusieurs fois avant de trouver son emplacement définitif — une instabilité due aux tremblements de terre et aux raids des nations indiennes non soumises. Trujillo est le centre administratif d'une région de montagne productrice de blé et d'élevage, sur la route entre San Cristóbal au sud-ouest et El Tocuyo au nord-est. En 1678, le flibustier Grammont est monté du lac jusqu'ici et l'a brûlée. Son altitude lui vaut un climat tempéré apprécié dans cette Amérique tropicale.`,
             },
         ],
 
@@ -3413,7 +3498,8 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
 
         note_mj: `✅ Fondation 1557, déplacements multiples, nom complet incluant "de la Paz" : établi.
 ⚠️ À distinguer de "Truxillo" lacustre (rive sud du lac Maracaibo) — la Jaillot semble distinguer les deux, mais les deux noms créent une confusion persistante dans les sources cartographiques.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+✅ Raid de Grammont, 1678 : Wikipedia EN (Gibraltar, Venezuela).`,
     },
 
     // ── TRUXILLO (LAC MARACAIBO) ─────────────────────────────────────────────
@@ -3436,11 +3522,11 @@ La Guaira (port de Caracas) est documentée séparément dans villes-data.js (en
                 de: 1712,
                 texte: `Port lacustre fondé en février 1592 sur la rive méridionale du lac Maracaibo, à l'embouchure des rivières descendant des Andes de Mérida et de Trujillo. Ce poste collecte le cacao, le blé et les produits andins avant de les acheminer par barque vers Maracaibo et la mer Caraïbe. C'est par ce port que transitent les richesses agricoles des provinces de Mérida et de Trujillo — une route fluviale lacustre qui supplée l'absence de route terrestre praticable entre les Andes et la côte.
 <br><br>
-Gibraltar fut prise et pillée en 1668 par le pirate français François l'Olonnais, puis un an plus tard par Sir Henry Morgan. En 1678, Michel de Grammont s'empara de la petite ville et la pilla, pénétrant jusqu'à Trujillo à l'intérieur des terres. Les dégâts furent si importants qu'en 1680, la ville avait presque entièrement disparu.`,
+Gibraltar fut prise et pillée en 1666 par François L'Olonnais, puis en 1669 par Henry Morgan. En 1678, Michel de Grammont s'empara de la petite ville et la pilla, pénétrant jusqu'à Trujillo à l'intérieur des terres. Les dégâts furent si importants qu'en 1680, la ville avait presque entièrement disparu. Quelques maisons et des entrepôts à cacao s'y sont relevés depuis.`,
             },
         ],
 
-        population: `~1 500 habitants`,
+        population: `Quelques centaines d'habitants (estimation)`,
 
         note_mj: `✅ Identification "Truxillo" (Jaillot) = Gibraltar de Venezuela : établi — confusion cartographique due au raid de Grammont (1678), qui débarqua à Gibraltar avant de marcher sur Trujillo andin.
 ✅ Grammont à Gibraltar et raid sur Trujillo, 1678 : établi (Wikipedia EN, Gibraltar, Venezuela).
@@ -3531,13 +3617,14 @@ Gibraltar fut prise et pillée en 1668 par le pirate français François l'Olonn
         coords: [6501, 4065],
 
         contexte: [
-            { de: 1712, texte: `Unique débarcadère de Caracas sur la mer des Caraïbes, à quelques kilomètres de la capitale par un chemin de montagne raide. La Guaira est moins une ville qu'un entrepôt portuaire : tout ce qui entre ou sort du Venezuela passe par ses quais. Le cacao de Caracas, les produits manufacturés européens importées — tout transite ici. La douane de La Guaira est un point de friction permanent entre les marchands et l'administration coloniale.` },
+            { de: 1712, texte: `Unique débarcadère de Caracas sur la mer des Caraïbes, à quelques kilomètres de la capitale par un chemin de montagne raide. La Guaira est moins une ville qu'un entrepôt portuaire : tout ce qui entre ou sort du Venezuela passe par ses quais. Le cacao de Caracas, les produits manufacturés européens importées — tout transite ici. La douane de La Guaira est un point de friction permanent entre les marchands et l'administration coloniale. En 1680, le flibustier Grammont a surpris le port de nuit.` },
         ],
 
         population: `~2 000 habitants permanents`,
 
         note_mj: `⚠️ La Guaira est peu documentée pour 1712 spécifiquement. Toutes les données sont des estimations.<br>
-Pas de fort notable en état de fonctionnement à cette date — la défense côtière est assurée par des batteries légères.`,
+Pas de fort notable en état de fonctionnement à cette date — la défense côtière est assurée par des batteries légères.
+<br>⚠️ Raid de Grammont en 1680 (à sourcer).`,
     },
 
     // ── NIRGUA (NUEVA XERTZ) ─────────────────────────────────────────────────
@@ -3557,7 +3644,7 @@ Pas de fort notable en état de fonctionnement à cette date — la défense cô
         contexte: [
             {
                 de: 1712,
-                texte: `Ville fondée en 1628 sous le nom de Nueva Jerez de la Frontera, dans les contreforts des Andes au sud-ouest du lac de Tacarigua. Nirgua est un poste frontière — comme son nom l'indique — à la limite entre les terres colonisées de la côte et les territoires des nations indiennes de l'intérieur. La ville vit d'un élevage extensif et d'une agriculture vivrière, sur une route secondaire reliant Valencia à El Tocuyo. Ses habitants font régulièrement face aux raids des Jirajara et des Ayamán, nations indiennes qui résistent à la colonisation dans les montagnes voisines.`,
+                texte: `Ville fondée en 1628 sous le nom de Nueva Jerez de la Frontera, dans les contreforts des Andes au sud-ouest du lac de Tacarigua. Nirgua est un poste frontière — comme son nom l'indique — à la limite entre les terres colonisées de la côte et les territoires des nations indiennes de l'intérieur. La ville vit d'un élevage extensif et d'une agriculture vivrière, sur une route secondaire reliant Valencia à El Tocuyo. Sa particularité : elle est peuplée et gouvernée par des Noirs libres et des <em>zambos</em>, à qui le roi a laissé leurs charges en échange de la garde du pays. Ses habitants font régulièrement face aux raids des Jirajara et des Ayamán, nations indiennes qui résistent à la colonisation dans les montagnes voisines.`,
             },
         ],
 
@@ -3565,7 +3652,8 @@ Pas de fort notable en état de fonctionnement à cette date — la défense cô
 
         note_mj: `✅ Fondation 1628 sous le nom Nueva Jerez de la Frontera : établi.
 ✅ Résistance des Jirajara et Ayamán dans la région : établi.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+⚠️ Ville gouvernée par des zambos et mulâtres libres : attesté au XVIIIe siècle (à sourcer). 🎲 Un refuge possible pour un marin noir ou métis.`,
     },
 
     // ── BARQUISIMETO (NUEVA SEGOVIA) ─────────────────────────────────────────
@@ -3611,13 +3699,13 @@ Pas de fort notable en état de fonctionnement à cette date — la défense cô
         contexte: [
             {
                 de: 1712,
-                texte: `Première capitale de la province du Venezuela, fondée en 1545 — la plus ancienne ville de l'intérieur vénézuélien. El Tocuyo a joué un rôle fondateur dans la colonisation du Venezuela : c'est depuis ici que sont parties la plupart des expéditions qui ont fondé Caracas, Valencia, Barquisimeto et Mérida. La ville a perdu sa primauté politique au profit de Caracas depuis 1578, mais elle reste un centre agricole important — ses vignes, ses oliviers et ses cultures céréalières en font le "grenier" de la province de Lara. L'évêché itinérant du Venezuela y a longtemps résidé avant de s'établir définitivement à Caracas.`,
+                texte: `Deuxième capitale de la province du Venezuela après Coro, fondée en 1545 — la plus ancienne ville de l'intérieur vénézuélien. El Tocuyo a joué un rôle fondateur dans la colonisation du Venezuela : c'est depuis ici que sont parties la plupart des expéditions qui ont fondé Caracas, Valencia, Barquisimeto et Mérida. La ville a perdu sa primauté politique au profit de Caracas depuis 1578, mais elle reste un centre agricole important — ses vignes, ses oliviers et ses cultures céréalières en font le "grenier" de la province de Lara. L'évêché itinérant du Venezuela y a longtemps résidé avant de s'établir définitivement à Caracas.`,
             },
         ],
 
         population: `~5 000 habitants`,
 
-        note_mj: `✅ Fondation 1545, première capitale du Venezuela colonial : établi.
+        note_mj: `⚠️ Fondation 1545 ; capitale après Coro et avant Caracas (à sourcer).
 ✅ Rôle de base de départ pour les fondations de Caracas, Valencia, Barquisimeto, Mérida : établi.
 ⚠️ Population en 1712 : estimation.`,
     },
@@ -3664,9 +3752,9 @@ Ces montagnes sont le territoire des <strong>Jirajara</strong> et des <strong>Ay
         coords: [6138, 3769],
 
         contexte: `Plaque tournante du commerce hollandais dans les Caraïbes — un entrepôt neutre où transitent marchandises européennes, esclaves africains et produits coloniaux de toutes provenances.<br>
-Willemstad s'organise autour de la baie de Sint Anna : le quartier de Punda abrite les entrepôts et les comptoirs des marchands ; le <strong>Fort Amsterdam</strong> (1635) domine l'entrée du chenal depuis la pointe ouest.
+Willemstad s'organise autour de la baie de Sint Anna : le quartier de Punda abrite les entrepôts et les comptoirs des marchands ; le <strong>Fort Amsterdam</strong> (1635) domine l'entrée du chenal depuis la rive est, celle de Punda.
 <br><br>
-Tout navire avec quelque chose à vendre ou à acheter sans qu'on lui pose de questions trouve ici un interlocuteur. Le cacao de Caracas arrive à Willemstad illégalement et repart légalement ; les produits manufacturés européens font le chemin inverse. En février 1713, des forces françaises occupent brièvement l'île — épisode humiliant pour la WIC, réglé par la paix d'Utrecht sans indemnité`,
+Tout navire avec quelque chose à vendre ou à acheter sans qu'on lui pose de questions trouve ici un interlocuteur. Le cacao de Caracas arrive à Willemstad illégalement et repart légalement ; les produits manufacturés européens font le chemin inverse. En février 1713, l'escadre française de Jacques Cassard débarque sur l'île et ne repart qu'avec une rançon — épisode humiliant pour la WIC.`,
 
         population: `~8 000 habitants<br>(dont ~5 000 à 6 000 esclaves)`,
 
@@ -3675,7 +3763,8 @@ Tout navire avec quelque chose à vendre ou à acheter sans qu'on lui pose de qu
         note_mj: `✅ Occupation française de février 1713 : WorldStatesmen.org ; Klooster (1998).<br>
 ✅ Commerce interlope cacao vénézuélien → Willemstad : Klooster (1998).<br>
 ✅ Fort Amsterdam (1635) : établi.<br>
-⚠️ Garnison : Klooster donne des données économiques — estimation d'après Klooster, <em>Illicit Riches</em> (1998).`,
+⚠️ Garnison : Klooster donne des données économiques — estimation d'après Klooster, <em>Illicit Riches</em> (1998).
+<br>✅ Rançon versée à Cassard : Wikipedia EN (Cassard expedition).`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -3739,10 +3828,11 @@ Trinidad dépend nominalement de la province de Cumaná jusqu'en 1731.`,
     {
         id: 'santiago-de-araya',
         nom: 'Santiago de Araya',
-        type: 'ville',
+        type: 'port',
         rang: '2',
         territoire: 'nouvelle-andalousie',
         coords: [6890, 4048],
+        rade: [6878, 4044],
         // ⚠️ Position des actuelles Araya — péninsule et salines.
 
         contexte: [
@@ -3765,7 +3855,7 @@ En 1712, le château est encore debout et partiellement en service, bien que la 
 
     {
         id: 'macuro',
-        nom: 'San José de Macuro',
+        nom: 'Macuro (anse de Colomb)',
         type: 'port',
         rade : [7299, 3999],
         rang: '2',
@@ -3776,15 +3866,15 @@ En 1712, le château est encore debout et partiellement en service, bien que la 
         contexte: [
             {
                 de: 1712,
-                texte: `Village à la pointe extrême orientale de la péninsule de Paria — le premier point du continent américain où Christophe Colomb a débarqué, lors de son troisième voyage en août 1498. Colomb a compris qu'il touchait un continent (et non une île) en observant le débit d'eau douce de l'Orénoque dans le golfe de Paria. Macuro est en 1712 un village de pêcheurs modeste, ignorant de sa place dans l'histoire — mais tout navigateur lettré qui mouille dans cette anse sait qu'il pose l'ancre là où l'Europe a découvert l'Amérique du Sud.`,
+                texte: `Anse à la pointe extrême orientale de la péninsule de Paria — le premier point du continent américain où Christophe Colomb a débarqué, lors de son troisième voyage en août 1498. Colomb a compris qu'il touchait un continent (et non une île) en observant le débit d'eau douce de l'Orénoque dans le golfe de Paria. En 1712, il n'y a là qu'une plage et quelques Indiens, ignorants de sa place dans l'histoire — mais tout navigateur lettré qui mouille dans cette anse sait qu'il pose l'ancre là où l'Europe a découvert l'Amérique du Sud.`,
             },
         ],
 
-        population: `Quelques centaines d'habitants`,
+        population: `Aucun village espagnol`,
 
         note_mj: `✅ Débarquement de Colomb à Macuro en août 1498, premier contact européen avec le continent sud-américain : établi.
 ✅ Déduction de Colomb sur le débit de l'Orénoque comme preuve d'un continent : établi (journaux de Colomb, troisième voyage).
-⚠️ État précis du village en 1712 : peu documenté.`,
+⚠️ La mission de San José de Macuro n'est fondée qu'en 1738 (à sourcer).`,
     },
 
     // ── AROMAIA (ORÉNOQUE) ────────────────────────────────────────────────────
@@ -3800,11 +3890,11 @@ En 1712, le château est encore debout et partiellement en service, bien que la 
         contexte: [
             {
                 de: 1712,
-                texte: `Territoire et nation arawak de l'Orénoque moyen, connu depuis l'expédition de Walter Raleigh en 1595. C'est ici que régnait le cacique Topiawari (Morequito), que Raleigh a rencontré et dont il a recueilli les récits sur El Dorado et la cité de Manoa. Aromaia est moins un lieu précis qu'une région — les méandres et les îles de l'Orénoque dans ce secteur forment un labyrinthe que les Arawaks connaissent par cœur et que les Espagnols ne maîtrisent pas. En 1712, la présence espagnole dans cette zone se limite à quelques missions jésuites précaires.`,
+                texte: `Territoire et nation arawak de l'Orénoque moyen, connu depuis l'expédition de Walter Raleigh en 1595. C'est ici que régnait le vieux cacique Topiawari, oncle et successeur de Morequito, que les Espagnols avaient fait exécuter. Raleigh l'a rencontré et a recueilli ses récits sur El Dorado et la cité de Manoa. Aromaia est moins un lieu précis qu'une région — les méandres et les îles de l'Orénoque dans ce secteur forment un labyrinthe que les Arawaks connaissent par cœur et que les Espagnols ne maîtrisent pas. En 1712, la présence espagnole dans cette zone se limite à quelques missions jésuites précaires.`,
             },
         ],
 
-        note_mj: `✅ Expédition Raleigh 1595, rencontre avec Topiawari/Morequito : établi (Raleigh, <em>The Discoverie of the Large, Rich, and Bewtiful Empyre of Guiana</em>, 1595).
+        note_mj: `✅ Expédition Raleigh 1595, rencontre avec Topiawari ; Morequito était déjà mort : établi (Raleigh, <em>The Discoverie of the Large, Rich, and Bewtiful Empyre of Guiana</em>, 1595).
 ✅ Légende d'El Dorado liée à cette région : établi comme tradition, non comme fait historique.
 ⚠️ Missions jésuites dans la région en 1712 : présence probable, détails peu documentés.`,
     },
@@ -3844,16 +3934,16 @@ En 1712, le château est encore debout et partiellement en service, bien que la 
         contexte: [
             {
                 de: 1712,
-                texte: `Poste espagnol à la confluence de l'Orénoque et du río Caroní, fondé en 1595 — le même année où Raleigh remontait l'Orénoque à la recherche d'El Dorado. Santo Tomé est la porte d'entrée vers l'Orénoque supérieur et les llanos vénézuéliens. C'est ici que transitent les quelques marchandises qui descendent de l'intérieur — peaux, résines, quelques grammes d'or alluvionnaire — et que les missions jésuites et capucines de l'Orénoque s'approvisionnent.
+                texte: `Poste espagnol à la confluence de l'Orénoque et du río Caroní, fondé en 1595 — l'année même où Raleigh remontait l'Orénoque à la recherche d'El Dorado. Santo Tomé est la porte d'entrée vers l'Orénoque supérieur et les llanos vénézuéliens. C'est ici que transitent les quelques marchandises qui descendent de l'intérieur — peaux, résines, quelques grammes d'or alluvionnaire — et que les missions jésuites et capucines de l'Orénoque s'approvisionnent.
 <br><br>
-La ville a été attaquée et brûlée par Raleigh en 1617 lors de son second voyage — expédition qui s'est soldée par un désastre : son fils y a été tué, il n'a trouvé ni or ni El Dorado, et il a été décapité à son retour en Angleterre. Le souvenir de ce raid marque encore les habitants.`,
+La ville a été prise et brûlée en janvier 1618 par les hommes de Raleigh, menés par Lawrence Keymis ; lui-même, malade, était resté à Trinidad. Son fils y a été tué, on n'a trouvé ni or ni El Dorado, et Raleigh a été décapité à son retour en Angleterre. Le souvenir de ce raid marque encore les habitants.`,
             },
         ],
 
         population: `~1 000 habitants`,
 
         note_mj: `✅ Fondation 1595, position au confluent Orénoque–Caroní : établi.
-✅ Raid de Raleigh en 1617, mort de son fils, décapitation de Raleigh à Londres : établi.
+⚠️ Raid de janvier 1618 mené par Keymis, mort du fils de Raleigh, décapitation de Raleigh à Londres (à sourcer).
 ⚠️ Population en 1712 : estimation.`,
     },
 
@@ -3894,14 +3984,14 @@ La ville a été attaquée et brûlée par Raleigh en 1617 lors de son second vo
         contexte: [
             {
                 de: 1712,
-                texte: `Mouillage de l'Orénoque associé au souvenir du cacique Morequito — chef arawak d'Aromaia rencontré par Walter Raleigh lors de son expédition de 1595. Raleigh décrit Morequito comme son principal informateur sur El Dorado et la cité de Manoa : c'est lui qui a nourri les récits de l'explorateur anglais sur les Incas réfugiés dans l'intérieur du continent. Le "porto" désigne probablement un méandre ou un bras mort de l'Orénoque utilisé comme mouillage protégé.
+                texte: `Mouillage de l'Orénoque associé au souvenir du cacique Morequito — chef d'Aromaia exécuté par les Espagnols peu avant la venue de Walter Raleigh, en 1595. C'est ici que Raleigh a jeté l'ancre, et que le vieux Topiawari, oncle du mort, est venu lui parler des peuples de l'intérieur. Le "porto" désigne probablement un méandre ou un bras mort de l'Orénoque utilisé comme mouillage protégé.
 <br><br>
 En 1712, le nom survit sur les cartes comme souvenir d'une rencontre qui a changé la perception européenne de l'Orénoque — mais le mouillage lui-même n'est qu'une rive de fleuve tropical sans établissement permanent.`,
             },
         ],
 
-        note_mj: `✅ Cacique Morequito / Topiawari, rencontre avec Raleigh en 1595 : établi (Raleigh, <em>Discoverie of Guiana</em>, 1595).
-✅ Rôle de Morequito comme informateur sur El Dorado dans le récit de Raleigh : établi.
+        note_mj: `✅ Morequito, déjà exécuté ; rencontre de Raleigh avec Topiawari en 1595 : établi (Raleigh, <em>Discoverie of Guiana</em>, 1595).
+✅ L'informateur de Raleigh est donc Topiawari, et non Morequito.
 Le nom survit sur les cartes du XVIIIe siècle par tradition cartographique héritée de Raleigh.`,
     },
 
@@ -3945,14 +4035,15 @@ Le nom survit sur les cartes du XVIIIe siècle par tradition cartographique hér
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg sur la rive méridionale du golfe de Cariaco, eaux calmes et abritées à l'est de Cumaná. Le golfe de Cariaco — dont ce bourg a probablement donné le nom — est un plan d'eau encaissé entre la péninsule d'Araya au nord et la côte continentale au sud, à l'abri des vents et des houles de la Caraïbe ouverte. Ses eaux poissonneuses nourrissent les communautés côtières ; ses rives plantées de cacao et de tabac approvisionnent Cumaná. Un mouillage tranquille, loin des circuits commerciaux principaux, apprécié des navires qui veulent réparer ou attendre sans être vus depuis le large.`,
+                texte: `Bourg sur la rive méridionale du golfe de Cariaco, eaux calmes et abritées à l'est de Cumaná. Le golfe de Cariaco — dont ce bourg a probablement donné le nom — est un plan d'eau encaissé entre la péninsule d'Araya au nord et la côte continentale au sud, à l'abri des vents et des houles de la Caraïbe ouverte. Ses eaux poissonneuses nourrissent les communautés côtières ; ses rives portent du cacao et un tabac fameux, que toute l'Europe a fumé sous le nom de « Verina ». Un mouillage tranquille, loin des circuits commerciaux principaux, apprécié des navires qui veulent réparer ou attendre sans être vus depuis le large.`,
             },
         ],
 
         population: `~1 500 habitants`,
 
         note_mj: `⚠️ Identification de "Verina" avec Cariaco : probable d'après la position géographique sur la Jaillot — le golfe de Cariaco est la seule étendue d'eau cohérente avec le triangle Cumaná–Verina–Araya décrit par la carte. La phonétique "Verina" ne correspond pas directement à "Cariaco" — pourrait désigner un village distinct sur la même rive, aujourd'hui disparu ou renommé.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+⚠️ Le tabac de « Verina » (ou Varinas) est plus souvent rattaché à Barinas, dans les llanos ; Dampier et d'autres le placent près de Cumaná (à sourcer).`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -3996,8 +4087,9 @@ Pas de fort à Puerto España en 1712 — la défense de Trinidad est quasi inex
         territoire: 'suriname',
         coords: [8218, 4616],
 
-        contexte: `Capitale de la colonie hollandaise du Suriname, sur la rive droite du fleuve Suriname. Paramaribo est un hub commercial prospère — ses plantations de sucre, de cacao et de café, exploitées par une main-d'œuvre servile massive, en font l'une des colonies les plus productives des Caraïbes. Le <strong>Fort Zeelandia</strong> (1667) occupe la pointe nord de la ville.
+        contexte: `Capitale de la colonie hollandaise du Suriname, sur la rive gauche du fleuve Suriname. Paramaribo est un hub commercial prospère — ses plantations de sucre, exploitées par une main-d'œuvre servile massive, en font l'une des colonies les plus productives des Caraïbes. Le <strong>Fort Zeelandia</strong> (1667) occupe la pointe nord de la ville.
 <br><br>
+En octobre 1712, le corsaire français <strong>Jacques Cassard</strong> remonte le fleuve avec son escadre et rançonne la colonie. Pendant l'attaque, des planteurs envoient leurs esclaves se cacher en forêt : beaucoup n'en reviendront pas.<br><br>
 La guerre des Marrons est la réalité permanente de la colonie : des milliers d'esclaves africains fuient les plantations pour la forêt intérieure, où ils forment des communautés autonomes résistant efficacement aux expéditions militaires hollandaises depuis les années 1690. Cette guerre absorbe des ressources considérables et inquiète toutes les colonies à main-d'œuvre servile des Caraïbes.`,
 
         population: `~5 000 à 8 000`,
@@ -4008,7 +4100,9 @@ La guerre des Marrons est la réalité permanente de la colonie : des milliers d
 ✅ Guerre des Marrons depuis les années 1690 : Price (1973).<br>
 ✅ Gestion tripartite Société du Surinam depuis 1683 : établi.<br>
 ⚠️ Garnison : estimation d'après Price, <em>Maroon Societies</em> (1973) — Price donne des données sur les expéditions militaires plutôt que sur la garnison fixe.<br>
-Note toponymique : "Paragotos" sur la carte Jaillot désigne probablement le même site que "Suriname" — deux sources compilées sans recoupement par le cartographe.`,
+Note toponymique : "Paragotos" sur la carte Jaillot désigne probablement le même site que "Suriname" — deux sources compilées sans recoupement par le cartographe.
+<br>✅ Cassard débarque le 10 octobre 1712 et repart le 27 avec une rançon : Wikipedia EN (Cassard expedition). ⚠️ Esclaves cachés en forêt puis enfuis : à sourcer.<br>
+⚠️ Le café n'arrive au Suriname que vers 1720 (à sourcer).`,
     },
 
     // ── NIEUW MIDDELBURG + FORT NIEUW ZEELAND ───────────────────────────────
@@ -4016,7 +4110,7 @@ Note toponymique : "Paragotos" sur la carte Jaillot désigne probablement le mê
     {
         id: 'nieuw-middelburg',
         nom: 'Nieuw Middelburg',
-        type: 'port',
+        type: 'site_hist',
         rade : [7831, 4452],
         rang: '2',
         territoire: 'suriname',
@@ -4031,21 +4125,17 @@ Note toponymique : "Paragotos" sur la carte Jaillot désigne probablement le mê
         contexte: [
             {
                 de: 1712,
-                texte: `Établissement hollandais sur le fleuve Pomeroon, dans la zone de la colonie d'Essequibo — l'une des trois colonies hollandaises de Guyane avec Berbice et Suriname, administrées séparément sous l'autorité de la Compagnie des Indes occidentales (WIC). Nieuw Middelburg est un comptoir de plantation et de commerce avec les nations indiennes arawaks de l'arrière-pays, défendu en amont par le Fort Nieuw Zeeland.
-<br><br>
-La région porte sur la Jaillot la mention "<em>Suriname, aux Anglois et Hollandois</em>" — reflet d'une réalité de 1712 : la côte entre l'embouchure de l'Orénoque et celle de l'Essequibo est partiellement occupée par des planteurs anglais installés sous protection hollandaise, et par des postes hollandais dont la souveraineté reste contestée. Les Anglais ont officiellement cédé le Suriname aux Hollandais en 1667 (traité de Breda) en échange de la Nouvelle-Amsterdam (New York) — mais des planteurs anglais y sont restés.`,
+                texte: `Ruines d'une colonie hollandaise sur le fleuve Pomeroon. Les Anglais l'occupent en 1666 ; relevée ensuite par les Hollandais, elle est détruite par des corsaires français en 1689. On ne l'a pas rebâtie. La Compagnie des Indes occidentales y entretient un petit poste, pour marquer sa frontière et commercer avec les Arawaks. Les plantations les plus proches sont sur l'Essequibo.`,
             },
         ],
 
-        population: `Quelques centaines d'habitants — planteurs, engagés, esclaves africains`,
+        population: `Quelques gardiens`,
 
-        garnison: `Fort Nieuw Zeeland (en amont sur le Pomeroon) : quelques dizaines de soldats. Estimation par analogie avec les petits postes de la WIC en Guyane.`,
+        garnison: `Un simple poste de garde : quelques soldats de la WIC.`,
 
-        note_mj: `✅ Colonies hollandaises d'Essequibo, Berbice, Suriname — trois entités distinctes sous la WIC : établi.
-✅ Traité de Breda 1667, échange Suriname contre Nouvelle-Amsterdam : établi.
-✅ Présence anglaise résiduelle au Suriname après 1667 : établi — de nombreux planteurs anglais sont restés malgré le changement de souveraineté.
-⚠️ Nieuw Middelburg sur le Pomeroon : établissement documenté dans les archives de la WIC, détails précis pour 1712 peu accessibles.
-⚠️ Fort Nieuw Zeeland : distinct du Fort Zeelandia de Paramaribo ("Fort Funda" sur la Jaillot) — même nom, deux forts différents.`,
+        note_mj: `✅ Occupation anglaise en 1666, destruction par des corsaires français en 1689, puis simple poste de garde : Wikipedia EN ; Atlas of Mutual Heritage.
+✅ « Suriname, aux Anglois et Hollandois » sur la Jaillot : souvenir de la colonie anglaise, cédée aux Hollandais en 1667 (Breda).
+⚠️ Le Fort Nieuw Zeeland, en amont, est tombé avec la colonie : aucune garnison attestée en 1712.`,
     },
 
     // ── FORT KYK-OVER-AL ────────────────────────────────────────────────────
@@ -4224,7 +4314,7 @@ Sources : Codex Eleuthera (document de campagne) ; Calendar of State Papers Colo
             },
             {
                 de: 1712, a: 1714,
-                texte: `Nassau est un port de refuge pour les pirates depuis la fin du XVIIe siècle. En 1712, c'est une petite communauté de quelques dizaines de colons, principalement des planteurs et des pêcheurs, qui vivent dans des huttes de bois autour d'un fort en ruines — le Fort Nassau, construit par les Anglais en 1697 mais jamais achevé ni entretenu. Port naturel bien protégé par un banc de sable, il s'agit du seul véritable havre de l'archipel des Bahamas — idéal pour les navires rapides comme les sloops et les goélettes. Les pirates y trouvent un refuge sûr, une base d'opérations pour leurs raids, et un marché pour leur butin. La population pirate peut atteindre plusieurs centaines en période de forte activité.`,
+                texte: `Nassau est un port de refuge pour les pirates depuis la fin du XVIIe siècle. En 1712, c'est une petite communauté de quelques dizaines de colons, principalement des planteurs et des pêcheurs, qui vivent dans des huttes de bois autour d'un fort en ruines, dévasté par un raid franco-espagnol en octobre 1703 — le Fort Nassau, construit par les Anglais en 1697 mais jamais achevé ni entretenu. Port naturel bien protégé par un banc de sable, il s'agit du seul véritable havre de l'archipel des Bahamas — idéal pour les navires rapides comme les sloops et les goélettes. Les pirates y trouvent un refuge sûr, une base d'opérations pour leurs raids, et un marché pour leur butin. La population pirate peut atteindre plusieurs centaines en période de forte activité.`,
             },
             {
                 de: 1714, a: 1718,
@@ -4241,7 +4331,8 @@ Sources : Codex Eleuthera (document de campagne) ; Calendar of State Papers Colo
         note_mj: `✅ Coordonnées : nord de New Providence, entrée ouest du port — à caler sur la carte.<br>
         ✅ Fort Nassau reconstruit sous Rogers, achevé janvier 1720 : <em>Calendar of State Papers</em> .<br>
         ✅ Garnison pré-1718 : inexistante en pratique — Walker n'a ni soldats ni budget.<br>
-        ✅ Décomposition population post-1718 et milice de 500 lors du raid espagnol de 1720 : <em>Calendar of State Papers Colonial</em> ; <em>Woodard, Republic of Pirates</em>. Les 600 combattants incluent ~100 soldats réguliers + ~500 miliciens (repentis, colons, esclaves armés en crise).`,
+        ✅ Décomposition population post-1718 et milice de 500 lors du raid espagnol de 1720 : <em>Calendar of State Papers Colonial</em> ; <em>Woodard, Republic of Pirates</em>. Les 600 combattants incluent ~100 soldats réguliers + ~500 miliciens (repentis, colons, esclaves armés en crise).
+<br>⚠️ Raid franco-espagnol d'octobre 1703, ville et fort détruits (à sourcer).`,
     },
 
     // ═══════════════════════════════════════════════════════════
@@ -4262,7 +4353,7 @@ Sources : Codex Eleuthera (document de campagne) ; Calendar of State Papers Colo
 
         contexte: `Pivot logistique de l'empire espagnol dans les Caraïbes occidentales. La Havane est le point de rassemblement des flottes du Trésor avant leur traversée vers Cadix — tous les galions chargés d'argent péruvien ou mexicain y font escale, s'y ravitaillent, y attendent la saison favorable. Ce statut en fait la ville la plus active et la mieux défendue du monde caraïbe hispanique.
 
-Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tres Reyes del Morro</strong> à la pointe est du chenal (1589–1630), dominant le passage depuis une falaise de 35 mètres, et le <strong>Castillo de la Real Fuerza</strong> à l'intérieur même de la ville (1558), qui sert davantage de résidence au gouverneur et d'entrepôt que de position défensive face à une attaque navale. Les deux forts ont des fonctions et des positions distinctes.
+Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tres Reyes del Morro</strong> à la pointe est du chenal (1589–1630), dominant le passage depuis une falaise de 35 mètres, et le <strong>Castillo de la Real Fuerza</strong> à l'intérieur même de la ville (1558), qui sert davantage de résidence au gouverneur et d'entrepôt que de position défensive face à une attaque navale. En face du Morro, le petit <strong>Castillo de la Punta</strong> croise ses feux avec lui ; une chaîne peut barrer le chenal entre les deux.
 
 <!-- La principale richesse locale est le tabac de la Vuelta Abajo, cultivé par de petits planteurs — les <em>vegueros</em> — sous un monopole royal imposé en 1717 qui déclenche la première révolte cubaine documentée. Les vegueros se soulèvent trois fois (1717, 1720, 1723), chaque fois réprimés, jamais convaincus. En 1723, onze meneurs sont pendus le long des routes de la Vuelta Abajo. -->`,
 
@@ -4270,7 +4361,7 @@ Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tr
 
         garnison: `Castillo del Morro : ~200 soldats. Real Fuerza : ~80 soldats (fonction résidentielle et d'entrepôt autant que militaire). Garnison totale de La Havane : ~500 à 600 hommes en temps ordinaire, pouvant monter à plusieurs milliers lors des escales de la flotte. Estimation d'après Kuethe & Marchena, Soldados del Rey (2005).`,
 
-        note_mj: `✅ Castillo del Morro (1589–1630) et Real Fuerza (1558) — deux forts distincts : établi.
+        note_mj: `⚠️ Castillo del Morro (1589–1630) et Real Fuerza (1558) — deux forts distincts : établi. Troisième fort, San Salvador de la Punta (à sourcer).
 ✅ Révolte des vegueros 1717, 1720, 1723 — pendaisons 1723 : Wikipedia EN (Vegueros Revolt).
 ✅ Monopole tabacier imposé 1717 : établi.
 ⚠️ Garnison : Kuethe & Marchena couvrent la période bourbonienne tardive — extrapolation pour 1712–1724, antérieure aux grandes réformes militaires.`,
@@ -4304,10 +4395,11 @@ Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tr
     {
         id: 'santa-cruz-cuba',
         nom: 'Santa Cruz del Norte',
-        type: 'ville',
+        type: 'port',
         rang: '3',
         territoire: 'cuba',
         coords: [3845, 2076],
+        rade: [3861, 2070],
         // ⚠️ Côte nord de Cuba, à l'est de La Havane.
 
         contexte: [
@@ -4405,7 +4497,12 @@ Deux fortifications commandent l'entrée du port : le <strong>Castillo de los Tr
 
         contexte: [
             {
-                de: 1712, texte: `<strong>Port Royal</strong> occupait avant 1692 l'angle d'un long banc de sable fermant la baie de Kingston — ville de négoce et de plaisir surnommée "la plus riche et la plus impie du Nouveau Monde". Le tremblement de terre du 7 juin 1692 a englouti les deux tiers de la ville en deux minutes, noyant entre 2 000 et 5 000 personnes. Port Royal n'a pas disparu — la péninsule a été reconsolidée, une partie des bâtiments reconstruits — mais la population civile ne s'y est jamais réinstallée massivement. Ce qui reste est militaire et pénal : la base navale de la Royal Navy, les entrepôts d'avitaillement, et le Gallows Point.
+                de: 1712, a: 1714,
+                texte: `<strong>L'ouragan du 28 août 1712 :</strong><br>
+Il frappe de nuit, et tout est joué avant l'aube. Dans le havre de Port Royal, une quarantaine de navires coulent ou sont jetés à la côte, vaisseaux de la Reine compris ; beaucoup seront relevés. À Kingston, plus un quai ne tient debout, et presque toutes les barques ont disparu. Deux navires de Londres, le <em>Joseph</em> et l'<em>Amy</em>, sombrent avec tous leurs hommes, sauf les capitaines. Le <em>Joseph</em> était un négrier : plus de cent captifs s'y noient, enchaînés dans la cale.`,
+            },
+            {
+                de: 1712, texte: `<strong>Port Royal</strong> occupait avant 1692 l'angle d'un long banc de sable fermant la baie de Kingston — ville de négoce et de plaisir surnommée "la plus riche et la plus impie du Nouveau Monde". Le tremblement de terre du 7 juin 1692 a englouti les deux tiers de la ville en deux minutes, noyant entre 2 000 et 5 000 personnes. Port Royal n'a pas disparu — la péninsule a été reconsolidée, une partie des bâtiments reconstruits — mais la population civile ne s'y est jamais réinstallée massivement, d'autant qu'un incendie l'a ravagée en 1703. Ce qui reste est militaire et pénal : la base navale de la Royal Navy, les entrepôts d'avitaillement, et le Gallows Point.
 <br>
 <strong>Le Gallows Point</strong> est le lieu d'exécution des pirates condamnés à Kingston. Les corps sont ensuite exposés en cage de fer à l'entrée du port — pour l'exemple, disent les ordonnances — visibles de tout navire entrant dans la baie.
 <br>
@@ -4426,7 +4523,15 @@ Kingston : ~8 000 (dont ~6 000 esclaves) — centre de gravité commercial de l'
 ✅ Gallows Point — exécution de Vane 1721 : Johnson, General History (1724) ; Wikipedia EN (Charles Vane).
 ✅ Commerce interlope du butin pirate via Kingston : Calendar of State Papers ; Woodard (2008).
 ⚠️ Effectif exact de Fort Charles : Pawson & Buisseret donnent des données pour la fin du XVIIe — extrapolation pour 1712–1720.
-🎲 Kingston est le passage obligé pour tout navire qui veut commercer légalement en Jamaïque. Port Royal est le passage obligé pour tout navire qui veut être inspecté, armé, ou pendu.`,
+🎲 Kingston est le passage obligé pour tout navire qui veut commercer légalement en Jamaïque. Port Royal est le passage obligé pour tout navire qui veut être inspecté, armé, ou pendu.
+✅ Ouragan : lettre du gouverneur Hamilton, 10 octobre 1712, et ses listes de navires (<em>Calendar of State Papers Colonial</em>, vol. 27). Port Royal : 24 navires coulés ou jetés à la côte puis relevés, dont le <em>Weymouth</em> et deux sloops de guerre, et 16 autres perdus. Ce sont deux listes distinctes, sans total : « une quarantaine » est notre addition (un nom, <em>August's prize</em>, figure dans les deux). Kingston : 5 perdus, 3 échoués, tous les quais détruits.
+✅ 28 août en calendrier anglais, soit le 8 septembre pour les Français et les Espagnols.
+✅ Pas d'épidémie ensuite, le temps étant resté sec ; Assemblée repoussée au 14 octobre (Hamilton).
+⚠️ Heures : de 21 h 30 à minuit selon Hamilton, de 20 h à 2 h selon un article de Purdue.
+⚠️ Nombre total de morts inconnu. Les « 400 morts » souvent cités sont ceux de l'ouragan du 28 août <strong>1722</strong>, le même jour dix ans plus tard ; un auteur (Cundall) est ambigu sur ce point.
+⚠️ Esclaves noyés du <em>Joseph</em> : Woodard, <em>Republic of Pirates</em>, cité par l'article de Purdue. Le même article croit possible que Charles Vane ait été à bord d'un des sloops touchés.
+⚠️ Incendie de Port Royal en 1703 (à sourcer).
+🎲 Coques à relever, équipages sans navire, planteurs endettés, vivres chers : l'automne 1712 est bon pour qui a un navire en état. L'ouragan de 1722 est à venir.`,
     },
 
     // ══════════════════════════════════════════════════════════
@@ -4451,7 +4556,7 @@ Kingston : ~8 000 (dont ~6 000 esclaves) — centre de gravité commercial de l'
         contexte: [
             {
                 de: 1712,
-                texte: `Chef-lieu de la province du Sud de Saint-Domingue, à l'entrée du golfe de la Gonâve. Léogâne est fondée sur les ruines de l'ancienne ville espagnole de Yaguana — détruite en 1605 lors des <em>devastaciones</em> ordonnées par Madrid pour priver les interlopes hollandais et français de leurs bases d'approvisionnement. Les Français ont refondé l'établissement sur la même baie, dont le nom taïno "Yaguana" survit sur toutes les cartes.
+                texte: `Siège d'un Conseil supérieur et ville principale de l'Ouest de Saint-Domingue, à l'entrée du golfe de la Gonâve. Léogâne est fondée sur les ruines de l'ancienne ville espagnole de Yaguana — détruite en 1605 lors des <em>devastaciones</em> ordonnées par Madrid pour priver les interlopes hollandais et français de leurs bases d'approvisionnement. Les Français ont refondé l'établissement sur la même baie, dont le nom taïno "Yaguana" survit sur toutes les cartes.
 <br><br>
 En 1712, Léogâne est l'une des villes les plus actives de Saint-Domingue : ses plaines côtières portent des habitations sucrières en plein essor, et son port expédie sucre, indigo et coton vers La Rochelle et Nantes. La ville est aussi un souvenir flibustier — c'est depuis Léogâne que plusieurs expéditions contre les côtes espagnoles ont été organisées au XVIIe siècle, et nombre de ses habitants descendent de boucaniers reconvertis en planteurs.`,
             },
@@ -4460,7 +4565,7 @@ En 1712, Léogâne est l'une des villes les plus actives de Saint-Domingue : ses
         population: `~5 000 habitants dans la ville et ses environs immédiats`,
 
         note_mj: `✅ Yaguana détruite lors des devastaciones de 1605 : établi.
-✅ Léogâne comme chef-lieu de la province du Sud de Saint-Domingue : établi.
+✅ Le Conseil de Petit-Goâve devient celui de Léogâne ; la ville est à la pointe de Léogâne depuis novembre 1708 (Manioc). Léogâne est dans la partie de l'Ouest, non du Sud.
 ✅ Essor sucrier de la plaine de Léogâne au début du XVIIIe siècle : établi.
 ⚠️ Population en 1712 : estimation.`,
     },
@@ -4483,7 +4588,7 @@ En 1712, Léogâne est l'une des villes les plus actives de Saint-Domingue : ses
                 de: 1712,
                 texte: `Premier établissement français permanent d'Hispaniola, fondé en 1664 sur la côte nord-ouest de l'île — une position choisie pour sa proximité avec l'île de la Tortue, base historique des flibustiers français. Port-de-Paix est le berceau de la colonisation française de Saint-Domingue : c'est depuis ce port que les boucaniers de la Tortue ont progressivement étendu leur emprise sur la partie occidentale de l'île, jusqu'à ce que le traité de Ryswick (1697) reconnaisse officiellement la souveraineté française sur Saint-Domingue.
 <br><br>
-En 1712, Port-de-Paix est dépassé par Le Cap-Français comme premier port de la colonie, mais il conserve une importance stratégique sur la côte nord-ouest. Son histoire flibustière est dans toutes les mémoires — les anciens de la ville se souviennent d'une époque où les frères de la côte y vendaient leurs prises avant de repartir chasser le galion. Aujourd'hui, les planteurs ont remplacé les corsaires, mais l'esprit de la frontière n'est pas tout à fait mort.`,
+En 1712, Port-de-Paix est dépassé par Le Cap-Français comme premier port de la colonie, mais il conserve une importance stratégique sur la côte nord-ouest. Anglais et Espagnols l'ont prise et saccagée en 1695, et elle ne s'en est jamais vraiment remise. Son histoire flibustière est dans toutes les mémoires — les anciens de la ville se souviennent d'une époque où les frères de la côte y vendaient leurs prises avant de repartir chasser le galion. Aujourd'hui, les planteurs ont remplacé les corsaires, mais l'esprit de la frontière n'est pas tout à fait mort.`,
             },
         ],
 
@@ -4492,7 +4597,8 @@ En 1712, Port-de-Paix est dépassé par Le Cap-Français comme premier port de l
         note_mj: `✅ Fondation en 1664 comme premier établissement français permanent d'Hispaniola : établi.
 ✅ Lien historique avec la Tortue et les flibustiers français : établi — voir entrée 'tortue'.
 ✅ Traité de Ryswick 1697, reconnaissance de la souveraineté française sur Saint-Domingue : établi.
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+⚠️ Prise par une expédition anglo-espagnole en 1695 (à sourcer).`,
     },
 
     // ── PORT-SAINT-MARC (HISPANIOLA FRANÇAISE) ───────────────────────────────
@@ -4509,13 +4615,13 @@ En 1712, Port-de-Paix est dépassé par Le Cap-Français comme premier port de l
         contexte: [
             {
                 de: 1712,
-                texte: `Port sur la côte ouest d'Hispaniola, dans la baie de la Gonâve, au nord du golfe de la Gonâve. La double dénomination de la Jaillot — "Port de Guanives ou Port Saint-Marc" — reflète la transition entre l'ancien nom taïno de la baie (Guanives) et le nom français en cours d'imposition. Port-Saint-Marc est en 1712 un port secondaire de Saint-Domingue, moins actif que Port-de-Paix ou Léogâne mais utile comme escale sur la côte occidentale — sucre et indigo de l'arrière-pays immédiat commencent à transiter par ses quais.`,
+                texte: `Port sur la côte ouest d'Hispaniola, dans la baie de la Gonâve, au nord du golfe de la Gonâve. La double dénomination de la Jaillot — "Port de Guanives ou Port Saint-Marc" — mêle deux lieux voisins, les Gonaïves au nord et Saint-Marc au sud. Port-Saint-Marc est en 1712 un port secondaire de Saint-Domingue, moins actif que Port-de-Paix ou Léogâne mais utile comme escale sur la côte occidentale — sucre et indigo de l'arrière-pays immédiat commencent à transiter par ses quais.`,
             },
         ],
 
         population: `~1 500 habitants`,
 
-        note_mj: `✅ Double toponymie Guanives / Port-Saint-Marc : reflet documenté de la transition coloniale.
+        note_mj: `✅ « Guanives » = Gonaïves, une autre baie, plus au nord : la Jaillot confond les deux.
 ⚠️ Population en 1712 : estimation — Port-Saint-Marc est encore peu développé à cette date.`,
     },
 
@@ -4554,10 +4660,11 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         id: 'savana',
         nom: 'Cavaillon (Savana)',
         label: 'Savana',
-        type: 'ville',
+        type: 'port',
         rang: '3',
         territoire: 'saint-domingue',
         coords: [5236, 2851],
+        rade: [5242, 2873],
         // ⚠️ La Jaillot (1708) place ce lieu côté espagnol, mais la position
         // au nord de l'Île-à-Vache ("I. Vaca") est sans ambiguïté française
         // en 1712. Correspond à la zone de Cavaillon / Les Cayes /
@@ -4567,7 +4674,7 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg de la côte méridionale de Saint-Domingue, au nord de l'Île-à-Vache — l'île où Morgan a hiverné en 1668–1669 avant son raid sur Maracaibo, et qui lui a servi de base pour organiser ses expéditions. La côte méridionale française est en 1712 moins développée que la côte nord (Cap-Français, Port-de-Paix), mais ses plaines commencent à attirer des colons : sucre, indigo et coton y poussent dans les vallées irriguées par les rivières descendant des montagnes du sud. La région correspond à l'actuelle zone des Cayes — qui deviendra au XVIIIe siècle l'une des plaines sucrières les plus productives de l'île.`,
+                texte: `Bourg de la côte méridionale de Saint-Domingue, au nord de l'Île-à-Vache — l'île où Morgan a hiverné en 1668–1669 avant son raid sur Maracaibo, et qui lui a servi de base pour organiser ses expéditions. Tout ce rivage appartient à la <strong>Compagnie de Saint-Domingue</strong>, créée en 1698 et installée à Saint-Louis. Elle seule a le droit d'y commercer, et les habitants fraudent avec la Jamaïque. La côte méridionale française est en 1712 moins développée que la côte nord (Cap-Français, Port-de-Paix), mais ses plaines commencent à attirer des colons : sucre, indigo et coton y poussent dans les vallées irriguées par les rivières descendant des montagnes du sud. La région correspond à l'actuelle zone des Cayes — qui deviendra au XVIIIe siècle l'une des plaines sucrières les plus productives de l'île.`,
             },
         ],
 
@@ -4575,7 +4682,8 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
 
         note_mj: `⚠️ Identification avec Cavaillon / zone des Cayes : probable d'après la position au nord de l'Île-à-Vache. La Jaillot (1708) place ce lieu côté espagnol — erreur cartographique ou retard sur la frontière de Ryswick (1697). Territoire corrigé en 'saint-domingue' pour la campagne (1712).
 ✅ Île-à-Vache comme base de Morgan en 1668–1669 : établi (Exquemelin).
-⚠️ Population : estimation.`,
+⚠️ Population : estimation.
+⚠️ Compagnie royale de Saint-Domingue, 1698-1720, siège à Saint-Louis (à sourcer). 🎲 Des colons privés de navires : des acheteurs de contrebande tout trouvés.`,
     },
 
 
@@ -4598,13 +4706,13 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         contexte: [
             {
                 de: 1712,
-                texte: `Port de la côte méridionale de Saint-Domingue, dont le nom taïno — Yaquimo — rappelle l'occupation précolombienne. La baie de Jacmel est l'un des meilleurs mouillages naturels de la côte sud d'Hispaniola : bien abritée, accessible, avec de l'eau douce disponible. En 1712, c'est un port secondaire de la colonie française, moins actif que Port-de-Paix ou Léogâne mais dont la rade accueille les navires de commerce régionaux et quelques corsaires qui préfèrent la discrétion de la côte méridionale à l'animation du nord. Le café et le coton de l'arrière-pays commencent à transiter par ses quais.`,
+                texte: `Port de la côte méridionale de Saint-Domingue, dont le nom taïno — Yaquimo — rappelle l'occupation précolombienne. La baie de Jacmel est l'un des meilleurs mouillages naturels de la côte sud d'Hispaniola : bien abritée, accessible, avec de l'eau douce disponible. En 1712, c'est un port secondaire de la colonie française, moins actif que Port-de-Paix ou Léogâne mais dont la rade accueille les navires de commerce régionaux et quelques corsaires qui préfèrent la discrétion de la côte méridionale à l'animation du nord. Le coton et l'indigo de l'arrière-pays commencent à transiter par ses quais.`,
             },
         ],
 
         population: `~2 000 habitants`,
 
-        note_mj: `✅ Identification de Yaquimo avec Jacmel : sans ambiguïté d'après la position sur la Jaillot.
+        note_mj: `⚠️ La position est celle de Jacmel, mais le nom de Yaquimo a plutôt donné Aquin, plus à l'ouest (à sourcer).
 ⚠️ La Jaillot (1708) place Yaquimo côté espagnol — erreur cartographique corrigée : territoire 'saint-domingue' retenu pour la campagne (1712).
 ⚠️ Population : estimation.`,
     },
@@ -4622,12 +4730,13 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         coords: [5497, 2541],
 
         contexte: [
-            { de: 1712, texte: `Capitale de Saint-Domingue et ville la plus active des Antilles françaises. Le Cap s'étend sur une plaine étroite coincée entre la mer et les mornes du nord d'Hispaniola. Ses quais expédient vers Bordeaux et Nantes le sucre, l'indigo et le cacao des grandes habitations de la plaine du Nord. Le Conseil supérieur y siège, le gouverneur général y réside, et les négociants de toute la Caraïbe y font escale. Les tavernes, maisons closes et entrepôts du port constituent une économie parallèle fréquentée par des marins de toutes nationalités — dont certains n'ont pas de papiers en règle. Un capitaine avec une cargaison d'origine douteuse y trouvera preneur, à condition de ne pas attirer l'attention des autorités.` },
+            { de: 1712, texte: `Capitale de Saint-Domingue et ville la plus active des Antilles françaises. Le Cap s'étend sur une plaine étroite coincée entre la mer et les mornes du nord d'Hispaniola. Ses quais expédient vers Bordeaux et Nantes le sucre, l'indigo et le cacao des grandes habitations de la plaine du Nord. Un Conseil supérieur y siège, le gouverneur y a pris ses quartiers pendant la guerre, et les négociants de toute la Caraïbe y font escale. Les tavernes, maisons closes et entrepôts du port constituent une économie parallèle fréquentée par des marins de toutes nationalités — dont certains n'ont pas de papiers en règle. Un capitaine avec une cargaison d'origine douteuse y trouvera preneur, à condition de ne pas attirer l'attention des autorités.` },
         ],
 
         population: `~10 000 à 12 000 habitants (dont ~8 000 esclaves)`,
 
-        note_mj: `✅ Capitale de Saint-Domingue, siège du gouverneur général : établi (ANOM).
+        note_mj: `✅ Capitale à partir de 1711 (Wikipedia). Avant, le gouvernement était à Petit-Goâve et à Léogâne ; il y retourne en partie ensuite (Manioc ; Presses universitaires de Rennes).
+⚠️ Le titre est « gouverneur » : le gouverneur général réside à la Martinique jusqu'en 1714 (à sourcer).
 ✅ Rôle commercial — sucre, indigo, cacao vers Bordeaux : Debien, Les esclaves aux Antilles françaises (1974).
 🎲 Le Cap est le décor de Satiété engendre Démesure (janvier 1714, sous Blénac).`,
     },
@@ -4643,13 +4752,13 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         coords: [5340, 2769],
 
         contexte: [
-            { de: 1712, texte: `Ancienne capitale des flibustiers français de Saint-Domingue. Dans les années 1660–1690, Petit-Goâve était le point de rassemblement des boucaniers de la côte ouest d'Hispaniola — une ville de planches et de tavernes où les équipages se formaient, les prises se vendaient, et les gouverneurs fermaient les yeux. En 1712, cette époque est révolue depuis une génération : Petit-Goâve est un bourg modeste en déclin, dont les habitants vivent surtout d'un petit commerce de denrées et de pêche côtière. Il reste un mouillage commode sur la route entre Le Cap et la côte sud, mais plus rien de la turbulence d'antan.` },
+            { de: 1712, texte: `Ancienne capitale des flibustiers français de Saint-Domingue. Dans les années 1660–1690, Petit-Goâve était le point de rassemblement des boucaniers de la côte ouest d'Hispaniola — une ville de planches et de tavernes où les équipages se formaient, les prises se vendaient, et les gouverneurs fermaient les yeux. La ville fut aussi le siège du gouvernement de la colonie, avant Léogâne et Le Cap. En 1712, cette époque est révolue : Petit-Goâve est un bourg modeste en déclin, dont les habitants vivent surtout d'un petit commerce de denrées et de pêche côtière. Il reste un mouillage commode sur la route entre Le Cap et la côte sud, mais plus rien de la turbulence d'antan.` },
         ],
 
         population: `~1 500 habitants`,
 
         note_mj: `✅ Rôle boucanier 1660–1690 : Exquemelin, Flibustiers et boucaniers ; Du Tertre, Histoire générale des Antilles.
-✅ Déclin après 1700 : Paris a progressivement centralisé l'administration à Cap-Français et interdit les lettres de marque sauvages.
+✅ Ancien siège du gouvernement et du Conseil, transféré à Léogâne (Manioc). ⚠️ Déclin après 1700 : date précise incertaine.
 ⚠️ Population 1712 : estimation — aucun recensement précis disponible pour cette date.
 🎲 Un PJ qui cherche ici l'animation d'antan sera déçu — et c'est précisément ce décalage qui peut être narrativement intéressant.`,
     },
@@ -4673,7 +4782,7 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         garnison: `Fort de la Roche : ~30 à 50 soldats. Estimation par analogie avec les petits postes français des Antilles à population et importance comparables. Aucune source primaire directe disponible pour 1712.`,
 
         note_mj: `✅ Réputation sanitaire (fièvre jaune rare) : attestée dans les sources de l'époque — Du Tertre, Labat. Explication réelle inconnue des contemporains (altitude, absence de zones marécageuses étendues, moins de moustiques Aedes aegypti).
-✅ Fort de la Roche : construit sous d'Ogeron (~1665–1675), en état de fonctionnement au début du XVIIIe.
+⚠️ Fort de la Roche : bâti par Le Vasseur vers 1640 (à sourcer). ⚠️ État au début du XVIIIe siècle : inconnu, sans doute délabré.
 ⚠️ Garnison et population : estimations — aucune source directe.
 À ne pas confondre avec l'Isla La Tortuga vénézuélienne.`,
     },
@@ -4708,9 +4817,9 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
     {
         id: 'monte-cristi',
         nom: 'Monte Cristi',
-        type: 'port',
+        type: 'site_hist',
         rade : [5645, 2530],
-        rang: '2',
+        rang: '3',
         territoire: 'santo-domingo',
         coords: [5685, 2532],
         // ⚠️ Monte Cristi est sur la côte nord-ouest d'Hispaniola, dans la
@@ -4721,18 +4830,18 @@ En 1712, "Xaragua" n'est plus qu'un souvenir cartographique : la région est peu
         contexte: [
             {
                 de: 1712,
-                texte: `Port de la côte nord-ouest d'Hispaniola, dans la partie espagnole — mais si proche de la frontière française que son identité coloniale est équivoque. Monte Cristi est depuis longtemps un point de contact et de friction entre les boucaniers français de Tortue et les autorités espagnoles de Santo Domingo. La ville a été dévastée lors des <em>devastaciones</em> ordonnées par Madrid en 1605–1606 — les Espagnols ont délibérément brûlé les villes du nord d'Hispaniola pour priver les interlopes hollandais et français de bases commerciales. Elle s'est lentement repeuplée depuis, mais reste modeste.
+                texte: `Ancien port de la côte nord-ouest d'Hispaniola, dans la partie espagnole — mais si proche de la frontière française que son identité coloniale est équivoque. Monte Cristi est depuis longtemps un point de contact et de friction entre les boucaniers français de Tortue et les autorités espagnoles de Santo Domingo. La ville a été rasée lors des <em>devastaciones</em> ordonnées par Madrid en 1605–1606 — les Espagnols ont délibérément brûlé les villes du nord d'Hispaniola pour priver les interlopes hollandais et français de bases commerciales. Elle n'a jamais été relevée : il reste une rade, des ruines et du bétail sauvage.
 <br><br>
 Le Morne de Monte Cristi — un piton calcaire caractéristique visible depuis la mer — est l'amers de navigation le plus connu de la côte nord-ouest d'Hispaniola.`,
             },
         ],
 
-        population: `~2 000 habitants`,
+        population: `Déserte, sauf quelques éleveurs de passage`,
 
         note_mj: `✅ Devastaciones de 1605–1606, destruction délibérée des villes du nord d'Hispaniola : établi.
 ✅ Morne de Monte Cristi comme repère de navigation : établi.
 ✅ Zone de friction franco-espagnole sur la frontière nord-ouest : établi pour la période 1650–1697 ; en 1712, la frontière est fixée par Ryswick mais peu surveillée.
-⚠️ Population en 1712 : estimation — la ville se relève lentement des devastaciones.`,
+✅ Ville dépeuplée en 1605-1606 et refondée seulement en 1751 (Gutiérrez Escudero ; <em>Clío</em> 187).`,
     },
 
     // ── LA ISABELA ──────────────────────────────────────────────────────────
@@ -4748,13 +4857,13 @@ Le Morne de Monte Cristi — un piton calcaire caractéristique visible depuis l
         contexte: [
             {
                 de: 1712,
-                texte: `Ruines du premier établissement européen permanent des Amériques, fondé par Christophe Colomb en janvier 1493 sur la côte nord d'Hispaniola — quelques semaines après son premier débarquement à Guanahani. La Isabela a été abandonnée dès 1498, trop exposée aux maladies et trop éloignée des mines d'or du Cibao. Colomb lui-même l'a désertée pour fonder Santo Domingo sur la côte méridionale.
+                texte: `Ruines de la première ville européenne des Amériques, fondé par Christophe Colomb en janvier 1494, lors de son deuxième voyage, sur la côte nord d'Hispaniola. La Isabela a été abandonnée dès 1498, trop exposée aux maladies et trop éloignée des mines d'or du Cibao. Colomb lui-même l'a désertée pour fonder Santo Domingo sur la côte méridionale.
 <br><br>
 En 1712, il ne reste que quelques pans de murs envahis par la végétation sur un promontoire côtier — mais le nom figure encore sur toutes les cartes par tradition. Pour un navigateur cultivé qui longe la côte nord d'Hispaniola, aborder à La Isabela c'est fouler le premier sol colonisé d'un continent entier.`,
             },
         ],
 
-        note_mj: `✅ Fondation en janvier 1493 par Colomb, premier établissement permanent des Amériques : établi.
+        note_mj: `✅ Fondation en janvier 1494 par Colomb (en 1493, il n'avait laissé que le fort de La Navidad), premier établissement permanent des Amériques : établi.
 ✅ Abandon dès 1498 au profit de Santo Domingo : établi.
 État en 1712 : ruines côtières, site non habité — présent sur les cartes par tradition cartographique.`,
     },
@@ -4764,7 +4873,7 @@ En 1712, il ne reste que quelques pans de murs envahis par la végétation sur u
     {
         id: 'maguana',
         nom: 'San Juan de la Maguana',
-        type: 'ville',
+        type: 'site_hist',
         rang: '3',
         territoire: 'santo-domingo',
         coords: [5657, 2691],
@@ -4772,14 +4881,14 @@ En 1712, il ne reste que quelques pans de murs envahis par la végétation sur u
         contexte: [
             {
                 de: 1712,
-                texte: `Ville de l'intérieur d'Hispaniola, dans la vallée centrale entre les deux chaînes de montagnes qui traversent l'île. San Juan de la Maguana occupe le site d'un ancien caciquat taïno — Maguana était l'un des cinq grands caciquats de l'île avant la conquête. La ville espagnole fondée sur ce site vit de l'élevage extensif dans la vallée fertile et d'un commerce modeste avec Santo Domingo. L'éloignement des côtes la préserve des raids pirates mais l'isole aussi des circuits commerciaux.`,
+                texte: `Ancienne ville de l'intérieur d'Hispaniola, dans la vallée centrale entre les deux chaînes de montagnes qui traversent l'île. San Juan de la Maguana occupe le site d'un ancien caciquat taïno — Maguana était l'un des cinq grands caciquats de l'île avant la conquête. La ville espagnole a été vidée de force en 1606, comme celles du nord. En 1712, la vallée n'est plus qu'une immense pâture, où des éleveurs vendent du bétail aux Français, de l'autre côté de la frontière.`,
             },
         ],
 
-        population: `~2 000 habitants`,
+        population: `Quelques éleveurs dispersés`,
 
         note_mj: `✅ Maguana comme ancien caciquat taïno, l'un des cinq grands caciquats d'Hispaniola : établi.
-⚠️ Population en 1712 : estimation.`,
+✅ Ville dépeuplée en 1606, refondée en 1733 (Gutiérrez Escudero ; <em>Clío</em> 187).`,
     },
 
     // ── LA CONCEPCIÓN DE LA VEGA ────────────────────────────────────────────
@@ -4822,7 +4931,7 @@ En 1712, il ne reste que quelques pans de murs envahis par la végétation sur u
         contexte: [
             {
                 de: 1712,
-                texte: `Principale ville du Cibao et deuxième ville de la colonie espagnole d'Hispaniola, sur la rive du río Yaque del Norte. Fondée en 1495, elle doit son nom aux nobles espagnols (<em>caballeros</em>) qui l'ont établie. Santiago est le centre du commerce du tabac du Cibao — la région produit les feuilles les plus prisées de l'île, exportées vers l'Espagne et, par contrebande, vers les colonies anglaises et françaises voisines. La ville est aussi un nœud routier : les chemins vers Monte Cristi au nord, La Vega au sud et Santo Domingo à l'est convergent ici.`,
+                texte: `Principale ville du Cibao et deuxième ville de la colonie espagnole d'Hispaniola, sur la rive du río Yaque del Norte. Fondée en 1495, elle doit son nom aux nobles espagnols (<em>caballeros</em>) qui l'ont établie. Santiago est le centre du commerce du tabac du Cibao — la région produit les feuilles les plus prisées de l'île, exportées vers l'Espagne et, par contrebande, vers les colonies anglaises et françaises voisines. En 1690, les Français de Saint-Domingue l'ont prise et brûlée. La ville est aussi un nœud routier : les chemins vers Monte Cristi au nord, La Vega au sud et Santo Domingo à l'est convergent ici.`,
             },
         ],
 
@@ -4830,7 +4939,8 @@ En 1712, il ne reste que quelques pans de murs envahis par la végétation sur u
 
         note_mj: `✅ Fondation 1495, tabac du Cibao : établi.
 ✅ Commerce interlope du tabac avec colonies anglaises et françaises : établi (Moya Pons, <em>Historia del Caribe</em>).
-⚠️ Population en 1712 : estimation.`,
+⚠️ Population en 1712 : estimation.
+⚠️ Prise par les Français de Cussy en 1690 (à sourcer).`,
     },
 
     // ── SEIBO / HIGÜEY / SABANA DE HIGÜEY ───────────────────────────────────
@@ -4870,7 +4980,7 @@ En 1712, il ne reste que quelques pans de murs envahis par la végétation sur u
 
     {
         id: 'ocoa',
-        nom: 'San José de Ocoa',
+        nom: 'Vallée d\'Ocoa',
         type: 'ville',
         rang: '3',
         territoire: 'santo-domingo',
@@ -4882,13 +4992,13 @@ En 1712, il ne reste que quelques pans de murs envahis par la végétation sur u
         contexte: [
             {
                 de: 1712,
-                texte: `Bourg de la vallée d'Ocoa, dans les contreforts méridionaux de la cordillère centrale d'Hispaniola — le nom "Hato de Dom Cavalgero" visible sur la carte désigne la propriété d'un notable local, non la ville elle-même. La vallée d'Ocoa est une zone d'élevage extensif — les hatos sont la structure économique dominante de la colonie espagnole d'Hispaniola — d'immenses propriétés d'élevage extensif de bovins et de porcs, dont les cuirs et les graisses sont exportés vers l'Espagne. Les propriétaires de hatos constituent l'oligarchie créole de Santo Domingo ; leurs propriétés couvrent des dizaines de milliers d'hectares. Ocoa est un bourg agricole de l'intérieur, loin des circuits commerciaux côtiers.`,
+                texte: `Vallée d'élevage, dans les contreforts méridionaux de la cordillère centrale d'Hispaniola — le nom "Hato de Dom Cavalgero" visible sur la carte désigne la propriété d'un notable local. La vallée d'Ocoa est une zone d'élevage extensif — les hatos sont la structure économique dominante de la colonie espagnole d'Hispaniola — d'immenses propriétés d'élevage extensif de bovins et de porcs, dont les cuirs et les graisses sont exportés vers l'Espagne. Les propriétaires de hatos constituent l'oligarchie créole de Santo Domingo ; leurs propriétés couvrent des dizaines de milliers d'hectares. Aucun bourg ici : des enclos, quelques cases et beaucoup de bêtes.`,
             },
         ],
 
-        population: `~1 000 habitants`,
+        population: `Quelques éleveurs et leurs esclaves`,
 
-        note_mj: `⚠️ "Hastio de Dom. Cavalgero" sur la Jaillot est une annotation de propriété foncière (hato d'un don Caballero), pas le nom de la ville.<br>✅ Hatos comme structure économique dominante de Santo Domingo : établi (Moya Pons).<br>⚠️ Population : estimation.`,
+        note_mj: `⚠️ "Hastio de Dom. Cavalgero" sur la Jaillot est une annotation de propriété foncière (hato d'un don Caballero), pas le nom de la ville.<br>⚠️ Hatos comme structure économique dominante de Santo Domingo : établi (Moya Pons).<br>✅ Le bourg de San José de Ocoa n'est fondé qu'au début du XIXe siècle (à sourcer).`,
     },
 
     // ── SAN JUAN (PORTO RICO) ─────────────────────────────────────────────
@@ -4983,7 +5093,7 @@ En 1712, les installations permanentes sont encore modestes — les grands arsen
         population: `Quelques centaines — personnel naval, artisans, esclaves employés aux chantiers`,
 
         garnison: `Batteries côtières aux deux pointes de l'entrée : ~60 à 80 soldats et artilleurs.<br>
-Aucun fort majeur en 1712 — les défenses seront renforcées progressivement au cours du siècle.`,
+Fort Berkeley (1704) garde l'entrée ; aucun fort majeur en 1712 — les défenses seront renforcées progressivement au cours du siècle.`,
 
         note_mj: `✅ Qualités nautiques d'English Harbour (rade fermée, carénage possible) : établi.<br>
 ✅ Nelson's Dockyard — installations permanentes majeures construites à partir des années 1740–1780 : établi. En 1712, les infrastructures sont rudimentaires.<br>
@@ -5027,12 +5137,13 @@ Petite garnison pour une île dont la survie repose sur la neutralité commercia
         coords: [7044, 2862],
 
         contexte: [
-            { de: 1712, texte: `Capitale de Saint-Kitts depuis le début de la colonisation anglaise (1623). Basseterre s'étend dans une plaine basse ouverte sur la côte sous le vent — position commode pour le commerce mais sans défense naturelle. La défense de l'île repose sur Brimstone Hill, à une dizaine de kilomètres au nord-ouest. Depuis le traité d'Utrecht (1713), la partie française de l'île a été cédée à la Grande-Bretagne — ses anciennes habitations sont rachetées à bas prix par les planteurs anglais, alimentant une spéculation foncière intense.` },
+            { de: 1712, texte: `Ancienne capitale des Français de Saint-Christophe. L'île était partagée : eux aux deux bouts, les Anglais au milieu, autour d'Old Road. Les Anglais ont pris la partie française en 1702. Basseterre s'étend dans une plaine basse ouverte sur la côte sous le vent — position commode pour le commerce mais sans défense naturelle. La défense de l'île repose sur Brimstone Hill, à une dizaine de kilomètres au nord-ouest. Depuis le traité d'Utrecht (1713), la partie française de l'île a été cédée à la Grande-Bretagne — ses anciennes habitations sont rachetées à bas prix par les planteurs anglais, alimentant une spéculation foncière intense.` },
         ],
 
         population: `~5 000 habitants à Basseterre`,
 
         note_mj: `✅ Cession de la partie française par Utrecht 1713 : établi.<br>
+⚠️ Basseterre, chef-lieu français, ne devient la capitale britannique qu'en 1727 (à sourcer).<br>
 ✅ Spéculation foncière post-Utrecht : Wikipedia EN (Saint Kitts).<br>
 La défense de l'île est assurée depuis Brimstone Hill — voir entrée dédiée.`,
     },
@@ -5040,7 +5151,6 @@ La défense de l'île est assurée depuis Brimstone Hill — voir entrée dédi�
     {
         id: 'brimstone-hill',
         nom: 'Fort Brimstone Hill',
-        capitale: true,
         type: 'fort',
         territoire: 'saint-christophe',
         coords: [7027, 2852],
@@ -5099,6 +5209,7 @@ En 1712, Brimstone Hill est encore en construction dans sa forme définitive —
         rade : [7312, 3288],
         territoire: 'martinique',
         coords: [7325, 3278],
+        garnison: `Un fort modeste au bord de l'eau, quelques dizaines de soldats (estimation).`,
 
         contexte: `Premier port commercial de la Martinique et ville la plus peuplée de l'île — en tout point l'opposé de Fort-Royal. Saint-Pierre s'étend en croissant au pied de la Montagne Pelée sur la côte nord-ouest, face à une rade ouverte mais fréquentée en permanence.<br>
 Les comptoirs des négociants bordelais et nantais s'alignent sur le front de mer ; les navires négriers y débarquent leur cargaison ; les rhums et les sucres partent pour la France. Le commerce interlope avec les Hollandais de Curaçao et de Saint-Eustache est structurel — Saint-Pierre est l'endroit où l'on peut acheter ce que le monopole colonial interdit d'importer officiellement.<br>
@@ -5109,7 +5220,7 @@ Tout capitaine avec une cargaison d'origine incertaine y trouvera preneur. C'est
         note_mj: `✅ Saint-Pierre comme capitale marchande, comptoirs bordelais : Butel (2002) ; Debien (1974).<br>
 ✅ Rôle dans le Gaoulé 1717 : ANOM ; Wikipedia FR.<br>
 Saint-Pierre sera détruite le 8 mai 1902 par l'éruption de la Montagne Pelée — en 1712 le volcan est au repos, mais les tremblements de terre sont réguliers et la population en a conscience.<br>
-Pas de fort propre — des batteries côtières légères.`,
+⚠️ Un fort existe près de la rade depuis le XVIIe siècle (à sourcer) ; effectif inconnu.`,
     },
 
     // ── LA PELÉE (MARTINIQUE) ────────────────────────────────────────────────
@@ -5127,7 +5238,7 @@ Pas de fort propre — des batteries côtières légères.`,
                 de: 1712,
                 texte: `Volcan actif dominant le nord de la Martinique depuis 1 397 mètres. La Montagne Pelée est en 1712 un volcan qui fume par intermittence — des colonnes de vapeur et de soufre s'échappent du cratère, visibles depuis Fort-Royal et depuis les navires au large. Les habitants de Saint-Pierre, au pied du volcan, vivent depuis un siècle avec ce voisinage volcanique sans que jamais une éruption majeure ne se soit produite. Le volcan est considéré comme un repère et une curiosité plutôt que comme une menace réelle.
 <br><br>
-Cette tranquillité prendra fin le 8 mai 1902, lorsqu'une nuée ardente détruira Saint-Pierre en quelques minutes et tuera 30 000 personnes — la pire éruption volcanique de l'histoire moderne. En 1712, rien ne laisse présager cette catastrophe.`,
+Cette tranquillité prendra fin le 8 mai 1902, lorsqu'une nuée ardente détruira Saint-Pierre en quelques minutes et tuera 30 000 personnes — l'éruption la plus meurtrière du XXe siècle. En 1712, rien ne laisse présager cette catastrophe.`,
             },
         ],
 
@@ -5151,7 +5262,7 @@ Cette tranquillité prendra fin le 8 mai 1902, lorsqu'une nuée ardente détruir
         contexte: [
             {
                 de: 1712, texte: `Capitale administrative de la Guadeloupe, sur la côte sous le vent de la partie volcanique de l'île. Le <strong>Fort Saint-Charles</strong> domine la ville et le mouillage.<br>
-Centre gouvernemental et militaire, Basse-Terre est moins active commercialement que Pointe-à-Pitre sur Grande-Terre — mais c'est là que réside le gouverneur particulier de Guadeloupe, sous l'autorité du gouverneur général des Îles du Vent à Fort-Royal.` },
+Centre gouvernemental et militaire, Basse-Terre est aussi la seule vraie ville de l'île ; Grande-Terre n'a encore que des bourgs. C'est là que réside le gouverneur particulier de Guadeloupe, sous l'autorité du gouverneur général des Îles du Vent à Fort-Royal.` },
         ],
 
         population: `~3 000 habitants à Basse-Terre ; ~25 000 sur l'ensemble de l'île (dont ~18 000 esclaves)`,
@@ -5159,7 +5270,8 @@ Centre gouvernemental et militaire, Basse-Terre est moins active commercialement
         garnison: `Fort Saint-Charles : ~150 soldats.`,
 
         note_mj: `✅ Basse-Terre comme capitale administrative, Fort Saint-Charles : établi.<br>
-⚠️ Garnison : estimation par analogie avec Fort-Royal, compte tenu du rang secondaire de Basse-Terre dans la hiérarchie des Îles du Vent.`,
+⚠️ Garnison : estimation par analogie avec Fort-Royal, compte tenu du rang secondaire de Basse-Terre dans la hiérarchie des Îles du Vent.
+<br>⚠️ Pointe-à-Pitre n'est fondée que dans les années 1760 (à sourcer).`,
     },
 
     // ── LA SOUFRIÈRE (GUADELOUPE) ───────────────────────────────────────────
@@ -5198,13 +5310,13 @@ Centre gouvernemental et militaire, Basse-Terre est moins active commercialement
         contexte: [
             {
                 de: 1712,
-                texte: `Plus haut sommet des petites Antilles (1 447 mètres), dominant l'île de la Dominique depuis son extrémité nord. Le Morne Diablotin est visible depuis la mer à très grande distance — depuis la Guadeloupe au nord comme depuis la Martinique au sud, par temps dégagé. Pour les navigateurs des petites Antilles, c'est le principal amers de la chaîne insulaire entre Porto Rico et Sainte-Lucie : son profil caractéristique permet de situer la Dominique sans ambiguïté, et donc de corriger sa route dans l'arc antillais.
+                texte: `Deuxième sommet des petites Antilles (1 447 mètres), juste après la Soufrière de Guadeloupe, dominant l'île de la Dominique depuis son extrémité nord. Le Morne Diablotin est visible depuis la mer à très grande distance — depuis la Guadeloupe au nord comme depuis la Martinique au sud, par temps dégagé. Pour les navigateurs des petites Antilles, c'est le principal amers de la chaîne insulaire entre Porto Rico et Sainte-Lucie : son profil caractéristique permet de situer la Dominique sans ambiguïté, et donc de corriger sa route dans l'arc antillais.
 <br><br>
 L'île de la Dominique est en 1712 sous contrôle nominal français mais en réalité habitée principalement par les Kalinagos (Carib) — la seule île des petites Antilles que les Européens n'ont pas réussi à coloniser durablement. Le traité de 1660 entre France, Angleterre et Carib a théoriquement réservé la Dominique et Saint-Vincent aux Kalinagos, mais des colons français s'y sont installés malgré tout sur les côtes.`,
             },
         ],
 
-        note_mj: `✅ Morne Diablotin (1 447 m), point culminant des petites Antilles : établi.
+        note_mj: `✅ Morne Diablotin (1 447 m), derrière la Soufrière de Guadeloupe (1 467 m) : établi.
 ✅ Dominique comme île kalinago — traité de 1660 : établi.
 ✅ Rôle de repère de navigation dans l'arc antillais : établi par les sources de navigation de l'époque.`,
     },
@@ -5224,7 +5336,7 @@ L'île de la Dominique est en 1712 sous contrôle nominal français mais en réa
 <br><br>
 Le <strong>Fort Charles</strong> (position de Needham's Point) commande l'entrée de la baie depuis la pointe méridionale.`,
 
-        population: `~50 000 habitants (dont ~42 000 esclaves) — la colonie la plus peuplée des Antilles britanniques`,
+        population: `~10 000 habitants en ville (estimation) ; ~50 000 sur toute l'île, dont ~42 000 esclaves — la colonie la plus peuplée des Antilles britanniques`,
 
         garnison: `Fort Charles / Needham's Point : ~150 soldats d'infanterie régulière`,
 
@@ -5262,7 +5374,7 @@ Le <strong>Fort Charles</strong> (position de Needham's Point) commande l'entré
 
     {
         id: 'saint-georges-grenade',
-        nom: "Saint-George's",
+        nom: 'Fort-Royal de la Grenade (Saint George\'s)',
         capitale: true,
         type: 'port',
         rade : [7268, 3777],
@@ -5271,14 +5383,15 @@ Le <strong>Fort Charles</strong> (position de Needham's Point) commande l'entré
 
         contexte: [
             {
-                de: 1712, texte: `Capitale et unique port notable de la Grenade française. Saint-George's est bâtie autour d'une rade en fer à cheval, l'une des plus belles des Petites Antilles. La ville exporte sucre, cacao, indigo et les premières muscades qui feront la réputation de l'île.<br>
-Point de passage entre les Antilles françaises du nord et Trinidad espagnole au sud, Saint-George's est aussi une escale pour le commerce interlope avec le Venezuela. L'éloignement de Fort-Royal lui confère une autonomie de fait que les gouverneurs successifs gèrent avec pragmatisme.` },
+                de: 1712, texte: `Capitale et unique port notable de la Grenade française. Fort-Royal, future Saint George's, est bâtie autour d'une rade en fer à cheval, l'une des plus belles des Petites Antilles. La ville exporte sucre, cacao et indigo. Un fort de pierre tout neuf domine la rade.<br>
+Point de passage entre les Antilles françaises du nord et Trinidad espagnole au sud, Fort-Royal est aussi une escale pour le commerce interlope avec le Venezuela. L'éloignement de Fort-Royal lui confère une autonomie de fait que les gouverneurs successifs gèrent avec pragmatisme.` },
         ],
 
         population: `~2 500 habitants`,
 
-        note_mj: `✅ Rôle commercial — cacao, sucre, muscade naissante : carte-data.js (grenade).<br>
-Pas de fort majeur en 1712 — des batteries côtières légères.`,
+        note_mj: `⚠️ Rôle commercial — cacao, sucre : carte-data.js (grenade). La muscade n'arrive qu'au XIXe siècle (à sourcer).<br>
+⚠️ Fort Royal, en pierre, bâti vers 1706-1710 (le futur Fort George) (à sourcer).
+✅ Le nom de Saint George's vient des Anglais, après 1763.`,
     },
 
     // ── BERMUDES ─────────────────────────────────────────────
@@ -5300,6 +5413,6 @@ Pas de fort majeur en 1712 — des batteries côtières légères.`,
 
         note_mj: `✅ Réputation des chantiers bermudiens et des pilotes : établi (sources maritimes générales).<br>
 ✅ Bermudiens parmi les pirates de Nassau : <em>Calendar of State Papers Colonial</em>.<br>
-Fort Hamilton : construit à partir de 1620 environ, en état modeste à cette période — davantage une batterie côtière qu'un vrai fort de garnison.`,
+Plusieurs petits forts côtiers gardent les passes depuis les années 1610. ⚠️ Fort Hamilton, cité par l'ancienne fiche, est du XIXe siècle (à sourcer).`,
     },
 ];

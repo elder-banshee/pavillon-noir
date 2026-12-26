@@ -59,6 +59,7 @@
    *   limite   : nombre max de résultats (défaut 12 pour 'tout', 8 pour 'navig')
    *   mj       : boolean — mode MJ actif (défaut false)
    *   annee    : number  — année de jeu (défaut Infinity)
+   *   garder   : (ville) => boolean — écarte des villes avant de limiter la liste (optionnel)
    *
    * @returns {Array} Tableau de résultats enrichis :
    *   { type, item, id, nom, matchTag, territoire, parenthese }
@@ -73,6 +74,7 @@
                   : (typeof CARTE_ANNEE_REFERENCE !== 'undefined'
                       ? CARTE_ANNEE_REFERENCE
                       : Infinity)),
+      garder = null,
     } = options || {};
 
     const qLow = normaliser(q);
@@ -115,6 +117,7 @@
           if (normaliser(tag).includes(qLow)) { matchTag = tag; break; }
         }
         if (!matchTag) return;
+        if (garder && !garder(ville)) return;
         resultats.push({ type: 'ville', item: ville, nom: ville.nom, matchTag });
       });
     }
@@ -253,7 +256,7 @@
    *   onEchap(gh)                 — appelé sur Échap (optionnel)
    *   onPositionner()             — hook après rendu suggestions (optionnel, ex : téléportation modale)
    *   onBlur(gh)                  — hook sur blur de l'input (optionnel)
-   *   msgAucunResultat            — texte du message "aucun résultat" (défaut : 'Aucun résultat')
+   *   msgAucunResultat            — message "aucun résultat", texte ou fonction de q (défaut : 'Aucun résultat')
    */
   function initChampRecherche(input, fantome, suggestions, opts) {
     const {
@@ -308,7 +311,8 @@
       suggestionFantomeId = null;
 
       if (!resultats.length) {
-        suggestions.innerHTML = `<li class="carte-recherche-vide">${escapeHtml(msgAucunResultat)}</li>`;
+        const msg = typeof msgAucunResultat === 'function' ? msgAucunResultat(q) : msgAucunResultat;
+        suggestions.innerHTML = `<li class="carte-recherche-vide">${escapeHtml(msg)}</li>`;
         onPositionner();
         gh.vider();
         input.setAttribute('aria-expanded', 'true');

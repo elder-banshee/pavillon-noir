@@ -1999,11 +1999,11 @@
   // hors dépôt (Journal/REPRISE_94.md).
   const MORCEAUX_FLUVIAUX = new Set(['surface', 'rail', 'terminal_rail', 'prolongement', 'joint']);
   const MESSAGES_MAILLAGE = {
-    ancrage_hors_reseau: 'Aucun chenal navigable proche du depart ou de l arrivee.',
-    bassins_distincts: 'Aucune route possible : le depart et l arrivee sont dans des bassins sans communication.',
-    acces_interdit: 'Tirant d eau trop fort pour les cours d eau a emprunter.',
+    ancrage_hors_reseau: "Aucun chenal navigable proche du départ ou de l'arrivée.",
+    bassins_distincts: "Aucune route possible : aucune voie d'eau ne relie le départ à l'arrivée.",
+    acces_interdit: "Tirant d'eau trop fort pour les cours d'eau à emprunter.",
     aucun_chemin_avec_physique: 'Aucune route praticable avec ce navire et ces conditions.',
-    limite_recherche: 'Recherche interrompue : itineraire trop complexe.',
+    limite_recherche: 'Recherche interrompue : itinéraire trop complexe.',
   };
   let reseauMaillageCache = null;
 
@@ -2107,6 +2107,24 @@
       commun = inter;
     }
     return -1;
+  }
+
+  // Ce lieu peut-il suivre les étapes déjà choisies ? Les bassins d'un lieu ne dépendent
+  // que de sa position : ils sont gardés en mémoire.
+  const bassinsLieuCache = new Map();
+  function bassinsDuLieu(lieu) {
+    const p = pointRoutePort(lieu);
+    const cle = `${p.x},${p.y}`;
+    if (!bassinsLieuCache.has(cle)) bassinsLieuCache.set(cle, bassinsDuPoint(p));
+    return bassinsLieuCache.get(cle);
+  }
+  function lieuRelie(lieu, precedents) {
+    const b = bassinsDuLieu(lieu);
+    if (!b.size) return true; // hors réseau : le calcul donnera l'erreur détaillée
+    return precedents.every(p => {
+      const autres = bassinsDuLieu(p);
+      return !autres.size || [...autres].some(x => b.has(x));
+    });
   }
 
   // ── Calcul hors du fil principal (Web Worker, js/pilote-worker.js) ──────────
@@ -2412,10 +2430,12 @@
     document.addEventListener('keydown', surTouche, true);
   }
 
-  function resultatsPorts(q) {
-    const resultatsVilles = window.RC.rechercheVilles(q, { filtre: 'navig' });
+  // precedents : lieux déjà choisis avant ce champ ; ceux d'un autre bassin sont écartés.
+  function resultatsPorts(q, precedents = []) {
+    const garder = precedents.length ? v => lieuRelie(v, precedents) : null;
+    const resultatsVilles = window.RC.rechercheVilles(q, { filtre: 'navig', garder });
     const navire = entreeNavirePJ();
-    if (navire) {
+    if (navire && (!garder || garder(navire))) {
       const qLow = window.RC.normaliser(q);
       const matchNavire = [navire.nom, ...navire.tags].some(t =>
         window.RC.normaliser(t).includes(qLow)
@@ -2571,8 +2591,17 @@
     return { x: coords[0], y: coords[1] };
   }
 
-  function initChampPort(input, fantome, suggestions) {
+  // champsPrecedents : renvoie les champs placés avant celui-ci dans l'itinéraire. Le filtre
+  // ne regarde que vers l'amont : le départ reste toujours libre.
+  function initChampPort(input, fantome, suggestions, champsPrecedents = () => []) {
     if (!input || !fantome || !suggestions) return;
+
+    const lieuxPrecedents = () => champsPrecedents()
+      .map(champ => champ.dataset.portId && trouverPort(champ.dataset.portId))
+      .filter(Boolean);
+
+    // Un texte retapé ne désigne plus le lieu choisi auparavant.
+    input.addEventListener('input', () => { input.dataset.portId = ''; });
 
     // Parent d'origine du volet suggestions (pour le remettre à sa place à la fermeture)
     const suggestionsParent = suggestions.parentNode;
@@ -2602,7 +2631,7 @@
     }
 
     const champ = window.RC.initChampRecherche(input, fantome, suggestions, {
-      obtenirResultats: q => resultatsPorts(q),
+      obtenirResultats: q => resultatsPorts(q, lieuxPrecedents()),
       rendreItem,
       onChoisir: (li, valeur, gh) => {
         input.value         = valeur;
@@ -2635,7 +2664,12 @@
           volet.style.display = 'none';
         }
       },
-      msgAucunResultat: 'Aucun port',
+      msgAucunResultat: q => {
+        const precedents = lieuxPrecedents();
+        return precedents.length && resultatsPorts(q).length
+          ? `Aucune route par l'eau depuis ${precedents[precedents.length - 1].nom}`
+          : 'Aucun port';
+      },
     });
   }
 
@@ -2914,7 +2948,7 @@
     }
 
     initChampPort(inputA, panneau.querySelector('#nav-jaillot-a-fantome'), panneau.querySelector('#nav-jaillot-a-suggestions'));
-    initChampPort(inputB, panneau.querySelector('#nav-jaillot-b-fantome'), panneau.querySelector('#nav-jaillot-b-suggestions'));
+    initChampPort(inputB, panneau.querySelector('#nav-jaillot-b-fantome'), panneau.querySelector('#nav-jaillot-b-suggestions'), () => [inputA]);
     panneau.querySelectorAll('[data-choix-carte]').forEach(bouton => {
       bouton.addEventListener('click', () => choisirPointSurCarte(panneau.querySelector('#' + bouton.dataset.choixCarte)));
     });
@@ -3285,7 +3319,8 @@
     const input = li.querySelector('input');
     const fantome = li.querySelector(`#${fantomeId}`);
     const suggestions = li.querySelector(`#${suggestId}`);
-    initChampPort(input, fantome, suggestions);
+    initChampPort(input, fantome, suggestions, () =>
+      [...document.querySelectorAll('#nav-modale-etapes .nav-modale-etape-champ input')].slice(0, index));
 
     input.addEventListener('change', () => {
       if (etatModale[index]) etatModale[index] = {
@@ -3490,7 +3525,7 @@
         if (jeton !== jetonCalculRoute) return; // une demande plus récente a pris la main
         if (horsBassin >= 0) {
           const p = ports[horsBassin];
-          throw new Error(`Itinéraire impossible : ${p.nom || p.label || p.id || 'une étape'} se trouve dans un bassin sans communication avec ${horsBassin === 0 ? 'les autres points' : 'les points précédents'}.`);
+          throw new Error(`Itinéraire impossible : ${p.nom || p.label || p.id || 'une étape'} n'est relié par aucune voie d'eau ${horsBassin === 0 ? 'aux autres points' : 'aux points précédents'}.`);
         }
 
         for (let i = 0; i < ports.length - 1; i++) {

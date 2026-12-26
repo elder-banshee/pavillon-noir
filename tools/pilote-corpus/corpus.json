@@ -33,11 +33,11 @@
     { "id": "FL-06", "categorie": "fluvial", "depart": "puerto-espana", "arrivee": "st-thomas-guayana", "attendu": "possible", "note": "Delta et cours de l'Orenoque." },
     { "id": "FL-07", "categorie": "fluvial", "depart": "nieuw-middelburg", "arrivee": "fort-kyk-over-al", "attendu": "possible", "note": "Essequibo." },
     { "id": "FL-08", "categorie": "fluvial", "depart": "fort-san-lorenzo", "arrivee": "venta-de-cruzes", "attendu": "possible", "note": "Remontee du Chagres." },
-    { "id": "FL-09", "categorie": "fluvial", "depart": "campeche", "arrivee": "villahermosa", "attendu": "possible", "note": "Arrivee fluviale cote du golfe." },
+    { "id": "FL-09", "categorie": "fluvial", "depart": "campeche", "arrivee": [1678, 2846], "attendu": "possible", "note": "Arrivee fluviale cote du golfe." },
     { "id": "IM-01", "categorie": "impossible", "depart": "nassau", "arrivee": "mexico", "attendu": "impossible", "note": "Lac de Mexico non navigable." },
     { "id": "IM-02", "categorie": "impossible", "depart": "nassau", "arrivee": "acapulco", "attendu": "impossible", "note": "Pacifique inaccessible depuis l'Atlantique sur cette carte." },
     { "id": "IM-03", "categorie": "impossible", "depart": "cartagena", "arrivee": "panama-city", "attendu": "impossible", "note": "Isthme de Panama." },
-    { "id": "FL-10", "categorie": "fluvial", "depart": "acapulco", "arrivee": "los-angeles", "attendu": "possible", "note": "Puebla de los Angeles par le Rio de los Yopes (confirme par Ronan le 19/12/2026). Le Yopes se jette dans le Pacifique pres d'Acapulco : depart change de Veracruz a Acapulco le 20/12 (Golfe -> Pacifique impossible). Repere fluvial pose le 20/12." },
+    { "id": "FL-10", "categorie": "fluvial", "depart": "acapulco", "arrivee": [793, 2358], "attendu": "possible", "note": "Haut du Rio de los Yopes, au pied de Puebla (confirme par Ronan le 19/12/2026 ; Puebla n'a plus de rade depuis le 26/12, point vise directement). Le Yopes se jette dans le Pacifique pres d'Acapulco : depart change de Veracruz a Acapulco le 20/12 (Golfe -> Pacifique impossible). Repere fluvial pose le 20/12." },
     { "id": "FL-11", "categorie": "fluvial", "depart": "truxillo-maracaibo", "arrivee": "charles-town", "attendu": "possible", "note": "Lac de Maracaibo, mer, puis rade de Charleston : lac et fleuve aux deux bouts d'un trajet maritime (cas signale par Ronan le 21/12/2026)." },
     { "id": "FL-12", "categorie": "fluvial", "depart": "charles-town", "arrivee": "truxillo-maracaibo", "attendu": "possible", "note": "Retour de FL-11." }
   ]

@@ -750,14 +750,14 @@ Né à Lima, il inaugure une ère de stabilité et de réformes administratives.
             {
                 de: 1712,
                 texte: `<strong>La pression anglaise :</strong><br>
-La côte caraïbe est pratiquement sans défense contre les incursions anglaises. Les coupeurs de bois de Campêche (<em>logwood</em>) s'installent durablement dans la baie du Belize, source de friction permanente entre Madrid et Londres. La Laguna de Términos, à l'ouest, est une enclave anglaise de fait que le Yucatán ne peut expulser seul.`,
+La côte caraïbe est pratiquement sans défense contre les incursions anglaises. Les coupeurs de bois de Campêche (<em>logwood</em>) s'installent durablement dans la baie du Belize, source de friction permanente entre Madrid et Londres. La Laguna de Términos, à l'ouest, est une enclave anglaise de fait que le Yucatán ne peut expulser seul. À l'est, il n'y a plus personne pour surveiller la mer : Bacalar (<em>Salamanca</em> sur la carte), pillée en 1652, est en ruine, et ses habitants vivent dans l'intérieur.`,
             },
 
             // ── Expulsion de la Laguna de Términos ────────────────
             {
                 de: 1716, a: 1720,
                 texte: `<strong>L'expulsion de la Laguna de Términos :</strong><br>
-En 1716, le vice-roi Valero envoie une expédition depuis Veracruz pour chasser les Britanniques de la Laguna de Términos — opération réussie militairement mais incapable de résoudre durablement la pression anglaise sur le Belize voisin.`,
+En décembre 1716, une expédition armée à Veracruz par ordre du vice-roi Valero, sous Alonso Felipe de Andrade, chasse les Britanniques de la Laguna de Términos. Le 16 juillet 1717, environ deux cents Anglais tentent de reprendre l'île : ils sont repoussés, mais Andrade est tué. L'Espagne garde la lagune et y laisse un fort ; les coupeurs de bois se regroupent au Belize.`,
             },
         ],
 
@@ -766,7 +766,7 @@ En 1716, le vice-roi Valero envoie une expédition depuis Veracruz pour chasser 
         population_approx: `~250 000 habitants<br>(dont ~225 000 Mayas)`,
         economie: 'Indigo, bétail, sel, bois de Campêche (logwood), contrebande avec les Anglais',
 
-        note_mj: `Capitainerie générale distincte de la Nouvelle-Espagne depuis 1617. Séquence des gouverneurs : Wikipedia EN (Governor of Yucatán). Note : Alonso de Meneses appartient à la même famille que Francisco de Meneses, président de l'Audiencia de Santafé destitué par ses propres oidores en 1715 — coïncidence notable dans les réseaux coloniaux.`,
+        note_mj: `Capitainerie générale distincte de la Nouvelle-Espagne depuis 1617. Séquence des gouverneurs : Wikipedia EN (Governor of Yucatán). ✅ Bacalar abandonnée après 1652, repeuplée en 1727-1733 : <em>Vegueta</em> 16 (2016) ; Redalyc 15264516006. ✅ Expédition de Términos et contre-attaque du 16 juillet 1717 : INAH, <em>Glifos</em>. Note : Alonso de Meneses appartient à la même famille que Francisco de Meneses, président de l'Audiencia de Santafé destitué par ses propres oidores en 1715 — coïncidence notable dans les réseaux coloniaux.`,
     },
 
     {
@@ -828,7 +828,7 @@ Sur la route entre la Jamaïque et le golfe du Mexique, les atolls restent des e
             {
                 de: 1712,
                 texte: `<strong>Tension hispano-anglaise :</strong><br>
-L'Espagne proteste régulièrement contre la présence anglaise dans ces eaux, mais Bacalar — tête de pont espagnole dans la région — n'est qu'un poste ouvert sans défense organisée. Madrid ne dispose d'aucun moyen de surveillance efficace sur les atolls au large.`,
+L'Espagne proteste régulièrement contre la présence anglaise dans ces eaux, mais Bacalar, sa seule ville sur cette côte, est abandonnée et en ruine depuis les pillages de 1652. Madrid ne dispose d'aucun moyen de surveillance efficace sur les atolls au large.`,
             },
         ],
 
@@ -838,7 +838,7 @@ L'Espagne proteste régulièrement contre la présence anglaise dans ces eaux, m
         economie: 'Bois de campêche (logwood), eau douce (ressource stratégique), pêche, mouillage de refuge',
 
         note_mj: `✅ Barbe-Noire à Turneffe, 4–5 avril 1718 — capture du sloop Adventure de David Herriot (sources concordantes).
-    ✅ Bacalar / Salamanca : fort inachevé avant 1729 (Wikipedia EN, Bacalar).
+    ✅ Bacalar / Salamanca : abandonnée après 1652, repeuplée et fortifiée entre 1727 et 1733 (<em>Vegueta</em> 16, 2016). Aucun poste espagnol en 1712.
     ⚠️ Toponymes Jaillot : Lamanay → Turneffe (très probable) ; Zaratan → Lighthouse Reef (probable) ; Ilbob, Quita Zuno → non identifiés avec certitude.`,
     },
 
@@ -2363,6 +2363,13 @@ Il prend le gouvernorat en juin 1718, dans le sillage de la répression anti-pir
 Le séisme de 1692 a englouti les deux tiers de Port Royal — mais la ville n'a pas disparu. Elle continue d'exister comme base navale et lieu d'exécution des pirates (le Gallows Point). La population civile s'est reportée sur la rive opposée, où Kingston a été fondée en 1693. Les deux sites sont distincts et séparés par la baie.`,
             },
 
+            // ── Ouragan du 28 août 1712 ────────────────────────────
+            {
+                de: 1712, a: 1714,
+                texte: `<strong>L'ouragan du 28 août 1712 :</strong><br>
+En une nuit, l'île est ravagée, surtout à l'est et le long de la côte sud. Les cannes et les vivres sont couchés dans les champs, les toits arrachés, les montagnes pelées comme en hiver. Une quarantaine de navires coulent ou s'échouent dans le havre de Port Royal, et les quais de Kingston sont détruits. Les planteurs se disent à demi ruinés.`,
+            },
+
             // ── Commerce interlope ─────────────────────────────────
             {
                 de: 1712,
@@ -2410,6 +2417,7 @@ Lawes poursuit sa politique de fer. En 1721, Charles Vane, l'un des derniers cap
         economie: 'Sucre, rhum, indigo ; commerce interlope avec les colonies espagnoles ; transit du butin pirate (1712–1718)',
 
         note_mj: `✅ Succession des gouverneurs : Feurtado/Cundall, Historic Jamaica ; Wikipedia EN.
+    ✅ Ouragan du 28 août 1712 : lettre du gouverneur Hamilton, 10 octobre 1712 (Calendar of State Papers Colonial, vol. 27). Détail des navires : voir Kingston.
     ✅ Complicité Hamilton : Calendar of State Papers Colonial ; Woodard, Republic of Pirates (2008).
     ✅ Affaire Rackham 1720 : Johnson, General History (1724) ; Wikipedia EN (Calico Jack).
     ✅ Port Royal / Kingston : Dunn, Sugar and Slaves (1972) ; Pawson & Buisseret, Port Royal, Jamaica (1975).`,

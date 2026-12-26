@@ -189,3 +189,49 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **Golfe de San Miguel** (demande de Ronan) : 2,2 nœuds, d'après des maximums de 3 à 4 nœuds. Il se navigue comme la mer : une cellule marine peut donc porter une marée (`cellulesMer` dans `types-cours.json`), avec la même règle (`avecMaree`, `pilote-maillage.js`). Cellules `107_84` et `108_85`, l'entonnoir de Jaillot ; même valeur aux embouchures du Congo, du Tuira, du Balsas et du Sambú. Plus haut sur les rivières, rien n'est compté, faute de relevé. Sloop, du fond du golfe vers le large : 24,2 → 19,0 h l'été, 15,6 → 13,4 h l'hiver ; Panama ↔ El Real : 1 à 3 h de moins. Aucune route témoin ne change.
 - **Zone Editor** : double flèche sur les cellules à marée, et ligne « Marée » dans le panneau ; en mer, la ligne « Marée en mer » seulement.
 - **Contrôles** : référence réenregistrée, routes conformes, `tester-worker.js` 12 identiques, maillage, rails, carte de travail et synchronisation de la grille sans différence.
+
+## 19. Villes accessibles par l'eau (26/12/2026)
+
+- **Règle de Ronan** : une ville avec une rade est un `port`. L'icône dit ainsi sans ambiguïté ce qu'un navire peut atteindre. Forts et sites avec une rade gardent leur type et leur icône.
+- **Critère** : une source ou notre fiche, pas la proximité de l'eau. Sur la Jaillot, 57 villes sur 76 étaient à moins de 40 px d'une eau navigable, dont Barquisimeto.
+- **17 villes deviennent des ports**. Attestés : La Possession, Lavelia, Chiriquí, Nicoya, Tenerife, Tamalameque, Mariquita (par Honda), Sinú, Coro (par La Vela), Araya. D'après la fiche ou la carte seulement : relais du Magdalena, Natá, La Ramada, Santa Cruz del Norte, Saint-George's, Cavaillon. Venta de Cruces avait déjà sa rade.
+- **Rang 3 → 2**, donc visibles des joueurs dans le Pilote : La Possession, Lavelia, Tamalameque.
+- **Fiches réécrites** : La Possession est El Realejo, l'ancien Puerto de la Posesión, et non Chinandega ; Lavelia est La Villa de Los Santos.
+- **Puebla** redevient une ville sans rade. Elle en avait une depuis le 20/12, par le Río de los Yopes, décision de Ronan du 19/12 que Claude n'avait pas rappelée en proposant ce retrait. Pour la rétablir : `type: 'port'` et `rade: [793, 2358]`. La route témoin FL-10 vise maintenant ce point directement ; le corpus accepte un point `[x, y]` à la place d'un lieu.
+- **Mérida** (Yucatán) reçoit le type `ville`, qui manquait.
+- **Restent des villes** (décision de Ronan) : San Miguel, dont le port est Amapala ; Alanje, peut-être la même ville que Chiriquí ; Conil ; San Salvador, León, Tehuantepec, Nueva Segovia et les autres.
+- **Contrôles** : 88 ports, tous avec une rade ; aucune ville avec une rade ; les 17 atteints dans les deux sens par un sloop ; 0 route témoin différente ; `tester-worker.js` 12 identiques ; carte de travail SVG mise à jour ; fiche et icône de La Possession vérifiées dans le navigateur.
+
+## 20. Fiches des villes vérifiées par juridiction (26/12/2026)
+
+- **Puebla, avis de Claude** : non accessible en bateau. L'Atoyac y fait tourner des moulins, et le Balsas qu'il devient est coupé de rapides ; seule une navigation indigène locale y est attestée. Elle reste une ville, sans rade.
+- **Portée** : toutes les fiches relues, 113 corrigées sur 190. Les notes MJ citent la source ; « ⚠️ (à sourcer) » marque ce que Claude tient de ses connaissances générales, sans l'avoir vérifié.
+- **Identités et types changés**, à valider par Ronan (remplace le § 19 sur ces points) :
+
+| Lieu | Avant | Maintenant |
+|---|---|---|
+| Villahermosa | sur « Spirito Santo » | déplacée à « Villa de Mose », [1856, 3001], sur le Tabasco ; n'est plus capitale |
+| Espíritu Santo (Coatzacoalcos) | n'existait pas | nouveau port, rang 3 |
+| Tacotalpa | bourg du Guatemala | capitale du Tabasco (1677-1795), Nouvelle-Espagne, rang 2 |
+| La Trinidad (Guatemala) | fort inconnu | Sonsonate, port par Acajutla, rang 2 |
+| Saint-George's (Honduras) | port anglais | Olanchito, ville de l'intérieur, sans rade |
+| Puebla (Costa Rica) | Alanje, ville | Pueblo Nuevo de los Remedios, port |
+| Chiriquí | Chiriquí | Alanje |
+| Otchierado | Ocumare de la Costa | Higuerote |
+| Bacalar, Castillo de Austria, San Sebastián, Monte Cristi, Maguana, Nieuw Middelburg | villes, ports ou forts actifs | sites historiques : ruinés ou vidés en 1712 ; les rades existantes sont gardées |
+| Trujillo (Honduras) | seul port espagnol, 1 000 habitants | port presque désert, abandonné depuis 1643 |
+
+- **Route témoin FL-09** : vise maintenant le point `[1678, 2846]`, ancienne rade de Villahermosa. Campêche → Villahermosa prend 158 h, dont environ 115 pour remonter le Tabasco.
+- **`carte-data.js`** : Bacalar en ruine (fiches Yucatán et cayes du Belize) ; Laguna de Términos, expédition armée à Veracruz et contre-attaque anglaise du 16 juillet 1717 ; ouragan de la Jamaïque du 28 août 1712, affiché en 1712 et 1713, ici et dans la fiche Kingston (source : lettre du gouverneur Hamilton, <em>Calendar of State Papers</em>, vol. 27). Les « 400 morts » sont ceux de l'ouragan de 1722.
+- **Contrôles** : 97 lieux à rade, 0 hors réseau ; les trois nouvelles rades et Villahermosa atteintes dans les deux sens par un sloop ; 0 route témoin différente ; `tester-worker.js` 12 identiques ; carte de travail SVG à jour ; les 190 fiches s'ouvrent sans erreur dans le navigateur.
+
+## 21. Accès des grands navires et liste des destinations (26/12/2026)
+
+- **Programme retenu par Ronan** : 1. accès des ports ; 2. finitions sur ordinateur ; 3. publication sur `main` ; 4. mobile. Sa liste de broutilles est vide, tout a été traité au fil de l'eau.
+- **Accès des ports** (clôt l'audit demandé dans REPRISE_92, § 7) : quatre rades de mer étaient dans l'embouchure d'une petite rivière, limitée à 2,5 m de tirant d'eau, donc fermées aux grands navires. Déplacées de 3 à 9 px vers le large : Santa Marta `[5145, 3939]`, Riohacha `[5483, 3893]`, La Ceiba `[2484, 3270]`, Manzanillo du Mexique `[248, 2549]`. De la pirogue au trois-ponts, tous y entrent et en sortent.
+- **Restent fermés aux grands navires, normalement** : les ports de fleuve et de rivière ; San Lorenzo, dont la rade est dans le Chagres ; Nieuw Middelburg, sur le Pomeroon ; Coro et Manzanillo de Cuba, derrière un haut-fond.
+- **Destinations filtrées** (`lieuRelie`, `resultatsPorts`, `initChampPort`) : chaque champ ne propose que les lieux reliés par l'eau aux champs qui le précèdent. Le départ reste libre. Sans résultat, la liste dit « Aucune route par l'eau depuis… ». Vaut pour le panneau et la fenêtre à étapes.
+- **Champ retapé** : un nom saisi par-dessus un port gardait l'ancien port en mémoire tant qu'aucune suggestion n'était choisie. Corrigé.
+- **Messages d'erreur du Pilote** : accents et apostrophes rétablis ; « bassins sans communication » devient « aucune voie d'eau ne relie… ».
+- **Avant la publication** : `FORCER_MODE_MJ = false` dans `js/carte.js`. `main` date du 19/07/2026.
+- **Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, 97 lieux sans anomalie, carte de travail SVG à jour, panneau et fenêtre essayés dans le navigateur. Guide, § 1.1, mis à jour.

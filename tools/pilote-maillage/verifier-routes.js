@@ -14,7 +14,9 @@ const corpus = JSON.parse(fs.readFileSync(path.join(RACINE, 'tools', 'pilote-cor
 const constructifs = JSON.parse(fs.readFileSync(path.join(__dirname, 'generation', 'constructifs.json'), 'utf8'));
 const nav = creerPilote({ niveau: 5, internes: ['physiqueMaillage'] });
 const villes = globale('VILLES');
+// Lieu de VILLES, ou point [x, y] de la carte.
 const port = id => {
+  if (Array.isArray(id)) return { x: id[0], y: id[1] };
   const v = villes.find(x => x.id === id);
   if (!v) throw new Error(`Lieu inconnu : ${id}`);
   const c = v.rade || v.coords;

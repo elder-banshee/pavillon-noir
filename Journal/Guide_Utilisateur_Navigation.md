@@ -55,6 +55,13 @@ est le plus complet (et donc le plus lent à obtenir, le plus prudent) met en va
 face à un pilote qui annonce un trajet "trop simple pour être vrai". Au niveau 5, l'expérience du
 pilote va plus loin encore : elle raccourcit réellement la traversée (§2.2).
 
+**Ports et villes.** Sur la carte, une ancre signale un port : un navire peut l'atteindre, par la mer ou par
+un fleuve. Une ville sans ancre n'a pas d'accès par l'eau et ne figure pas dans la liste du Pilote. Quelques
+forts et sites naturels sont eux aussi accessibles, bien qu'ils gardent leur propre icône.
+
+Une fois le départ choisi, la liste des étapes suivantes ne montre que les lieux que l'eau relie à lui :
+depuis Nassau, les ports du Pacifique n'y sont pas. Le départ, lui, reste toujours libre.
+
 **Point libre.** Départ, arrivée et étapes ne sont pas limités aux ports connus : le bouton à
 mire, à droite de chaque champ, permet de cliquer directement sur la carte (Échap pour annuler).
 Un clic sur la terre est ramené à l'eau navigable la plus proche (mer, lac ou fleuve). Le point
