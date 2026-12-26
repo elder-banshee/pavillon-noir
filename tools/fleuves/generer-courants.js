@@ -2,6 +2,9 @@
 // Journal/CONCEPTION-COURANTS-FLEUVES.md). Chaque cours d'eau reçoit la vitesse annuelle de son
 // type, modulée d'aval en amont, et le régime de crue que le pilote combine à la saison.
 // Source : tools/fleuves/types-cours.json (type et régime de chaque cours, à corriger là).
+// Marée (nœuds, force moyenne pendant un flot ou un jusant) : champ `maree` pour tout le cours,
+// `mareeEmbouchure` pour ses seules cellules d'embouchure. Un golfe navigué comme la mer n'a pas de
+// cellules à lui : `cellulesMer` désigne les cellules marines qui portent sa `maree`. Sources : claude/MAREES-ESTUAIRES.md.
 // Ne touche ni aux directions, ni aux accès (tirantMax), ni aux embouchures et jonctions.
 // Une vitesse saisie à la main dans Zone Editor est écrasée à la prochaine écriture.
 // Usage : node tools/fleuves/generer-courants.js            (aperçu, rien n'est écrit)
@@ -51,7 +54,8 @@ const inconnus = Object.keys(types).filter(f => !familles.has(f));
 if (absents.length || inconnus.length) {
   throw new Error(`types-cours.json : absents [${absents.join(', ')}], inconnus [${inconnus.join(', ')}].`);
 }
-for (const [f, { type, regime }] of Object.entries(types)) {
+for (const [f, { type, regime, maree = 0, mareeEmbouchure = 0 }] of Object.entries(types)) {
+  if (!(maree >= 0 && mareeEmbouchure >= 0)) throw new Error(`${f} : marée invalide.`);
   if (!(type in VITESSES)) throw new Error(`${f} : type inconnu « ${type} ».`);
   if (!REGIMES.includes(regime)) throw new Error(`${f} : régime inconnu « ${regime} ».`);
 }
@@ -74,7 +78,8 @@ for (const c of grille.fluvialConnections) if (c.type === 'junction') sortie(c.f
 const arrondi = v => Math.round(v * 1000) / 1000 + 0; // + 0 : jamais de -0
 const resume = {};
 for (const [id, cellules] of cours) {
-  const { type } = types[famille(id)];
+  const { type, maree = 0, mareeEmbouchure = 0 } = types[famille(id)];
+  const embouchures = new Set(grille.fluvialMouths.filter(m => m.courseId === id).map(m => m.cellKey));
   // Rang : nombre de cellules depuis la sortie la plus proche.
   const file = (sorties.get(id) || []).filter(cle => cellules.has(cle));
   const rang = new Map(file.map(cle => [cle, 0]));
@@ -95,6 +100,8 @@ for (const [id, cellules] of cours) {
     courant.xKnot = arrondi(v * Math.cos(a));
     courant.yKnot = arrondi(v * Math.sin(a));
     courant.speedKnot = arrondi(v);
+    const force = Math.max(maree, embouchures.has(cle) ? mareeEmbouchure : 0);
+    if (force) courant.maree = force; else delete courant.maree;
     vitesses.push(courant.speedKnot);
   }
   const r = resume[type] ||= { cours: 0, cellules: 0, min: Infinity, max: 0 };
@@ -103,6 +110,14 @@ for (const [id, cellules] of cours) {
   if (process.argv.includes('--detail')) {
     console.log(`${id} : ${type}, crue ${types[famille(id)].regime}, ${cellules.size} cellules, `
       + `${Math.min(...vitesses).toFixed(2)} à ${Math.max(...vitesses).toFixed(2)} nd`);
+  }
+}
+for (const cellule of Object.values(grille.cells)) delete cellule.maree;
+for (const [f, { maree, cellulesMer = [] }] of Object.entries(types)) {
+  for (const cle of cellulesMer) {
+    const cellule = grille.cells[cle];
+    if (!cellule || cellule.domain === 'fluvial' || !maree) throw new Error(`${f} : marée en mer impossible en ${cle}.`);
+    cellule.maree = maree;
   }
 }
 for (const id of Object.keys(grille.fluvialCourses)) grille.fluvialCourses[id].regime = types[famille(id)].regime;

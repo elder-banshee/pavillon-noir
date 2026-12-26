@@ -23,7 +23,7 @@ Vitesse moyenne de l'année au milieu du cours, puis effet de la saison (± 20 %
 | Grand fleuve | 2,0 nd | 2,5 nd | 3,0 nd |
 | Fleuve moyen | 1,5 nd | 1,85 nd | 2,2 nd |
 | Rivière | 1,0 nd | 1,25 nd | 1,5 nd |
-| Estuaire, bras de marée, lagune | 0 | 0 | 0 |
+| Estuaire, bras de marée, lagune (marée à part, REPRISE_95, § 18) | 0 | 0 | 0 |
 | Lac | 0 | 0 | 0 |
 
 **Le long du cours**, de l'embouchure vers l'amont : × 0,6 à l'embouchure, montée progressive jusqu'à × 1 à 15 % du cours, × 1 jusqu'à 60 %, puis montée progressive jusqu'à × 1,3 tout en amont.
@@ -53,7 +53,7 @@ Vitesse moyenne de l'année au milieu du cours, puis effet de la saison (± 20 %
 | *Chatas* du Chagres, début du XIXe | 10 à 12 jours à la montée en saison des pluies | cas de forte crue, non rendu (§ 10) |
 | Illinois State Museum, convois du Mississippi | 2 à 3 semaines à la descente, 3 à 4 mois à la montée | rapport de 4 à 9 environ |
 
-Sans source directe, donc estimés par Claude : les vitesses des fleuves moyens et des rivières, les basses eaux hors Mississippi, le profil d'amont en aval, le classement et le régime de chaque cours. Les courants de marée ne sont pas modélisés : ils s'annulent sur plusieurs jours.
+Sans source directe, donc estimés par Claude : les vitesses des fleuves moyens et des rivières, les basses eaux hors Mississippi, le profil d'amont en aval, le classement et le régime de chaque cours. Les courants de marée, d'abord laissés de côté, comptent depuis le 26/12/2026 dans une partie des estuaires (REPRISE_95, § 18).
 
 Liens : pubs.usgs.gov/of/1983/0679/report.pdf ; penn.manifoldapp.org (Gruenwald, chapitre 2) ; banrepcultural.org/humboldt/mompox1.htm ; edition-humboldt.de (chronologie) ; dgan.go.cr (Baily) ; revistas.utn.ac.cr (bongos) ; enriquebolanos.org (Froebel) ; pdfcoffee.com, « Portobelo y el San Lorenzo del Chagres » (extraits seulement) ; exhibits.museum.state.il.us (Royal Convoy).
 

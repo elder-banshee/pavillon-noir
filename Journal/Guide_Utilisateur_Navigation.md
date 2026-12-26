@@ -200,14 +200,36 @@ progression sous 0,5 nœud. Sa force dépend du cours d'eau et de la saison choi
 | Grand fleuve (Mississippi, Orénoque, Madalena…) | 2 nœuds | 3 nœuds |
 | Fleuve moyen (Panuco, Suriname, Atoyac…) | 1,5 nœud | 2,2 nœuds |
 | Rivière (San Juan, Chagres, Dulce…) | 1 nœud | 1,5 nœud |
-| Estuaire, bras de marée, lac | nul | nul |
+| Estuaire, bras de marée | marée, voir plus bas | marée, voir plus bas |
+| Lac | nul | nul |
 
 - Le courant faiblit près de la mer et forcit vers l'amont.
 - Les hautes eaux tombent en **été** presque partout ; en **hiver** dans le nord de la Floride, sur
   la Belle Rivière et l'Ouachita. La Madalena, le Mississippi et le San Juan gardent un courant moyen toute
   l'année.
 
-Exemple, sur la Madalena entre Baranca de Malambo et Mopox :
+**La marée.** Dans les estuaires, le courant s'inverse environ toutes les six heures. Un navire lent
+avance quand la marée le porte et jette l'ancre quand elle est contraire : la pratique est décrite dès
+1627. Un navire plus rapide qu'elle avance sans s'arrêter. Le Pilote retient la meilleure des deux
+façons, avec le même gain à l'aller et au retour.
+
+| Lieu | Force moyenne de la marée |
+|---|---|
+| Golfe de San Miguel, au Darién, et embouchures de ses rivières | 2,2 nœuds |
+| Baie de Charleston, rivière de May, Ovarabiche, Caño Bariquen | 1,3 nœud |
+| Stono | 1,2 nœud |
+| Entrées de la Laguna de Términos | 1,1 nœud |
+| Folly | 1 nœud |
+| Ashley | 0,9 nœud |
+| Cooper, Wando et petits bras voisins | 0,8 nœud |
+
+Un sloop, halé à 0,5 nœud, passe ainsi à 0,9 nœud sur la rivière de May : 2 jours au lieu de 3,7 sur
+toute sa longueur. Une barge ou une pirogue, plus rapides que la marée, n'y gagnent rien.
+
+Le golfe de San Miguel se navigue comme la mer, à la voile : la marée y aide surtout les navires
+ralentis par un vent contraire.
+
+Exemple de fleuve, sur la Madalena entre Baranca de Malambo et Mopox :
 
 | Navire | Montée | Descente |
 |---|---|---|

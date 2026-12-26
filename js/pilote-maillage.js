@@ -53,15 +53,28 @@
         return cellule.coastal ? [vecteur(cellule), vecteur(cellule.coastal)] : [vecteur(cellule)];
       }
 
+      // Marée (champ maree d'une cellule de mer ou d'un courant fluvial) : le navire avance sans
+      // s'en occuper, car elle s'annule sur la durée, ou n'avance que lorsqu'elle le porte et
+      // mouille le reste du temps, la moitié des heures. La plus rapide des deux façons est
+      // retenue, à l'aller comme au retour. sol : vitesse sur le fond sans la marée.
+      avecMaree(sol, maree) {
+        return this.courantActif && maree ? Math.max(sol, (sol + maree) / 2) : sol;
+      }
+
       // Vitesse sur le fond maximale dans 24 directions : navire (toutes allures), plus le
       // courant le plus favorable de la carte dans cette direction. Couvre aussi les fleuves,
       // les approches assistées et la progression minimale.
       majorantsVitesse() {
         const courants = [], fluviaux = [0];
+        let maree = 0;
         if (this.courantActif) {
           for (const c of Object.values(this.ocean.cells)) {
             courants.push(...this.courantsCellule(c));
-            for (const f of c.fluvialCurrents || []) fluviaux.push(this.crueCours(f.courseId) * Math.hypot(f.xKnot || 0, f.yKnot || 0));
+            maree = Math.max(maree, c.maree || 0);
+            for (const f of c.fluvialCurrents || []) {
+              const courant = this.crueCours(f.courseId) * Math.hypot(f.xKnot || 0, f.yKnot || 0);
+              fluviaux.push(Math.max(courant, (courant + (f.maree || 0)) / 2));
+            }
           }
         }
         const fluvial = fluviaux.reduce((m, v) => Math.max(m, v));
@@ -72,7 +85,7 @@
           const navire = this.ventActif
             ? Math.max(...[...this.polaires.values()].map(p => p.sommets ? porte(p.sommets) : p.rayon))
             : this.moyenne;
-          const k = Math.max(navire + courant, this.moyenne, this.plancher, this.fluviale + Math.max(courant, fluvial));
+          const k = Math.max(navire + courant, maree, this.moyenne, this.plancher, this.fluviale + Math.max(courant, fluvial));
           return [nx / k, ny / k];
         });
       }
@@ -251,6 +264,7 @@
           const polaire = this.polaireCellule(cellule);
           let sol = 0;
           for (const [cx, cy] of this.courantsCellule(cellule)) sol = Math.max(sol, this.vitesseFond(x, y, cx, cy, polaire));
+          sol = this.avecMaree(sol, cellule?.maree);
           if (sol < this.plancher || sol <= EPS) {
             if (!this.plancher) return Infinity;
             if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + nm;
@@ -563,7 +577,7 @@
         const fluvial = cellule?.fluvialCurrents?.find(x => x.courseId === cours);
         const crue = fluvial ? physique.crueCours(cours) : 1;
         const long = crue * Math.max(...physique.courantsCellule(fluvial || cellule).map(([x, y]) => dx * x + dy * y));
-        duree += nm / Math.max(physique.plancher, physique.fluviale + long);
+        duree += nm / Math.max(physique.plancher, physique.avecMaree(physique.fluviale + long, fluvial?.maree));
         if (detail && physique.courantActif && !cellule) detail.distanceSansCelluleNm += nm;
       }
       return duree;

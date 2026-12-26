@@ -1289,8 +1289,14 @@
         const fluvialCurrents = oceanFluvialCurrents(cell);
         fluvialCurrents.forEach((current, index) => {
           const fluvialAngle = oceanCellDisplayAngle(current);
-          if (fluvialAngle === null) return;
           const fluvialPoint = oceanFluvialArrowPoint(center, index, fluvialCurrents.length);
+          if (fluvialAngle === null) {
+            // Marée sans courant propre : double flèche, le long du cours.
+            if (current.maree > 0) [0, 180].forEach(sens => {
+              arrows.push(oceanArrowSvgPath(fluvialPoint, normalizeAngle((Number(current.dirToDeg) || 0) + 90 + sens), fluvialSize, 'fluvial'));
+            });
+            return;
+          }
           arrows.push(oceanArrowSvgPath(fluvialPoint, fluvialAngle, fluvialSize, 'fluvial'));
         });
       });
@@ -1483,6 +1489,7 @@
             ? ` <small class="ocean-fluvial-course-id">tracé <code>${escapeHtmlText(courseId)}</code></small>`
             : '';
           return `<div class="sea-prop"><span>Courant fluvial — ${escapeHtmlText(courseLabel)} :</span> ${currentSpeed.toFixed(2)} nd (${(currentSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatCapCourant(current.dirToDeg)}${technicalId}</div>`
+            + (current.maree > 0 ? `<div class="sea-prop"><span>Marée :</span> ${Number(current.maree).toFixed(1)} nd, dans les deux sens</div>` : '')
             + formatOceanFluvialAccess(oceanKey, courseId, grid);
         }).join('')
         : '<div class="sea-prop"><span>Courant fluvial :</span> aucun</div>';
@@ -1526,6 +1533,7 @@
         coastal
           ? `<div class="sea-prop"><span>Courant côtier :</span> ${coastalSpeed.toFixed(2)} nd (${(coastalSpeed * SEA_KNOTS_TO_KMH_EDITOR).toFixed(1)} km/h), direction ${formatCapCourant(coastal.dirToDeg)}</div>`
           : '<div class="sea-prop"><span>Courant côtier :</span> aucun</div>',
+        cell.maree > 0 ? `<div class="sea-prop"><span>Marée en mer :</span> ${Number(cell.maree).toFixed(1)} nd, dans les deux sens</div>` : '',
         fluvialDetails,
         fluvialTopologyDetails,
         fluvialIssues.length
