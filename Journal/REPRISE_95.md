@@ -233,5 +233,15 @@ Demande de Ronan : un seul SVG, un calque par sujet, avec trois fichiers (réfé
 - **Destinations filtrées** (`lieuRelie`, `resultatsPorts`, `initChampPort`) : chaque champ ne propose que les lieux reliés par l'eau aux champs qui le précèdent. Le départ reste libre. Sans résultat, la liste dit « Aucune route par l'eau depuis… ». Vaut pour le panneau et la fenêtre à étapes.
 - **Champ retapé** : un nom saisi par-dessus un port gardait l'ancien port en mémoire tant qu'aucune suggestion n'était choisie. Corrigé.
 - **Messages d'erreur du Pilote** : accents et apostrophes rétablis ; « bassins sans communication » devient « aucune voie d'eau ne relie… ».
-- **Avant la publication** : `FORCER_MODE_MJ = false` dans `js/carte.js`. `main` date du 19/07/2026.
+- **Avant la publication** : `FORCER_MODE_MJ = false` dans `js/carte.js` (fait, § 22). `main` date du 19/07/2026.
 - **Contrôles** : 0 route témoin différente, `tester-worker.js` 12 identiques, 97 lieux sans anomalie, carte de travail SVG à jour, panneau et fenêtre essayés dans le navigateur. Guide, § 1.1, mis à jour.
+
+## 22. Revue de la carte en mode joueur (26/12/2026)
+
+- **Mode MJ forcé désactivé** (demande de Ronan) : `FORCER_MODE_MJ = false`. Pour des essais, la séquence secrète suffit.
+- **Révélations retirées** : une vingtaine de textes visibles en 1716 citaient des événements de 1717 à 1723 (Gaoulé, éruption de Saint-Vincent, vice-royauté de Nouvelle-Grenade, chute de Lowther, Términos…). Ils sont maintenant dans des blocs datés, qui apparaîtront l'année venue. Années 1712 à 1716 contrôlées. **À refaire en avançant `CARTE_ANNEE_REFERENCE`** : des blocs qui commencent en 1717 ou 1718 citent des années suivantes. Les faits lointains (1739, 1828, 1902…) sont laissés.
+- **Lieux masqués** : taper le nom exact d'un lieu masqué puis Entrée ouvrait sa fiche. La recherche applique maintenant une seule règle de visibilité, celle des suggestions.
+- **« Tracer route »** dans la fiche d'un port : réservé au MJ depuis l'époque où le Pilote l'était aussi ; ouvert à tous.
+- **Vérifié** : aucune note MJ dans les fiches des joueurs, encadré Test MJ absent, Pilote et fiche navire corrects aux niveaux 0 à 5, séquence secrète et mode MJ intacts.
+- **Hauts-fonds ouverts aux joueurs** (accord de Ronan) dès le Nav 1 : chacun voit les bancs de son niveau, les eaux navigables et les limites de tirant d'eau. Risque et notes restent au MJ. Sur ordinateur seulement ; à reprendre avec le mobile. Guide, § 1.4.
+- **Registre des PNJ** : rien à changer. Les fiches à venir ont `visible: false` et ne sont publiées qu'après la séance (Ronan).

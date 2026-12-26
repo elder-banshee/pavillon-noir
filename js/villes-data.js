@@ -3021,9 +3021,15 @@ La Sierra abrite les Kogi, les Arhuaco et les Wiwa — nations indiennes qui ont
                 de: 1712,
                 texte: `Capitale du Nuevo Reino de Granada, fondée en 1538 par Gonzalo Jiménez de Quesada sur le plateau de la Sabana de Bogotá, à 2 600 mètres d'altitude. Santafé est le siège de la Real Audiencia de Santa Fe — instance judiciaire et administrative qui gouverne un territoire immense s'étendant de la côte Caraïbe aux llanos de l'Orénoque. La ville est froide, brumeuse, ecclésiastique — une capitale de lettrés et de juristes, à cinq semaines de marche de Carthagène par le Magdalena.
 <br><br>
-Son éloignement des côtes la préserve de la piraterie directe, mais les décisions prises dans ses palais déterminent les flux commerciaux, les politiques fiscales et les garnisons de tout le littoral Caraïbe de la Nouvelle-Grenade. L'or d'Antioquia, les émeraudes de Muzo, le tabac des vallées andines — tout est taxé, enregistré et redistribué depuis Santafé.
-<br><br>
-En 1717–1723, Santafé devient brièvement la capitale d'une vice-royauté propre — la vice-royauté de Nouvelle-Grenade, éphémère tentative de Madrid de mieux contrôler le nord de l'Amérique du Sud. Supprimée en 1723, elle ne sera rétablie qu'en 1739.`,
+Son éloignement des côtes la préserve de la piraterie directe, mais les décisions prises dans ses palais déterminent les flux commerciaux, les politiques fiscales et les garnisons de tout le littoral Caraïbe de la Nouvelle-Grenade. L'or d'Antioquia, les émeraudes de Muzo, le tabac des vallées andines — tout est taxé, enregistré et redistribué depuis Santafé.`,
+            },
+            {
+                de: 1717, a: 1723,
+                texte: `Depuis 1717, Santafé est la capitale d'une vice-royauté propre, la Nouvelle-Grenade : Madrid veut mieux contrôler le nord de l'Amérique du Sud.`,
+            },
+            {
+                de: 1723,
+                texte: `La vice-royauté de Nouvelle-Grenade, créée en 1717, est supprimée en 1723. Santafé redevient le siège d'une simple présidence.`,
             },
         ],
 
@@ -4243,19 +4249,28 @@ La "Guiane" au sud des Matunere est hors carte pour les établissements — Caye
         territoire: 'eleuthera',
         coords: [4719, 1610],
 
-        contexte: `Îlot de quelques kilomètres au nord-est de la pointe septentrionale d'Eleuthera, Harbour Island est le centre le plus actif de l'archipel des Bahamas hors Nassau. Sa baie naturelle, protégée par un banc de sable, offre un mouillage abrité accessible aux sloops et aux goélettes — mais difficile pour les grands bâtiments, ce qui constitue une protection naturelle.
+        contexte: [
+            {
+                de: 1712,
+                texte: `Îlot de quelques kilomètres au nord-est de la pointe septentrionale d'Eleuthera, Harbour Island est le centre le plus actif de l'archipel des Bahamas hors Nassau. Sa baie naturelle, protégée par un banc de sable, offre un mouillage abrité accessible aux sloops et aux goélettes — mais difficile pour les grands bâtiments, ce qui constitue une protection naturelle.
 
-La communauté résidente compte une trentaine de familles en 1717 — descendants des fondateurs puritains de 1648, protestants républicains hostiles par tradition à la monarchie. <!--Cette mémoire les range sans hésitation dans le camp hanovrien en 1718 quand la question du pardon royal divise Nassau. -->
+La communauté résidente compte une trentaine de familles — descendants des fondateurs puritains de 1648, protestants républicains hostiles par tradition à la monarchie. <!--Cette mémoire les range sans hésitation dans le camp hanovrien en 1718 quand la question du pardon royal divise Nassau. -->
 
 Harbour Island est le sas entre Nassau et le monde légal. Des marchands de Boston et de Charles Town y traitent avec les pirates sans se compromettre directement à Nassau. Les familles Darvill et Stillwell fournissent vivres, eau douce et rhum ; Richard Thompson et John Cockram importent depuis Curaçao et les colonies continentales les marchandises manufacturées que les pirates ne peuvent obtenir ailleurs.
 
-La batterie côtière construite par le vice-gouverneur Walker vers 1710 — quatre canons et quelques pierriers commandant l'entrée du port — change de mains selon les circonstances. En 1717, les pirates l'occupent avec une cinquantaine d'hommes.`,
+La batterie côtière construite par le vice-gouverneur Walker vers 1710 — quatre canons et quelques pierriers commandant l'entrée du port — change de mains selon les circonstances.`,
+            },
+            {
+                de: 1717, a: 1718,
+                texte: `Les pirates occupent la batterie côtière avec une cinquantaine d'hommes.`,
+            },
+        ],
 
-        population: `~150 à 200 résidents permanents (1717) ; population flottante variable — un seul navire pirate représente 60 à 100 hommes supplémentaires`,
+        population: `~150 à 200 résidents permanents ; population flottante variable — un seul navire pirate représente 60 à 100 hommes supplémentaires`,
 
-        garnison: `Batterie Walker (~1710) : 4 canons, quelques pierriers. Pas de garnison régulière — occupée selon les circonstances par des civils armés, des pirates, ou laissée à l'abandon. Mentionnée dans les rapports de Woodes Rogers (1718).`,
+        garnison: `Batterie Walker (~1710) : 4 canons, quelques pierriers. Pas de garnison régulière — occupée selon les circonstances par des civils armés, des pirates, ou laissée à l'abandon.`,
 
-        note_mj: `✅ Rapport Musson 1717 (deux navires de Boston) : Calendar of State Papers Colonial.
+        note_mj: `✅ Une trentaine de familles, 150 à 200 résidents : chiffres de 1717. Rapport Musson 1717 (deux navires de Boston) : Calendar of State Papers Colonial.
 ✅ Personnages attestés : Jonathan Darvill, Daniel Stillwell, Richard Thompson, John Cockram — B.C. Brooks, Bahamas Shipping Records 1721–1725 ; Wikipedia EN (John Cockram).
 ✅ Batterie Walker ~1710, 4 canons, occupation pirate 1717 : Calendar of State Papers ; Rogers rapports 1718.
 ✅ Recensement Rogers 1722 : 124 blancs + 5 noirs à Harbour Island, 28 hommes en âge de porter les armes.
@@ -5211,9 +5226,18 @@ En 1712, Brimstone Hill est encore en construction dans sa forme définitive —
         coords: [7325, 3278],
         garnison: `Un fort modeste au bord de l'eau, quelques dizaines de soldats (estimation).`,
 
-        contexte: `Premier port commercial de la Martinique et ville la plus peuplée de l'île — en tout point l'opposé de Fort-Royal. Saint-Pierre s'étend en croissant au pied de la Montagne Pelée sur la côte nord-ouest, face à une rade ouverte mais fréquentée en permanence.<br>
+        contexte: [
+            {
+                de: 1712,
+                texte: `Premier port commercial de la Martinique et ville la plus peuplée de l'île — en tout point l'opposé de Fort-Royal. Saint-Pierre s'étend en croissant au pied de la Montagne Pelée sur la côte nord-ouest, face à une rade ouverte mais fréquentée en permanence.<br>
 Les comptoirs des négociants bordelais et nantais s'alignent sur le front de mer ; les navires négriers y débarquent leur cargaison ; les rhums et les sucres partent pour la France. Le commerce interlope avec les Hollandais de Curaçao et de Saint-Eustache est structurel — Saint-Pierre est l'endroit où l'on peut acheter ce que le monopole colonial interdit d'importer officiellement.<br>
-Tout capitaine avec une cargaison d'origine incertaine y trouvera preneur. C'est depuis Saint-Pierre que le Gaoulé de 1717 s'organise.`,
+Tout capitaine avec une cargaison d'origine incertaine y trouvera preneur.`,
+            },
+            {
+                de: 1717,
+                texte: `C'est à Saint-Pierre que s'est organisé le Gaoulé de mai 1717, la révolte des planteurs contre le gouverneur et l'intendant.`,
+            },
+        ],
 
         population: `~8 000 habitants (dont ~5 000 esclaves) — la ville la plus peuplée des Petites Antilles françaises`,
 
@@ -5360,7 +5384,11 @@ Le <strong>Fort Charles</strong> (position de Needham's Point) commande l'entré
         contexte: [
             {
                 de: 1712,
-                texte: `Volcan actif dominant le nord de Saint-Vincent depuis 1 234 mètres. En 1718, une éruption majeure modifiera significativement le paysage du nord de l'île — en 1712, des signes précurseurs sont probablement perceptibles : fumerolles, grondements souterrains, sources chaudes. Saint-Vincent est en 1712 une île à dominante kalinago (Carib), partiellement fréquentée par des colons français clandestins mais sans présence coloniale établie. La Soufrière domine une île sauvage et peu connue des Européens en dehors des boucaniers et des marins qui en longent les côtes.`,
+                texte: `Volcan actif dominant le nord de Saint-Vincent depuis 1 234 mètres. Fumerolles, grondements souterrains, sources chaudes : la montagne ne dort que d'un œil. Saint-Vincent est en 1712 une île à dominante kalinago (Carib), partiellement fréquentée par des colons français clandestins mais sans présence coloniale établie. La Soufrière domine une île sauvage et peu connue des Européens en dehors des boucaniers et des marins qui en longent les côtes.`,
+            },
+            {
+                de: 1718,
+                texte: `En 1718, une violente éruption bouleverse le nord de l'île.`,
             },
         ],
 

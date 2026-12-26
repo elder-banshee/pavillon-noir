@@ -8,6 +8,8 @@
 // ─── Année de référence ──────────────────────────────────────
 // À mettre à jour manuellement après chaque session.
 // Détermine le maximum atteignable par le curseur temporel.
+// En changeant d'année, vérifier que les textes de cette année ne citent pas les suivantes
+// (Journal/REPRISE_95.md, § 22).
 const CARTE_ANNEE_REFERENCE = 1716;
 
 // ─── Position actuelle du navire des aventuriers ─────────────
@@ -422,14 +424,14 @@ Benavides est maintenant bien établi et l'homme fort de la Floride. Sa politiqu
             {
                 de: 1712, a: 1717,
                 texte: `<strong>La concession Crozat :</strong><br>
-En 1712, Louis XIV cède à l'armateur Antoine Crozat un monopole commercial de quinze ans. Crozat espère des mines d'argent comparables à celles du Mexique — il ne trouvera que des marais et des dettes. Bienville, qui administre la colonie depuis 1702, demeure commandant militaire sous l'autorité du nouveau gouverneur nommé par Crozat. Cadillac, gouverneur nommé en 1713, se brouille avec Bienville, humilie les Natchez lors de négociations commerciales, et échoue à ouvrir un commerce terrestre avec le Mexique. En 1717, Crozat, ayant perdu plus d'un million de livres, restitue sa concession à la Couronne.`,
+En 1712, Louis XIV cède à l'armateur Antoine Crozat un monopole commercial de quinze ans. Crozat espère des mines d'argent comparables à celles du Mexique — il ne trouvera que des marais et des dettes. Bienville, qui administre la colonie depuis 1702, demeure commandant militaire sous l'autorité du nouveau gouverneur nommé par Crozat. Cadillac, gouverneur nommé en 1713, se brouille avec Bienville, humilie les Natchez lors de négociations commerciales, et échoue à ouvrir un commerce terrestre avec le Mexique.`,
             },
 
             // ── Compagnie des Indes et La Nouvelle-Orléans ────────
             {
                 de: 1717,
                 texte: `<strong>La Compagnie des Indes :</strong><br>
-En 1717, le régent Philippe d'Orléans confie la Louisiane à la Compagnie d'Occident de John Law, bientôt rebaptisée Compagnie des Indes. La "bulle du Mississippi" enfle à Paris : des milliers de colons sont recrutés, parfois de force — prisonniers, déportés, engagés trompés sur les conditions. En 1718, Bienville fonde La Nouvelle-Orléans sur un méandre du Mississippi, chantier dans un marais qui devient rapidement la capitale de fait de la colonie.`,
+En 1717, Crozat, qui a perdu plus d'un million de livres, rend sa concession à la Couronne. Le régent Philippe d'Orléans confie alors la Louisiane à la Compagnie d'Occident de John Law, bientôt rebaptisée Compagnie des Indes. La "bulle du Mississippi" enfle à Paris : des milliers de colons sont recrutés, parfois de force — prisonniers, déportés, engagés trompés sur les conditions. En 1718, Bienville fonde La Nouvelle-Orléans sur un méandre du Mississippi, chantier dans un marais qui devient rapidement la capitale de fait de la colonie.`,
             },
 
             // ── Pression sur les voisins ──────────────────────────
@@ -693,7 +695,11 @@ Il gouverne dans un contexte difficile : épidémies, famines et séismes frappe
             {
                 de: 1716, a: 1722,
                 texte: `<strong>Le marquis de Valero :</strong><br>
-Il hérite d'une vice-royauté en mouvement : les réformes bourboniennes remodèlent l'administration coloniale. Il expulse la colonie britannique de la Laguna de Términos (Campeche), fortifie le Texas face à la pression française depuis la Louisiane, et supervise la fondation de San Antonio de Béxar (1718).<!-- C'est sous son mandat que s'inscrit toute la grande période de la piraterie des Caraïbes — 1716 à 1722. -->`,
+Il hérite d'une vice-royauté en mouvement : les réformes bourboniennes remodèlent l'administration coloniale. Il veut chasser les Britanniques de la Laguna de Términos (Campeche) et tenir le Texas face à la pression française depuis la Louisiane.<!-- C'est sous son mandat que s'inscrit toute la grande période de la piraterie des Caraïbes — 1716 à 1722. -->`,
+            },
+            {
+                de: 1718, a: 1722,
+                texte: `Valero a repris la Laguna de Términos aux Britanniques. Au Texas, il fait fonder San Antonio de Béxar (1718).`,
             },
 
             // ── Casafuerte ────────────────────────────────────────
@@ -755,7 +761,7 @@ La côte caraïbe est pratiquement sans défense contre les incursions anglaises
 
             // ── Expulsion de la Laguna de Términos ────────────────
             {
-                de: 1716, a: 1720,
+                de: 1717, a: 1720,
                 texte: `<strong>L'expulsion de la Laguna de Términos :</strong><br>
 En décembre 1716, une expédition armée à Veracruz par ordre du vice-roi Valero, sous Alonso Felipe de Andrade, chasse les Britanniques de la Laguna de Términos. Le 16 juillet 1717, environ deux cents Anglais tentent de reprendre l'île : ils sont repoussés, mais Andrade est tué. L'Espagne garde la lagune et y laisse un fort ; les coupeurs de bois se regroupent au Belize.`,
             },
@@ -1157,7 +1163,7 @@ Providence est à mi-chemin entre la Jamaïque et la côte Miskito, à portée d
             // ── Situation permanente ───────────────────────────────
             {
                 de: 1712,
-                texte: `La province la plus pauvre et la plus isolée de la Capitainerie du Guatemala. Cartago, la capitale, ne compte en 1723 que soixante-dix maisons en adobe — indicateur de la misère de la colonie. Faute d'or, d'argent ou de main-d'œuvre indigène disponible, Costa Rica n'a jamais attiré colons ni capitaux. Sa population est une mosaïque de petits propriétaires métis, de quelques esclaves africains employés dans les plantations de cacao de la côte atlantique (Matina), et de populations indiennes de l'intérieur.`,
+                texte: `La province la plus pauvre et la plus isolée de la Capitainerie du Guatemala. Cartago, la capitale, ne compte que quelques dizaines de maisons en adobe — indicateur de la misère de la colonie. Faute d'or, d'argent ou de main-d'œuvre indigène disponible, Costa Rica n'a jamais attiré colons ni capitaux. Sa population est une mosaïque de petits propriétaires métis, de quelques esclaves africains employés dans les plantations de cacao de la côte atlantique (Matina), et de populations indiennes de l'intérieur.`,
             },
 
             // ── Révolte de Presbere ───────────────────────────────
@@ -1218,7 +1224,7 @@ La mention "Suere ou Blewfield River" amalgame deux fleuves distincts : le río 
             {
                 de: 1712, a: 1722,
                 texte: `<strong>Portobelo, ville en attente :</strong><br>
-Depuis 1708, aucun galion espagnol n'a mouillé à Portobelo en provenance d'Espagne. Les foires sont interrompues — non pas suspendues provisoirement, mais simplement absentes, faute de flotte. La ville, insalubre et étouffante en temps ordinaire, végète : une garnison sous-équipée, quelques centaines d'habitants permanents, des guarda costas dont les moyens sont dérisoires. L'argent péruvien continue de traverser l'isthme par le Camino Real, mais il ne parvient plus à Portobelo dans les volumes d'antan : la contrebande française par le cap Horn en capte une part substantielle dès les côtes du Pacifique, avant même que l'isthme soit atteint, tandis que le commerce interlope anglais et hollandais s'en empare le long de la côte atlantique. Portobelo en 1712–1721 est un fort, pas un marché.`,
+Depuis 1708, aucun galion espagnol n'a mouillé à Portobelo en provenance d'Espagne. Les foires sont interrompues — non pas suspendues provisoirement, mais simplement absentes, faute de flotte. La ville, insalubre et étouffante en temps ordinaire, végète : une garnison sous-équipée, quelques centaines d'habitants permanents, des guarda costas dont les moyens sont dérisoires. L'argent péruvien continue de traverser l'isthme par le Camino Real, mais il ne parvient plus à Portobelo dans les volumes d'antan : la contrebande française par le cap Horn en capte une part substantielle dès les côtes du Pacifique, avant même que l'isthme soit atteint, tandis que le commerce interlope anglais et hollandais s'en empare le long de la côte atlantique. Portobelo est un fort, pas un marché.`,
             },
 
             // ── Les foires de Portobelo — ce qu'elles étaient ─────
@@ -2152,7 +2158,7 @@ Rogers avait été averti dès février 1719 que les Espagnols préparaient une 
             // ── Géographie et peuplement ──────────────────────────
             {
                 de: 1712,
-                texte: `Eleuthera est une île longue et étroite (environ 180 km, parfois moins de deux kilomètres de large), à 80 km à l'est de Nassau. Sa morphologie extrême en fait un espace tourné entièrement vers la mer. Harbour Island, sur un îlot au nord-est, est le principal centre habité : environ 30 familles en 1717, soit 150 à 200 résidents permanents.`,
+                texte: `Eleuthera est une île longue et étroite (environ 180 km, parfois moins de deux kilomètres de large), à 80 km à l'est de Nassau. Sa morphologie extrême en fait un espace tourné entièrement vers la mer. Harbour Island, sur un îlot au nord-est, est le principal centre habité : environ 30 familles, soit 150 à 200 résidents permanents.`,
             },
 
             // ── Origines et culture politique ─────────────────────
@@ -2176,7 +2182,11 @@ Nassau ne produit presque rien — Eleuthera est son principal fournisseur en vi
             {
                 de: 1712, a: 1718,
                 texte: `<strong>Interface commerciale :</strong><br>
-Harbour Island est le sas entre Nassau et le monde légal. Des marchands de Boston, de Charles Town et de Curaçao y traitent avec la communauté pirate sans se compromettre directement à Nassau. Le rapport Musson de 1717 mentionne deux navires de 90 tonneaux venus de Boston vendre des provisions aux pirates — à Harbour Island, pas à Nassau. Richard Thompson et John Cockram importent des marchandises manufacturées depuis Curaçao et les colonies continentales. En retour, bois de brésillet, tortues et denrées locales partent vers les colonies continentales et la Jamaïque.`,
+Harbour Island est le sas entre Nassau et le monde légal. Des marchands de Boston, de Charles Town et de Curaçao y traitent avec la communauté pirate sans se compromettre directement à Nassau. Richard Thompson et John Cockram importent des marchandises manufacturées depuis Curaçao et les colonies continentales. En retour, bois de brésillet, tortues et denrées locales partent vers les colonies continentales et la Jamaïque.`,
+            },
+            {
+                de: 1717, a: 1718,
+                texte: `En 1717, deux navires de 90 tonneaux viennent de Boston vendre des provisions aux pirates — à Harbour Island, pas à Nassau.`,
             },
 
             // ── Après Rogers ──────────────────────────────────────
@@ -2282,7 +2292,12 @@ Troisième soulèvement en 1723. Cette fois la répression est plus sévère : o
 
             // ── Raja et la transition chaotique ──────────────────
             {
-                de: 1716, a: 1718,
+                de: 1716, a: 1717,
+                texte: `<strong>Vicente de Raja :</strong><br>
+Nouveau gouverneur depuis 1716, il passe déjà pour un administrateur médiocre.`,
+            },
+            {
+                de: 1717, a: 1718,
                 texte: `<strong>Une transition chaotique :</strong><br>
 Vicente de Raja (1716–1717) est un administrateur médiocre dont le mandat est rapidement entaché de scandales. Destitué par l'Audiencia, il est remplacé par le gouverneur provisoire Gómez Mazaver Ponce de León, qui assure une transition brève avant l'arrivée de Guazo y Calderón.`,
             },
@@ -2414,7 +2429,7 @@ Lawes poursuit sa politique de fer. En 1721, Charles Vane, l'un des derniers cap
             },
         ],
 
-        economie: 'Sucre, rhum, indigo ; commerce interlope avec les colonies espagnoles ; transit du butin pirate (1712–1718)',
+        economie: 'Sucre, rhum, indigo ; commerce interlope avec les colonies espagnoles ; transit du butin pirate',
 
         note_mj: `✅ Succession des gouverneurs : Feurtado/Cundall, Historic Jamaica ; Wikipedia EN.
     ✅ Ouragan du 28 août 1712 : lettre du gouverneur Hamilton, 10 octobre 1712 (Calendar of State Papers Colonial, vol. 27). Détail des navires : voir Kingston.
@@ -2849,8 +2864,12 @@ Au XVIIe siècle la plus riche des îles du groupe, siège de facto du premier g
             {
                 de: 1712,
                 texte: `<strong>Anguilla et Barbuda :</strong><br>
-Anguilla est quasi-abandonnée par les autorités coloniales : plate, aride, sans sucre, sans garnison. Elle survit grâce à la pêche, au sel et à la contrebande avec les îles voisines. En 1720, Hamilton signale que plusieurs planteurs ont simplement quitté l'île pour Antigua, faute de perspective.<br>
+Anguilla est quasi-abandonnée par les autorités coloniales : plate, aride, sans sucre, sans garnison. Elle survit grâce à la pêche, au sel et à la contrebande avec les îles voisines.<br>
 Barbuda est une dépendance d'Antigua détenue à bail par les Codrington depuis 1685 — peu peuplée, sans administration distincte, servant surtout de réserve naturelle et d'approvisionnement pour leurs plantations antiguaises.`,
+            },
+            {
+                de: 1720,
+                texte: `En 1720, Hamilton signale que plusieurs planteurs d'Anguilla ont simplement quitté l'île pour Antigua, faute de perspective.`,
             },
         ],
 
@@ -2920,7 +2939,10 @@ En 1718, le gouverneur Bredal colonise officiellement Saint-John malgré les obj
         ],
 
         capitale: 'Charlotte Amalie (Fort Christian)',
-        population_approx: `~3 600 habitants<br>(dont ~3 000 esclaves)<br>Saint-John : non colonisée avant 1718`,
+        population_approx: [
+            { de: 1712, a: 1718, texte: `~3 600 habitants<br>(dont ~3 000 esclaves)<br>Saint-John : non colonisée` },
+            { de: 1718, texte: `~3 600 habitants<br>(dont ~3 000 esclaves)` },
+        ],
         economie: 'Port franc, commerce interlope de toutes natures, transit négrier, sucre en production secondaire',
 
         note_mj: `✅ Gouverneurs : Wikipedia EN (Mikkel Knudsen Crone, Erik Bredal).
@@ -3005,14 +3027,22 @@ En 1718, le gouverneur Bredal colonise officiellement Saint-John malgré les obj
             {
                 de: 1712,
                 texte: `<strong>Zone grise :</strong><br>
-La frontière maritime avec Saint-Thomas danois est une ligne de friction permanente. Le commerce interlope entre les îles britanniques et Charlotte Amalie est structurel — les colons de Tortola vendent aux marchands danois ce qu'ils ne peuvent pas vendre légalement aux marchands britanniques, et inversement. En 1717, le gouverneur Hamilton doit faire une tournée en man-of-war dans l'archipel pour rappeler aux Danois que ces eaux sont britanniques — signal que la situation échappe à tout contrôle effectif depuis Antigua.`,
+La frontière maritime avec Saint-Thomas danois est une ligne de friction permanente. Le commerce interlope entre les îles britanniques et Charlotte Amalie est structurel — les colons de Tortola vendent aux marchands danois ce qu'ils ne peuvent pas vendre légalement aux marchands britanniques, et inversement.`,
+            },
+            {
+                de: 1717,
+                texte: `En 1717, le gouverneur Hamilton fait une tournée en man-of-war dans l'archipel pour rappeler aux Danois que ces eaux sont britanniques — signe que la situation échappe à tout contrôle effectif depuis Antigua.`,
             },
 
             // ── Piraterie dans les Vierges ────────────────────────
             {
                 de: 1712, a: 1720,
                 texte: `<strong>Pirates dans les Vierges :</strong><br>
-Les nombreux mouillages abrités, les passes peu profondes que seuls les pilotes locaux connaissent, et la faiblesse de la surveillance britannique font des Vierges une zone de transit et de refuge pour les navires pirates. La proximité de Saint-Thomas — où l'on peut vendre un butin sans trop de questions — renforce l'attrait de l'archipel. Après 1718 et l'arrivée de Woodes Rogers à Nassau, plusieurs équipages dispersés des Bahamas refont surface dans les Vierges avant de chercher d'autres bases.`,
+Les nombreux mouillages abrités, les passes peu profondes que seuls les pilotes locaux connaissent, et la faiblesse de la surveillance britannique font des Vierges une zone de transit et de refuge pour les navires pirates. La proximité de Saint-Thomas — où l'on peut vendre un butin sans trop de questions — renforce l'attrait de l'archipel.`,
+            },
+            {
+                de: 1718, a: 1720,
+                texte: `Depuis l'arrivée de Woodes Rogers à Nassau, plusieurs équipages chassés des Bahamas refont surface dans les Vierges avant de chercher d'autres bases.`,
             },
         ],
 
@@ -3382,14 +3412,14 @@ Après la mort de Montigny et la répression de la piraterie par Rogers à Nassa
             {
                 de: 1712, a: 1717,
                 texte: `<strong>La Malmaison :</strong><br>
-Administrateur tenace en poste depuis 1705, il a survécu à la guerre de Succession d'Espagne et assuré l'intérim du gouvernement général des Îles du Vent pendant dix-sept mois (octobre 1713 – janvier 1715). En août 1716, un décret royal lui reconnaît le commandement en chef des Îles du Vent en cas de mort ou d'absence du gouverneur général. Il meurt en fonction le 1er mai 1717 — quelques jours avant le dénouement du Gaoulé martiniquais.`,
+Administrateur tenace en poste depuis 1705, il a survécu à la guerre de Succession d'Espagne et assuré l'intérim du gouvernement général des Îles du Vent pendant dix-sept mois (octobre 1713 – janvier 1715). En août 1716, un décret royal lui reconnaît le commandement en chef des Îles du Vent en cas de mort ou d'absence du gouverneur général.`,
             },
 
             // ── Intérim et Gaoulé guadeloupéen ────────────────────
             {
                 de: 1717, a: 1718,
                 texte: `<strong>Intérim et tensions :</strong><br>
-La mort de La Malmaison laisse la Guadeloupe sans gouverneur titulaire pendant près d'un an. Lagarrigue de Savigny assure l'intérim dans une colonie secouée par les mêmes tensions commerciales et fiscales qui ont provoqué le Gaoulé en Martinique — les colons guadeloupéens s'étaient eux aussi soulevés au printemps 1717, de façon moins spectaculaire mais tout aussi réelle.`,
+La mort de La Malmaison, le 1er mai 1717, laisse la Guadeloupe sans gouverneur titulaire pendant près d'un an. Lagarrigue de Savigny assure l'intérim dans une colonie secouée par les mêmes tensions commerciales et fiscales qui ont provoqué le Gaoulé en Martinique — les colons guadeloupéens s'étaient eux aussi soulevés au printemps 1717, de façon moins spectaculaire mais tout aussi réelle.`,
             },
 
             // ── Vaultier de Moyencourt ────────────────────────────
@@ -3584,7 +3614,12 @@ Lowther est une figure divisive. Venu en Barbade par mariage dans les plantation
             {
                 de: 1715, a: 1720,
                 texte: `<strong>Robert Lowther — second mandat :</strong><br>
-Acquitté à Londres en faisant valoir que ses opposants sont des sympathisants jacobites, Lowther est réintégré par George Ier et reprend ses fonctions vers 1715. Son second mandat est marqué par un conflit avec le révérend William Gordon, qui publie à Londres un pamphlet accusant Lowther de "régime corrompu et tyrannique" — pamphlet brûlé par l'Assemblée de Barbade comme libelle séditieux. Le Board of Trade le rappelle finalement en mars 1720 pour avoir laissé commercer un navire espagnol et accepté des cadeaux illicites du Conseil.`,
+Acquitté à Londres en faisant valoir que ses opposants sont des sympathisants jacobites, Lowther est réintégré par George Ier et reprend ses fonctions vers 1715. Son second mandat est marqué par un conflit avec le révérend William Gordon, qui publie à Londres un pamphlet accusant Lowther de "régime corrompu et tyrannique" — pamphlet brûlé par l'Assemblée de Barbade comme libelle séditieux.`,
+            },
+            {
+                de: 1720,
+                texte: `<strong>La chute de Lowther :</strong><br>
+Le Board of Trade le rappelle en mars 1720 pour avoir laissé commercer un navire espagnol et accepté des cadeaux illicites du Conseil.`,
             },
         ],
 

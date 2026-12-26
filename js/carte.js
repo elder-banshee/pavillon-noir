@@ -38,7 +38,7 @@ let isolationLayer = null;             // couche Leaflet du contour doré
 let isolationVilleId = null;           // ville actuellement zoomée
 
 // ─── Mode MJ ─────────────────────────────────────────────────
-const FORCER_MODE_MJ = true; // Temporaire sur dev : false restaure la séquence secrète.
+const FORCER_MODE_MJ = false; // true : ouvre la carte en mode MJ, pour les essais. Toujours false avant un commit.
 let modeMJ = FORCER_MODE_MJ;
 window.modeMJ = modeMJ;
 
@@ -133,6 +133,16 @@ const WEIGHTS = {
 const ZOOM_FACTEUR = 1.5;
 
 // ─── Hauts-fonds : source et style ───────────────────────────
+
+// L'overlay Hauts-fonds s'ouvre au niveau de Navigation 1 : chacun y voit les bancs qu'il connaît.
+function hautsFondsOuverts() {
+  return modeMJ || niveauNavigation >= 1;
+}
+
+function majBoutonHautsFonds() {
+  const btn = document.getElementById('overlay-btn-maritime');
+  if (btn) btn.style.display = hautsFondsOuverts() ? '' : 'none';
+}
 
 function sourceMaritimeHautsFonds() {
   if (typeof ZONES_DATA === 'undefined' || typeof ZONES_SHOAL === 'undefined') return [];
@@ -243,8 +253,6 @@ function confirmerModeMJ() {
       color:var(--gold-light); background:rgba(14,12,9,0.75);
       padding:0.2rem 0.5rem; border:1px solid rgba(139,58,42,0.3);
     `;
-    const btnMaritime = document.getElementById('overlay-btn-maritime');
-    if (btnMaritime) btnMaritime.style.display = '';
     wrap.appendChild(badge);
   }
 
@@ -396,7 +404,8 @@ function setNiveauNavigation(niveau) {
   testNiveauNavActif = modeMJ && (niveauNavigation < 5 || tirantEauTest > 0);
   window.testNiveauNavActif = testNiveauNavActif;
   if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
-  if (overlayMode === 'maritime') renderMaritime();
+  majBoutonHautsFonds();
+  if (overlayMode === 'maritime') { majLegende(); renderMaritime(); }
   window.dispatchEvent(new CustomEvent('navigation-level-change', { detail: { niveauNavigation } }));
 }
 
@@ -832,23 +841,9 @@ function initRecherche() {
         input.blur();
         return;
       }
-      if (typeof VILLES !== 'undefined') {
-        const v = VILLES.find(v => v.coords && window.RC.normaliser(v.nom) === qLow);
-        if (v) { zoomerVille(v.id); return; }
-        const vTag = VILLES.find(v => v.coords &&
-          (v.tags || [v.nom, v.label].filter(Boolean)).some(t => window.RC.normaliser(t) === qLow));
-        if (vTag) { zoomerVille(vTag.id); return; }
-      }
-      const j = JURIDICTIONS.find(j => {
-        if (j.visible_mj && !modeMJ) return false;
-        return window.RC.normaliser(j.nom) === qLow;
-      });
-      if (j) { isolerTerritoire(j.id); return; }
-      const jTag = JURIDICTIONS.find(j => {
-        if (j.visible_mj && !modeMJ) return false;
-        return j.tags?.some(t => window.RC.normaliser(t) === qLow);
-      });
-      if (jTag) { isolerTerritoire(jTag.id); }
+      // Même règle de visibilité que les suggestions : un lieu masqué ne s'ouvre pas par son nom.
+      const [r] = window.RC.rechercheVilles(q, { filtre: 'tout', mj: modeMJ });
+      if (r) appliquerChoix(r.id, r.type, r.nom);
     },
     onEchap: () => fermerIsolation(),
     onTab: 'completer',
@@ -890,7 +885,7 @@ function nettoyerCouchesMaritimes() {
 
 // Eaux navigables, sous les hauts-fonds : même condition d'affichage qu'eux.
 function renderMasqueNavigable() {
-  const visible = overlayMode === 'maritime' && modeMJ;
+  const visible = overlayMode === 'maritime' && hautsFondsOuverts();
   if (!visible && masqueNavigableLayer) {
     carte.removeLayer(masqueNavigableLayer);
     masqueNavigableLayer = null;
@@ -1080,7 +1075,7 @@ function ilesDansContour(contour) {
 
 function renderMaritime() {
   nettoyerCouchesMaritimes();
-  if (overlayMode !== 'maritime' || !modeMJ) return;
+  if (overlayMode !== 'maritime' || !hautsFondsOuverts()) return;
 
   sourceMaritimeHautsFonds().forEach(hautFond => {
     const { id } = hautFond;
@@ -1725,7 +1720,7 @@ function ouvrirPanneauMaritime(id) {
     { label: 'Toujours interdit', value: feature.tirantMax ? `au-delà de ${metres(feature.tirantMaxNav ?? feature.tirantMax)}` : null },
   ].filter(m => m.value != null);
 
-  const meta = modeMJ && metaItems.length ? metaItems.map(m => `
+  const meta = metaItems.length ? metaItems.map(m => `
     <div class="panneau-meta-item">
       <span class="panneau-meta-label">${m.label}</span>
       <span class="panneau-meta-value">${escapeHtml(String(m.value))}</span>
@@ -1828,11 +1823,10 @@ function ouvrirPanneauVille(villeId) {
       ? (ville.type && ville.type !== 'ville' ? labelType + ' · Capitale' : 'Capitale')
       : labelType;
 
-  const estNavigable = modeMJ && (
-    ville.type === 'port' ||
+  // Le Pilote est ouvert à tous (Nav 0 compris) : le bouton « Tracer route » aussi.
+  const estNavigable = ville.type === 'port' ||
     (Array.isArray(ville.rade) && ville.rade.length >= 2
-      && Number.isFinite(ville.rade[0]) && Number.isFinite(ville.rade[1]))
-  );
+      && Number.isFinite(ville.rade[0]) && Number.isFinite(ville.rade[1]));
 
   const SVG_BARRE_ROUES = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>

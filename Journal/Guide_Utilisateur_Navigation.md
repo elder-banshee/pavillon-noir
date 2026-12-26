@@ -124,7 +124,8 @@ Un **haut-fond** est une zone de mer peu profonde ou dangereuse. Deux notions bi
 appliquent, et il ne faut pas les confondre :
 
 - **La visibilité** détermine si le haut-fond *apparaît sur la carte* — elle dépend du niveau de
-  Navigation du pilote (un haut-fond peut rester invisible pour un pilote débutant).
+  Navigation du pilote (un haut-fond peut rester invisible pour un pilote débutant). À partir du
+  niveau 1, le bouton « Hauts-fonds », sous la carte, les affiche ; un clic sur l'un d'eux ouvre sa fiche.
 - **Le franchissement** détermine si le navire *a le droit d'y entrer* — il dépend uniquement de
   son **tirant d'eau**, et parfois d'un niveau de Navigation *spécifique à ce haut-fond*, distinct
   du seuil de visibilité.
