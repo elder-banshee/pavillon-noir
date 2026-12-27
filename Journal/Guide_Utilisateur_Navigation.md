@@ -67,19 +67,28 @@ Un clic sur la terre est ramené à l'eau navigable la plus proche (mer, lac ou 
 est désigné par ses coordonnées sur la carte, par exemple « Point 4859, 2951 ». Cette possibilité
 est ouverte à tous, quel que soit le niveau de Navigation.
 
+**Sur ordinateur.** Le bloc « Pilote automatique », dans le volet de gauche, suffit pour aller d'un point à un
+autre : départ, arrivée, navire, saison et route. « Étape » ouvre la fenêtre « Itinéraire », où l'on ajoute,
+déplace ou retire des étapes. La durée et la distance s'affichent sous « Tracer » ; la croix efface la route.
+
 **Sur téléphone.** Le bouton « Itinéraire », en bas de l'écran, ouvre le Pilote ; il fait les mêmes calculs que sur
 ordinateur. Dans la fiche d'un port, le fanion, à droite du nom, prépare une route vers lui. Une fois la route
 tracée, un bandeau donne la durée et la distance : on le touche pour modifier l'itinéraire, la croix
 efface la route. Le mot de passe de ton niveau (§2.3) se tape dans la recherche.
 
-**Route rapide ou par les côtes.** Dans la fenêtre « Planifier un itinéraire », le réglage « Route » propose
-deux choix :
+**Route rapide ou par les côtes.** En dessous du **niveau de Navigation 4**, le Pilote longe toujours les
+côtes quand il le peut : gagner le large pour de longues semaines est l'affaire d'un pilote chevronné. À partir
+du niveau 4, le réglage « Route » propose deux choix :
 - **La plus rapide** (par défaut) : le Pilote prend le large s'il y gagne du temps. Contre l'alizé, le
   détour peut être énorme : de Nassau à Puerto España, il remonte le canal de Floride, traverse
   l'Atlantique vers l'est, puis redescend.
 - **Par les côtes** : le Pilote longe les terres dès qu'il le peut. On peut faire de l'eau et des vivres, et
   l'on se repère plus facilement, mais la route est souvent plus longue en jours. Pour choisir, il compte
   une fois et demie le temps passé en haute mer ; la durée affichée, elle, est la vraie.
+
+La haute mer n'est pas interdite pour autant : entre Kingston et Cartagena, il n'y a pas de côte à suivre, et
+tous les pilotes traversent. Un navire interdit de haute mer, comme la pirogue ou la chaloupe, longe toujours les
+côtes : le réglage disparaît quand on le choisit.
 
 *Exemple, le Cúchulainn de Nassau à Puerto España, en hiver : 2 180 milles et 40 jours par la route
 rapide, 1 404 milles et 50 jours par les côtes.*
@@ -90,7 +99,7 @@ Le **vent varie selon les régions** : chaque case de la grille de navigation po
 tiré des moyennes climatiques modernes (réanalyse NCEP/NCAR, 1991-2020). Il en existe deux
 versions : **hiver** (novembre à avril, saison sèche, alizés plus forts et plus au nord-est) et
 **été** (mai à octobre, saison des pluies et des ouragans, vents plus à l'est ou à l'est-sud-est).
-On choisit la saison dans la fenêtre « Planifier un itinéraire » ; l'hiver est proposé par
+On choisit la saison dans le Pilote ; l'hiver est proposé par
 défaut. Seule la direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
 n'avance qu'aux avirons, ou à la progression minimale. Sa direction est exprimée en
 **provenance** : un vent d'ENE vient de l'ENE et souffle vers l'OSO — ce n'est pas la direction
@@ -293,7 +302,8 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 > Tableau cumulatif : un niveau supérieur garde tous les avantages des niveaux inférieurs.
 
 **Niveau 0 — Aucune compétence**
-- **Pilote Automatique ouvert à tous** : calcul à l'estime, en eau calme et sans vent (§1.1).
+- **Pilote Automatique ouvert à tous** : calcul à l'estime, en eau calme et sans vent, le long des
+  côtes quand c'est possible (§1.1).
 - Aucun haut-fond n'est connu : le Pilote trace tout droit au travers, même quand le navire n'a
   pas le droit de les franchir (§1.4). Une route trop courte peut donc mener à l'échouage.
 - Les limites des **cours d'eau** ne le sont pas davantage : le Pilote y engage n'importe quel
@@ -328,6 +338,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 **Niveau 4 — Expérience confirmée**
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
+- Le **choix de la route** s'ouvre : la plus rapide, au besoin par le large, ou par les côtes (§1.1).
 - Un navire calant jusqu'à 3,5 m peut franchir le **Banc de Caicos** et les Martyrs ; jusqu'à 5 m,
   les hauts-fonds semés d'écueils, comme les Jardines (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).

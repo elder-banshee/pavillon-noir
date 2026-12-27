@@ -1,4 +1,5 @@
-// Routes témoins du pilote (tools/pilote-corpus/corpus.json, profils Nav 5 et Nav 0) :
+// Routes témoins du pilote (tools/pilote-corpus/corpus.json, profils Nav 5, route rapide,
+// et Nav 0, par les côtes) :
 // contrôle que les routes possibles aboutissent, que les impossibles échouent, que le
 // témoin Portobelo-Granada respecte sa borne, et compare durées et distances à la
 // référence enregistrée (reference-routes.json).

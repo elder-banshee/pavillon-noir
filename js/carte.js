@@ -182,8 +182,7 @@ function ouvrirPopupConfirmationMJ() {
 function confirmerModeMJ() {
   modeMJ = true;
   window.modeMJ = true; // exposé pour navigation-jaillot.js et autres modules
-  setTirantEauTest(tirantEauNavirePJDefaut());
-  setNiveauNavigation(5); // en dernier : l'encadré Test MJ se cale sur ce changement
+  setNiveauNavigation(5); // l'encadré Test MJ se cale sur ce changement
   fermerPopup();
 
   const wrap = document.getElementById('carte-wrap');
@@ -1754,12 +1753,12 @@ function setCalculateurRouteDisabled(disabled) {
   const calculateur = document.getElementById('nav-jaillot');
   if (!calculateur) return;
 
-  calculateur.querySelectorAll('.nav-jaillot-lettre, .nav-jaillot-resultat').forEach(el => {
+  calculateur.querySelectorAll('.nav-modale-etape-lettre, .nav-jaillot-resultat').forEach(el => {
     el.classList.toggle('carte-isolation--disabled', disabled);
   });
-  calculateur.querySelectorAll('input, button').forEach(el => {
+  calculateur.querySelectorAll('input, button, select').forEach(el => {
     el.disabled = disabled;
-    el.classList.toggle('carte-isolation--disabled', disabled && el.tagName === 'BUTTON');
+    el.classList.toggle('carte-isolation--disabled', disabled && el.tagName !== 'INPUT');
     if (disabled) el.blur();
   });
 

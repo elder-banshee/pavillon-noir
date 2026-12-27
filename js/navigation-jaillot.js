@@ -25,6 +25,7 @@
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     // Part de la vitesse à l'aviron tenue selon le vent (estimation, sans source chiffrée).
     piloteAvironsVent: { calme: 1, boutAuVent: 0.7, pres: 0.75, petit_largue: 0.85, largue: 0.9, grand_largue: 1, vent_arriere: 1 },
+    niveauChoixRoute: 4, // en dessous, le Pilote longe toujours les côtes
     piloteMalusHauteMer: 1.5, // route « par les côtes » : poids du temps passé en haute mer dans le choix de la route
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
     piloteFluvialFleuve: 1 / 2, // navires fluviaux en rivière, sur la vitesse moyenne : navigation de jour (Ulloa, Chagres, 1735)
@@ -550,10 +551,22 @@
     return s === 'hiver' || s === 'ete' ? s : null;
   }
 
+  // Navire interdit de haute mer : il longe toujours les côtes.
+  function navireCotier(navire = navireActif()) {
+    return restrictionNavPourZone(navire, 'hauturiere') === 'interdit';
+  }
+
   // Route demandée : variable globale routeCotiere (page, worker, harnais). Vrai : le Pilote
   // préfère longer les côtes, quitte à arriver plus tard. Faux : la route la plus rapide.
+  // Le choix demande un pilote de niveau 4 : en dessous, il longe toujours les côtes.
+  // Sans objet pour un navire côtier, qui n'a pas d'autre choix : une seule route, la plus rapide.
+  function choixRouteOuvert(navire = navireActif()) {
+    return modificateurActif(CONFIG.niveauChoixRoute) && !navireCotier(navire);
+  }
+
   function routeCotiereActive() {
-    return typeof routeCotiere !== 'undefined' && routeCotiere === true;
+    if (navireCotier()) return false;
+    return !choixRouteOuvert() || (typeof routeCotiere !== 'undefined' && routeCotiere === true);
   }
 
   function champVentSaison() {
@@ -766,12 +779,11 @@
       btn.classList.toggle('navire-override', override);
       btn.title = override ? 'Tirant d’eau simulé par Test MJ' : 'Choisir le navire';
     });
-    document
-      .querySelectorAll('#nav-jaillot-tirant-val, #nav-modale-tirant-val')
-      .forEach(input => {
-        input.classList.toggle('navire-override', override);
-        input.title = override ? 'Tirant d’eau simulé, différent de celui du navire actif' : '';
-      });
+    document.querySelectorAll('.nav-modale-route').forEach(ligne => { ligne.hidden = !choixRouteOuvert(navire); });
+    const input = document.getElementById('nav-modale-tirant-val');
+    if (!input) return;
+    input.classList.toggle('navire-override', override);
+    input.title = override ? 'Tirant d’eau simulé, différent de celui du navire actif' : '';
   }
 
   function definirNavireActif(id) {
@@ -799,10 +811,10 @@
     rendreFicheNavire();
   }
 
+  // Changer de navire ou réinitialiser sa fiche met fin à la simulation du tirant d'eau.
   function realignerTirantTestMJ(navire) {
-    const tirant = tirantEauPassage(navire);
-    syncEncadreMJ(null, tirant);
-    if (typeof window.setTirantEauTest === 'function') window.setTirantEauTest(tirant);
+    if (typeof window.setTirantEauTest === 'function') window.setTirantEauTest(0);
+    syncEncadreMJ(null, tirantEauPassage(navire));
   }
 
   function formatNombreNavire(v, suffixe = '') {
@@ -2459,10 +2471,6 @@
     return points.dureeHeuresMoteur * (bonusMaitreActif() ? 1 - CONFIG.reductionMaitrePilote : 1);
   }
 
-  function resumeRoute(heures, nm) {
-    return `${formatDureeHeures(heures)} · ${formatDistanceMilles(nm)}`;
-  }
-
   function formatDureeHeures(heures) {
     if (!Number.isFinite(heures)) return 'durée indéterminée';
     let jours = Math.floor(heures / 24);
@@ -2544,12 +2552,11 @@
     retirerTrace();
   }
 
-  // Efface la route et oublie ses étapes : le prochain itinéraire repart du navire.
+  // Efface la route et ses étapes : le prochain itinéraire repart du navire.
   function effacerItineraire() {
     effacerRoute();
-    cacheEtapes = null;
-    etapesTracees = null;
-    snapshotPanneau = null;
+    definirItineraire(etapesInitiales());
+    majResultatPanneau(null);
   }
 
   function tracer(points) {
@@ -2604,7 +2611,7 @@
       if (!suggestions.closest('#nav-modale')) return;
       const volet = document.getElementById('nav-jaillot-volet');
       if (!volet) return;
-      const rect = input.getBoundingClientRect();
+      const rect = input.closest('.nav-modale-etape').getBoundingClientRect();
       volet.style.top    = rect.bottom + 'px';
       volet.style.left   = rect.left   + 'px';
       volet.style.width  = rect.width  + 'px';
@@ -2668,11 +2675,11 @@
   }
 
   function syncEncadreMJ(navVal, tirantVal) {
-    // Synchronise tous les controles Test MJ (panneau + modale) sur les valeurs courantes
-    [document.getElementById('nav-jaillot-nav-val'), document.getElementById('nav-modale-nav-val')]
-      .forEach(el => { if (el && navVal !== null) el.value = navVal; });
-    [document.getElementById('nav-jaillot-tirant-val'), document.getElementById('nav-modale-tirant-val')]
-      .forEach(el => { if (el && tirantVal !== null) el.value = tirantVal; });
+    // Cale l'encadré Test MJ de la fenêtre sur les valeurs courantes
+    const nav = document.getElementById('nav-modale-nav-val');
+    const tirant = document.getElementById('nav-modale-tirant-val');
+    if (nav && navVal !== null) nav.value = navVal;
+    if (tirant && tirantVal !== null) tirant.value = tirantVal;
     if (navVal !== null) syncBonusMaitreMJ(navVal);
   }
 
@@ -2687,7 +2694,7 @@
 
   // L'encadré suit le niveau réel, d'où que vienne le changement (mode MJ, mot de passe, test).
   window.addEventListener('navigation-level-change', () => {
-    syncEncadreMJ(niveauNavigation, tirantEauTest > 0 ? tirantEauTest : null);
+    syncEncadreMJ(niveauNavigation, tirantEauActif());
   });
 
   function bindEncadreMJ(bloc, idNavMoins, idNavPlus, idNavVal, idTirantMoins, idTirantPlus, idTirantVal) {
@@ -2736,22 +2743,6 @@
     tirantInput?.addEventListener('change', () => appliquerTirant(Number(tirantInput.value)));
   }
 
-  function initEncadreMJPanneau(panneau) {
-    const bloc = panneau.querySelector('#nav-jaillot-test-mj');
-    if (!bloc) return;
-    if (!window.modeMJ) { bloc.classList.remove('visible'); return; }
-    bloc.classList.add('visible');
-    // Synchroniser les valeurs courantes à l'affichage
-    syncEncadreMJ(
-      typeof niveauNavigation !== 'undefined' ? niveauNavigation : 0,
-      tirantEauActif()
-    );
-    bindEncadreMJ(bloc,
-      'nav-jaillot-nav-moins', 'nav-jaillot-nav-plus', 'nav-jaillot-nav-val',
-      'nav-jaillot-tirant-moins', 'nav-jaillot-tirant-plus', 'nav-jaillot-tirant-val'
-    );
-  }
-
   // Appelée quand le niveau Nav ou le tirant d'eau de test changent (carte.js) : les
   // hauts-fonds franchissables, le vent et les courants actifs en dépendent. Le
   // maillage, lui, ne dépend pas de ces conditions (la physique les lit à chaque calcul).
@@ -2763,47 +2754,6 @@
   }
   window.invaliderCacheHautsFonds = invaliderCacheHautsFonds;
 
-  // ── SVG partagés ─────────────────────────────────────────────────────────
-
-  // Compas de navigation — icône "Calculateur d'itinéraire"
-  const SVG_COMPAS = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <polygon points="12,4 13.2,11 12,12.8 10.8,11" fill="currentColor"/>
-    <polygon points="12,20 10.8,13 12,11.2 13.2,13" fill="currentColor" opacity="0.4"/>
-    <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
-  </svg>`;
-
-  // Silhouette navire — icône "Navire"
-  const SVG_NAVIRE = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <line x1="12" y1="3" x2="12" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <polygon points="12,7 18,13 6,13" fill="currentColor" opacity="0.55"/>
-    <path d="M4 14 Q12 20 20 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="3" y1="17" x2="21" y2="17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-  </svg>`;
-
-  // ── Tooltip avec délai ────────────────────────────────────────────────────
-  function initTooltip(btn, delaiMs = 600) {
-    let timer = null;
-    btn.addEventListener('mouseenter', () => {
-      timer = setTimeout(() => btn.classList.add('tooltip-visible'), delaiMs);
-    });
-    btn.addEventListener('mouseleave', () => {
-      clearTimeout(timer);
-      btn.classList.remove('tooltip-visible');
-    });
-  }
-
-  // ── Afficher résultat dans le volet bandeau ───────────────────────────────
-  function afficherResultatOutils(dureeH, distanceNm, segments) {
-    const volet  = document.getElementById('nav-outils-resultat');
-    const valeur = document.getElementById('nav-outils-resultat-valeur');
-    const detail = document.getElementById('nav-outils-resultat-detail');
-    if (!volet || !valeur || !detail) return;
-    valeur.textContent = `${formatDureeHeures(dureeH)} · ${formatDistanceMilles(distanceNm)}`;
-    detail.textContent = segments > 1 ? `${segments} segments` : '';
-    volet.classList.add('visible');
-  }
-
   // ── Départ navire-PJ ─────────────────────────────────────────────────────
   function etapeDepartNavire() {
     const navire = entreeNavirePJ();
@@ -2812,52 +2762,28 @@
     return { portId: '', valeur: '' };
   }
 
-  /**
-   * Ouvre la modale Options avancées avec un port de destination prérempli.
-   * A = position navire-PJ (ou Nassau), B = port destination.
-   * Appelée depuis le bouton "Tracer route" du panneau ville.
-   */
+  // Ouvre la fenêtre avec cette arrivée, au départ du navire des PJ (bouton « Tracer route »
+  // de la fiche d'une ville).
   function ouvrirModaleAvecDestination(portId, nomPort) {
-    const depart = etapeDepartNavire();
-    const arrivee = { portId: portId || '', valeur: nomPort || '' };
-    cacheEtapes = [depart, arrivee];
-    snapshotPanneau = null;
-    ouvrirModale();
+    ouvrirModale([etapeDepartNavire(), { portId: portId || '', valeur: nomPort || '' }]);
   }
 
-  // Rouvre l'itinéraire en cours, ou en commence un depuis le navire des PJ.
-  function ouvrirCalculateur() {
-    if (!cacheEtapes) {
-      cacheEtapes = [etapeDepartNavire(), etapeVide()];
-      snapshotPanneau = null;
-    }
-    ouvrirModale();
+  function ligneEtapePanneau(cle, libelle) {
+    return `
+      <div class="nav-modale-etape">
+        <span class="nav-modale-etape-lettre" id="nav-jaillot-${cle}-lettre"></span>
+        <div class="nav-modale-etape-champ carte-recherche-wrap">
+          <input id="nav-jaillot-${cle}" class="carte-recherche-input" autocomplete="off" placeholder="${libelle}"
+            aria-label="${libelle}" role="combobox" aria-autocomplete="list" aria-expanded="false">
+          <span class="carte-recherche-fantome" id="nav-jaillot-${cle}-fantome" aria-hidden="true"></span>
+          <ul class="nav-jaillot-suggestions carte-recherche-suggestions" id="nav-jaillot-${cle}-suggestions" role="listbox"></ul>
+        </div>
+        <button type="button" class="nav-choix-carte" data-choix-carte="nav-jaillot-${cle}" title="Choisir sur la carte" aria-label="${libelle} : choisir sur la carte">${ICONE_CHOIX_CARTE}</button>
+      </div>`;
   }
 
-  // ── initOutilsPilote ─────────────────────────────────────────────────────
-  function initOutilsPilote() {
-    const conteneur = document.getElementById('nav-outils-pilote');
-    if (!conteneur) return;
-    conteneur.classList.add('visible');
-
-    const btnCalc   = document.getElementById('nav-outil-calculateur');
-    const btnNavire = document.getElementById('nav-outil-navire');
-    if (!btnCalc || !btnNavire) return;
-
-    btnCalc.innerHTML   = SVG_COMPAS;
-    btnNavire.innerHTML = SVG_NAVIRE;
-
-    initTooltip(btnCalc);
-    initTooltip(btnNavire);
-
-    if (conteneur.dataset.piloteBound === '1') return;
-    conteneur.dataset.piloteBound = '1';
-
-    btnCalc.addEventListener('click', ouvrirCalculateur);
-
-    btnNavire.addEventListener('click', () => ouvrirModaleNavire());
-  }
-
+  // Volet « Pilote automatique » : les mêmes lignes et réglages que la fenêtre « Itinéraire »,
+  // pour un départ et une arrivée. Les étapes intermédiaires se règlent dans la fenêtre.
   function initUI() {
     // Conteneur global pour les volets téléportés hors de la modale
     if (!document.getElementById('nav-jaillot-volet')) {
@@ -2876,72 +2802,49 @@
     panneau.id = 'nav-jaillot';
     panneau.className = 'nav-jaillot';
     panneau.innerHTML = `
-      <div class="nav-jaillot-titre">Calculateur d'itinéraire</div>
-      <div class="nav-jaillot-ligne">
-        <span class="nav-jaillot-lettre">A</span>
-        <div class="nav-jaillot-champ carte-recherche-wrap">
-          <input id="nav-jaillot-a" class="carte-recherche-input" autocomplete="off" placeholder="Départ"
-            role="combobox" aria-autocomplete="list" aria-expanded="false">
-          <span class="nav-jaillot-fantome carte-recherche-fantome" id="nav-jaillot-a-fantome" aria-hidden="true"></span>
-          <ul class="nav-jaillot-suggestions carte-recherche-suggestions" id="nav-jaillot-a-suggestions" role="listbox"></ul>
-        </div>
-        <button type="button" class="nav-choix-carte" data-choix-carte="nav-jaillot-a" title="Choisir sur la carte" aria-label="Choisir le départ sur la carte">${ICONE_CHOIX_CARTE}</button>
+      <div class="carte-recherche-titre">Pilote automatique</div>
+      <div class="nav-modale-etapes">
+        ${ligneEtapePanneau('a', 'Départ')}
+        <button type="button" class="nav-jaillot-intermediaires" id="nav-jaillot-intermediaires" title="Modifier les étapes" hidden></button>
+        ${ligneEtapePanneau('b', 'Arrivée')}
       </div>
-      <div class="nav-jaillot-ligne">
-        <span class="nav-jaillot-lettre">B</span>
-        <div class="nav-jaillot-champ carte-recherche-wrap">
-          <input id="nav-jaillot-b" class="carte-recherche-input" autocomplete="off" placeholder="Arrivée"
-            role="combobox" aria-autocomplete="list" aria-expanded="false">
-          <span class="nav-jaillot-fantome carte-recherche-fantome" id="nav-jaillot-b-fantome" aria-hidden="true"></span>
-          <ul class="nav-jaillot-suggestions carte-recherche-suggestions" id="nav-jaillot-b-suggestions" role="listbox"></ul>
-        </div>
-        <button type="button" class="nav-choix-carte" data-choix-carte="nav-jaillot-b" title="Choisir sur la carte" aria-label="Choisir l'arrivée sur la carte">${ICONE_CHOIX_CARTE}</button>
+      <div class="nav-modale-outils">
+        <button class="nav-modale-ajouter" id="nav-jaillot-ajouter" type="button">Étape</button>
+        <button class="nav-modale-inverser" id="nav-jaillot-swap" type="button">Inverser</button>
       </div>
-      <div class="nav-jaillot-ligne nav-jaillot-ligne--actions">
-        <button id="nav-jaillot-swap" type="button" title="Intervertir">↔</button>
-        <button id="nav-jaillot-tracer" type="button">Tracer</button>
-        <button id="nav-jaillot-effacer" type="button" title="Effacer">×</button>
-      </div>
-      <div class="nav-jaillot-resultat" id="nav-jaillot-resultat"></div>
-      <div class="nav-jaillot-test-mj" id="nav-jaillot-test-mj" aria-hidden="true">
-        <div class="nav-jaillot-test-mj-titre">Test MJ</div>
-        <div class="nav-jaillot-test-mj-ligne">
-          <span class="nav-jaillot-test-mj-label">Niveau Nav</span>
-          <div class="nav-jaillot-test-mj-ctrl">
-            <button type="button" id="nav-jaillot-nav-moins" aria-label="Diminuer">&#x2212;</button>
-            <input type="number" id="nav-jaillot-nav-val" min="0" max="5" value="0">
-            <button type="button" id="nav-jaillot-nav-plus" aria-label="Augmenter">+</button>
-          </div>
+      <button class="nav-modale-navire" id="nav-jaillot-navire" type="button" data-navire-bouton>Navire</button>
+      <label class="nav-modale-saison" title="Hiver : novembre à avril. Été : mai à octobre.">
+        <span>Saison</span>
+        <select data-saison-vents>
+          <option value="hiver">Hiver</option>
+          <option value="ete">Été</option>
+        </select>
+      </label>
+      <label class="nav-modale-saison nav-modale-route">
+        <span>Route</span>
+        <select data-route-type>
+          <option value="rapide">La plus rapide</option>
+          <option value="cotiere">Par les côtes</option>
+        </select>
+      </label>
+      <button class="nav-modale-btn nav-modale-btn--tracer" id="nav-jaillot-tracer" type="button">Tracer</button>
+      <div class="nav-jaillot-resultat" id="nav-jaillot-resultat" aria-live="polite" hidden>
+        <div class="nav-jaillot-resultat-texte">
+          <div class="nav-jaillot-resultat-duree"></div>
+          <div class="nav-jaillot-resultat-detail"></div>
         </div>
-        <div class="nav-jaillot-test-mj-ligne">
-          <span class="nav-jaillot-test-mj-label">Tirant d’eau (m)</span>
-          <div class="nav-jaillot-test-mj-ctrl">
-            <button type="button" id="nav-jaillot-tirant-moins" aria-label="Diminuer">&#x2212;</button>
-            <input type="number" id="nav-jaillot-tirant-val" min="0.1" max="12" step="0.1" value="1">
-            <button type="button" id="nav-jaillot-tirant-plus" aria-label="Augmenter">+</button>
-          </div>
-        </div>
-        <label class="nav-jaillot-test-mj-ligne" title="Niveau 5 : durée du trajet réduite de 10 %">
-          <span class="nav-jaillot-test-mj-label">Maître pilote</span>
-          <input type="checkbox" data-bonus-maitre>
-        </label>
+        <button class="nav-modale-etape-suppr" id="nav-jaillot-effacer" type="button" title="Effacer l'itinéraire" aria-label="Effacer l'itinéraire">×</button>
       </div>
     `;
     L.DomEvent.disableClickPropagation(panneau);
     L.DomEvent.disableScrollPropagation(panneau);
     cible.appendChild(panneau);
 
-    initEncadreMJPanneau(panneau);
     majBoutonsNavire();
 
     const inputA = panneau.querySelector('#nav-jaillot-a');
     const inputB = panneau.querySelector('#nav-jaillot-b');
-    const resultat = panneau.querySelector('#nav-jaillot-resultat');
-    const nassau = trouverPort('nassau');
-    if (nassau) {
-      inputA.value = nassau.nom;
-      inputA.dataset.portId = nassau.id;
-    }
+    ecrirePanneau();
 
     initChampPort(inputA, panneau.querySelector('#nav-jaillot-a-fantome'), panneau.querySelector('#nav-jaillot-a-suggestions'));
     initChampPort(inputB, panneau.querySelector('#nav-jaillot-b-fantome'), panneau.querySelector('#nav-jaillot-b-suggestions'), () => [inputA]);
@@ -2949,59 +2852,74 @@
       bouton.addEventListener('click', () => choisirPointSurCarte(panneau.querySelector('#' + bouton.dataset.choixCarte)));
     });
 
+    panneau.querySelector('#nav-jaillot-ajouter').addEventListener('click', () => {
+      lirePanneau();
+      const complet = itineraire.every(etapeRemplie) && itineraire.length < MAX_ETAPES;
+      ouvrirModale(complet ? [...itineraire, etapeVide()] : itineraire);
+    });
+    panneau.querySelector('#nav-jaillot-intermediaires').addEventListener('click', ouvrirCalculateur);
     panneau.querySelector('#nav-jaillot-swap').addEventListener('click', () => {
-      [inputA.value, inputB.value] = [inputB.value, inputA.value];
-      [inputA.dataset.portId, inputB.dataset.portId] = [inputB.dataset.portId || '', inputA.dataset.portId || ''];
+      lirePanneau();
+      definirItineraire([...itineraire].reverse());
     });
-
-    panneau.querySelector('#nav-jaillot-effacer').addEventListener('click', () => {
-      effacerRoute();
-      resultat.textContent = '';
-    });
-
+    panneau.querySelector('#nav-jaillot-navire').addEventListener('click', () => ouvrirModaleNavire());
+    panneau.querySelector('#nav-jaillot-effacer').addEventListener('click', effacerItineraire);
     panneau.querySelector('#nav-jaillot-tracer').addEventListener('click', () => {
-      const a = trouverPort(inputA.dataset.portId || inputA.value);
-      const b = trouverPort(inputB.dataset.portId || inputB.value);
-      if (!a || !b) {
-        resultat.textContent = 'Port introuvable.';
-        return;
-      }
-      inputA.value = a.nom;
-      inputA.dataset.portId = a.id;
-      inputB.value = b.nom;
-      inputB.dataset.portId = b.id;
-      resultat.textContent = 'Calcul...';
-      const jeton = ++jetonCalculRoute;
-      calculerRouteAsync(pointRoutePort(a), pointRoutePort(b))
-        .then(route => {
-          if (jeton !== jetonCalculRoute) return; // une demande plus récente a pris la main
-          tracer(route);
-          const duree = dureeRouteHeures(route);
-          const distance = distanceRouteNm(route);
-          resultat.textContent = resumeRoute(duree, distance);
-        })
-        .catch(err => {
-          if (err.annule || jeton !== jetonCalculRoute) return;
-          resultat.textContent = err.message || 'Route impossible.';
-        });
+      lirePanneau();
+      tracerItineraire();
+    });
+
+    window.addEventListener('pilote-itineraire', ({ detail }) => {
+      if (detail.etat === 'calcul') majResultatPanneau('Calcul de la route…');
+      else if (detail.etat === 'erreur') majResultatPanneau('Route impossible', detail.message);
+      else majResultatPanneau(detail.duree, detail.detail);
     });
   }
 
+  // titre null : masque le résultat.
+  function majResultatPanneau(titre, detail = '') {
+    const bloc = document.getElementById('nav-jaillot-resultat');
+    if (!bloc) return;
+    bloc.hidden = titre === null;
+    bloc.querySelector('.nav-jaillot-resultat-duree').textContent = titre || '';
+    bloc.querySelector('.nav-jaillot-resultat-detail').textContent = detail;
+  }
+
   // ═══════════════════════════════════════════════════════════════════════════
-  // Modale Options avancées et itinéraires multi-étapes
+  // Itinéraire (partagé par le volet et la fenêtre) et fenêtre « Itinéraire »
   // ═══════════════════════════════════════════════════════════════════════════
 
   // Lettres assignées aux étapes dans l'ordre
   const LETTRES = 'ABCDEFGHIJ';
   const MAX_ETAPES = 10;
 
-  // Cache persistant : survit aux fermetures accidentelles
-  let etapesTracees = null; // étapes du dernier « Tracer » : Annuler y revient
-  let cacheEtapes = null; // null = pas encore initialisé (ou purgé par Annuler)
+  // L'itinéraire : liste d'étapes { portId, valeur }, commune au volet et à la fenêtre.
+  // Le volet en montre le départ et l'arrivée ; la fenêtre en modifie une copie, reprise à la
+  // fermeture sauf « Annuler ».
+  let itineraire = null;
 
-  // Snapshot du formulaire principal au moment de la dernière fermeture de la modale.
-  // Permet de détecter si le panneau a été modifié entre deux ouvertures.
-  let snapshotPanneau = null; // { portIdA, valeurA, portIdB, valeurB }
+  function etapesInitiales() {
+    return [etapeDepartNavire(), etapeVide()];
+  }
+
+  function etapeRemplie(etape) {
+    return Boolean(etape.portId || etape.valeur.trim());
+  }
+
+  // Retire les étapes laissées vides, en gardant toujours un départ et une arrivée.
+  function sansEtapesVides(etapes) {
+    if (etapes.length <= 2) return etapes;
+    const remplies = etapes.filter(etapeRemplie);
+    if (remplies.length >= 2) return remplies;
+    return etapeRemplie(etapes[0]) || !remplies.length
+      ? [etapes[0], etapeVide()]
+      : [etapeVide(), remplies[0]];
+  }
+
+  function definirItineraire(etapes) {
+    itineraire = sansEtapesVides(etapes.map(e => ({ ...e })));
+    ecrirePanneau();
+  }
 
   // État courant de la modale (null = fermée)
   let etatModale = null;
@@ -3243,43 +3161,31 @@
     return { portId: '', valeur: '' };
   }
 
-  function lireFormulairePrincipal() {
-    const inputA = document.getElementById('nav-jaillot-a');
-    const inputB = document.getElementById('nav-jaillot-b');
-    return [
-      { portId: inputA?.dataset.portId || '', valeur: inputA?.value || '' },
-      { portId: inputB?.dataset.portId || '', valeur: inputB?.value || '' },
-    ];
-  }
-
-  function ecrireFormulairePrincipal(etapes) {
+  // Reprend dans l'itinéraire le départ et l'arrivée saisis dans le volet.
+  function lirePanneau() {
+    if (!itineraire) itineraire = etapesInitiales();
     const inputA = document.getElementById('nav-jaillot-a');
     const inputB = document.getElementById('nav-jaillot-b');
     if (!inputA || !inputB) return;
+    itineraire[0] = { portId: inputA.dataset.portId || '', valeur: inputA.value };
+    itineraire[itineraire.length - 1] = { portId: inputB.dataset.portId || '', valeur: inputB.value };
+  }
 
-    const a = etapes[0] || etapeVide();
-    const b = etapes[etapes.length - 1] || etapeVide();
-
-    inputA.value = a.valeur;
-    inputA.dataset.portId = a.portId;
-    inputB.value = b.valeur;
-    inputB.dataset.portId = b.portId;
-
-    const intermediaires = etapes.length - 2;
-    let resume = document.getElementById('nav-jaillot-resume-etapes');
-    if (intermediaires > 0) {
-      if (!resume) {
-        resume = document.createElement('div');
-        resume.id = 'nav-jaillot-resume-etapes';
-        resume.className = 'nav-jaillot-resume-etapes';
-        const panneau = document.getElementById('nav-jaillot');
-        const ligneB = panneau?.querySelector('.nav-jaillot-ligne:has(#nav-jaillot-b)');
-        if (ligneB) panneau.insertBefore(resume, ligneB);
-      }
-      resume.textContent = `+ ${intermediaires} étape${intermediaires > 1 ? 's' : ''} intermédiaire${intermediaires > 1 ? 's' : ''}`;
-    } else if (resume) {
-      resume.remove();
-    }
+  function ecrirePanneau() {
+    if (!itineraire) itineraire = etapesInitiales();
+    const dernier = itineraire.length - 1;
+    [['a', 0], ['b', dernier]].forEach(([cle, index]) => {
+      const input = document.getElementById(`nav-jaillot-${cle}`);
+      if (!input) return;
+      input.value = itineraire[index].valeur;
+      input.dataset.portId = itineraire[index].portId;
+      document.getElementById(`nav-jaillot-${cle}-lettre`).textContent = lettreEtape(index);
+    });
+    const resume = document.getElementById('nav-jaillot-intermediaires');
+    if (!resume) return;
+    const n = dernier - 1;
+    resume.hidden = n === 0;
+    resume.textContent = n ? `${n} étape${n > 1 ? 's' : ''} intermédiaire${n > 1 ? 's' : ''}` : '';
   }
 
   function creerLigneEtape(etape, index, total) {
@@ -3389,11 +3295,7 @@
     );
   }
 
-  // Badge de niveau de Navigation actif, affiché en permanence dans la modale
-  // "options avancées" (nav-modale) — seul endroit où le tracé de route est
-  // effectivement lancé. Suit l'événement navigation-level-change.
-  // Le X de fermeture ayant été retiré du header, le badge occupe naturellement
-  // sa place à droite (flex space-between sur .nav-modale-header, 2 enfants).
+  // Niveau de Navigation actif, rappelé dans l'en-tête de la fenêtre.
   function majBadgeNiveauNavModale() {
     const titre = document.getElementById('nav-modale-titre');
     if (!titre) return;
@@ -3409,7 +3311,13 @@
   }
   window.addEventListener('navigation-level-change', majBadgeNiveauNavModale);
 
-  function ouvrirModale() {
+  // Rouvre l'itinéraire en cours.
+  function ouvrirCalculateur() {
+    ouvrirModale();
+  }
+
+  // etapes : itinéraire proposé à la place de celui en cours, qui reste intact si on annule.
+  function ouvrirModale(etapes = null) {
     const overlay = document.getElementById('nav-modale-overlay');
     const panneau = document.getElementById('nav-jaillot');
     if (!overlay) return;
@@ -3417,31 +3325,11 @@
     initControleNiveauNav();
     majBadgeNiveauNavModale();
 
-    const depuisFormulaire = lireFormulairePrincipal();
-    const panneauA = depuisFormulaire[0] || etapeVide();
-    const panneauB = depuisFormulaire[1] || etapeVide();
-
-    if (cacheEtapes && cacheEtapes.length >= 2) {
-      // "Le dernier qui parle a raison" :
-      // Si le panneau a été modifié depuis la dernière fermeture, il prime sur ce champ.
-      // Sinon, le cache (état de la modale à la dernière fermeture) prime.
-      const panneauModifieA = snapshotPanneau &&
-        (panneauA.portId !== snapshotPanneau.portIdA || panneauA.valeur !== snapshotPanneau.valeurA);
-      const panneauModifieB = snapshotPanneau &&
-        (panneauB.portId !== snapshotPanneau.portIdB || panneauB.valeur !== snapshotPanneau.valeurB);
-
-      const etapeA = panneauModifieA ? panneauA : cacheEtapes[0];
-      const etapeB = panneauModifieB ? panneauB : cacheEtapes[cacheEtapes.length - 1];
-      const intermediaires = cacheEtapes.slice(1, -1);
-      etatModale = [etapeA, ...intermediaires, etapeB];
-    } else {
-      // Pas de cache : on repart du panneau principal
-      etatModale = [panneauA, panneauB];
-    }
-
+    lirePanneau();
+    etatModale = (etapes || itineraire).map(e => ({ ...e }));
     rendreEtapes();
 
-    // Griser le formulaire principal
+    // Griser le volet
     if (panneau) panneau.classList.add('nav-jaillot--masque');
 
     // Afficher la modale
@@ -3454,44 +3342,17 @@
     setTimeout(() => (premierVide || overlay.querySelector('input'))?.focus(), 80);
   }
 
+  // Clic hors de la fenêtre et Échap gardent les étapes saisies ; « Annuler » les abandonne.
   function fermerModale(valider = false, annuler = false) {
     const overlay = document.getElementById('nav-modale-overlay');
     const panneau = document.getElementById('nav-jaillot');
-    if (!overlay) return;
+    if (!overlay || !etatModale) return;
 
-    if (valider) {
-      // Tracer : lire l'état final, mettre à jour panneau + cache, purger le snapshot
+    if (!annuler) {
       lireEtatDepuisDOM();
-      cacheEtapes = etatModale.map(e => ({ ...e }));
-      etapesTracees = cacheEtapes;
-      snapshotPanneau = null;
-      ecrireFormulairePrincipal(etatModale);
-
-      const ports = etatModale
-        .map(e => trouverPort(e.portId || e.valeur))
-        .filter(Boolean);
-      if (ports.length >= 2) {
-        tracerMultiEtapes(ports);
-      } else {
-        annoncerItineraire({ etat: 'erreur', message: 'Il faut un départ et une arrivée.' });
-      }
-    } else if (annuler) {
-      // Annuler : revenir à l'itinéraire tracé, s'il y en a un ; sinon repartir de zéro
-      cacheEtapes = etapesTracees;
-      snapshotPanneau = null;
-    } else {
-      // Fermeture neutre (croix, clic hors modale, Échap) :
-      // sauvegarder l'état de la modale dans le cache, et mémoriser l'état actuel du panneau
-      lireEtatDepuisDOM();
-      cacheEtapes = etatModale.map(e => ({ ...e }));
-      const depuisFormulaire = lireFormulairePrincipal();
-      const pA = depuisFormulaire[0] || etapeVide();
-      const pB = depuisFormulaire[1] || etapeVide();
-      snapshotPanneau = {
-        portIdA: pA.portId, valeurA: pA.valeur,
-        portIdB: pB.portId, valeurB: pB.valeur,
-      };
+      definirItineraire(etatModale);
     }
+    if (valider) tracerItineraire();
 
     etatModale = null;
     overlay.setAttribute('aria-hidden', 'true');
@@ -3499,15 +3360,27 @@
     if (panneau) panneau.classList.remove('nav-jaillot--masque');
   }
 
-  // Suivi du calcul, pour les affichages extérieurs au Pilote (bandeau de route mobile).
+  // Suivi du calcul, affiché par le volet et par le bandeau de route mobile.
   function annoncerItineraire(detail) {
     window.dispatchEvent(new CustomEvent('pilote-itineraire', { detail }));
   }
 
+  function tracerItineraire() {
+    const etapes = itineraire.filter(etapeRemplie);
+    const ports = etapes.map(e => trouverPort(e.portId || e.valeur));
+    const inconnu = ports.findIndex(p => !p);
+    if (inconnu >= 0 || ports.length < 2) {
+      effacerRoute();
+      annoncerItineraire({ etat: 'erreur', message: inconnu >= 0
+        ? `Lieu introuvable : ${etapes[inconnu].valeur}.`
+        : 'Il faut un départ et une arrivée.' });
+      return;
+    }
+    definirItineraire(ports.map(p => ({ portId: p.id, valeur: p.nom })));
+    tracerMultiEtapes(ports);
+  }
+
   function tracerMultiEtapes(ports) {
-    const resultat = document.getElementById('nav-modale-resultat');
-    const resultatPrincipal = document.getElementById('nav-jaillot-resultat');
-    if (resultat) resultat.textContent = 'Calcul en cours…';
     annoncerItineraire({ etat: 'calcul' });
 
     const jeton = ++jetonCalculRoute;
@@ -3544,11 +3417,6 @@
 
         tracer(routeComplete);
 
-        const resume = resumeRoute(dureeTotaleH, distanceTotaleNm);
-        if (resultat) resultat.textContent = resume;
-        if (resultatPrincipal) resultatPrincipal.textContent = resume;
-        // Volet résultat du bandeau outils MJ
-        afficherResultatOutils(dureeTotaleH, distanceTotaleNm, ports.length - 1);
         const arrivee = ports[ports.length - 1];
         annoncerItineraire({
           etat: 'trace', points: routeComplete,
@@ -3560,11 +3428,21 @@
         if (err.annule || jeton !== jetonCalculRoute) return;
         const msg = err.message || 'Route impossible.';
         retirerTrace(); // la route précédente ne répond plus à la demande
-        if (resultat) resultat.textContent = msg;
-        if (resultatPrincipal) resultatPrincipal.textContent = msg;
         annoncerItineraire({ etat: 'erreur', message: msg });
       }
     })();
+  }
+
+  // Un même réglage, présent dans le volet et dans la fenêtre : les listes restent accordées.
+  function lierReglage(selecteur, valeur, appliquer) {
+    const listes = [...document.querySelectorAll(selecteur)];
+    listes.forEach(liste => {
+      liste.value = valeur;
+      liste.addEventListener('change', () => {
+        listes.forEach(autre => { autre.value = liste.value; });
+        appliquer(liste.value);
+      });
+    });
   }
 
   let modaleInitialisee = false;
@@ -3581,21 +3459,12 @@
     document.getElementById('nav-modale-tracer')?.addEventListener('click', () => fermerModale(true, false));
     document.getElementById('nav-modale-navire')?.addEventListener('click', () => ouvrirModaleNavire());
 
-    // Saison des vents : choisie ici pour la session (variable globale saisonVents, lue par le
-    // moteur et transmise au worker) ; par défaut CARTE_SAISON.
-    const selectSaison = document.getElementById('nav-modale-saison');
-    if (selectSaison) {
-      selectSaison.value = saisonVentsActive() || 'hiver';
-      window.saisonVents = selectSaison.value;
-      selectSaison.addEventListener('change', () => { window.saisonVents = selectSaison.value; });
-    }
-
-    // Route rapide (par défaut) ou par les côtes : même principe, variable globale routeCotiere.
-    const selectRoute = document.getElementById('nav-modale-route');
-    if (selectRoute) {
-      selectRoute.value = routeCotiereActive() ? 'cotiere' : 'rapide';
-      selectRoute.addEventListener('change', () => { window.routeCotiere = selectRoute.value === 'cotiere'; });
-    }
+    // Saison des vents et type de route : choisis pour la session, dans le volet ou la fenêtre
+    // (variables globales saisonVents et routeCotiere, lues par le moteur et transmises au worker).
+    window.saisonVents = saisonVentsActive() || 'hiver';
+    lierReglage('[data-saison-vents]', window.saisonVents, v => { window.saisonVents = v; });
+    lierReglage('[data-route-type]', window.routeCotiere === true ? 'cotiere' : 'rapide',
+      v => { window.routeCotiere = v === 'cotiere'; });
 
     document.getElementById('nav-modale-ajouter')?.addEventListener('click', () => {
       if (etatModale && etatModale.length < MAX_ETAPES) {
@@ -3677,13 +3546,11 @@
     pixelToLatLngFn = options.pixelToLatLng;
     getTerres();
     initUI();
-    initOutilsPilote();
     initModale();
     initModaleNavire();
     prechaufferWorker(); // préparer le worker du pilote en arrière-plan
     window.addEventListener('navigation-level-change', () => {
       initUI();
-      initOutilsPilote();
       majBoutonsNavire();
     });
   }

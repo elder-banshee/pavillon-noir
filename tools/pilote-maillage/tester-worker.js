@@ -100,6 +100,28 @@ const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNi
     pareil ? ok++ : ko++;
     console.log(`route ${cotiere ? 'par les cotes' : 'rapide'} : ${m.ok ? m.resultat.heures.toFixed(2) + ' h, ' + m.resultat.distanceNm.toFixed(0) + ' nm' : m.message} ${pareil ? 'identique' : 'ECART ' + r.dureeHeuresMoteur + ' / ' + nue}`);
   }
+  // Navire interdit de haute mer : le réglage de route est sans objet.
+  const cotier = [];
+  for (const cotiere of [false, true]) {
+    const m = await demander({ type: 'route', depart: port('nassau'), arrivee: port('puerto-espana'),
+      conditions: { ...conditionsDe(5), navireId: 'pirogue', routeCotiere: cotiere } });
+    cotier.push(m.ok ? m.resultat.heures : NaN);
+  }
+  const unique = cotier[0] === cotier[1];
+  unique ? ok++ : ko++;
+  console.log(`pirogue, rapide ou par les cotes : ${cotier.map(h => h.toFixed(2)).join(' / ')} h ${unique ? 'identique' : 'ECART'}`);
+  // Sous le niveau 4, la route longe toujours les côtes, quel que soit le réglage ; à 4, on choisit.
+  for (const niveau of [3, 4]) {
+    const h = [];
+    for (const cotiere of [false, true]) {
+      const m = await demander({ type: 'route', depart: port('nassau'), arrivee: port('puerto-espana'),
+        conditions: { ...conditionsDe(niveau), routeCotiere: cotiere } });
+      h.push(m.ok ? m.resultat.heures : NaN);
+    }
+    const bon = Number.isFinite(h[0]) && (niveau < 4 ? h[0] === h[1] : h[0] < h[1]);
+    bon ? ok++ : ko++;
+    console.log(`choix de route, Nav ${niveau} : ${h.map(x => x.toFixed(2)).join(' / ')} h ${bon ? 'conforme' : 'ECART'}`);
+  }
   definirConditions({ niveau: 5 });
   const b = await demander({ type: 'bassins', points: ['cartagena', 'nassau', 'acapulco'].map(port), conditions: conditionsDe(5) });
   const bOk = b.ok && b.resultat === 2; bOk ? ok++ : ko++;

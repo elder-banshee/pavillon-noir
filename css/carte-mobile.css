@@ -11,21 +11,11 @@
   --police: 'Hanken Grotesk', system-ui, sans-serif;
   --bg: #0e0c09;
   --surface: #14110c;       /* volets et barres */
-  --champ: #1c1811;         /* champs, lignes à choisir */
-  --champ-bord: #6b5120;
   --border: #3d3118;        /* séparations discrètes */
   --mist: #a9b4bb;          /* texte secondaire */
   --mist-light: #c9d0d4;    /* texte long */
 
-  /* Icônes Tabler (licence MIT) */
-  --ico-voilier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1M4 18l-1 -3h18l-1 3M11 12h7l-7 -9v9M8 7l-2 5'/%3E%3C/svg%3E");
-  --ico-hiver: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7'/%3E%3C/svg%3E"); /* soleil : saison sèche et calme */
-  --ico-ete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24'/%3E%3C/svg%3E"); /* vent : saison des tempêtes */
-  --ico-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5'/%3E%3C/svg%3E");
-  --ico-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
-  --ico-inverser: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l4 -4l4 4m-4 -4v14M21 15l-4 4l-4 -4m4 4v-14'/%3E%3C/svg%3E");
-  --ico-droite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6l-6 6'/%3E%3C/svg%3E");
-  --ico-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+  /* Icône Tabler (licence MIT) ; les autres sont dans carte.css */
   --ico-loupe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6'/%3E%3C/svg%3E");
 }
 
@@ -39,8 +29,6 @@
   mask: var(--ico) center / contain no-repeat;
 }
 
-.mob-ico--plus { --ico: var(--ico-plus); }
-.mob-ico--inverser { --ico: var(--ico-inverser); }
 .mob-ico--loupe { --ico: var(--ico-loupe); }
 
 /* La police vaut aussi pour ce qui vient de carte.css */
@@ -1051,8 +1039,6 @@ body {
 
 .nav-modale-header {
   padding: 0 1rem 0.75rem;
-  border: none;
-  align-items: baseline;
 }
 
 .nav-modale-titre {
@@ -1062,62 +1048,33 @@ body {
 }
 
 .nav-modale-niveau {
-  padding: 0;
-  background: none;
-  box-shadow: none;
   font-size: 0.95rem;
-  font-weight: 400;
   color: var(--mist);
 }
 
 .nav-modale-corps {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
   padding: 0 1rem;
   overscroll-behavior: contain;
 }
 
-/* Lignes du volet : étapes, navire, saison et route ont le même cadre */
+/* Lignes du volet : plus hautes que sur ordinateur, pour le doigt */
 .nav-modale-etape,
 .nav-modale-navire,
 .nav-modale-saison {
-  position: relative;
   min-height: 46px;
-  margin: 0;
-  background: var(--champ);
-  border: 1px solid var(--champ-bord);
   border-radius: 6px;
-  font-size: 1rem;
-  color: var(--parchment);
 }
 
-.nav-modale-etapes { order: 1; margin: 0; }
-
-.nav-modale-etape {
-  gap: 0.25rem;
-  padding: 0 0.25rem 0 0.6rem;
-}
+.nav-modale-etape { padding-right: 0.25rem; }
 
 .nav-modale-etape-poignee {
   padding: 0.9rem 0.4rem 0.9rem 0;
   touch-action: none;
 }
 
-.nav-modale-etape-lettre {
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--gold-light);
-}
-
-.nav-modale-etape-champ.carte-recherche-wrap { margin: 0; }
-
 /* 16px : en dessous, un iPhone agrandit la page à la saisie */
 .nav-modale-etape-champ .carte-recherche-input {
   height: 44px;
-  padding: 0 0.4rem;
-  background: none;
-  border: none;
   font-size: 16px;
 }
 
@@ -1127,10 +1084,6 @@ body {
 .nav-modale-etape-suppr {
   width: 40px;
   height: 44px;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--gold-light);
 }
 
 .nav-choix-carte svg {
@@ -1138,108 +1091,34 @@ body {
   height: 21px;
 }
 
-.nav-modale-etape-suppr {
-  width: 32px;
-  font-size: 1.3rem;
-  opacity: 1;
-  color: var(--mist);
-}
-
-/* Deux étapes : rien à supprimer ni à déplacer (« Inverser » suffit) */
-.nav-modale-etape--min .nav-modale-etape-suppr,
-.nav-modale-etape--min .nav-modale-etape-poignee { display: none; }
-
-.nav-modale-outils {
-  order: 2;
-  display: flex;
-  justify-content: space-between;
-}
+.nav-modale-etape-suppr { width: 32px; }
 
 .nav-modale-ajouter,
-.nav-modale-inverser {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  width: auto;
-  min-height: 42px;
-  padding: 0 0.25rem;
-  background: none;
-  border: none;
-  font-size: 1rem;
-  color: var(--gold-light);
-}
+.nav-modale-inverser { min-height: 42px; }
 
-.nav-modale-navire {
-  order: 3;
-  padding: 0 2.6rem 0 2.75rem;
-  text-align: left;
-}
-
-.nav-modale-saison {
-  order: 4;
-  display: block;
-  padding: 0;
-}
-
-.nav-modale-saison span {
-  position: absolute;
-  width: 1px;
-  min-width: 0;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
+.nav-modale-navire { padding: 0 2.6rem 0 2.75rem; }
 
 .nav-modale-saison select {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
   height: 44px;
   padding: 0 2.6rem 0 2.75rem;
-  background: none;
-  border: none;
-  font-size: 1rem;
-  color: var(--parchment);
 }
 
 .nav-modale-navire::before,
 .nav-modale-navire::after,
 .nav-modale-saison::before,
 .nav-modale-saison::after {
-  content: '';
-  position: absolute;
-  top: 50%;
   width: 22px;
   height: 22px;
-  margin-top: -11px;
-  background: var(--gold-light);
-  -webkit-mask: var(--ico) center / contain no-repeat;
-  mask: var(--ico) center / contain no-repeat;
-  pointer-events: none;
 }
 
 .nav-modale-navire::before,
 .nav-modale-saison::before { left: 0.75rem; }
 
 .nav-modale-navire::after,
-.nav-modale-saison::after {
-  right: 0.75rem;
-  background: var(--mist);
-}
+.nav-modale-saison::after { right: 0.75rem; }
 
-.nav-modale-navire::before { --ico: var(--ico-voilier); }
-.nav-modale-navire::after { --ico: var(--ico-droite); }
-.nav-modale-saison::before { --ico: var(--ico-hiver); }
-.nav-modale-saison:has([value="ete"]:checked)::before { --ico: var(--ico-ete); }
-.nav-modale-route::before { --ico: var(--ico-route); }
-.nav-modale-saison::after { --ico: var(--ico-bas); }
+.nav-modale-footer { padding: 0.9rem 1rem 1rem; }
 
-.nav-modale-footer {
-  padding: 0.9rem 1rem 1rem;
-  border: none;
-}
-
-.nav-modale-resultat { display: none; } /* le bandeau de route le remplace */
 #nav-modale-annuler { display: none; }  /* le volet se ferme en le baissant */
 
 #nav-modale-tracer {
@@ -1252,8 +1131,6 @@ body {
 }
 
 /* Propositions de ports */
-.nav-modale-etape .carte-recherche-suggestions:empty { display: none; }
-
 #nav-jaillot-volet .carte-recherche-suggestions {
   background: var(--champ);
   border: 1px solid var(--champ-bord);

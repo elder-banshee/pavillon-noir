@@ -87,17 +87,6 @@
                 </div>
               </div>
             </div>
-            <div id="nav-outils-pilote">
-              <div class="nav-outils-pilote-titre">Pilote automatique</div>
-              <div class="nav-outils-icones">
-                <button class="nav-outil-btn" id="nav-outil-calculateur" data-tooltip="Calculateur d'itinéraire" aria-label="Calculateur d'itinéraire"></button>
-                <button class="nav-outil-btn" id="nav-outil-navire" data-tooltip="Navire" aria-label="Navire"></button>
-              </div>
-              <div class="nav-outils-resultat" id="nav-outils-resultat">
-                <div class="nav-outils-resultat-valeur" id="nav-outils-resultat-valeur"></div>
-                <div class="nav-outils-resultat-detail" id="nav-outils-resultat-detail"></div>
-              </div>
-            </div>
             <div id="nav-jaillot-slot"></div>
           </div>
         </aside>
@@ -304,30 +293,30 @@
     <div class="nav-modale" id="nav-modale">
       <div class="nav-modale-volet-poignee" id="nav-modale-volet-poignee"></div>
       <div class="nav-modale-header">
-        <h2 class="nav-modale-titre" id="nav-modale-titre">Planifier un itinéraire</h2>
+        <h2 class="nav-modale-titre" id="nav-modale-titre">Itinéraire</h2>
       </div>
       <div class="nav-modale-corps" id="nav-modale-corps">
+        <!-- Étapes injectées par navigation-jaillot.js -->
+        <ol class="nav-modale-etapes" id="nav-modale-etapes"></ol>
+        <div class="nav-modale-outils">
+          <button class="nav-modale-ajouter" id="nav-modale-ajouter" type="button">Étape</button>
+          <button class="nav-modale-inverser" id="nav-modale-inverser" type="button">Inverser</button>
+        </div>
         <button class="nav-modale-navire" id="nav-modale-navire" type="button" data-navire-bouton>Navire</button>
-        <label class="nav-modale-saison">
+        <label class="nav-modale-saison" title="Hiver : novembre à avril. Été : mai à octobre.">
           <span>Saison</span>
-          <select id="nav-modale-saison">
-            <option value="hiver">Hiver (novembre à avril)</option>
-            <option value="ete">Été (mai à octobre)</option>
+          <select data-saison-vents>
+            <option value="hiver">Hiver</option>
+            <option value="ete">Été</option>
           </select>
         </label>
         <label class="nav-modale-saison nav-modale-route">
           <span>Route</span>
-          <select id="nav-modale-route">
-            <option value="rapide">La plus rapide</option>
-            <option value="cotiere">Par les côtes</option>
+          <select data-route-type>
+            <option value="rapide">Route la plus rapide</option>
+            <option value="cotiere">Route par les côtes</option>
           </select>
         </label>
-        <!-- Étapes injectées par navigation-jaillot.js -->
-        <ol class="nav-modale-etapes" id="nav-modale-etapes"></ol>
-        <div class="nav-modale-outils">
-          <button class="nav-modale-ajouter" id="nav-modale-ajouter" type="button">+ Ajouter une étape</button>
-          <button class="nav-modale-ajouter nav-modale-inverser" id="nav-modale-inverser" type="button">⇅ Inverser</button>
-        </div>
       </div>
       <div class="nav-modale-footer">
         <div class="nav-modale-test-mj" id="nav-modale-test-mj" aria-hidden="true">
@@ -353,7 +342,6 @@
             <input type="checkbox" data-bonus-maitre>
           </label>
         </div>
-        <div class="nav-modale-resultat" id="nav-modale-resultat"></div>
         <div class="nav-modale-actions">
           <button class="nav-modale-btn nav-modale-btn--annuler" id="nav-modale-annuler" type="button">Annuler</button>
           <button class="nav-modale-btn nav-modale-btn--tracer" id="nav-modale-tracer" type="button">Tracer</button>

@@ -344,11 +344,6 @@ function setTirantEauTest(tirant) {
   if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
 }
 
-function tirantEauNavirePJDefaut() {
-  const tirant = window.getShipById?.('navire-pj')?.tirantEau;
-  return Number(tirant?.deriveLevee ?? tirant?.standard ?? tirant) || 0;
-}
-
 function appliquerMotDePasseNavigation(q) {
   const niveau = MOTS_DE_PASSE_NAVIGATION[String(q || '').trim().toLowerCase()];
   if (niveau === undefined) return false;

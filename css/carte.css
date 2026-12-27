@@ -3,6 +3,21 @@
    Dépend de style.css pour les variables et composants de base
    ═══════════════════════════════════════════════════════════ */
 
+:root {
+  --champ: #1c1811;         /* champs, lignes à choisir */
+  --champ-bord: #6b5120;
+
+  /* Icônes Tabler (licence MIT) */
+  --ico-voilier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1M4 18l-1 -3h18l-1 3M11 12h7l-7 -9v9M8 7l-2 5'/%3E%3C/svg%3E");
+  --ico-hiver: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7'/%3E%3C/svg%3E"); /* soleil : saison sèche et calme */
+  --ico-ete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24'/%3E%3C/svg%3E"); /* vent : saison des tempêtes */
+  --ico-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5'/%3E%3C/svg%3E");
+  --ico-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --ico-inverser: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l4 -4l4 4m-4 -4v14M21 15l-4 4l-4 -4m4 4v-14'/%3E%3C/svg%3E");
+  --ico-droite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6l-6 6'/%3E%3C/svg%3E");
+  --ico-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+}
+
 /* ─── Layout page ───────────────────────────────────────────── */
 main {
   max-width: none;
@@ -37,124 +52,52 @@ main {
   background: var(--ink);
 }
 
-/* ─── Prototype navigation Jaillot ──────────────────────────── */
+/* ─── Volet « Pilote automatique » ──────────────────────────────
+   Ses lignes sont celles de la fenêtre « Itinéraire » (.nav-modale-*, plus bas) */
 .nav-jaillot {
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 0.75rem;
-  padding: 0.7rem 0;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-left: 0;
-  border-right: 0;
-  color: var(--mist);
-}
-
-.nav-jaillot-titre {
-  font-family: 'Cinzel', serif;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.7rem;
-}
-
-.nav-jaillot-ligne {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
 }
 
-.nav-jaillot-ligne + .nav-jaillot-ligne {
-  margin-top: 0.45rem;
-}
+.nav-jaillot .carte-recherche-titre { margin-bottom: 0.5rem; }
+.nav-jaillot .nav-modale-etapes { gap: 0.4rem; }
+.nav-jaillot .nav-modale-btn--tracer { margin-top: 0.3rem; }
 
-.nav-jaillot-ligne--actions {
-  justify-content: flex-end;
-}
-
-.nav-jaillot-lettre {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(200, 151, 58, 0.45);
-  color: var(--gold-light);
-  font-family: 'Cinzel', serif;
-  font-size: 0.68rem;
-  line-height: 1;
-}
-
-.nav-jaillot input {
-  width: 100%;
-  min-width: 0;
-  height: 28px;
-  box-sizing: border-box;
-  border: 1px solid rgba(107, 124, 138, 0.32);
-  background: rgba(255, 255, 255, 0.045);
-  color: var(--parchment);
-  padding: 0 0.45rem;
-  font-family: 'Alegreya', serif;
-  font-size: 0.78rem;
-}
-
-.nav-jaillot input:focus {
-  outline: none;
-  border-color: rgba(200, 151, 58, 0.75);
-}
-
-.nav-jaillot button {
-  height: 26px;
-  border: 1px solid rgba(200, 151, 58, 0.45);
-  background: rgba(200, 151, 58, 0.08);
-  color: var(--gold-light);
+.nav-jaillot-intermediaires {
+  align-self: flex-start;
+  padding: 0 0.7rem;
+  background: none;
+  border: none;
+  font-family: 'Crimson Text', serif;
+  font-size: 0.92rem;
+  color: var(--mist-light);
   cursor: pointer;
-  font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
-  line-height: 1;
 }
 
-.nav-jaillot button:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-#nav-jaillot-swap,
-#nav-jaillot-effacer {
-  width: 28px;
-  padding: 0;
-}
-
-#nav-jaillot-tracer {
-  padding: 0 0.65rem;
-}
-
-.nav-jaillot-navire,
-.nav-jaillot-avance {
-  width: 100%;
-  margin-top: 0.5rem;
-}
-
-.nav-jaillot-navire {
-  font-style: normal;
-}
-
-.nav-jaillot-navire.navire-override {
-  border-color: rgba(184, 116, 214, 0.55);
-  color: #d8a5ef;
-  font-style: italic;
-}
+.nav-jaillot-intermediaires[hidden],
+.nav-jaillot-resultat[hidden] { display: none; }
 
 .nav-jaillot-resultat {
-  min-height: 1rem;
-  margin-top: 0.45rem;
-  color: var(--mist-light);
-  font-size: 0.68rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  font-family: 'Crimson Text', serif;
+}
+
+.nav-jaillot-resultat-duree {
+  font-size: 1.25rem;
   line-height: 1.25;
+  color: var(--gold-light);
+}
+
+.nav-jaillot-resultat-detail {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--mist-light);
 }
 
 .carte-zoom-controls {
@@ -1004,7 +947,7 @@ path.leaflet-interactive:focus-visible {
   width: 280px;
   height: 100%;
   overflow-y: auto;
-  padding: 1.5rem 1.25rem 4rem;
+  padding: 1.5rem 1.25rem 0.75rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(200, 151, 58, 0.3) transparent;
 }
@@ -1293,27 +1236,13 @@ path.leaflet-interactive:focus-visible {
   opacity: 0.7;
 }
 
-.nav-jaillot-champ {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin-bottom: 0;
-}
-
-.nav-jaillot .carte-recherche-input {
-  height: 28px;
-  padding: 0.35rem 0.45rem;
-  font-family: 'Crimson Text', serif;
-  font-size: 0.82rem;
-  line-height: 1.1;
-}
-
-.nav-jaillot .carte-recherche-fantome {
-  font-size: 0.82rem;
-  line-height: 1.1;
-  transform: translateY(1.5px);
-}
-
+/* Les propositions prennent la largeur du cadre, pas celle du seul champ */
 .nav-jaillot .carte-recherche-suggestions {
+  top: calc(100% + 1px);
+  left: calc(-1.95rem - 1px);
+  right: calc(-0.45rem - 33px);
+  background: var(--champ);
+  border-color: var(--champ-bord);
   z-index: 50;
   max-height: 220px;
 }
@@ -1446,11 +1375,6 @@ path.leaflet-interactive:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .nav-jaillot input {
-    height: 30px;
-    font-size: 0.82rem;
-  }
-
   .carte-panneau,
   .carte-panneau--open,
   .carte-panneau-gauche,
@@ -1471,7 +1395,8 @@ path.leaflet-interactive:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   MODALE OPTIONS AVANCÉES — calculateur d'itinéraire
+   FENÊTRE « ITINÉRAIRE » — lignes communes au volet et au mobile
+   (carte-mobile.css n'en change que les tailles)
    ═══════════════════════════════════════════════════════════ */
 
 .nav-modale-overlay {
@@ -1494,9 +1419,9 @@ path.leaflet-interactive:focus-visible {
 
 .nav-modale {
   background: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  width: min(560px, 92vw);
+  border: 1px solid var(--champ-bord);
+  border-radius: 8px;
+  width: min(460px, 92vw);
   max-height: 82vh;
   display: flex;
   flex-direction: column;
@@ -1512,16 +1437,15 @@ path.leaflet-interactive:focus-visible {
 /* En-tête */
 .nav-modale-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  padding: 1rem 1.25rem 0.75rem;
-  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 1.25rem 0.9rem;
   flex-shrink: 0;
 }
 
 .nav-modale-titre {
   font-family: 'Cinzel', serif;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--gold);
   letter-spacing: 0.04em;
@@ -1529,17 +1453,9 @@ path.leaflet-interactive:focus-visible {
 }
 
 .nav-modale-niveau {
-  flex: 0 0 auto;
-  font-family: 'Cinzel', serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: var(--gold);
-  padding: 0.3rem 0.7rem;
-  border-radius: 3px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  color: var(--mist-light);
 }
 
 /* Poignée du volet : mobile seulement */
@@ -1548,8 +1464,11 @@ path.leaflet-interactive:focus-visible {
 /* Corps scrollable */
 .nav-modale-corps {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   overflow-y: auto;
-  padding: 1rem 1.25rem;
+  padding: 0 1.25rem;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
@@ -1557,34 +1476,53 @@ path.leaflet-interactive:focus-visible {
 /* Liste d'étapes */
 .nav-modale-etapes {
   list-style: none;
-  margin: 0 0 0.75rem;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-/* Étape individuelle */
+/* Étapes, navire, saison et route ont le même cadre, le seul de la ligne */
+.nav-modale-etape,
+.nav-modale-navire,
+.nav-modale-saison {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  background: var(--champ);
+  border: 1px solid var(--champ-bord);
+  border-radius: 5px;
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  color: var(--parchment);
+  transition: border-color 0.15s;
+}
+
 .nav-modale-etape {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.02);
-  transition: background 0.15s, border-color 0.15s;
+  gap: 0.25rem;
+  padding: 0 0.2rem 0 0.6rem;
   cursor: default;
   user-select: none;
 }
 
-.nav-modale-etape--drag-over {
-  border-color: var(--gold);
-  background: rgba(200, 151, 58, 0.07);
-}
+@media (hover: hover) {
+  .nav-modale-etape:focus-within,
+  .nav-modale-navire:hover,
+  .nav-modale-navire:focus-visible,
+  .nav-modale-saison:hover,
+  .nav-modale-saison:focus-within { border-color: var(--gold); }
 
-.nav-modale-etape--dragging {
-  opacity: 0.4;
+  .nav-choix-carte:hover,
+  .nav-modale-etape-suppr:hover,
+  .nav-modale-ajouter:hover,
+  .nav-modale-inverser:hover,
+  .nav-jaillot-intermediaires:hover { color: var(--parchment); }
 }
 
 /* Poignée drag */
@@ -1592,7 +1530,7 @@ path.leaflet-interactive:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 0.2rem 0.3rem;
+  padding: 0.6rem 0.4rem 0.6rem 0;
   cursor: grab;
   flex-shrink: 0;
   opacity: 0.4;
@@ -1611,10 +1549,9 @@ path.leaflet-interactive:focus-visible {
 
 /* Lettre de l'étape */
 .nav-modale-etape-lettre {
-  font-family: 'Cinzel', serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--gold);
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  color: var(--gold-light);
   width: 1.1rem;
   flex-shrink: 0;
   text-align: center;
@@ -1623,15 +1560,22 @@ path.leaflet-interactive:focus-visible {
 /* Champ de recherche dans l'étape */
 .nav-modale-etape-champ {
   flex: 1;
+  min-width: 0;
   position: relative;
 }
 
+.nav-modale-etape-champ.carte-recherche-wrap { margin: 0; }
+
 .nav-modale-etape-champ .carte-recherche-input {
-  width: 100%;
-  font-size: 0.82rem;
-  padding: 0.3rem 0.5rem;
-  height: auto;
+  height: 34px;
+  padding: 0 0.4rem;
+  background: none;
+  border: none;
+  font-size: 1rem;
 }
+
+.nav-modale-etape-champ .carte-recherche-fantome { font-size: 1rem; }
+.nav-modale-etape .carte-recherche-suggestions:empty { display: none; }
 
 .nav-modale-etape-champ .carte-recherche-suggestions {
   top: calc(100% + 2px);
@@ -1646,71 +1590,166 @@ path.leaflet-interactive:focus-visible {
   border-top: 1px solid var(--border);
 }
 
-/* Bouton suppression */
+/* Boutons sans cadre : mire et croix */
+.nav-choix-carte,
 .nav-modale-etape-suppr {
+  flex-shrink: 0;
+  width: 32px;
+  height: 34px;
+  padding: 0;
   background: none;
   border: none;
-  color: var(--mist);
+  color: var(--gold-light);
   cursor: pointer;
-  font-size: 0.9rem;
-  padding: 0.2rem 0.3rem;
-  flex-shrink: 0;
-  opacity: 0.5;
-  transition: opacity 0.15s, color 0.15s;
   line-height: 1;
 }
-.nav-modale-etape-suppr:hover { opacity: 1; color: #c0504d; }
-.nav-modale-etape--min .nav-modale-etape-suppr { visibility: hidden; }
 
-/* Bouton ajouter étape */
-.nav-modale-ajouter {
+.nav-choix-carte svg {
+  display: block;
+  margin: auto;
+}
+
+.nav-modale-etape-suppr {
+  width: 26px;
+  font-family: 'Crimson Text', serif;
+  font-size: 1.3rem;
+  color: var(--mist-light);
+}
+
+/* Deux étapes : rien à supprimer ni à déplacer (« Inverser » suffit) */
+.nav-modale-etape--min .nav-modale-etape-suppr,
+.nav-modale-etape--min .nav-modale-etape-poignee { display: none; }
+
+/* « Étape » et « Inverser » : une icône et un mot */
+.nav-modale-outils {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-modale-ajouter,
+.nav-modale-inverser {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 30px;
+  padding: 0 0.25rem;
   background: none;
-  border: 1px dashed var(--border);
-  border-radius: 3px;
-  color: var(--mist);
-  cursor: pointer;
-  font-family: 'Cinzel', serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.03em;
-  padding: 0.4rem 0.75rem;
-  width: 100%;
-  transition: border-color 0.2s, color 0.2s;
-}
-.nav-modale-ajouter:hover {
-  border-color: var(--gold);
+  border: none;
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
   color: var(--gold-light);
+  cursor: pointer;
 }
+
 .nav-modale-ajouter:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-/* Inverser : mobile seulement, l'ordinateur réordonne les étapes à la souris */
-.nav-modale-inverser { display: none; }
+/* Navire côtier ou pilote sous le niveau 4 : pas de choix de route */
+.nav-modale-route[hidden] { display: none; }
+
+/* Navire, saison, route : icône à gauche, flèche à droite */
+.nav-modale-navire {
+  flex-shrink: 0;
+  padding: 0 2.2rem 0 2.4rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-modale-saison {
+  display: block;
+  flex-shrink: 0;
+}
+
+.nav-modale-saison span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.nav-modale-saison select {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  padding: 0 2.2rem 0 2.4rem;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-modale-saison option { background: var(--champ); }
+
+.nav-modale-ajouter::before,
+.nav-modale-inverser::before,
+.nav-modale-navire::before,
+.nav-modale-navire::after,
+.nav-modale-saison::before,
+.nav-modale-saison::after {
+  content: '';
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat;
+  mask: var(--ico) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.nav-modale-navire::before,
+.nav-modale-navire::after,
+.nav-modale-saison::before,
+.nav-modale-saison::after {
+  position: absolute;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  background: var(--gold-light);
+  transform: translateY(-50%);
+}
+
+.nav-modale-navire::before,
+.nav-modale-saison::before { left: 0.65rem; }
+
+.nav-modale-navire::after,
+.nav-modale-saison::after {
+  right: 0.65rem;
+  background: var(--mist);
+}
+
+.nav-modale-ajouter::before { --ico: var(--ico-plus); }
+.nav-modale-inverser::before { --ico: var(--ico-inverser); }
+.nav-modale-navire::before { --ico: var(--ico-voilier); }
+.nav-modale-navire::after { --ico: var(--ico-droite); }
+.nav-modale-saison::before { --ico: var(--ico-hiver); }
+.nav-modale-saison:has([value="ete"]:checked)::before { --ico: var(--ico-ete); }
+.nav-modale-route::before { --ico: var(--ico-route); }
+.nav-modale-saison::after { --ico: var(--ico-bas); }
 
 /* Pied de modale */
 .nav-modale-footer {
-  border-top: 1px solid var(--border);
-  padding: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
 }
 
-.nav-modale-resultat {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.85rem;
-  color: var(--mist);
-  min-height: 1.2em;
-  text-align: center;
-}
-
 .nav-modale-actions {
   display: flex;
-  justify-content: flex-end;
   gap: 0.5rem;
 }
+
+.nav-modale-actions .nav-modale-btn--tracer { flex: 1; }
 
 .nav-modale-btn {
   font-family: 'Cinzel', serif;
@@ -1724,13 +1763,10 @@ path.leaflet-interactive:focus-visible {
 
 .nav-modale-btn--annuler {
   background: none;
-  border: 1px solid var(--border);
-  color: var(--mist);
+  border: 1px solid transparent;
+  color: var(--mist-light);
 }
-.nav-modale-btn--annuler:hover {
-  border-color: var(--mist);
-  color: var(--parchment);
-}
+.nav-modale-btn--annuler:hover { color: var(--parchment); }
 
 .nav-modale-btn--tracer {
   background: var(--gold);
@@ -1743,19 +1779,10 @@ path.leaflet-interactive:focus-visible {
   border-color: var(--gold-light);
 }
 
-/* Formulaire principal grisé quand modale ouverte */
+/* Volet grisé quand la fenêtre est ouverte */
 .nav-jaillot--masque {
   opacity: 0.4;
   pointer-events: none;
-}
-
-/* Résumé multi-étapes sous le formulaire principal */
-.nav-jaillot-resume-etapes {
-  font-family: 'Crimson Text', serif;
-  font-style: italic;
-  font-size: 0.8rem;
-  color: var(--mist);
-  padding: 0.2rem 0 0 0.25rem;
 }
 
 /* Placeholder : espace réservé pendant le drag custom */
@@ -1775,77 +1802,7 @@ path.leaflet-interactive:focus-visible {
 }
 
 
-/* ─── Contrôle Niveau Nav (test MJ) ──────────────────────── */
-.nav-modale-nav-test {
-  display: none; /* masqué par défaut ; JS le révèle en mode MJ */
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.4rem 0.5rem;
-  background: rgba(200,151,58,0.08);
-  border: 1px solid rgba(200,151,58,0.25);
-  border-radius: 3px;
-  font-family: 'Crimson Text', serif;
-  font-size: 0.82rem;
-  color: var(--gold-light);
-}
-.nav-modale-nav-test.visible { display: flex; }
-
-.nav-modale-nav-test-label { flex: 1; }
-
-.nav-modale-nav-test-ctrl {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.nav-modale-nav-test-ctrl button {
-  width: 24px; height: 24px;
-  background: rgba(200,151,58,0.15);
-  border: 1px solid rgba(200,151,58,0.35);
-  color: var(--gold-light);
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 1rem;
-  line-height: 1;
-  padding: 0;
-  transition: background 0.15s;
-}
-.nav-modale-nav-test-ctrl button:hover { background: rgba(200,151,58,0.3); }
-.nav-modale-nav-test-ctrl input[type=number] {
-  width: 40px;
-  text-align: center;
-  background: rgba(0,0,0,0.3);
-  border: 1px solid rgba(200,151,58,0.35);
-  color: var(--parchment);
-  border-radius: 3px;
-  font-family: 'Cinzel', serif;
-  font-size: 0.85rem;
-  padding: 2px 4px;
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-.nav-modale-nav-test-ctrl input[type=number]::-webkit-inner-spin-button { display: none; }
-
-/* ─── Contrôle Niveau Nav dans le panneau gauche (test MJ) ─── */
-.nav-jaillot-nav-test {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.4rem;
-  padding: 0.35rem 0.5rem;
-  background: rgba(200,151,58,0.08);
-  border: 1px solid rgba(200,151,58,0.22);
-  border-radius: 3px;
-  font-family: 'Crimson Text', serif;
-  font-size: 0.78rem;
-  color: var(--gold-light);
-}
-.nav-jaillot-nav-test.visible { display: flex; }
-.nav-jaillot-nav-test-label { flex: 1; font-size: 0.74rem; }
-
-/* ─── Encadré Test MJ (panneau gauche + modale) ─── */
-.nav-jaillot-test-mj,
+/* ─── Encadré Test MJ (fenêtre « Itinéraire ») ─── */
 .nav-modale-test-mj {
   display: none;
   flex-direction: column;
@@ -1858,10 +1815,8 @@ path.leaflet-interactive:focus-visible {
   font-size: 0.8rem;
   color: var(--gold-light);
 }
-.nav-jaillot-test-mj.visible,
 .nav-modale-test-mj.visible { display: flex; }
 
-.nav-jaillot-test-mj-titre,
 .nav-modale-test-mj-titre {
   font-family: 'Cinzel', serif;
   font-size: 0.66rem;
@@ -1871,7 +1826,6 @@ path.leaflet-interactive:focus-visible {
   margin-bottom: 0.1rem;
 }
 
-.nav-jaillot-test-mj-ligne,
 .nav-modale-test-mj-ligne {
   display: flex;
   align-items: center;
@@ -1879,7 +1833,6 @@ path.leaflet-interactive:focus-visible {
   gap: 0.5rem;
 }
 
-.nav-jaillot-test-mj-label,
 .nav-modale-test-mj-label {
   flex: 1;
   font-size: 0.76rem;
@@ -1918,10 +1871,6 @@ path.leaflet-interactive:focus-visible {
 }
 .nav-jaillot-test-mj-ctrl input[type=number]::-webkit-inner-spin-button { display: none; }
 
-/* Panneau gauche : marge au-dessus */
-#nav-jaillot-test-mj { margin-top: 0.4rem; }
-
-#nav-jaillot-test-mj [data-bonus-maitre],
 #nav-modale-test-mj [data-bonus-maitre] {
   flex: 0 0 auto;
   width: 1rem;
@@ -1929,7 +1878,6 @@ path.leaflet-interactive:focus-visible {
   margin: 0;
   accent-color: var(--gold);
 }
-/* Modale : pas de marge (dans le footer) */
 
 .nav-jaillot-test-mj-ctrl input.navire-override,
 .nav-modale-navire.navire-override {
@@ -2372,29 +2320,6 @@ path.leaflet-interactive:focus-visible {
 }
 
 /* Point libre : choix sur la carte */
-.nav-choix-carte {
-  background: none;
-  border: 1px solid rgba(200, 151, 58, 0.25);
-  border-radius: 3px;
-  color: var(--gold-light);
-  cursor: pointer;
-  flex-shrink: 0;
-  font-size: 0.95rem;
-  height: 28px;
-  line-height: 1;
-  padding: 0;
-  width: 28px;
-}
-
-.nav-choix-carte svg {
-  display: block;
-  margin: auto;
-}
-
-.nav-choix-carte:hover {
-  background: rgba(200, 151, 58, 0.15);
-}
-
 .nav-modale-overlay.nav-modale-overlay--choix {
   opacity: 0;
   pointer-events: none;
@@ -2426,49 +2351,6 @@ path.leaflet-interactive:focus-visible {
   z-index: 1200;
 }
 
-.nav-modale-saison {
-  align-items: center;
-  color: var(--gold-light);
-  display: flex;
-  font-family: 'Cinzel', serif;
-  font-size: 0.74rem;
-  gap: 0.6rem;
-  justify-content: space-between;
-  letter-spacing: 0.04em;
-  margin-top: 0.5rem;
-}
-
-.nav-modale-saison span { min-width: 3.4rem; }
-.nav-modale-route { margin-bottom: 0.5rem; }
-
-.nav-modale-saison select {
-  background: rgba(200, 151, 58, 0.08);
-  border: 1px solid rgba(200, 151, 58, 0.25);
-  border-radius: 3px;
-  color: var(--gold-light);
-  flex: 1;
-  font-family: inherit;
-  font-size: inherit;
-  padding: 0.3rem 0.4rem;
-}
-
-.nav-modale-saison option {
-  background: #1a1510;
-}
-
-.nav-modale-navire {
-  width: 100%;
-  background: rgba(200, 151, 58, 0.08);
-  border: 1px solid rgba(200, 151, 58, 0.25);
-  border-radius: 3px;
-  color: var(--gold-light);
-  cursor: pointer;
-  font-family: 'Cinzel', serif;
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  padding: 0.45rem 0.6rem;
-}
-
 @media (max-width: 560px) {
   .navire-modale {
     width: min(94vw, 860px);
@@ -2497,116 +2379,6 @@ path.leaflet-interactive:focus-visible {
   }
 }
 
-
-/* ══════════════════════════════════════════════════════════════
-   BANDEAU PILOTE AUTOMATIQUE — panneau gauche
-   ══════════════════════════════════════════════════════════════ */
-
-#nav-outils-pilote {
-  display: none; /* révélé par JS */
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-#nav-outils-pilote.visible { display: flex; }
-
-.nav-outils-pilote-titre {
-  font-family: 'Cinzel', serif;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-outils-icones {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  padding: 0.25rem 0;
-}
-
-.nav-outil-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: rgba(200, 151, 58, 0.07);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  cursor: pointer;
-  color: var(--mist);
-  transition: color 0.18s, border-color 0.18s, background 0.18s;
-  position: relative;
-}
-
-.nav-outil-btn:hover {
-  color: var(--gold);
-  border-color: rgba(200, 151, 58, 0.4);
-  background: rgba(200, 151, 58, 0.12);
-}
-
-.nav-outil-btn svg {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
-}
-
-/* Tooltip avec délai */
-.nav-outil-btn::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 7px);
-  transform: translateX(-50%);
-  background: #1a140a;
-  border: 1px solid var(--border);
-  color: var(--parchment);
-  font-family: 'Crimson Text', serif;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  padding: 0.2rem 0.5rem;
-  border-radius: 3px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s;
-  z-index: 100;
-}
-
-.nav-outil-btn.tooltip-visible::after { opacity: 1; }
-
-/* Volet résultat navigation */
-.nav-outils-resultat {
-  display: none;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.55rem 0.7rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-}
-
-.nav-outils-resultat.visible { display: flex; }
-
-.nav-outils-resultat-valeur {
-  font-family: 'Crimson Text', serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--parchment);
-  letter-spacing: 0.02em;
-}
-
-.nav-outils-resultat-detail {
-  font-family: 'Crimson Text', serif;
-  font-size: 0.78rem;
-  color: var(--mist);
-  font-style: italic;
-}
 
 /* ══════════════════════════════════════════════════════════════
    BOUTON "TRACER ROUTE" — panneau ville (droite)

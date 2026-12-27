@@ -75,3 +75,36 @@ Suite de REPRISE_95. Ce document existe aussi dans les documents du projet, sous
 - **Moins sûrs** : Nicaragua et San Blas, où Copernicus ne montre presque aucun contre-courant.
 - **Effet** : 0 route témoin différente, référence inchangée. Hors corpus, Cúchulainn, hiver : Port-de-Paix → Santiago de Cuba 70 → 77 h ; Léogane → Cap-Français 101 → 103 h ; Portobelo → Cartagena 198 → 201 h.
 - 274 contre-courants restent, 1 nœud au plus. Ceux de moins de 0,6 nœud n'ont pas été revus.
+
+## 9. Recalage des vitesses de voyage : essayé, non retenu par Claude (27/12/2026)
+
+- **48 réglages** essayés sur les 13 traversées du corpus, avec les nouveaux courants. Site (0,85 / 0,60 / 0,15 / 0,19) : écart moyen 15,8 %, biais −1,4 %. Meilleur (0,90 / 0,55 / 0,12 / 0,15) : 14,1 %, mais biais +7 % et Veracruz → La Havane à 30 j.
+- **Validation croisée** (réglage choisi sans le trajet jugé) : 20,8 % d'erreur avec recalage, 15,8 % avec le réglage du site. Recaler reviendrait à suivre le hasard de 13 trajets.
+- **Veracruz → La Havane** (26 j, référence 19) : route plausible, au nord puis à l'est par le courant du golfe. Sans courant, 32 j ; courants × 1,5, 23,5 j. Aucun coefficient ne corrige ce trajet sans dégrader les autres. La référence est elle-même estimée (15 j nets au XIXe siècle, corrigés à 19) et les convois espagnols mettaient 14 à 38 j.
+
+## 10. Interface du Pilote sur ordinateur (27/12/2026)
+
+- **Fusion** : « Pilote automatique » et « Calculateur d'itinéraire » ne font plus qu'un bloc dans le volet (`#nav-jaillot`, créé par `initUI`). Boutons compas et navire, `#nav-outils-pilote` et le second affichage du résultat supprimés.
+- **Un seul itinéraire** (`itineraire`, `navigation-jaillot.js`), commun au volet et à la fenêtre : `lirePanneau`, `ecrirePanneau`, `definirItineraire`, `tracerItineraire`. Remplace `cacheEtapes`, `etapesTracees` et `snapshotPanneau`, qui réconciliaient deux copies. « Tracer » dans le volet tient maintenant compte des étapes intermédiaires, qu'il ignorait.
+- **Comportements changés** : départ par défaut sur le navire des PJ (c'était Nassau dans le volet) ; un lieu inconnu est signalé au lieu d'être sauté ; les étapes vides sont retirées à la fermeture ; la croix efface la route et les étapes, comme sur mobile ; « Annuler » rend l'itinéraire d'avant l'ouverture.
+- **Saison et route** : présentes dans le volet et la fenêtre, accordées par `lierReglage` (`data-saison-vents`, `data-route-type`).
+- **Styles** : lignes, icônes et couleurs des champs passées de `carte-mobile.css` à `carte.css` ; le mobile ne garde que ses tailles et sa police. L'ordinateur garde Cinzel et Crimson Text.
+- **Contrôles** : tracés à 2 et 3 étapes, inverser, annuler, effacer, mire, glisser-déposer, isolation d'une ville, fenêtre en mode MJ ; mobile comparé avant et après (styles calculés et capture), tracé compris. `tester-worker.js` 14 identiques.
+- **Accès à la fenêtre** : « Étape » dans le volet, ou « Tracer route » dans la fiche d'un port (choix de Ronan).
+- **Encadré Test MJ** : dans la fenêtre seulement. Celui du volet, qui n'apparaissait qu'avec `FORCER_MODE_MJ`, est supprimé.
+- **Tirant d'eau en mode MJ, corrigé** : l'activation imposait au navire choisi les 2,5 m du Cúchulainn (« Pirogue* », routes fausses). Elle n'impose plus rien : `tirantEauTest` reste à 0 tant que le MJ ne règle pas un autre tirant, et y revient quand on change de navire. `tirantEauNavirePJDefaut` supprimé.
+
+## 11. Réglage « Route » et navires côtiers (27/12/2026)
+
+- **Constat de Ronan** : pirogue, Nassau → Puerto España, hiver, 47 j 3 h « au plus court » contre 47 j 0 h « par les côtes ».
+- **Cause** : la route trouvée sur le maillage est affinée localement ; deux recherches différentes peuvent finir sur des tracés voisins, à quelques heures près. Le malus de haute mer agissait sur la pirogue parce que l'interdiction se contrôle tous les 16 px : elle peut couper le coin d'une case de haute mer.
+- **Correction** : `navireCotier()` (`navigation-jaillot.js`). Pour un navire interdit de haute mer (chaloupe, petit prao, pirogue, félouque, prao caraïbe, barge), `routeCotiereActive()` est toujours faux et le réglage « Route » disparaît du volet et de la fenêtre. Le choix du joueur revient avec un autre navire.
+- **Reste, non corrigé** : pour les autres navires, sur 40 trajets tirés au hasard, 6 ont une route « par les côtes » plus courte que la « rapide », de 0,04 à 0,6 %. Le garantir demanderait de calculer les deux routes à chaque fois, soit environ deux fois plus long.
+- 0 route témoin différente. `tester-worker.js` : un cas de plus, 15 en tout.
+
+## 12. Route par les côtes imposée sous le niveau 4 (27/12/2026)
+
+- **Décision de Ronan** : sous Nav 4, route par les côtes imposée ; le choix s'ouvre à Nav 4. La haute mer est réservée aux pilotes chevronnés.
+- `CONFIG.niveauChoixRoute = 4` ; `choixRouteOuvert()` et `routeCotiereActive()` (`navigation-jaillot.js`). La ligne « Route » est masquée sous Nav 4. Le mode MJ garde le choix, sauf niveau inférieur simulé par Test MJ. Rien n'est interdit : sans côte à suivre (Kingston → Cartagena), la route traverse.
+- **Effet**, Cúchulainn, Nassau → Puerto España, hiver : Nav 0, 13,6 → 15,3 j ; Nav 2, 36,3 → 44,3 j ; Nav 3, 40,3 → 49,6 j. **Prévenir les joueurs** sous Nav 4.
+- 18 routes témoins changées, toutes au profil Nav 0, toutes conformes ; référence réenregistrée. `tester-worker.js` : deux cas de plus, 17 en tout.
