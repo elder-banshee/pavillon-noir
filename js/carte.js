@@ -952,9 +952,7 @@ function renderPins() {
   if (overlayMode === 'masque') return;
 
   const filtre = document.getElementById('filtre-scenarios');
-  if (filtre && !filtre.querySelector('input').checked) return;
-
-  CARTE_PINS.forEach(pin => {
+  pinsAffiches(filtre?.querySelector('input').checked ?? true).forEach(pin => {
     const [x, y] = pin.coords;
     const latlng = pixelToLatLng(x, y);
 
@@ -963,7 +961,7 @@ function renderPins() {
       html: pinCarteSVG(pin),
       className: 'carte-pin',
       iconSize: [taillePin, taillePin],
-      iconAnchor: pin.type === 'navire' ? [taillePin / 2, taillePin / 2] : [16, 32],
+      iconAnchor: pin.type === 'navire' ? ancrageNavire(taillePin) : [16, 32],
     });
 
     const marker = L.marker(latlng, { icon, zIndexOffset: zIndexMarqueurPin(pin) });
@@ -973,7 +971,7 @@ function renderPins() {
       direction: 'top',
       className: 'carte-tooltip',
       opacity: 1,
-      offset: pin.type === 'navire' ? [0, -taillePin / 2] : [0, -28],
+      offset: pin.type === 'navire' ? decalageBulleNavire(taillePin) : [0, -28],
     });
 
     marker.on('click', (e) => {
@@ -1175,7 +1173,7 @@ function majTailleIconesVilles() {
       html: pinCarteSVG(pin),
       className: 'carte-pin',
       iconSize: [tailleNavire, tailleNavire],
-      iconAnchor: [tailleNavire / 2, tailleNavire / 2],
+      iconAnchor: ancrageNavire(tailleNavire),
     }));
     marker.setZIndexOffset(zIndexMarqueurPin(pin));
   });
@@ -1646,7 +1644,7 @@ function ouvrirPanneauVille(villeId) {
     <div class="panneau-nom-ligne">
       <h2 class="panneau-nom">${ville.nom}</h2>
       ${estNavigable ? `<button class="panneau-tracer-route" id="panneau-tracer-route"
-        data-tooltip="Tracer route" aria-label="Tracer une route vers ${ville.nom}">${SVG_BARRE_ROUES}</button>` : ''}
+        data-tooltip="Tracer route" aria-label="Tracer une route vers ${ville.nom}">${SVG_COMPAS_POINTES}</button>` : ''}
     </div>
     ${ville.contexte ? (() => {
       const contexteHtml = rendreContexte(ville.contexte, anneeActive);

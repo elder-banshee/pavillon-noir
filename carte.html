@@ -303,11 +303,12 @@
           <button class="nav-modale-inverser" id="nav-modale-inverser" type="button">Inverser</button>
         </div>
         <button class="nav-modale-navire" id="nav-modale-navire" type="button" data-navire-bouton>Navire</button>
-        <label class="nav-modale-saison" title="Hiver : novembre à avril. Été : mai à octobre.">
+        <label class="nav-modale-saison">
           <span>Saison</span>
+          <b class="nav-modale-saison-valeur" data-saison-libelle aria-hidden="true"></b>
           <select data-saison-vents>
-            <option value="hiver">Hiver</option>
-            <option value="ete">Été</option>
+            <option value="hiver">Hiver (de novembre à avril)</option>
+            <option value="ete">Été (de mai à octobre)</option>
           </select>
         </label>
         <label class="nav-modale-saison nav-modale-route">

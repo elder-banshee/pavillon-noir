@@ -25,6 +25,7 @@
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
     // Part de la vitesse à l'aviron tenue selon le vent (estimation, sans source chiffrée).
     piloteAvironsVent: { calme: 1, boutAuVent: 0.7, pres: 0.75, petit_largue: 0.85, largue: 0.9, grand_largue: 1, vent_arriere: 1 },
+    niveauChoixSaison: 4, // en dessous, saison de la campagne (CARTE_SAISON)
     niveauChoixRoute: 4, // en dessous, le Pilote longe toujours les côtes
     piloteMalusHauteMer: 1.5, // route « par les côtes » : poids du temps passé en haute mer dans le choix de la route
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
@@ -38,6 +39,7 @@
   let carte = null;
   let pixelToLatLngFn = null;
   let routeLayer = null;
+  let reperesLayer = null; // repères des points libres de l'itinéraire
   let terresCache = null;
   let terresIndexCache = null;
   let hautsFondsIndexCache = null;
@@ -543,10 +545,11 @@
   }
 
   // Saison des vents : variable globale saisonVents (page, worker, harnais), sinon CARTE_SAISON.
+  // Sous le niveau 4, le pilote ne la choisit pas : c'est toujours celle de la campagne.
   // Champ de la cellule OCEAN lu : ventHiver, ventEte, ou vent (moyenne de l'année), qui sert
   // aussi quand la saison n'est pas renseignée dans la cellule.
   function saisonVentsActive() {
-    const s = typeof saisonVents !== 'undefined' && saisonVents ? saisonVents
+    const s = modificateurActif(CONFIG.niveauChoixSaison) && typeof saisonVents !== 'undefined' && saisonVents ? saisonVents
       : (typeof CARTE_SAISON !== 'undefined' ? CARTE_SAISON : null);
     return s === 'hiver' || s === 'ete' ? s : null;
   }
@@ -780,6 +783,9 @@
       btn.title = override ? 'Tirant d’eau simulé par Test MJ' : 'Choisir le navire';
     });
     document.querySelectorAll('.nav-modale-route').forEach(ligne => { ligne.hidden = !choixRouteOuvert(navire); });
+    document.querySelectorAll('[data-saison-vents]').forEach(liste => {
+      liste.closest('.nav-modale-saison').hidden = !modificateurActif(CONFIG.niveauChoixSaison);
+    });
     const input = document.getElementById('nav-modale-tirant-val');
     if (!input) return;
     input.classList.toggle('navire-override', override);
@@ -2507,7 +2513,7 @@
       const d1 = distance(prev, cur);
       const d2 = distance(cur, next);
       const recul = Math.min(d1, d2) * rayon;
-      if (recul < 2) {
+      if (recul < 2 || cur.etape) { // le tracé passe exactement par les étapes
         out.push(cur);
         continue;
       }
@@ -2559,27 +2565,91 @@
     majResultatPanneau(null);
   }
 
+  // La route se comporte comme les polygones de la carte : son tracé, pointillé compris, grandit
+  // avec elle, et son épaisseur suit la règle de leurs contours (weightPourZoom). Dimensions en
+  // pixels d'écran au zoom minimal.
+  const COULEUR_ROUTE = '#1677ff';
+  const COULEUR_CONTOUR_ROUTE = '#141009';
+  const DESSIN_ROUTE = { epaisseur: 3, contour: 5.5, trait: 9, intervalle: 11, repere: 24 };
+
+  // Taille, au zoom minimal, d'un pixel de la carte.
+  function echelleZoomMinimal() {
+    return 2 ** carte.getMinZoom();
+  }
+
+  function tailleAuZoom(taille) {
+    return weightPourZoom(taille, carte.getZoom());
+  }
+
+  function majDessinRoute() {
+    if (routeLayer) {
+      const [contour, trait] = routeLayer.getLayers();
+      contour.setStyle({ weight: tailleAuZoom(DESSIN_ROUTE.contour) });
+      trait.setStyle({ weight: tailleAuZoom(DESSIN_ROUTE.epaisseur) });
+    }
+    reperesLayer?.eachLayer(repere => repere.setBounds(cadreRepere(repere.point)));
+  }
+
   function tracer(points) {
     if (!carte || !pixelToLatLngFn) return;
     if (routeLayer) carte.removeLayer(routeLayer);
-    const latlngs = pointsAffichageRoute(points).map(p => pixelToLatLngFn(p.x, p.y));
-    routeLayer = L.layerGroup([
+    const affiches = pointsAffichageRoute(points);
+    const latlngs = affiches.map(p => pixelToLatLngFn(p.x, p.y));
+    const longueur = affiches.reduce((s, p, i) => i ? s + distance(affiches[i - 1], p) : 0, 0);
+    const echelle = echelleZoomMinimal();
+    // noClip : tracé entier, sinon Leaflet le recoupe aux bords de l'écran et le pointillé glisse.
+    routeLayer = L.layerGroup([[COULEUR_CONTOUR_ROUTE, 0.75], [COULEUR_ROUTE, 0.98]].map(([color, opacity]) =>
       L.polyline(latlngs, {
-        color: '#141009',
-        weight: 6,
-        opacity: 0.75,
-        dashArray: '8 7',
-        pane: 'overlayPane',
-      }),
-      L.polyline(latlngs, {
-        color: '#1677ff',
-        weight: 3,
-        opacity: 0.98,
-        dashArray: '8 7',
-        pane: 'overlayPane',
-      }),
-    ]).addTo(carte);
-    routeLayer.eachLayer(layer => layer.bringToFront?.());
+        color, opacity, pane: 'overlayPane', interactive: false, noClip: true, smoothFactor: 0,
+        dashArray: `${DESSIN_ROUTE.trait / echelle} ${DESSIN_ROUTE.intervalle / echelle}`,
+      }))).addTo(carte);
+    // pathLength : le pointillé se compte en pixels de la carte, quel que soit le zoom.
+    routeLayer.eachLayer(layer => {
+      layer.getElement()?.setAttribute('pathLength', longueur);
+      layer.bringToFront();
+    });
+    majDessinRoute();
+  }
+
+  // ── Repères des points libres ──────────────────────────────────────────────
+  // Une croix à l'arrivée, un rond au départ et aux étapes. Les ports ont déjà leur icône.
+  function cadreRepere([x, y]) {
+    const demi = tailleAuZoom(DESSIN_ROUTE.repere) / 2 / 2 ** carte.getZoom();
+    return L.latLngBounds(pixelToLatLngFn(x - demi, y + demi), pixelToLatLngFn(x + demi, y - demi));
+  }
+
+  function svgRepere(arrivee) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'nav-repere');
+    const forme = arrivee
+      ? '<path d="M5 5.5C9 9 14.5 14.5 19 19M19 5C15 9.5 9.5 14.5 5 19.5"/>'
+      : '<circle cx="12" cy="12" r="5.5" fill="#f2e8d5"/>';
+    svg.innerHTML = [[COULEUR_CONTOUR_ROUTE, 6.5], [COULEUR_ROUTE, 3.5]].map(([couleur, largeur]) =>
+      `<g fill="none" stroke="${couleur}" stroke-width="${largeur}" stroke-linecap="round">${forme}</g>`).join('');
+    return svg;
+  }
+
+  // Suit l'itinéraire en cours de saisie, dans la fenêtre si elle est ouverte, sinon dans le volet.
+  function majReperes() {
+    if (!carte || !pixelToLatLngFn) return;
+    if (!etatModale) lirePanneau();
+    const etapes = etatModale || itineraire;
+    if (!reperesLayer) {
+      const calque = carte.createPane('reperesRoute');
+      calque.style.zIndex = 450; // au-dessus de la route, sous les icônes de villes
+      calque.style.pointerEvents = 'none';
+      reperesLayer = L.layerGroup().addTo(carte);
+    }
+    reperesLayer.clearLayers();
+    etapes.forEach((etape, i) => {
+      if (!etape.portId.startsWith('_point:')) return;
+      const point = entreePointLibre(etape.portId);
+      if (!point) return;
+      const repere = L.svgOverlay(svgRepere(i === etapes.length - 1), cadreRepere(point.coords), { interactive: false, pane: 'reperesRoute' });
+      repere.point = point.coords;
+      repere.addTo(reperesLayer);
+    });
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -2642,12 +2712,14 @@
           suggestionsParent.appendChild(suggestions);
           volet.style.display = 'none';
         }
+        input.dispatchEvent(new Event('change'));
         if (window._MOBILE) input.blur(); // referme le clavier
         else input.focus();
       },
       onEchap: () => {
         input.value          = '';
         input.dataset.portId = '';
+        input.dispatchEvent(new Event('change'));
       },
       onPositionner: positionnerSuggestions,
       onBlur: () => {
@@ -2813,11 +2885,12 @@
         <button class="nav-modale-inverser" id="nav-jaillot-swap" type="button">Inverser</button>
       </div>
       <button class="nav-modale-navire" id="nav-jaillot-navire" type="button" data-navire-bouton>Navire</button>
-      <label class="nav-modale-saison" title="Hiver : novembre à avril. Été : mai à octobre.">
+      <label class="nav-modale-saison">
         <span>Saison</span>
+        <b class="nav-modale-saison-valeur" data-saison-libelle aria-hidden="true"></b>
         <select data-saison-vents>
-          <option value="hiver">Hiver</option>
-          <option value="ete">Été</option>
+          <option value="hiver">Hiver (de novembre à avril)</option>
+          <option value="ete">Été (de mai à octobre)</option>
         </select>
       </label>
       <label class="nav-modale-saison nav-modale-route">
@@ -2848,6 +2921,7 @@
 
     initChampPort(inputA, panneau.querySelector('#nav-jaillot-a-fantome'), panneau.querySelector('#nav-jaillot-a-suggestions'));
     initChampPort(inputB, panneau.querySelector('#nav-jaillot-b-fantome'), panneau.querySelector('#nav-jaillot-b-suggestions'), () => [inputA]);
+    [inputA, inputB].forEach(input => ['input', 'change'].forEach(type => input.addEventListener(type, majReperes)));
     panneau.querySelectorAll('[data-choix-carte]').forEach(bouton => {
       bouton.addEventListener('click', () => choisirPointSurCarte(panneau.querySelector('#' + bouton.dataset.choixCarte)));
     });
@@ -3181,6 +3255,7 @@
       input.dataset.portId = itineraire[index].portId;
       document.getElementById(`nav-jaillot-${cle}-lettre`).textContent = lettreEtape(index);
     });
+    majReperes();
     const resume = document.getElementById('nav-jaillot-intermediaires');
     if (!resume) return;
     const n = dernier - 1;
@@ -3227,9 +3302,11 @@
         portId: input.dataset.portId || '',
         valeur: input.value,
       };
+      majReperes();
     });
     input.addEventListener('input', () => {
       if (etatModale[index]) etatModale[index] = { portId: '', valeur: input.value };
+      majReperes();
     });
 
     li.querySelector('.nav-modale-etape-carte').addEventListener('click', () => choisirPointSurCarte(input));
@@ -3255,6 +3332,8 @@
     etatModale.forEach((etape, i) => {
       liste.appendChild(creerLigneEtape(etape, i, etatModale.length));
     });
+
+    majReperes();
 
     // Désactiver "ajouter" si max atteint
     if (btnAjouter) btnAjouter.disabled = etatModale.length >= MAX_ETAPES;
@@ -3355,6 +3434,7 @@
     if (valider) tracerItineraire();
 
     etatModale = null;
+    majReperes();
     overlay.setAttribute('aria-hidden', 'true');
     overlay.classList.remove('nav-modale-overlay--visible');
     if (panneau) panneau.classList.remove('nav-jaillot--masque');
@@ -3405,6 +3485,7 @@
             pointRoutePort(ports[i + 1])
           );
           if (jeton !== jetonCalculRoute) return;
+          segment[segment.length - 1].etape = true;
           if (i === 0) {
             routeComplete = segment;
           } else {
@@ -3462,7 +3543,11 @@
     // Saison des vents et type de route : choisis pour la session, dans le volet ou la fenêtre
     // (variables globales saisonVents et routeCotiere, lues par le moteur et transmises au worker).
     window.saisonVents = saisonVentsActive() || 'hiver';
-    lierReglage('[data-saison-vents]', window.saisonVents, v => { window.saisonVents = v; });
+    // Le nom seul une fois la liste fermée ; ses mois n'apparaissent que dans la liste.
+    const nommerSaison = v => document.querySelectorAll('[data-saison-libelle]')
+      .forEach(el => { el.textContent = v === 'ete' ? 'Été' : 'Hiver'; });
+    nommerSaison(window.saisonVents);
+    lierReglage('[data-saison-vents]', window.saisonVents, v => { window.saisonVents = v; nommerSaison(v); });
     lierReglage('[data-route-type]', window.routeCotiere === true ? 'cotiere' : 'rapide',
       v => { window.routeCotiere = v === 'cotiere'; });
 
@@ -3548,6 +3633,7 @@
     initUI();
     initModale();
     initModaleNavire();
+    carte.on('zoomend', majDessinRoute);
     prechaufferWorker(); // préparer le worker du pilote en arrière-plan
     window.addEventListener('navigation-level-change', () => {
       initUI();

@@ -93,23 +93,41 @@ function pinSVG() {
   </svg>`;
 }
 
-function navireSVG(taille = 36) {
-  if (taille <= 24) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${taille}" height="${taille}">
-      <circle cx="12" cy="12" r="10" fill="#0e0c09" stroke="#c8973a" stroke-width="1.7"/>
-      <circle cx="8.8" cy="10" r="1.5" fill="#f2e8d5"/>
-      <circle cx="15.2" cy="10" r="1.5" fill="#f2e8d5"/>
-      <path d="M9 15c1.8 1 4.2 1 6 0" fill="none" stroke="#f2e8d5" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M7 18l10-10M17 18L7 8" stroke="#c8973a" stroke-width="1.2" stroke-linecap="round"/>
-    </svg>`;
-  }
+// Navire des PJ : un pavillon noir à tête de mort, le même dessin à toutes les tailles. Le pied
+// de la hampe marque la position du navire.
+function navireSVG(taille) {
+  const drapeau = 'M8.5 4.2C13 1.6 17 2.4 21 4.4S29 6.6 33.5 4.2V20.2C29 22.6 25 22.2 21 20.2S13 17.6 8.5 20.2Z';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="${taille}" height="${taille}">
-    <circle cx="18" cy="18" r="15" fill="#0e0c09" stroke="#c8973a" stroke-width="2"/>
-    <path d="M7 23c5 3 17 3 22 0l-3.5 5.5h-15z" fill="#c8973a"/>
-    <path d="M18 6.5v16" stroke="#f2e8d5" stroke-width="2" stroke-linecap="round"/>
-    <path d="M18 8.5l8.5 10H18z" fill="#f2e8d5"/>
-    <path d="M18 11l-6.5 8H18z" fill="#e2b96a"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="${drapeau}M7.5 33.5V3" fill="none" stroke="#f2e8d5" stroke-width="4.4"/>
+      <path d="M7.5 33.5V3" stroke="#5a3a1c" stroke-width="2.4"/>
+      <path d="${drapeau}" fill="#0e0c09" stroke="#0e0c09"/>
+    </g>
+    <g transform="translate(21 12.3) scale(.56) translate(-18 -17)">
+      <path fill="#f2e8d5" d="M18 6.2C11.6 6.2 7.6 10.4 7.6 15.9c0 3.1 1.2 5.3 3.2 6.8.6.5.9 1 .9 1.8v1.6c0 1 .7 1.7 1.7 1.7h9.2c1 0 1.7-.7 1.7-1.7v-1.6c0-.8.3-1.3.9-1.8 2-1.5 3.2-3.7 3.2-6.8 0-5.5-4-9.7-10.4-9.7z"/>
+      <g fill="#0e0c09">
+        <ellipse cx="13.4" cy="16.6" rx="3.1" ry="3.3"/>
+        <ellipse cx="22.6" cy="16.6" rx="3.1" ry="3.3"/>
+        <path d="M18 19.4l1.9 3.6h-3.8z"/>
+      </g>
+    </g>
   </svg>`;
+}
+
+// Pied de la hampe, dans le dessin de 36 × 36.
+function ancrageNavire(taille) {
+  return [taille * 7.5 / 36, taille * 33.5 / 36];
+}
+
+// Bulle au-dessus du milieu du drapeau, comptée depuis le pied de la hampe.
+function decalageBulleNavire(taille) {
+  return [taille * 13.5 / 36, -taille * 31 / 36];
+}
+
+// Le navire des PJ reste affiché quand les scénarios sont masqués : c'est la position du groupe
+// et le départ proposé par le Pilote.
+function pinsAffiches(scenariosVisibles) {
+  return CARTE_PINS.filter(pin => scenariosVisibles || pin.type === 'navire');
 }
 
 function pinCarteSVG(pin) {
@@ -125,9 +143,9 @@ function tailleIconeVille() {
 
 function tailleIconeNavire() {
   const zoom = carte.getZoom();
-  if (zoom >= 1) return 56;
-  if (zoom >= -1) return 40;
-  return 24;
+  if (zoom >= 1) return 60;
+  if (zoom >= -1) return 46;
+  return 36;
 }
 
 function zIndexMarqueurVille(ville) {
@@ -333,6 +351,7 @@ function setNiveauNavigation(niveau) {
   if (typeof window.invaliderCacheHautsFonds === 'function') window.invaliderCacheHautsFonds();
   majBoutonHautsFonds();
   if (overlayMode === 'maritime') { majLegende(); renderMaritime(); }
+  if (layersMaritimes[maritimeActive]) ouvrirPanneauMaritime(maritimeActive); // sa limite dépend du niveau
   window.dispatchEvent(new CustomEvent('navigation-level-change', { detail: { niveauNavigation } }));
 }
 
@@ -388,23 +407,23 @@ function sourceMaritimeHautsFonds() {
   return all.filter(s => (s.visibiliteNav ?? 2) <= niveauNavigation);
 }
 
-// Limites de tirant d'eau affichées dans la fiche d'un haut-fond.
+// Tirant d'eau admis sur un haut-fond pour le niveau de Navigation actif, affiché dans sa fiche.
+// Même règle que navireInterditHautFond (navigation-jaillot.js).
 function donneesHautFond(feature) {
-  const metres = v => `${String(v).replace('.', ',')} m`;
-  return [
-    { label: 'Passage libre', value: feature.tirantMax ? `jusqu’à ${metres(feature.tirantMax)} de tirant d’eau` : null },
-    { label: 'Passage Nav', value: feature.tirantMaxNav ? `jusqu’à ${metres(feature.tirantMaxNav)} si Nav ≥ ${feature.passageNav ?? '?'}` : null },
-    { label: 'Toujours interdit', value: feature.tirantMax ? `au-delà de ${metres(feature.tirantMaxNav ?? feature.tirantMax)}` : null },
-  ].filter(m => m.value != null);
+  const limite = feature.tirantMaxNav && niveauNavigation >= (feature.passageNav ?? 99)
+    ? feature.tirantMaxNav : feature.tirantMax;
+  return limite
+    ? [{ label: 'Passage libre', value: `jusqu’à ${String(limite).replace('.', ',')} m de tirant d’eau` }]
+    : [];
 }
 
 function styleMaritime(active = false) {
   return {
-    color: active ? '#f2e8d5' : '#8f1d2c',
+    color: active ? '#f2e8d5' : '#1f1a6b',
     weight: weightPourZoom(active ? 1.8 : 0.9, carte.getZoom()),
     opacity: 0.95,
-    fillColor: '#d1495b',
-    fillOpacity: active ? 0.75 : 0.55,
+    fillColor: '#3f37c9',
+    fillOpacity: active ? 0.75 : 0.5,
     fillRule: 'evenodd',
     className: 'carte-zone carte-zone--maritime carte-zone--shoal' + (active ? ' carte-zone--active' : ''),
     renderer: rendererZones,
@@ -529,23 +548,11 @@ function estLieuNavigable(ville) {
   return ville.type === 'port' || coordsRadeVille(ville) !== null;
 }
 
-const SVG_BARRE_ROUES = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
-    <line x1="12" y1="9.5" x2="12" y2="3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="12" y1="14.5" x2="12" y2="21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="9.5" y1="12" x2="3" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="14.5" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="10.4" y1="10.4" x2="5.9" y2="5.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="13.6" y1="13.6" x2="18.1" y2="18.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="13.6" y1="10.4" x2="18.1" y2="5.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="10.4" y1="13.6" x2="5.9" y2="18.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-    <circle cx="12" cy="3" r="1.4" fill="currentColor"/>
-    <circle cx="12" cy="21" r="1.4" fill="currentColor"/>
-    <circle cx="3" cy="12" r="1.4" fill="currentColor"/>
-    <circle cx="21" cy="12" r="1.4" fill="currentColor"/>
-    <circle cx="5.86" cy="5.86" r="1.4" fill="currentColor"/>
-    <circle cx="18.14" cy="18.14" r="1.4" fill="currentColor"/>
-    <circle cx="18.14" cy="5.86" r="1.4" fill="currentColor"/>
-    <circle cx="5.86" cy="18.14" r="1.4" fill="currentColor"/>
+// Bouton « Tracer route » : le compas à pointes sèches du pilote.
+const SVG_COMPAS_POINTES = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <g style="fill:none" stroke="currentColor">
+      <circle cx="12" cy="4" r="2.2" stroke-width="1.8"/>
+      <path stroke-width="1.5" d="M8 13.8Q12 16.2 16 13.8"/>
+    </g>
+    <path fill="currentColor" d="M9.9 5.9L12.2 6.8L4.4 23.2ZM14.1 5.9L11.8 6.8L19.6 23.2Z"/>
 </svg>`;

@@ -108,3 +108,31 @@ Suite de REPRISE_95. Ce document existe aussi dans les documents du projet, sous
 - `CONFIG.niveauChoixRoute = 4` ; `choixRouteOuvert()` et `routeCotiereActive()` (`navigation-jaillot.js`). La ligne « Route » est masquée sous Nav 4. Le mode MJ garde le choix, sauf niveau inférieur simulé par Test MJ. Rien n'est interdit : sans côte à suivre (Kingston → Cartagena), la route traverse.
 - **Effet**, Cúchulainn, Nassau → Puerto España, hiver : Nav 0, 13,6 → 15,3 j ; Nav 2, 36,3 → 44,3 j ; Nav 3, 40,3 → 49,6 j. **Prévenir les joueurs** sous Nav 4.
 - 18 routes témoins changées, toutes au profil Nav 0, toutes conformes ; référence réenregistrée. `tester-worker.js` : deux cas de plus, 17 en tout.
+
+## 13. Dessin de l'itinéraire (27/12/2026)
+
+- **Repères des points libres** (`majReperes`, `svgRepere`, `navigation-jaillot.js`) : croix à l'arrivée, rond au départ et aux étapes, posés dès le choix sur la carte. Ils suivent l'itinéraire en cours de saisie (fenêtre ouverte, sinon volet). Pas de repère pour un port, qui a son icône.
+- **Tracé** (`tracer`, `majDessinRoute`, `DESSIN_ROUTE`) : la route se comporte comme les polygones (choix de Ronan). Le pointillé est fixé à la carte et grandit avec elle ; l'épaisseur et les repères suivent `weightPourZoom` (× 1,5 par niveau). Dimensions en pixels au zoom minimal. `noClip` et `pathLength` ancrent le pointillé, que Leaflet décalait à chaque glissement en recoupant le trait aux bords de l'écran.
+- Le tracé passe exactement par les étapes : l'arrondi des virages les évitait.
+
+## 14. Icônes du navire et de « Tracer route » (27/12/2026)
+
+- **Navire des PJ** (`navireSVG`, `carte-core.js`) : pavillon noir à tête de mort, un seul dessin à toutes les tailles (36, 46 et 60 px). Le pied de la hampe marque la position (`ancrageNavire`). La variante selon le zoom est supprimée (demande de Ronan).
+- **« Tracer route »** (`SVG_COMPAS_POINTES`, ex `SVG_BARRE_ROUES`) : compas à pointes sèches, sur ordinateur comme sur mobile (où c'était un fanion). Sur ordinateur, bouton sans cadre et doré, comme ceux du Pilote, icône de 26 px au lieu de 16.
+- **Choix de Ronan** parmi six esquisses. Écartés : crâne sur disque et sextant (essayés), pavillon nu, cotre, route et croix, rose des vents.
+
+## 15. Couleur des hauts-fonds (27/12/2026)
+
+- **Ultramarin** au lieu du rouge framboise (choix de Ronan) : contour `#1f1a6b`, remplissage `#3f37c9`. Réglage dans `styleMaritime` (`carte-core.js`) ; rappels dans `carte.css` (pastilles de la légende et de la fiche), `carte-mobile.js` (légende).
+- Bouton mobile du calque : turquoise `#26b8b6` et icône noire, comme sur ordinateur (choix de Ronan).
+
+## 16. Navire toujours affiché, fiche des hauts-fonds (27/12/2026)
+
+- **Pavillon du navire** (`pinsAffiches`, `carte-core.js`) : affiché même quand les scénarios sont masqués, sur ordinateur et mobile. Seule la carte originale le masque. Pas de catégorie propre tant qu'il est seul ; à revoir si d'autres navires apparaissent sur la carte.
+- **Fiche d'un haut-fond** (`donneesHautFond`) : un seul champ, « Passage libre », avec la limite de tirant d'eau au niveau de Navigation actif. Remplace « Passage libre », « Passage Nav » et « Toujours interdit » (demande de Ronan). Une fiche ouverte se met à jour quand le niveau change.
+
+## 17. Réglage de la saison (27/12/2026)
+
+- **Sous Nav 4**, le réglage est masqué et le calcul prend la saison de la campagne, `CARTE_SAISON` (`js/carte-data.js`, « hiver » actuellement). **À changer quand la campagne passe en été** : tous les joueurs suivent. `CONFIG.niveauChoixSaison = 4`, `saisonVentsActive()`.
+- **Menu** : nom seul une fois fermé, mois dans la liste, « Hiver (de novembre à avril) » et « Été (de mai à octobre) ». Ronan envisageait décembre-mai et juin-novembre ; dates des données gardées, les vents étant calculés sur elles.
+- `tester-worker.js` : deux cas de plus, 19 en tout.

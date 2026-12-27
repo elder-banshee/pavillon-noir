@@ -896,8 +896,8 @@ path.leaflet-interactive:focus-visible {
 }
 
 .carte-puissance-pastille--shoal {
-  border-color: #8f1d2c;
-  background: rgba(209, 73, 91, 0.75);
+  border-color: #1f1a6b;
+  background: rgba(63, 55, 201, 0.75);
 }
 
 .carte-overlay-note {
@@ -920,8 +920,8 @@ path.leaflet-interactive:focus-visible {
 }
 
 .panneau-maritime-pastille--shoal {
-  border-color: #8f1d2c;
-  background: rgba(209, 73, 91, 0.75);
+  border-color: #1f1a6b;
+  background: rgba(63, 55, 201, 0.75);
 }
 
 /* ─── Panneau gauche — options avancées ─────────────────────── */
@@ -1646,8 +1646,8 @@ path.leaflet-interactive:focus-visible {
   cursor: not-allowed;
 }
 
-/* Navire côtier ou pilote sous le niveau 4 : pas de choix de route */
-.nav-modale-route[hidden] { display: none; }
+/* Réglage sans objet : route pour un navire côtier, route et saison sous le niveau 4 */
+.nav-modale-saison[hidden] { display: none; }
 
 /* Navire, saison, route : icône à gauche, flèche à droite */
 .nav-modale-navire {
@@ -1687,7 +1687,23 @@ path.leaflet-interactive:focus-visible {
   cursor: pointer;
 }
 
-.nav-modale-saison option { background: var(--champ); }
+.nav-modale-saison option {
+  background: var(--champ);
+  color: var(--parchment);
+}
+
+/* Nom court posé sur la liste fermée, dont le texte complet est masqué */
+.nav-modale-saison-valeur {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 2.4rem;
+  font-weight: inherit;
+  pointer-events: none;
+}
+
+.nav-modale-saison-valeur + select { color: transparent; }
 
 .nav-modale-ajouter::before,
 .nav-modale-inverser::before,
@@ -2401,27 +2417,22 @@ path.leaflet-interactive:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: rgba(200, 151, 58, 0.07);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
   cursor: pointer;
-  color: var(--mist);
-  transition: color 0.18s, border-color 0.18s, background 0.18s;
+  color: var(--gold-light);
+  transition: color 0.18s;
   position: relative;
 }
 
-.panneau-tracer-route:hover {
-  color: var(--gold);
-  border-color: rgba(200, 151, 58, 0.4);
-  background: rgba(200, 151, 58, 0.12);
-}
+.panneau-tracer-route:hover { color: var(--parchment); }
 
 .panneau-tracer-route svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
+  width: 26px;
+  height: 26px;
 }
 
 .panneau-tracer-route::after {

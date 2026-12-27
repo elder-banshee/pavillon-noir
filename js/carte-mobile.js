@@ -928,11 +928,6 @@ function construireContenuPanneauJuridiction(j) {
     </div>`;
 }
 
-const SVG_TRACER_ROUTE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M6 21.5V3"/>
-  <path d="M6 3.5L20 9L6 14.5z" fill="currentColor" fill-opacity="0.3"/>
-</svg>`;
-
 function construireContenuPanneauVille(ville) {
   const contexte = rendreContexte(ville.contexte, anneeActive);
   const territoireNom = (() => {
@@ -967,7 +962,7 @@ function construireContenuPanneauVille(ville) {
       <div class="mob-panneau-titre-ligne">
         <div class="mob-panneau-titre">${ville.label || ville.nom}</div>
         ${estLieuNavigable(ville) ? `<button class="mob-tracer-route" data-ville="${ville.id}"
-          aria-label="Tracer une route vers ${ville.label || ville.nom}">${SVG_TRACER_ROUTE}</button>` : ''}
+          aria-label="Tracer une route vers ${ville.label || ville.nom}">${SVG_COMPAS_POINTES}</button>` : ''}
       </div>
       <button class="mob-panneau-close" aria-label="Fermer">✕</button>
     </div>
@@ -1088,8 +1083,8 @@ function renderVilles() {
 
   // ─── Scénarios — intégrés comme marqueurs standard ──────────
   const filtreScenarios = document.getElementById('mfl-scenarios')?.checked ?? true;
-  if (filtreScenarios && overlayMode !== 'masque') {
-    CARTE_PINS.forEach(pin => {
+  if (overlayMode !== 'masque') {
+    pinsAffiches(filtreScenarios).forEach(pin => {
       const [x, y] = pin.coords;
       const latlng = pixelToLatLng(x, y);
 
@@ -1100,7 +1095,7 @@ function renderVilles() {
           html: pinCarteSVG(pin),
           className: 'carte-ville', // même classe que les villes → pas de transition parasite
           iconSize: [taillePin, taillePin],
-          iconAnchor: pin.type === 'navire' ? [taillePin / 2, taillePin / 2] : [16, 32],
+          iconAnchor: pin.type === 'navire' ? ancrageNavire(taillePin) : [16, 32],
         }),
       });
 
@@ -1109,7 +1104,7 @@ function renderVilles() {
         direction: 'top',
         className: 'carte-tooltip',
         opacity: 1,
-        offset: pin.type === 'navire' ? [0, -taillePin / 2] : [0, -28],
+        offset: pin.type === 'navire' ? decalageBulleNavire(taillePin) : [0, -28],
         interactive: false,
       });
 
@@ -1141,7 +1136,7 @@ function majTailleIconesVilles() {
         html: pinCarteSVG(pin),
         className: 'carte-ville',
         iconSize: [tailleNavire, tailleNavire],
-        iconAnchor: [tailleNavire / 2, tailleNavire / 2],
+        iconAnchor: ancrageNavire(tailleNavire),
       }));
       marker.setZIndexOffset(zIndexMarqueurPin(pin));
       return;
@@ -2264,7 +2259,7 @@ function majLegende() {
 
   if (overlayMode === 'maritime') {
     const nb = sourceMaritimeHautsFonds().length;
-    legende.innerHTML = `<p class="mob-legende-info"><span class="mob-legende-puce" style="background:#d1495b"></span> Bancs, récifs et hauts-fonds : ${nb} connus à ce niveau de Navigation.</p>`;
+    legende.innerHTML = `<p class="mob-legende-info"><span class="mob-legende-puce" style="background:#3f37c9"></span> Bancs, récifs et hauts-fonds : ${nb} connus à ce niveau de Navigation.</p>`;
     return;
   }
 

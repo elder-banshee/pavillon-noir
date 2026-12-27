@@ -64,15 +64,16 @@ depuis Nassau, les ports du Pacifique n'y sont pas. Le départ, lui, reste toujo
 **Point libre.** Départ, arrivée et étapes ne sont pas limités aux ports connus : le bouton à
 mire, à droite de chaque champ, permet de cliquer directement sur la carte (Échap pour annuler).
 Un clic sur la terre est ramené à l'eau navigable la plus proche (mer, lac ou fleuve). Le point
-est désigné par ses coordonnées sur la carte, par exemple « Point 4859, 2951 ». Cette possibilité
+est désigné par ses coordonnées sur la carte, par exemple « Point 4859, 2951 », et marqué d'une croix
+pour l'arrivée, d'un rond pour le départ et les étapes. Cette possibilité
 est ouverte à tous, quel que soit le niveau de Navigation.
 
 **Sur ordinateur.** Le bloc « Pilote automatique », dans le volet de gauche, suffit pour aller d'un point à un
-autre : départ, arrivée, navire, saison et route. « Étape » ouvre la fenêtre « Itinéraire », où l'on ajoute,
+autre : départ, arrivée, navire, puis saison et route à partir du niveau de Navigation 4. « Étape » ouvre la fenêtre « Itinéraire », où l'on ajoute,
 déplace ou retire des étapes. La durée et la distance s'affichent sous « Tracer » ; la croix efface la route.
 
 **Sur téléphone.** Le bouton « Itinéraire », en bas de l'écran, ouvre le Pilote ; il fait les mêmes calculs que sur
-ordinateur. Dans la fiche d'un port, le fanion, à droite du nom, prépare une route vers lui. Une fois la route
+ordinateur. Dans la fiche d'un port, le compas, à droite du nom, prépare une route vers lui. Une fois la route
 tracée, un bandeau donne la durée et la distance : on le touche pour modifier l'itinéraire, la croix
 efface la route. Le mot de passe de ton niveau (§2.3) se tape dans la recherche.
 
@@ -99,8 +100,8 @@ Le **vent varie selon les régions** : chaque case de la grille de navigation po
 tiré des moyennes climatiques modernes (réanalyse NCEP/NCAR, 1991-2020). Il en existe deux
 versions : **hiver** (novembre à avril, saison sèche, alizés plus forts et plus au nord-est) et
 **été** (mai à octobre, saison des pluies et des ouragans, vents plus à l'est ou à l'est-sud-est).
-On choisit la saison dans le Pilote ; l'hiver est proposé par
-défaut. Seule la direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
+On choisit la saison dans le Pilote à partir du **niveau de Navigation 4**. En dessous, c'est celle
+de la campagne, l'hiver pour l'instant. Seule la direction du vent compte : sa force ne change pas la vitesse, sauf par calme, où le navire
 n'avance qu'aux avirons, ou à la progression minimale. Sa direction est exprimée en
 **provenance** : un vent d'ENE vient de l'ENE et souffle vers l'OSO — ce n'est pas la direction
 vers laquelle il pousse.
@@ -151,7 +152,7 @@ appliquent, et il ne faut pas les confondre :
 - **La visibilité** détermine si le haut-fond *apparaît sur la carte* — elle dépend du niveau de
   Navigation du pilote (un haut-fond peut rester invisible pour un pilote débutant). À partir du
   niveau 1, le bouton « Hauts-fonds » les affiche (sous la carte, ou dans « Calques » sur téléphone) ;
-  un clic sur l'un d'eux ouvre sa fiche.
+  un clic sur l'un d'eux ouvre sa fiche, avec le tirant d'eau que ton niveau permet d'y engager.
 - **Le franchissement** détermine si le navire *a le droit d'y entrer* — il dépend uniquement de
   son **tirant d'eau**, et parfois d'un niveau de Navigation *spécifique à ce haut-fond*, distinct
   du seuil de visibilité.
@@ -339,6 +340,7 @@ pilote attitré du navire face à un membre d'équipage moins expérimenté.
 - **Le calcul est complet** : vents, courants, hauts-fonds et état du navire. Le Pilote Automatique
   mérite pleinement son nom à partir de ce niveau (voir §1.1).
 - Le **choix de la route** s'ouvre : la plus rapide, au besoin par le large, ou par les côtes (§1.1).
+- Le **choix de la saison** aussi : hiver ou été (§1.2).
 - Un navire calant jusqu'à 3,5 m peut franchir le **Banc de Caicos** et les Martyrs ; jusqu'à 5 m,
   les hauts-fonds semés d'écueils, comme les Jardines (§1.4).
 - Le réglage de la **voilure** devient accessible (§3.5).

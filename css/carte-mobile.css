@@ -563,7 +563,7 @@ body {
 .mob-overlay-item--actif[data-mode="densite"]     { background: #4a8c5c; }
 .mob-overlay-item--actif[data-mode="esclavage"]   { background: var(--rust); }
 .mob-overlay-item--actif[data-mode="autochtones"] { background: #a05c38; }
-.mob-overlay-item--actif[data-mode="maritime"]    { background: #d1495b; }
+.mob-overlay-item--actif[data-mode="maritime"]    { background: #26b8b6; }
 .mob-overlay-item--actif[data-mode="masque"]      { background: var(--parchment2); }
 
 .mob-overlay-icone {
@@ -1102,6 +1102,8 @@ body {
   height: 44px;
   padding: 0 2.6rem 0 2.75rem;
 }
+
+.nav-modale-saison-valeur { padding-left: 2.75rem; }
 
 .nav-modale-navire::before,
 .nav-modale-navire::after,

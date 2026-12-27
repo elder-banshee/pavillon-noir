@@ -122,6 +122,18 @@ const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNi
     bon ? ok++ : ko++;
     console.log(`choix de route, Nav ${niveau} : ${h.map(x => x.toFixed(2)).join(' / ')} h ${bon ? 'conforme' : 'ECART'}`);
   }
+  // De même pour la saison : celle de la campagne sous le niveau 4, au choix ensuite.
+  for (const niveau of [3, 4]) {
+    const h = [];
+    for (const saisonVents of ['hiver', 'ete']) {
+      const m = await demander({ type: 'route', depart: port('nassau'), arrivee: port('puerto-espana'),
+        conditions: { ...conditionsDe(niveau), saisonVents } });
+      h.push(m.ok ? m.resultat.heures : NaN);
+    }
+    const bon = h.every(Number.isFinite) && (h[0] === h[1]) === (niveau < 4);
+    bon ? ok++ : ko++;
+    console.log(`choix de saison, Nav ${niveau} : ${h.map(x => x.toFixed(2)).join(' / ')} h ${bon ? 'conforme' : 'ECART'}`);
+  }
   definirConditions({ niveau: 5 });
   const b = await demander({ type: 'bassins', points: ['cartagena', 'nassau', 'acapulco'].map(port), conditions: conditionsDe(5) });
   const bOk = b.ok && b.resultat === 2; bOk ? ok++ : ko++;
