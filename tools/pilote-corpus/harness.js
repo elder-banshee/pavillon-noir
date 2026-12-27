@@ -28,9 +28,10 @@ const SCRIPTS = [
 // processus ; le niveau peut ensuite etre change avec definirConditions().
 let piloteCharge = null;
 
-function definirConditions({ niveau = 5, tirantTest = 0, saison = null } = {}) {
+function definirConditions({ niveau = 5, tirantTest = 0, saison = null, cotiere = false } = {}) {
   globalThis.modeMJ = true;
   globalThis.saisonVents = saison; // 'hiver', 'ete' ou null (CARTE_SAISON)
+  globalThis.routeCotiere = cotiere; // route « par les côtes »
   globalThis.niveauNavigation = niveau;
   globalThis.tirantEauTest = tirantTest;
   globalThis.testNiveauNavActif = niveau < 5 || tirantTest > 0;

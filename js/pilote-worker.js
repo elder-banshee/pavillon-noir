@@ -34,6 +34,7 @@ function appliquerConditions(c = {}) {
   self.testNiveauNavActif = !!c.testNiveauNavActif;
   self.tirantEauTest = Number(c.tirantEauTest) || 0;
   self.saisonVents = c.saisonVents || null;
+  self.routeCotiere = !!c.routeCotiere;
   if (c.navireId && typeof CARTE_NAVIRE !== 'undefined') CARTE_NAVIRE.navireId = c.navireId;
   if (c.etatNavire) NAV.setEtatNavire(c.etatNavire);
   if (typeof self.invaliderCacheHautsFonds === 'function') self.invaliderCacheHautsFonds();

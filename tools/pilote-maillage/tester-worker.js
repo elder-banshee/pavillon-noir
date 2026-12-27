@@ -31,7 +31,7 @@ worker.on('message', m => { attente.get(m.id)?.(m); attente.delete(m.id); });
 worker.on('error', e => { console.error('Erreur du worker :', e); process.exit(1); });
 const demander = msg => new Promise(r => { const id = ++compteur; attente.set(id, r); worker.postMessage({ ...msg, id }); });
 
-const nav = creerPilote({ niveau: 5 });
+const nav = creerPilote({ niveau: 5, internes: ['physiqueMaillage'] });
 const V = globale('VILLES');
 const port = id => { const v = V.find(x => x.id === id); const c = v.rade || v.coords; return { x: c[0], y: c[1] }; };
 const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNiveauNavActif: niveau < 5, tirantEauTest: 0, navireId: globale('CARTE_NAVIRE').navireId });
@@ -81,6 +81,24 @@ const conditionsDe = niveau => ({ modeMJ: true, niveauNavigation: niveau, testNi
     const pareil = m.ok && Math.abs(m.resultat.heures - durees.at(-1)) < 1e-9 && Math.abs(annonce - facteur * durees.at(-1)) < 1e-9;
     pareil ? ok++ : ko++;
     console.log(`bonus ${modeMJ ? 'MJ' : 'joueur'} Nav ${niveau} : ${annonce.toFixed(2)} h ${pareil ? 'conforme' : 'ECART'}`);
+  }
+  // Route « par les côtes » : le worker suit le réglage, et la durée annoncée n'a pas le surcoût
+  // de la haute mer. Elle ne peut donc pas être plus courte que la route rapide.
+  const heuresRoute = {};
+  for (const cotiere of [false, true]) {
+    definirConditions({ niveau: 5, cotiere });
+    const m = await demander({ type: 'route', depart: port('nassau'), arrivee: port('puerto-espana'),
+      conditions: { ...conditionsDe(5), routeCotiere: cotiere } });
+    const r = nav.calculerRoute(port('nassau'), port('puerto-espana'));
+    heuresRoute[cotiere] = m.resultat?.heures;
+    const recalcul = globalThis.NavigationJaillotInternes.physiqueMaillage();
+    let nue = 0;
+    recalcul.malusHauteMer = 1;
+    for (let i = 1; i < r.length; i++) nue += recalcul.cout(r[i - 1], r[i]);
+    const pareil = m.ok && Math.abs(m.resultat.heures - r.dureeHeuresMoteur) < 1e-9 && Math.abs(nue - m.resultat.heures) < 1e-6
+      && (!cotiere || heuresRoute[true] > heuresRoute[false] - 1e-6);
+    pareil ? ok++ : ko++;
+    console.log(`route ${cotiere ? 'par les cotes' : 'rapide'} : ${m.ok ? m.resultat.heures.toFixed(2) + ' h, ' + m.resultat.distanceNm.toFixed(0) + ' nm' : m.message} ${pareil ? 'identique' : 'ECART ' + r.dureeHeuresMoteur + ' / ' + nue}`);
   }
   definirConditions({ niveau: 5 });
   const b = await demander({ type: 'bassins', points: ['cartagena', 'nassau', 'acapulco'].map(port), conditions: conditionsDe(5) });

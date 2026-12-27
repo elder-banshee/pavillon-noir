@@ -17,7 +17,6 @@ Usage : python tools/vents/vents-ncep.py [dossier des fichiers .nc]
 """
 import json
 import math
-import subprocess
 import sys
 from pathlib import Path
 
@@ -26,39 +25,12 @@ import xarray as xr
 from scipy.interpolate import RBFInterpolator
 
 RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE / 'tools' / 'calage'))
+from calage_jaillot import PORTS, lire_js  # noqa: E402
+
 NC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
     r'C:\AI\Site Pavillon Noir\Accessoires site pavillon noir\Outils generation\Sources\Vents-NCEP')
 SIGMA_PX = 180.0  # portée de la moyenne gaussienne sur la carte
-
-# Ports de repère : latitude, longitude réelles (ville).
-PORTS = {
-    'la-havane': (23.14, -82.36), 'nassau': (25.06, -77.35), 'harbour-island': (25.50, -76.64),
-    'kingston': (17.97, -76.79), 'santiago-de-cuba': (20.02, -75.83), 'cap-francais': (19.76, -72.20),
-    'port-de-paix': (19.94, -72.83), 'leogane': (18.51, -72.63), 'santo-domingo': (18.47, -69.89),
-    'monte-cristi': (19.85, -71.65), 'san-juan': (18.47, -66.11), 'charlotte-amalie': (18.34, -64.93),
-    'basseterre': (17.30, -62.72), 'saint-johns-antigua': (17.12, -61.85),
-    'basse-terre-guadeloupe': (16.00, -61.73), 'saint-pierre': (14.74, -61.18),
-    'fort-royal-martinique': (14.60, -61.07), 'bridgetown': (13.10, -59.62),
-    'saint-georges-grenade': (12.05, -61.75), 'puerto-espana': (10.65, -61.51), 'cumana': (10.46, -64.17),
-    'pampatar': (11.00, -63.80), 'la-guaira': (10.60, -66.93), 'willemstad': (12.11, -68.93),
-    'maracaibo': (10.65, -71.64), 'riohacha': (11.54, -72.91), 'santa-marthe': (11.24, -74.20),
-    'cartagena': (10.39, -75.51), 'portobelo': (9.55, -79.65), 'panama-city': (9.00, -79.49),
-    'trujillo': (15.92, -85.95), 'cap-gracias-a-dios': (15.00, -83.17), 'granada-nicaragua': (11.93, -85.96),
-    'campeche': (19.85, -90.53), 'veracruz': (19.17, -96.13), 'tampico': (22.25, -97.86),
-    'la-nouvelle-orleans': (29.95, -90.07), 'mobile': (30.69, -88.04), 'pensacola': (30.42, -87.22),
-    'san-agustin': (29.90, -81.31), 'charles-town': (32.78, -79.93), 'saint-georges-bermudes': (32.38, -64.68),
-    'acapulco': (16.85, -99.89), 'puerto-escondido': (15.86, -97.07), 'villahermosa': (17.99, -92.93),
-    'paramaribo': (5.85, -55.20),
-}
-
-
-def lire_js(nom, expression):
-    code = (f"const fs=require('fs');const vm=require('vm');"
-            f"vm.runInThisContext(fs.readFileSync('js/{nom}','utf8'));"
-            f"process.stdout.write(JSON.stringify({expression}));")
-    return json.loads(subprocess.run(['node', '-e', code], cwd=RACINE, capture_output=True,
-                                     text=True, encoding='utf-8', check=True).stdout)
-
 
 villes = lire_js('villes-data.js', "Object.fromEntries(VILLES.map(v=>[v.id,v.coords]))")
 cellules = lire_js('ocean-hex-grid.js', "Object.fromEntries(Object.entries(OCEAN_HEX_GRID.cells)"

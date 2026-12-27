@@ -1638,6 +1638,8 @@ function initItineraire() {
   document.getElementById('nav-modale-inverser').innerHTML = '<span class="mob-ico mob-ico--inverser"></span>Inverser';
   document.querySelector('#nav-modale-saison [value="hiver"]').textContent = 'Hiver';
   document.querySelector('#nav-modale-saison [value="ete"]').textContent = 'Été';
+  document.querySelector('#nav-modale-route [value="rapide"]').textContent = 'Route la plus rapide';
+  document.querySelector('#nav-modale-route [value="cotiere"]').textContent = 'Route par les côtes';
 
   // Tirer le bandeau vers le haut rouvre le volet, comme le toucher.
   const bandeau = document.getElementById('mob-route-resume');

@@ -23,6 +23,9 @@
     pilotePetitLargue: 0.5,  // petit largue : à mi-chemin entre la vitesse du près et celle du largue
     pilotePortant: 0.85,     // grand largue et vent arrière, part de la vitesse moyenne
     piloteAvirons: 1 / 3,    // la chiourme rame environ 8 heures sur 24
+    // Part de la vitesse à l'aviron tenue selon le vent (estimation, sans source chiffrée).
+    piloteAvironsVent: { calme: 1, boutAuVent: 0.7, pres: 0.75, petit_largue: 0.85, largue: 0.9, grand_largue: 1, vent_arriere: 1 },
+    piloteMalusHauteMer: 1.5, // route « par les côtes » : poids du temps passé en haute mer dans le choix de la route
     piloteAvironsFleuve: 2 / 3, // en rivière : mouillage la nuit, relais des rameurs
     piloteFluvialFleuve: 1 / 2, // navires fluviaux en rivière, sur la vitesse moyenne : navigation de jour (Ulloa, Chagres, 1735)
     reductionMaitrePilote: 0.10, // Nav 5 : part retirée à la durée du trajet
@@ -180,10 +183,13 @@
   // deux à trois fois trop rapides. Le pilote part donc de la vitesse moyenne du navire, avec
   // des coefficients par allure calés sur des durées historiques (corpus de décembre 2026).
   // Seul le près reprend en partie la fiche, pour garder l'écart entre bons et mauvais
-  // remonteurs. Les avirons, s'il y en a, servent de plancher à toutes les allures.
+  // remonteurs. Les avirons, s'il y en a, servent de plancher à toutes les allures, freinés
+  // par le vent qui n'est pas portant. Allure « calme » : avirons seuls, sans frein.
   function vitesseNavireAllureNoeuds(allure) {
     const navire = navireActif();
-    const vitesse = Math.max(vitesseVoilesPiloteNoeuds(navire, allure), vitesseAvironsPiloteNoeuds(navire));
+    const avirons = vitesseAvironsPiloteNoeuds(navire) * CONFIG.piloteAvironsVent[allure];
+    if (allure === 'calme') return avirons;
+    const vitesse = Math.max(vitesseVoilesPiloteNoeuds(navire, allure), avirons);
     if (allure !== 'boutAuVent' && !(vitesse > 0)) {
       throw new Error('Navire \u00ab\u00a0' + (navire.nom || navire.id || '?') + '\u00a0\u00bb : ni voiles ni avirons pour l\u2019allure \u00ab\u00a0' + allure + '\u00a0\u00bb.');
     }
@@ -442,17 +448,23 @@
   // considérée hauturière par défaut : c'est le cas de l'immense majorité
   // d'entre elles, seules les zones fluviales et côtières sont marquées
   // explicitement (session 74, REPRISE_74).
-  function typesZoneNavigationEnPoint(point) {
-    if (!point) return null;
-    const grid = sourceOceanGrid();
-    const cellKey = grid ? oceanCellKey(point) : null;
-    const cell = cellKey ? grid.cells[cellKey] : null;
+  function typesZoneCellule(cell) {
     const multiples = Array.isArray(cell?.naturesNav)
       ? [...new Set(cell.naturesNav.filter(type => type === 'fluviale' || type === 'cotiere' || type === 'hauturiere'))]
       : [];
     if (multiples.length) return multiples;
     const nature = cell?.natureNav;
     return [(nature === 'fluviale' || nature === 'cotiere') ? nature : 'hauturiere'];
+  }
+
+  function typesZoneNavigationEnPoint(point) {
+    if (!point) return null;
+    const cellKey = oceanCellKey(point);
+    return typesZoneCellule(cellKey ? sourceOceanGrid().cells[cellKey] : null);
+  }
+
+  function celluleHauteMer(cell) {
+    return typesZoneCellule(cell).every(type => type === 'hauturiere');
   }
 
   // Labels de la caractéristique "périmètre naturel" affichée sur la fiche navire
@@ -536,6 +548,12 @@
     const s = typeof saisonVents !== 'undefined' && saisonVents ? saisonVents
       : (typeof CARTE_SAISON !== 'undefined' ? CARTE_SAISON : null);
     return s === 'hiver' || s === 'ete' ? s : null;
+  }
+
+  // Route demandée : variable globale routeCotiere (page, worker, harnais). Vrai : le Pilote
+  // préfère longer les côtes, quitte à arriver plus tard. Faux : la route la plus rapide.
+  function routeCotiereActive() {
+    return typeof routeCotiere !== 'undefined' && routeCotiere === true;
   }
 
   function champVentSaison() {
@@ -1980,9 +1998,12 @@
     const internes = {
       modificateurActif, vitesseNavireMoyenneNoeuds, vitesseNavireAllureNoeuds, vitesseFluvialePiloteNoeuds, allureDepuisAngleVent,
       segmentTraverseHautFond, segmentRestrictionInterdite, accesCours, ventCelluleSaison,
-      facteurCrueCours,
+      facteurCrueCours, celluleHauteMer,
     };
-    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), { plancherNoeuds: PLANCHER_NOEUDS });
+    return new window.PiloteMaillage.Physique(nav, internes, sourceOceanGrid(), {
+      plancherNoeuds: PLANCHER_NOEUDS,
+      malusHauteMer: routeCotiereActive() ? CONFIG.piloteMalusHauteMer : 1,
+    });
   }
 
   // Passes pilotées (js/passes-data.js, tiré du SVG de référence fluviale par
@@ -2023,7 +2044,7 @@
     }
     points.moteur = 'maillage';
     points.distanceNmMoteur = r.distanceNm;
-    points.dureeHeuresMoteur = r.heures;
+    points.dureeHeuresMoteur = r.heures - r.surcoutHeures; // le surcoût de la haute mer ne sert qu'au choix de la route
     points.detailMoteur = {
       distanceFluvialeNm: r.distanceFluvialeNm, distanceAssisteeNm: r.distanceAssisteeNm,
       distanceSansCelluleNm: r.distanceSansCelluleNm, visites: r.visites,
@@ -2104,6 +2125,7 @@
       navireId: typeof CARTE_NAVIRE !== 'undefined' ? CARTE_NAVIRE.navireId : null,
       etatNavire: { ...etatNavireActif() },
       saisonVents: saisonVentsActive(),
+      routeCotiere: routeCotiereActive(),
     };
   }
 
@@ -3566,6 +3588,13 @@
       selectSaison.value = saisonVentsActive() || 'hiver';
       window.saisonVents = selectSaison.value;
       selectSaison.addEventListener('change', () => { window.saisonVents = selectSaison.value; });
+    }
+
+    // Route rapide (par défaut) ou par les côtes : même principe, variable globale routeCotiere.
+    const selectRoute = document.getElementById('nav-modale-route');
+    if (selectRoute) {
+      selectRoute.value = routeCotiereActive() ? 'cotiere' : 'rapide';
+      selectRoute.addEventListener('change', () => { window.routeCotiere = selectRoute.value === 'cotiere'; });
     }
 
     document.getElementById('nav-modale-ajouter')?.addEventListener('click', () => {

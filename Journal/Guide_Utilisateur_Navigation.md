@@ -15,8 +15,7 @@ jeu n'est jamais garantie identique : elle reste soumise aux aléas météorolog
 rencontres, aux événements survenant à bord, etc. Le Pilote donne une estimation, pas une
 prophétie.
 
-Le moteur est en cours de développement, en particulier la partie **courants marins** (§1.3) :
-certains comportements décrits ici peuvent encore changer d'une session de travail à l'autre. Si
+Le moteur est en cours de développement : certains comportements décrits ici peuvent encore changer d'une session de travail à l'autre. Si
 quelque chose ici ne correspond plus à ce que tu observes sur le site, dis-le-moi et je mets le
 guide à jour.
 
@@ -73,6 +72,18 @@ ordinateur. Dans la fiche d'un port, le fanion, à droite du nom, prépare une r
 tracée, un bandeau donne la durée et la distance : on le touche pour modifier l'itinéraire, la croix
 efface la route. Le mot de passe de ton niveau (§2.3) se tape dans la recherche.
 
+**Route rapide ou par les côtes.** Dans la fenêtre « Planifier un itinéraire », le réglage « Route » propose
+deux choix :
+- **La plus rapide** (par défaut) : le Pilote prend le large s'il y gagne du temps. Contre l'alizé, le
+  détour peut être énorme : de Nassau à Puerto España, il remonte le canal de Floride, traverse
+  l'Atlantique vers l'est, puis redescend.
+- **Par les côtes** : le Pilote longe les terres dès qu'il le peut. On peut faire de l'eau et des vivres, et
+  l'on se repère plus facilement, mais la route est souvent plus longue en jours. Pour choisir, il compte
+  une fois et demie le temps passé en haute mer ; la durée affichée, elle, est la vraie.
+
+*Exemple, le Cúchulainn de Nassau à Puerto España, en hiver : 2 180 milles et 40 jours par la route
+rapide, 1 404 milles et 50 jours par les côtes.*
+
 ### 1.2 Le vent
 
 Le **vent varie selon les régions** : chaque case de la grille de navigation porte son propre vent,
@@ -118,10 +129,10 @@ Les courants n'entrent dans le calcul qu'à partir du **niveau de Navigation 2**
 Pilote calcule "à l'estime" : il ignore purement et simplement tout courant marin, comme s'il
 naviguait en eau calme. L'aller et le retour suivent alors pratiquement la même route.
 
-Les données de courants sont en cours de recalibrage à partir de sources océanographiques réelles
-— les vitesses et directions affichées aujourd'hui peuvent encore évoluer sensiblement d'une
-session de travail à l'autre. Si une route te semble anormalement favorisée ou pénalisée par un
-courant, c'est un bon réflexe de me le signaler : ça aide à calibrer les données.
+Les courants viennent de relevés réels : la climatologie Copernicus, en moyenne sur l'année, placée
+sur la carte de Jaillot d'après deux cents ports, caps et îles. Ils ne changent donc pas avec la saison.
+Dans le canal de Floride, ils portent au nord à 1,5 à 2,6 nœuds ; dans les Caraïbes, le plus souvent
+vers l'ouest, à 0,2 à 0,7 nœud. Les contre-courants côtiers, plus fins que ces relevés, sont ajoutés à la main.
 
 ### 1.4 Les hauts-fonds
 
@@ -408,8 +419,9 @@ l'écart entre bons et mauvais remonteurs.
 | Vent arrière | 4 nd | 3,0 nd |
 
 **Les avirons.** Un navire qui en possède n'avance jamais, par ses propres moyens, à moins d'**un
-tiers** de sa vitesse à l'aviron, même face au vent : on compte environ huit heures de nage par
-jour. En mer, c'est un secours pour la plupart des navires ; seuls la galère, la galiote, la
+tiers** de sa vitesse à l'aviron : on compte environ huit heures de nage par jour. Le vent freine
+les rameurs, qui gardent 70 % de cette vitesse face à lui, 75 % au près, 85 % au petit largue, 90 % au
+largue, et la totalité au portant ou par calme (estimation, faute de source chiffrée). En mer, c'est un secours pour la plupart des navires ; seuls la galère, la galiote, la
 galéasse et la pirogue remontent le vent plus vite à la rame qu'à la voile. Sur les fleuves, les
 avirons comptent davantage (§1.5).
 

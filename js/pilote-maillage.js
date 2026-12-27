@@ -18,9 +18,12 @@
 
     // options.plancherNoeuds : progression minimale en mer et sur les fleuves, quand le vent ou le courant ferment
     // presque le passage (attente d'une saute de vent, brise de terre, touage).
+    // options.malusHauteMer : poids du temps passé dans les cellules de haute mer (route « par les
+    // côtes » ; 1 sinon). Les coûts le comprennent ; detail.surcoutHeures permet de l'ôter de la durée.
     class Physique {
       constructor(nav, I, ocean, options = {}) {
         this.plancher = Number(options.plancherNoeuds) > 0 ? Number(options.plancherNoeuds) : 0;
+        this.malusHauteMer = Number(options.malusHauteMer) > 1 ? Number(options.malusHauteMer) : 1;
         this.nav = nav;
         this.I = I;
         this.ocean = ocean;
@@ -34,7 +37,7 @@
         this.acces = new Map();
         this.crues = new Map();
         this.fluviale = Math.max(this.plancher, I.vitesseFluvialePiloteNoeuds());
-        this.allures = Object.fromEntries(['boutAuVent', 'pres', 'petit_largue', 'largue', 'grand_largue', 'vent_arriere']
+        this.allures = Object.fromEntries(['calme', 'boutAuVent', 'pres', 'petit_largue', 'largue', 'grand_largue', 'vent_arriere']
           .map(nom => [nom, I.vitesseNavireAllureNoeuds(nom)]));
         // Une polaire par provenance du vent rencontrée dans la grille (cell.vent, saisi en
         // ANÉMOLOGIE dans Zone Editor). Force 0 : calme.
@@ -115,7 +118,7 @@
 
       // Lignes support des trois familles de côtés des hexagones. Les coupures
       // supplémentaires sont fusionnées si les deux intervalles ont la même cellule.
-      intervalles(a, b, avecCellules = this.courantActif || this.ventActif) {
+      intervalles(a, b, avecCellules = this.courantActif || this.ventActif || this.malusHauteMer > 1) {
         if (!avecCellules) return [{ debut: 0, fin: 1, cellule: null }];
         const u = a.x / this.largeur, v = (a.y - this.origineY) / this.hauteur;
         const du = (b.x - a.x) / this.largeur, dv = (b.y - a.y) / this.hauteur;
@@ -155,7 +158,7 @@
           // Calme : avirons seuls, dans toutes les directions (0 : progression minimale).
           this.polaires.set(cle, force > 0
             ? this.enveloppePolaire([Math.sin(dir / RAD), -Math.cos(dir / RAD)])
-            : { rayon: this.allures.boutAuVent });
+            : { rayon: this.allures.calme });
         }
         return this.polaires.get(cle);
       }
@@ -255,7 +258,7 @@
         if (longueur < EPS) return 0;
         if (passe ? this.restrictions && this.I.segmentRestrictionInterdite(a, b) : !this.autorise(a, b)) return Infinity;
         const x = dx / longueur, y = dy / longueur;
-        let h = 0;
+        let h = 0, surcout = 0;
         let sansOCEAN = 0;
         for (const { debut, fin, cellule } of this.intervalles(a, b)) {
           const nm = longueur * this.nmPx * (fin - debut);
@@ -265,17 +268,20 @@
           let sol = 0;
           for (const [cx, cy] of this.courantsCellule(cellule)) sol = Math.max(sol, this.vitesseFond(x, y, cx, cy, polaire));
           sol = this.avecMaree(sol, cellule?.maree);
-          if (sol < this.plancher || sol <= EPS) {
+          const auPlancher = sol < this.plancher || sol <= EPS;
+          if (auPlancher) {
             if (!this.plancher) return Infinity;
             if (detail) detail.distancePlancherNm = (detail.distancePlancherNm || 0) + nm;
-            h += nm / this.plancher;
-            continue;
-          }
+            sol = this.plancher;
+          } else if (detail && this.courantActif && !cellule) sansOCEAN += nm;
           h += nm / sol;
-          if (detail && this.courantActif && !cellule) sansOCEAN += nm;
+          if (this.malusHauteMer > 1 && cellule && this.I.celluleHauteMer(cellule)) surcout += (this.malusHauteMer - 1) * nm / sol;
         }
-        if (detail) detail.distanceSansCelluleNm += sansOCEAN;
-        return h;
+        if (detail) {
+          detail.distanceSansCelluleNm += sansOCEAN;
+          detail.surcoutHeures = (detail.surcoutHeures || 0) + surcout;
+        }
+        return h + surcout;
       }
     }
     return { Physique };
@@ -976,7 +982,7 @@
     }
 
     function synthetiser(morceaux, physique, visites) {
-      const detail = { distanceAssisteeNm: 0, distanceSansCelluleNm: 0 };
+      const detail = { distanceAssisteeNm: 0, distanceSansCelluleNm: 0, surcoutHeures: 0 };
       let heures = 0, distanceNm = 0, distanceFluvialeNm = 0;
       for (const m of morceaux) {
         const h = coutMorceau(physique,m,detail);
@@ -1164,10 +1170,10 @@
       const x = debut ? debut.pts.at(-1) : a, y = fin ? fin.pts[0] : b;
       const milieu = d(x, y) < EPS
         ? { statut: 'route', heures: 0, distanceNm: 0, distanceFluvialeNm: 0, distanceAssisteeNm: 0,
-          distanceSansCelluleNm: 0, heuresAvantSimplification: 0, morceaux: [], visites: 0 }
+          distanceSansCelluleNm: 0, surcoutHeures: 0, heuresAvantSimplification: 0, morceaux: [], visites: 0 }
         : meilleureRoute(reseau, physique, x, y, vraisPorts, poids);
       if (milieu.statut !== 'route') return milieu;
-      const detail = { distanceSansCelluleNm: milieu.distanceSansCelluleNm || 0 };
+      const detail = { distanceSansCelluleNm: milieu.distanceSansCelluleNm || 0, surcoutHeures: milieu.surcoutHeures };
       let heures = 0, distanceNm = 0;
       for (const m of [debut, fin].filter(Boolean)) {
         for (let i = 1; i < m.pts.length; i++) {
@@ -1184,7 +1190,7 @@
       }
       return { ...milieu, heures: milieu.heures + heures, distanceNm: milieu.distanceNm + distanceNm,
         heuresAvantSimplification: milieu.heuresAvantSimplification + heures,
-        distanceSansCelluleNm: detail.distanceSansCelluleNm, parcours, morceaux,
+        distanceSansCelluleNm: detail.distanceSansCelluleNm, surcoutHeures: detail.surcoutHeures, parcours, morceaux,
         passes: [pa, pb].filter(Boolean).map(s => s.id) };
     }
     return { Regimes, routeIntegree, routeGraphe, routeAvecPasses };

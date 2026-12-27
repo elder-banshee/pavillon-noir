@@ -1,98 +1,98 @@
 {
  "complet/HM-01": {
   "succes": true,
-  "heures": 175.847023,
-  "nm": 489.645825
+  "heures": 205.434895,
+  "nm": 495.223054
  },
  "complet/HM-02": {
   "succes": true,
-  "heures": 422.80582,
-  "nm": 1118.661424
+  "heures": 417.20402,
+  "nm": 1078.120216
  },
  "complet/HM-03": {
   "succes": true,
-  "heures": 495.978926,
-  "nm": 828.188188
+  "heures": 456.952528,
+  "nm": 818.909494
  },
  "complet/HM-04": {
   "succes": true,
-  "heures": 178.651818,
-  "nm": 514.021349
+  "heures": 171.271402,
+  "nm": 490.898565
  },
  "complet/HM-05": {
   "succes": true,
-  "heures": 289.284007,
-  "nm": 831.167999
+  "heures": 291.609469,
+  "nm": 822.155368
  },
  "complet/HM-06": {
   "succes": true,
-  "heures": 604.371383,
-  "nm": 587.661053
+  "heures": 474.419206,
+  "nm": 516.924241
  },
  "complet/HM-07": {
   "succes": true,
-  "heures": 411.253739,
-  "nm": 450.487773
+  "heures": 327.654776,
+  "nm": 417.224178
  },
  "complet/DE-01": {
   "succes": true,
-  "heures": 103.742997,
-  "nm": 363.492637
+  "heures": 149.491539,
+  "nm": 382.89281
  },
  "complet/DE-02": {
   "succes": true,
-  "heures": 266.600668,
-  "nm": 505.203756
+  "heures": 309.132492,
+  "nm": 491.380322
  },
  "complet/DE-03": {
   "succes": true,
-  "heures": 298.652201,
-  "nm": 263.292304
+  "heures": 287.077727,
+  "nm": 258.520689
  },
  "complet/DE-04": {
   "succes": true,
-  "heures": 150.003401,
-  "nm": 407.897045
+  "heures": 162.299322,
+  "nm": 403.93043
  },
  "complet/DE-05": {
   "succes": true,
-  "heures": 120.875177,
-  "nm": 90.447798
+  "heures": 89.549319,
+  "nm": 83.662214
  },
  "complet/DE-06": {
   "succes": true,
-  "heures": 93.668479,
-  "nm": 144.168131
+  "heures": 90.060157,
+  "nm": 144.263009
  },
  "complet/DE-07": {
   "succes": true,
-  "heures": 60.637914,
-  "nm": 211.154883
+  "heures": 64.297864,
+  "nm": 211.948398
  },
  "complet/CO-01": {
   "succes": true,
-  "heures": 55.499493,
-  "nm": 136.095771
+  "heures": 58.255308,
+  "nm": 139.284354
  },
  "complet/CO-02": {
   "succes": true,
-  "heures": 521.491462,
-  "nm": 559.544184
+  "heures": 465.045609,
+  "nm": 612.671086
  },
  "complet/CO-03": {
   "succes": true,
-  "heures": 67.713327,
-  "nm": 207.302208
+  "heures": 69.711771,
+  "nm": 190.613059
  },
  "complet/CO-04": {
   "succes": true,
-  "heures": 581.44307,
-  "nm": 1204.672148
+  "heures": 609.280635,
+  "nm": 1199.230758
  },
  "complet/CO-05": {
   "succes": true,
-  "heures": 226.164534,
-  "nm": 569.489391
+  "heures": 243.220749,
+  "nm": 541.737944
  },
  "complet/FL-01": {
   "succes": true,
@@ -101,13 +101,13 @@
  },
  "complet/FL-02": {
   "succes": true,
-  "heures": 361.570178,
-  "nm": 226.9854
+  "heures": 362.396251,
+  "nm": 227.809582
  },
  "complet/FL-03": {
   "succes": true,
-  "heures": 365.118215,
-  "nm": 475.740427
+  "heures": 350.681779,
+  "nm": 404.252218
  },
  "complet/FL-04": {
   "succes": true,
@@ -121,12 +121,12 @@
  },
  "complet/FL-06": {
   "succes": true,
-  "heures": 594.319954,
-  "nm": 334.910044
+  "heures": 574.020272,
+  "nm": 349.323899
  },
  "complet/FL-07": {
   "succes": true,
-  "heures": 83.516784,
+  "heures": 85.862546,
   "nm": 66.113235
  },
  "complet/FL-08": {
@@ -136,35 +136,35 @@
  },
  "complet/FL-09": {
   "succes": true,
-  "heures": 66.937647,
-  "nm": 211.994155
+  "heures": 75.194037,
+  "nm": 210.362709
  },
  "complet/IM-01": {
   "succes": false,
-  "erreur": "Aucun chenal navigable proche du depart ou de l arrivee."
+  "erreur": "Aucun chenal navigable proche du départ ou de l'arrivée."
  },
  "complet/IM-02": {
   "succes": false,
-  "erreur": "Aucune route possible : le depart et l arrivee sont dans des bassins sans communication."
+  "erreur": "Aucune route possible : aucune voie d'eau ne relie le départ à l'arrivée."
  },
  "complet/IM-03": {
   "succes": false,
-  "erreur": "Aucune route possible : le depart et l arrivee sont dans des bassins sans communication."
+  "erreur": "Aucune route possible : aucune voie d'eau ne relie le départ à l'arrivée."
  },
  "complet/FL-10": {
   "succes": true,
-  "heures": 533.888333,
+  "heures": 534.411854,
   "nm": 294.988627
  },
  "complet/FL-11": {
   "succes": true,
-  "heures": 586.864504,
-  "nm": 1476.360637
+  "heures": 652.221478,
+  "nm": 1469.10326
  },
  "complet/FL-12": {
   "succes": true,
-  "heures": 765.773447,
-  "nm": 1748.500134
+  "heures": 751.791,
+  "nm": 1701.875435
  },
  "geometrie/HM-01": {
   "succes": true,
@@ -308,15 +308,15 @@
  },
  "geometrie/IM-01": {
   "succes": false,
-  "erreur": "Aucun chenal navigable proche du depart ou de l arrivee."
+  "erreur": "Aucun chenal navigable proche du départ ou de l'arrivée."
  },
  "geometrie/IM-02": {
   "succes": false,
-  "erreur": "Aucune route possible : le depart et l arrivee sont dans des bassins sans communication."
+  "erreur": "Aucune route possible : aucune voie d'eau ne relie le départ à l'arrivée."
  },
  "geometrie/IM-03": {
   "succes": false,
-  "erreur": "Aucune route possible : le depart et l arrivee sont dans des bassins sans communication."
+  "erreur": "Aucune route possible : aucune voie d'eau ne relie le départ à l'arrivée."
  },
  "geometrie/FL-10": {
   "succes": true,

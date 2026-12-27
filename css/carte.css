@@ -2438,6 +2438,9 @@ path.leaflet-interactive:focus-visible {
   margin-top: 0.5rem;
 }
 
+.nav-modale-saison span { min-width: 3.4rem; }
+.nav-modale-route { margin-bottom: 0.5rem; }
+
 .nav-modale-saison select {
   background: rgba(200, 151, 58, 0.08);
   border: 1px solid rgba(200, 151, 58, 0.25);
